@@ -1,12 +1,12 @@
-# W10 Lab: Transformer classification and NLI
+# W12 Lab: Transformer classification and NLI
 
 Classify Irish policy excerpts as environmental policy or other policy with Flair and Hugging Face Transformers.
 
 Then compare this supervised workflow with a separate zero-shot NLI exercise: classify three constructed texts for stance toward Trump, using the model and hypothesis template from Burnham's official tutorial.
 
-- [Integrated Lab guide](Lab_Session_W10.html)
-- [Editable Lab source (QMD)](Lab_Session_W10.qmd) · [Stylesheet](lab.css)
-- [Optional lecture warmup](Lab_Session_W10.html#lecture-warmup): read tokens, positions and vocabulary IDs before training.
+- [Integrated Lab guide](Lab_Session_W12.html)
+- [Editable Lab source (QMD)](Lab_Session_W12.qmd) · [Stylesheet](lab.css)
+- [Optional lecture warmup](Lab_Session_W12.html#lecture-warmup): read tokens, positions and vocabulary IDs before training.
 - [Original Flair notebook](notebooks/2024_qta_lab_week_12_flair.ipynb)
 - [Original Transformers notebook](notebooks/2024_qta_lab_week_12_transformer.ipynb)
 - [NLI demonstration notebook](notebooks/Burnham_NLI_demo.ipynb)
@@ -26,10 +26,10 @@ The guide contains the installation command and corrected training code. The two
 
 ## Edit and render the guide
 
-Keep `Lab_Session_W10.qmd` and `lab.css` in this folder, alongside `notebooks/` and `results/`. Install Quarto, then run from this folder:
+Keep `Lab_Session_W12.qmd` and `lab.css` in this folder, alongside `notebooks/` and `results/`. Install Quarto, then run from this folder:
 
 ```bash
-quarto render Lab_Session_W10.qmd
+quarto render Lab_Session_W12.qmd
 ```
 
 The source displays Python code and recorded outputs with `execute: eval: false`. Follow the guide in a working notebook to execute the Python workflow.

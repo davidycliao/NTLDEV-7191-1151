@@ -1,5 +1,5 @@
 ---
-title: "W10 Lab: Transformer classification and NLI"
+title: "W12 Lab: Transformer classification and NLI"
 subtitle: "Supervised policy classification and zero-shot stance detection"
 author: "Text as Data · National Taiwan University"
 lang: en

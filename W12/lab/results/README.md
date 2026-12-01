@@ -13,7 +13,7 @@ These checks did not load a pretrained encoder, fit a classifier or generate pre
 - [training-example.txt](training-example.txt): the full first training excerpt and its supplied reference label.
 - [flair-preparation.txt](flair-preparation.txt): the excerpt as a labeled Flair Sentence and the training-only label dictionary.
 
-The [optional lecture warmup](../Lab_Session_W10.html#lecture-warmup) also records checked tokenizer output for “My dog is cute. He likes playing.” It shows all 11 tokens, their positions and vocabulary IDs, using Transformers 4.54.0 and the `bert-base-uncased` tokenizer. It loads tokenizer files only.
+The [optional lecture warmup](../Lab_Session_W12.html#lecture-warmup) also records checked tokenizer output for “My dog is cute. He likes playing.” It shows all 11 tokens, their positions and vocabulary IDs, using Transformers 4.54.0 and the `bert-base-uncased` tokenizer. It loads tokenizer files only.
 
 Save the version output from your own active notebook kernel with your run.
 
@@ -32,6 +32,6 @@ The two approaches use different encoders and training settings. Their scores do
 
 [burnham-nli-demo.txt](burnham-nli-demo.txt) records new inference on three constructed teaching texts, using the existing `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` checkpoint at revision `b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7`. The run used CPU float32, PyTorch 2.2.2, Transformers 4.54.0 and SentencePiece 0.1.99. No weights were updated.
 
-The model, template and candidates follow [Burnham's official Trump-stance tutorial](https://github.com/MLBurnham/stance_detection_tutorials/blob/main/Zero-shot_stance_detection.ipynb); the three short inputs were written for this class. The [NLI notebook](../notebooks/Burnham_NLI_demo.ipynb) and [guide](../Lab_Session_W10.html#nli-demo) show the matching code. This is separate from the policy-classifier records above and the paper's COVID-19 replication.
+The model, template and candidates follow [Burnham's official Trump-stance tutorial](https://github.com/MLBurnham/stance_detection_tutorials/blob/main/Zero-shot_stance_detection.ipynb); the three short inputs were written for this class. The [NLI notebook](../notebooks/Burnham_NLI_demo.ipynb) and [guide](../Lab_Session_W12.html#nli-demo) show the matching code. This is separate from the policy-classifier records above and the paper's COVID-19 replication.
 
 With `multi_label=False`, the pipeline normalizes entailment logits across the candidate hypotheses. These are stance-candidate scores, not accuracy or the full three-relation NLI distribution. Text C's top score is only .5970; inspect the alternatives and validate any review rule on human-labeled target texts. Three constructed examples do not establish research performance.
