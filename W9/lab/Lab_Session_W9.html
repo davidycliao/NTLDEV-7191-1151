@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2026-11-06">
 
-<title>W8 Lab Topic Models</title>
+<title>W9 Lab Topic Models</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -2245,7 +2246,7 @@ table { font-size: .94rem; }
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">W8 Lab Topic Models</h1>
+<h1 class="title">W9 Lab Topic Models</h1>
 <p class="subtitle lead">Student edition · R step by step · topic models in R</p>
 </div>
 
@@ -2254,6 +2255,12 @@ table { font-size: .94rem; }
 <div class="quarto-title-meta">
 
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 6, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -2302,10 +2309,10 @@ Check how the same LDA and STM analyses change with topic resolution, using word
 </li>
 </ul>
 </div>
-<p><strong>ESS adaptation.</strong> R01–R05 adapt Martijn Schoonvelde’s ESS 2026 Day 7 lab and answers for the parliamentary-speech corpus, text preparation, LDA and STM. This W8 version uses a fixed sample of 719 speeches and categorical election periods. <a href="https://essexsummerschool.com/course/ess-2026-course-list/1k/">Original ESS course</a>.</p>
+<p><strong>ESS adaptation.</strong> R01–R05 adapt Martijn Schoonvelde’s ESS 2026 Day 7 lab and answers for the parliamentary-speech corpus, text preparation, LDA and STM. This W9 version uses a fixed sample of 719 speeches and categorical election periods. <a href="https://essexsummerschool.com/course/ess-2026-course-list/1k/">Original ESS course</a>.</p>
 <ol type="1">
-<li>Download and extract the <a href="../downloads/week8-lab.zip">Student Lab ZIP</a>. Keep the complete <code>W8</code> folder structure.</li>
-<li>Open <a href="../W8_lab.Rproj">W8_lab.Rproj</a> in RStudio, then open <a href="../classroom/W8.R">classroom/W8.R</a>.</li>
+<li>Download and extract the <a href="../download/week9-lab.zip">Student Lab ZIP</a>. Keep the complete <code>W9</code> folder structure.</li>
+<li>Open <a href="../W9_lab.Rproj">W9_lab.Rproj</a> in RStudio, then open <a href="../classroom/W9.R">classroom/W9.R</a>.</li>
 <li>Choose <strong>Session → Restart R</strong> and begin with R00. Run the current line or a complete selected block with <strong>Ctrl+Enter</strong> on Windows/Linux or <strong>Cmd+Enter</strong> on macOS. Select the complete expression when parentheses or function calls span multiple lines. Do not Source the entire script; this lab is designed for step-by-step execution.</li>
 <li>After each step, inspect <strong>Console, Environment, and Plots</strong> and compare the result with the expected output. At the end of each R section, answer the short <strong>Before you continue</strong> questions. Keep the same R session throughout.</li>
 </ol>
@@ -2487,14 +2494,14 @@ Compare party means and training diagnostics after completing the core route
 <p><strong>Run this R block:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lab_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) <span class="fu">file.path</span>(<span class="st">&quot;analysis&quot;</span>, <span class="st">&quot;ess_lab&quot;</span>, name)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">lab_file</span>(<span class="st">&quot;sample_raw.rds&quot;</span>))) {</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Open W8_lab.Rproj, then run R00b again.&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Open W9_lab.Rproj, then run R00b again.&quot;</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>party_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Conservative =</span> <span class="st">&quot;#003B73&quot;</span>, <span class="at">Labour =</span> <span class="st">&quot;#B00020&quot;</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;W8 speech input found. Ready to build and fit both models.</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;W9 speech input found. Ready to build and fit both models.</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Check the expected output</strong> (recorded output from the verified live run):</p>
-<pre class="text"><code>W8 speech input found. Ready to build and fit both models.</code></pre>
+<pre class="text"><code>W9 speech input found. Ready to build and fit both models.</code></pre>
 <p><strong>How to interpret:</strong> lab_file() locates the speech input. We build the counts and fit both models in the following steps.</p>
-<!-- W8:GROUP-CHECK:R00 -->
+<!-- W9:GROUP-CHECK:R00 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -2584,7 +2591,7 @@ speeches
      prime government     people        can        now    country 
        992        728        590        490        382        354</code></pre>
 <p><strong>How to interpret:</strong> One DFM now contains 719 speeches, 2,831 features and 70,813 retained tokens. Rows are speeches, columns are words or compounded expressions, and cells are counts. Both models use these same counts.</p>
-<!-- W8:GROUP-CHECK:R01 -->
+<!-- W9:GROUP-CHECK:R01 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -2661,7 +2668,7 @@ dominant_topic
   1   2   3   4   5   6 
  91  80 193 143 145  67</code></pre>
 <p><strong>How to interpret:</strong> Each complete theta row sums to one before rounding. dominant_topic keeps only the number with the largest share and takes the first in a tie. This fixed rule is easy to reproduce but retains less information than the complete mixture.</p>
-<!-- W8:GROUP-CHECK:R02 -->
+<!-- W9:GROUP-CHECK:R02 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -2803,7 +2810,7 @@ Write your explanation here.
 <figcaption>Plot produced by R in step R03d</figcaption>
 </figure>
 </div>
-<!-- W8:GROUP-CHECK:R03 -->
+<!-- W9:GROUP-CHECK:R03 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -2941,7 +2948,7 @@ $K9
 <figcaption>Plot produced by R in step R04c</figcaption>
 </figure>
 </div>
-<!-- W8:GROUP-CHECK:R04 -->
+<!-- W9:GROUP-CHECK:R04 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -3085,7 +3092,7 @@ Write your explanation here.
 <figcaption>Plot produced by R in step R05e</figcaption>
 </figure>
 </div>
-<!-- W8:GROUP-CHECK:R05 -->
+<!-- W9:GROUP-CHECK:R05 -->
 <div class="w8-before-continue">
 <p><strong>Before you continue</strong></p>
 <ul>
@@ -3124,7 +3131,7 @@ Write your explanation here.
 <tbody>
 <tr class="odd">
 <td>cannot open file</td>
-<td>Reopen W8_lab.Rproj and confirm that the R script remains inside the complete folder structure.</td>
+<td>Reopen W9_lab.Rproj and confirm that the R script remains inside the complete folder structure.</td>
 </tr>
 <tr class="even">
 <td>object not found</td>

@@ -1,4 +1,4 @@
-/* W8 retains W7's shared course theme, dimensions and literature layouts. */
+/* W9 retains W7's shared course theme, dimensions and literature layouts. */
 @import url("course-literature.css");
 
 .reveal .w8-paper img { width: 100%; max-height: 350px; }
@@ -162,7 +162,7 @@
   .reveal .slides section.slide.level2 > .source { bottom: 30px; }
 }
 
-/* W8 data, probabilities and reading excerpts follow W7 typography. */
+/* W9 data, probabilities and reading excerpts follow W7 typography. */
 .reveal .w8-data table { font-size: 24px; }
 .reveal .w8-data th, .reveal .w8-data td { padding: 7px 9px; }
 .reveal .w8-figure-wide img { width: 100%; max-height: 420px; margin: 0 auto; }

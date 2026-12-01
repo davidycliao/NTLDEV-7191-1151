@@ -1,14 +1,14 @@
 ---
 title: "Text as Data"
-subtitle: "W8: Topic Models and Their Variants"
+subtitle: "W9: Topic Models and Their Variants"
 author: "Yen-Chieh Liao"
-date: "2026-10-30"
-date-format: "YYYY-MM-DD[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · GIND 204<br>Last compiled: `r format(Sys.time(), '%Y-%m-%d %H:%M:%S', tz='Asia/Taipei')` (Asia/Taipei)</span>]"
+date: "2026-11-06"
+date-format: "YYYY-MM-DD[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-10-30 12:33:35 (Asia/Taipei)</span>]"
 format:
   revealjs:
-    output-file: week8.html
+    output-file: week9.html
     theme: default
-    css: [../assets/text-preparation.css, ../assets/week8.css]
+    css: [../assets/text-preparation.css, ../assets/week9.css]
     width: 1050
     height: 700
     margin: 0.04
@@ -41,8 +41,8 @@ execute:
 
 | Research task | Political question |
 |---|---|
-| W7: text scaling | Where does a speaker stand on a defined dimension? |
-| W8: issue attention | What does a political actor choose to discuss? |
+| W8: text scaling | Where does a speaker stand on a defined dimension? |
+| W9: issue attention | What does a political actor choose to discuss? |
 
 Campaign promises, newspaper frames, policy diffusion and social media show different uses of topic models.
 
@@ -52,7 +52,7 @@ We begin with each study's political puzzle.
 
 ::: {.source}
 
-Reference: [W7 scaling](../../W7/slide/week7.html); [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/products/text-as-data-9780691207551)
+Reference: [W8 scaling](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/slide/week7.html); [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/products/text-as-data-9780691207551)
 
 :::
 
@@ -76,7 +76,7 @@ Reference: [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/produc
 
 
 
-<!-- W8:CASES:START -->
+<!-- W9:CASES:START -->
 
 ## Topic models in political research
 
@@ -1082,7 +1082,7 @@ Reference: [Catalinac (2016)](https://doi.org/10.1086/683073); [Gilardi, Shipan 
 :::
 
 
-<!-- W8:CASES:END -->
+<!-- W9:CASES:END -->
 
 ## Applying topic models to political speeches
 
@@ -1112,7 +1112,7 @@ We will explore themes with LDA, add document information with STM, then compare
 
 ::: {.source}
 
-Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W8 fixed teaching sample: 719 speeches.
+Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W9 fixed teaching sample: 719 speeches.
 
 :::
 
@@ -1164,7 +1164,7 @@ topic_corpus <- corpus(
 
 ::: {.source}
 
-Data source: Essex Summer School 2026, Day 7, British House of Commons party-leader speeches (p. 3). W8 fixed teaching sample: 719 speeches.
+Data source: Essex Summer School 2026, Day 7, British House of Commons party-leader speeches (p. 3). W9 fixed teaching sample: 719 speeches.
 
 :::
 
@@ -1255,7 +1255,7 @@ Remove very common words
 
 ::: {.source}
 
-Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W8 fixed teaching sample: 719 speeches.
+Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W9 fixed teaching sample: 719 speeches.
 
 :::
 
@@ -1334,7 +1334,7 @@ Data source: Essex Summer School 2026, Day 7, British House of Commons party-lea
 
 ::: {.source}
 
-Data source: W8 six-topic LDA fitted to the fixed sample of 719 British House of Commons party-leader speeches. [Student Lab R02a](../lab/Lab_Session_W8.html#r02a-fit-a-six-topic-lda-model).
+Data source: W9 six-topic LDA fitted to the fixed sample of 719 British House of Commons party-leader speeches. [Student Lab R02a](../lab/Lab_Session_W9.html#r02a-fit-a-six-topic-lda-model).
 
 :::
 
@@ -1390,13 +1390,13 @@ topic_names[dominant_topic]
 
 ::: {.source}
 
-Data source: W8 six-topic LDA and original speech `ess_hoc_00004`. [Student Lab R02b–R03b](../lab/Lab_Session_W8.html#r02b-read-complete-topic-mixtures).
+Data source: W9 six-topic LDA and original speech `ess_hoc_00004`. [Student Lab R02b–R03b](../lab/Lab_Session_W9.html#r02b-read-complete-topic-mixtures).
 
 :::
 
 
 
-<!-- W8:STM_APPLICATION:START -->
+<!-- W9:STM_APPLICATION:START -->
 
 ## Using STM to compare party attention
 
@@ -1463,7 +1463,7 @@ metadata[i, c("party_family", "period")]
 
 ::: {.source}
 
-W8 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W8.html#r05-stm-with-party-and-categorical-election-period).
+W9 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W9.html#r05-stm-with-party-and-categorical-election-period).
 
 :::
 
@@ -1514,7 +1514,7 @@ Party and period help model topic shares. Word choice within topics is shared in
 
 ::: {.source}
 
-W8 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W8.html#r05-stm-with-party-and-categorical-election-period). [stm reference](https://search.r-project.org/CRAN/refmans/stm/help/stm.html).
+W9 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W9.html#r05-stm-with-party-and-categorical-election-period). [stm reference](https://search.r-project.org/CRAN/refmans/stm/help/stm.html).
 
 :::
 
@@ -1558,7 +1558,7 @@ The same Thatcher speech has **97.9%** in this STM topic.
 
 ::: {.source}
 
-W8 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W8.html#r05-stm-with-party-and-categorical-election-period). Selected probability/FREX words from R05a; original speech ess_hoc_00004.
+W9 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W9.html#r05-stm-with-party-and-categorical-election-period). Selected probability/FREX words from R05a; original speech ess_hoc_00004.
 
 :::
 
@@ -1603,7 +1603,7 @@ Each sampled speech has equal weight.
 
 ::: {.source}
 
-W8 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W8.html#r05-stm-with-party-and-categorical-election-period). Same unadjusted means as R05b.
+W9 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W9.html#r05-stm-with-party-and-categorical-election-period). Same unadjusted means as R05b.
 
 :::
 
@@ -1651,12 +1651,12 @@ round(100 * c(z$means[[4]], z$cis[[4]]), 2)
 
 ::: {.source}
 
-W8 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W8.html#r05-stm-with-party-and-categorical-election-period). Exact R05c–R05d conditional difference; plot selects Topic 4 only.
+W9 in-class demonstration. Same 719 speeches and STM specification as [Lab R05](../lab/Lab_Session_W9.html#r05-stm-with-party-and-categorical-election-period). Exact R05c–R05d conditional difference; plot selects Topic 4 only.
 
 :::
 
 
-<!-- W8:STM_APPLICATION:END -->
+<!-- W9:STM_APPLICATION:END -->
 
 ## Assumptions and document boundaries
 
@@ -1720,7 +1720,7 @@ Reference: [Ying, Montgomery & Stewart (2022)](https://doi.org/10.1017/pan.2021.
 
 
 
-<!-- W8:PERPLEXITY_GUIDE:START -->
+<!-- W9:PERPLEXITY_GUIDE:START -->
 
 ## Reading perplexity
 
@@ -1761,9 +1761,9 @@ Reference: [Blei, Ng & Jordan (2003)](https://www.jmlr.org/papers/v3/blei03a.htm
 :::
 
 
-<!-- W8:PERPLEXITY_GUIDE:END -->
+<!-- W9:PERPLEXITY_GUIDE:END -->
 
-<!-- W8:PERPLEXITY_EXAMPLE:START -->
+<!-- W9:PERPLEXITY_EXAMPLE:START -->
 
 ## Same texts, different K
 
@@ -1777,14 +1777,14 @@ Reference: [Blei, Ng & Jordan (2003)](https://www.jmlr.org/papers/v3/blei03a.htm
 
 ::: {.source}
 
-Source: W8 Lab [R04a](../lab/Lab_Session_W8.html#r04a-read-alternative-topic-resolutions) (selected word lists) and [R04b](../lab/Lab_Session_W8.html#r04b-calculate-training-perplexity) (actual training scores).
+Source: W9 Lab [R04a](../lab/Lab_Session_W9.html#r04a-read-alternative-topic-resolutions) (selected word lists) and [R04b](../lab/Lab_Session_W9.html#r04b-calculate-training-perplexity) (actual training scores).
 
 :::
 
 
-<!-- W8:PERPLEXITY_EXAMPLE:END -->
+<!-- W9:PERPLEXITY_EXAMPLE:END -->
 
-<!-- W8:K_DIAGNOSTIC:START -->
+<!-- W9:K_DIAGNOSTIC:START -->
 
 ## Checking the number of topics
 
@@ -1808,7 +1808,7 @@ Source: W8 Lab [R04a](../lab/Lab_Session_W8.html#r04a-read-alternative-topic-res
 
 **Lower perplexity means better fit, not proof of the best K.**
 
-K=6 is our teaching resolution. [R04b calculation](../lab/Lab_Session_W8.html#r04b-calculate-training-perplexity) · [R04c plot](../lab/Lab_Session_W8.html#r04c-plot-training-fit-in-r).
+K=6 is our teaching resolution. [R04b calculation](../lab/Lab_Session_W9.html#r04b-calculate-training-perplexity) · [R04c plot](../lab/Lab_Session_W9.html#r04c-plot-training-fit-in-r).
 
 ::::::
 
@@ -1819,9 +1819,9 @@ Reference: [Blei, Ng & Jordan (2003)](https://www.jmlr.org/papers/v3/blei03a.htm
 :::
 
 
-<!-- W8:K_DIAGNOSTIC:END -->
+<!-- W9:K_DIAGNOSTIC:END -->
 
-<!-- W8:KEYWORD_METHODS:START -->
+<!-- W9:KEYWORD_METHODS:START -->
 
 ## Keyword-assisted topic models
 
@@ -1860,15 +1860,15 @@ Reference: [Eshima, Imai & Sasaki (2024)](https://doi.org/10.1111/ajps.12779)
 :::
 
 
-<!-- W8:KEYWORD_METHODS:END -->
+<!-- W9:KEYWORD_METHODS:END -->
 
-<!-- W8:KEYWORD_COMPARISON:START -->
+<!-- W9:KEYWORD_COMPARISON:START -->
 
 ## Extension · Keyword guidance in two models
 
 :::::: {.slide-body .compact-table}
 
-| Method | Researcher input | W8 use |
+| Method | Researcher input | W9 use |
 |---|---|---|
 | keyATM | Keywords for defined topics, plus topics without keywords | Method and package overview |
 | Seeded LDA | Seed dictionary, pseudo-count weight and residual topics | Independent extension |
@@ -1886,7 +1886,7 @@ The models and outputs differ; interpret and validate each fit.
 :::
 
 
-<!-- W8:KEYWORD_COMPARISON:END -->
+<!-- W9:KEYWORD_COMPARISON:END -->
 
 ## More applications in political research
 
@@ -1938,7 +1938,7 @@ Reference: [Wratil et al. (2023)](https://doi.org/10.1017/S0003055422001198); [M
 
 
 
-<!-- W8:OPTIONAL_METHODS:START -->
+<!-- W9:OPTIONAL_METHODS:START -->
 
 ## Extension · Correlated topics and change over time
 
@@ -1960,9 +1960,9 @@ Reference: [Blei & Lafferty (2007)](https://doi.org/10.1214/07-AOAS114); [Blei &
 :::
 
 
-<!-- W8:OPTIONAL_METHODS:END -->
+<!-- W9:OPTIONAL_METHODS:END -->
 
-<!-- W8:SHORT_TEXT_METHOD:START -->
+<!-- W9:SHORT_TEXT_METHOD:START -->
 
 ## Extension · Short texts with a biterm model
 
@@ -2006,7 +2006,7 @@ Reference: [Yan et al. (2013)](https://doi.org/10.1145/2488388.2488514); [BTM do
 :::
 
 
-<!-- W8:SHORT_TEXT_METHOD:END -->
+<!-- W9:SHORT_TEXT_METHOD:END -->
 
 ## Break
 
@@ -2016,13 +2016,13 @@ Reference: [Yan et al. (2013)](https://doi.org/10.1145/2488388.2488514); [BTM do
 
 Next: the RStudio project, complete topic mixtures and party comparisons.
 
-[Student Lab ZIP](../downloads/week8-lab.zip) includes the RStudio project, step-by-step R script, data and saved models.
+[Student Lab ZIP](../download/week9-lab.zip) includes the RStudio project, step-by-step R script, data and saved models.
 
 ::::::
 
 ::: {.source}
 
-W8 classroom materials. Run the R script one checkpoint at a time and keep the original speeches available.
+W9 classroom materials. Run the R script one checkpoint at a time and keep the original speeches available.
 
 :::
 
@@ -2045,7 +2045,7 @@ W8 classroom materials. Run the R script one checkpoint at a time and keep the o
 
 ::: {.source}
 
-Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W8 sampling seed 20261028. Nearly balanced party-period sample, not parliamentary word volume.
+Data source: Essex Summer School 2026, Day 7; British House of Commons party-leader speeches. W9 sampling seed 20261028. Nearly balanced party-period sample, not parliamentary word volume.
 
 :::
 
@@ -2064,7 +2064,7 @@ Data source: Essex Summer School 2026, Day 7; British House of Commons party-lea
 
 **Same texts:** LDA uses counts; STM adds metadata.
 
-**Before class:** R00 packages and project setup. Open `W8_lab.Rproj`, then `W8.R`.
+**Before class:** R00 packages and project setup. Open `W9_lab.Rproj`, then `W9.R`.
 
 **After class:** R03c–R04c compare party summaries and K diagnostics. The project plan and reading close the deck.
 
@@ -2072,19 +2072,19 @@ Data source: Essex Summer School 2026, Day 7; British House of Commons party-lea
 
 ::: {.source}
 
-[Student Lab](../lab/Lab_Session_W8.html) · [Student ZIP](../downloads/week8-lab.zip).
+[Student Lab](../lab/Lab_Session_W9.html) · [Student ZIP](../download/week9-lab.zip).
 
 :::
 
 
 
-<!-- W8:OPTIONAL_PREPARATION:START -->
+<!-- W9:OPTIONAL_PREPARATION:START -->
 
 ## R00a: R packages
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Before class** · Run **R00a** in `W8.R`.
+**Before class** · Run **R00a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R00a"}
 
@@ -2194,7 +2194,7 @@ Packages loaded: quanteda, quanteda.textstats, seededlda, stm, dplyr, tidyr, ggp
 
 ::: {.source}
 
-R step-by-step Lab R00a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r00a-load-the-r-packages). Executed Console output.
+R step-by-step Lab R00a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r00a-load-the-r-packages). Executed Console output.
 
 :::
 
@@ -2204,7 +2204,7 @@ R step-by-step Lab R00a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Before class** · Run **R00b** in `W8.R`.
+**Before class** · Run **R00b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R00b"}
 
@@ -2219,10 +2219,10 @@ R step-by-step Lab R00a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 ```r
 lab_file <- function(name) file.path("analysis", "ess_lab", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
-  stop("Open W8_lab.Rproj, then run R00b again.")
+  stop("Open W9_lab.Rproj, then run R00b again.")
 }
 party_colors <- c(Conservative = "#003B73", Labour = "#B00020")
-cat("W8 speech input found. Ready to build and fit both models.\n")
+cat("W9 speech input found. Ready to build and fit both models.\n")
 ```
 
 ::::
@@ -2230,10 +2230,10 @@ cat("W8 speech input found. Ready to build and fit both models.\n")
 :::: {.w8-tab-panel .w8-tab-output .w8-step-output .w8-console id="w8-r00b-output-panel" role="tabpanel" aria-labelledby="w8-r00b-output-tab" aria-hidden="true"}
 
 ```text
-W8 speech input found. Ready to build and fit both models.
+W9 speech input found. Ready to build and fit both models.
 ```
 
-**Before class · Check:** If the file check fails, reopen W8_lab.Rproj and rerun R00b.
+**Before class · Check:** If the file check fails, reopen W9_lab.Rproj and rerun R00b.
 
 ::::
 
@@ -2243,20 +2243,20 @@ W8 speech input found. Ready to build and fit both models.
 
 ::: {.source}
 
-R step-by-step Lab R00b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r00b-locate-the-speech-input). Executed Console output.
+R step-by-step Lab R00b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r00b-locate-the-speech-input). Executed Console output.
 
 :::
 
 
-<!-- W8:OPTIONAL_PREPARATION:END -->
+<!-- W9:OPTIONAL_PREPARATION:END -->
 
-<!-- W8:PRACTICE:START -->
+<!-- W9:PRACTICE:START -->
 
 ## R01a: Read file
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R01a** in `W8.R`.
+**Run together** · Run **R01a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R01a"}
 
@@ -2299,7 +2299,7 @@ Corpus: **719 complete speeches**.
 
 ::: {.source}
 
-R step-by-step Lab R01a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r01a-read-file). Reformatted first three records and the executed corpus count.
+R step-by-step Lab R01a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r01a-read-file). Reformatted first three records and the executed corpus count.
 
 :::
 
@@ -2309,7 +2309,7 @@ R step-by-step Lab R01a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R01b** in `W8.R`.
+**Run together** · Run **R01b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R01b"}
 
@@ -2366,7 +2366,7 @@ print(clean_tokens[[id]][1:8])
 
 ::: {.source}
 
-R step-by-step Lab R01b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r01b-split-and-clean-the-words). All executed raw and cleaned tokens from the same speech, reflowed six per line. Full Console formatting remains in the Lab.
+R step-by-step Lab R01b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r01b-split-and-clean-the-words). All executed raw and cleaned tokens from the same speech, reflowed six per line. Full Console formatting remains in the Lab.
 
 :::
 
@@ -2376,7 +2376,7 @@ R step-by-step Lab R01b. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R01c** in `W8.R`.
+**Run together** · Run **R01c** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R01c"}
 
@@ -2426,7 +2426,7 @@ speeches features   tokens
 
 ::: {.source}
 
-R step-by-step Lab R01c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r01c-turn-cleaned-words-into-a-dfm). Executed DFM dimensions, retained-token total and all six most frequent retained features.
+R step-by-step Lab R01c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r01c-turn-cleaned-words-into-a-dfm). Executed DFM dimensions, retained-token total and all six most frequent retained features.
 
 :::
 
@@ -2436,7 +2436,7 @@ R step-by-step Lab R01c. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R02a** in `W8.R`.
+**Run together** · Run **R02a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R02a"}
 
@@ -2481,7 +2481,7 @@ print(dim(lda_6$theta))
 
 ::: {.source}
 
-R step-by-step Lab R02a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r02a-fit-a-six-topic-lda-model). Selected first five words from each printed distribution. The Lab retains all ten.
+R step-by-step Lab R02a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r02a-fit-a-six-topic-lda-model). Selected first five words from each printed distribution. The Lab retains all ten.
 
 :::
 
@@ -2491,7 +2491,7 @@ R step-by-step Lab R02a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R02b** in `W8.R`.
+**Run together** · Run **R02b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R02b"}
 
@@ -2536,7 +2536,7 @@ Full θ rows sum to **1**. Ties use the first index.
 
 ::: {.source}
 
-R step-by-step Lab R02b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r02b-read-complete-topic-mixtures). Reformatted first three θ rows and deterministic dominant-topic summary.
+R step-by-step Lab R02b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r02b-read-complete-topic-mixtures). Reformatted first three θ rows and deterministic dominant-topic summary.
 
 :::
 
@@ -2546,7 +2546,7 @@ R step-by-step Lab R02b. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R03a** in `W8.R`.
+**Run together** · Run **R03a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R03a"}
 
@@ -2593,7 +2593,7 @@ Both complete mixtures sum to **1** before display rounding.
 
 ::: {.source}
 
-R step-by-step Lab R03a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r03a-retrieve-concentrated-and-mixed-speeches). Reformatted metadata and all six proportions from both selected speeches.
+R step-by-step Lab R03a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r03a-retrieve-concentrated-and-mixed-speeches). Reformatted metadata and all six proportions from both selected speeches.
 
 :::
 
@@ -2603,7 +2603,7 @@ R step-by-step Lab R03a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R03b** in `W8.R`.
+**Run together** · Run **R03b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R03b"}
 
@@ -2656,7 +2656,7 @@ cat(topic_docs$text[mixed_i], "\n")
 
 ::: {.source}
 
-R step-by-step Lab R03b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r03b-read-the-original-speech). Opening excerpts from the exact two printed source texts. Complete output in Lab.
+R step-by-step Lab R03b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r03b-read-the-original-speech). Opening excerpts from the exact two printed source texts. Complete output in Lab.
 
 :::
 
@@ -2666,7 +2666,7 @@ R step-by-step Lab R03b. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R05a** in `W8.R`.
+**Run together** · Run **R05a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R05a"}
 
@@ -2716,7 +2716,7 @@ print(labelTopics(stm_6, topics = 4, n = 5))
 
 ::: {.source}
 
-R step-by-step Lab R05a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r05a-fit-stm-with-party-and-period). All four labelTopics summaries printed by this step.
+R step-by-step Lab R05a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r05a-fit-stm-with-party-and-period). All four labelTopics summaries printed by this step.
 
 :::
 
@@ -2726,7 +2726,7 @@ R step-by-step Lab R05a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R05b** in `W8.R`.
+**Run together** · Run **R05b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R05b"}
 
@@ -2773,7 +2773,7 @@ print(stm_raw_differences[stm_raw_differences$topic == "topic_4", ])
 
 ::: {.source}
 
-R step-by-step Lab R05b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r05b-calculate-raw-stm-party-differences). Executed Console output for this exact step.
+R step-by-step Lab R05b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r05b-calculate-raw-stm-party-differences). Executed Console output for this exact step.
 
 :::
 
@@ -2783,7 +2783,7 @@ R step-by-step Lab R05b. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R05c** in `W8.R`.
+**Run together** · Run **R05c** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R05c"}
 
@@ -2832,7 +2832,7 @@ print(adjusted_result$cis[[4]])
 
 ::: {.source}
 
-R step-by-step Lab R05c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r05c-estimate-the-conditional-comparison). Executed Console output for this exact step.
+R step-by-step Lab R05c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r05c-estimate-the-conditional-comparison). Executed Console output for this exact step.
 
 :::
 
@@ -2842,7 +2842,7 @@ R step-by-step Lab R05c. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R05d** in `W8.R`.
+**Run together** · Run **R05d** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R05d"}
 
@@ -2882,7 +2882,7 @@ topic  difference       lower       upper
 
 ::: {.source}
 
-R step-by-step Lab R05d. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r05d-create-a-comparison-table). Executed Console output for this exact step.
+R step-by-step Lab R05d. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r05d-create-a-comparison-table). Executed Console output for this exact step.
 
 :::
 
@@ -2892,7 +2892,7 @@ R step-by-step Lab R05d. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**Run together** · Run **R05e** in `W8.R`.
+**Run together** · Run **R05e** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R05e"}
 
@@ -2930,20 +2930,20 @@ print(p_stm_adjusted)
 
 ::: {.source}
 
-R step-by-step Lab R05e. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r05e-plot-the-stm-associations-in-r). [Research design](#a-validation-plan-for-your-project). Actual R plot from the exact displayed step. Console values and the full plot are in the Lab.
+R step-by-step Lab R05e. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r05e-plot-the-stm-associations-in-r). [Research design](#a-validation-plan-for-your-project). Actual R plot from the exact displayed step. Console values and the full plot are in the Lab.
 
 :::
 
 
-<!-- W8:PRACTICE:END -->
+<!-- W9:PRACTICE:END -->
 
-<!-- W8:OPTIONAL_DIAGNOSTICS:START -->
+<!-- W9:OPTIONAL_DIAGNOSTICS:START -->
 
 ## R03c: LDA party means
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**After class** · Run **R03c** in `W8.R`.
+**After class** · Run **R03c** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R03c"}
 
@@ -2990,7 +2990,7 @@ print(as.data.frame(party_topic_means), row.names = FALSE)
 
 ::: {.source}
 
-R step-by-step Lab R03c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r03c-calculate-party-means). Same twelve printed means, reshaped to a wide table and rounded to four decimals.
+R step-by-step Lab R03c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r03c-calculate-party-means). Same twelve printed means, reshaped to a wide table and rounded to four decimals.
 
 :::
 
@@ -3000,7 +3000,7 @@ R step-by-step Lab R03c. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**After class** · Run **R03d** in `W8.R`.
+**After class** · Run **R03d** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R03d"}
 
@@ -3048,7 +3048,7 @@ print(p_lda_party)
 
 ::: {.source}
 
-R step-by-step Lab R03d. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r03d-plot-the-party-means-in-r). Actual R03d plot; the Topic 1 percentages are the same party means calculated in R03c.
+R step-by-step Lab R03d. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r03d-plot-the-party-means-in-r). Actual R03d plot; the Topic 1 percentages are the same party means calculated in R03c.
 
 :::
 
@@ -3058,7 +3058,7 @@ R step-by-step Lab R03d. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**After class** · Run **R04a** in `W8.R`.
+**After class** · Run **R04a** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R04a"}
 
@@ -3101,7 +3101,7 @@ print(lapply(lda_models, terms, 5))
 
 ::: {.source}
 
-R step-by-step Lab R04a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r04a-read-alternative-topic-resolutions). Four selected columns from the printed K=3/6/9 word lists. All columns remain in Lab.
+R step-by-step Lab R04a. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r04a-read-alternative-topic-resolutions). Four selected columns from the printed K=3/6/9 word lists. All columns remain in Lab.
 
 :::
 
@@ -3111,7 +3111,7 @@ R step-by-step Lab R04a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**After class** · Run **R04b** in `W8.R`.
+**After class** · Run **R04b** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R04b"}
 
@@ -3162,7 +3162,7 @@ Same DFM and token-weighted formula; check topic meaning separately.
 
 ::: {.source}
 
-R step-by-step Lab R04b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r04b-calculate-training-perplexity). All five executed scores, rounded to two decimals; full precision and the common formula remain in the Lab. Training fit does not establish a superior model family or the best K.
+R step-by-step Lab R04b. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r04b-calculate-training-perplexity). All five executed scores, rounded to two decimals; full precision and the common formula remain in the Lab. Training fit does not establish a superior model family or the best K.
 
 :::
 
@@ -3172,7 +3172,7 @@ R step-by-step Lab R04b. Same 719 speeches. [Full step and output](../lab/Lab_Se
 
 :::::: {.slide-body .w8-tab-step .w8-code-output-step}
 
-**After class** · Run **R04c** in `W8.R`.
+**After class** · Run **R04c** in `W9.R`.
 
 ::::: {.w8-code-output-tabs data-lab-step="R04c"}
 
@@ -3210,20 +3210,20 @@ print(p_perplexity)
 
 ::: {.source}
 
-R step-by-step Lab R04c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W8.html#r04c-plot-training-fit-in-r). Actual R plot from the exact displayed step. Console values and the full plot are in the Lab.
+R step-by-step Lab R04c. Same 719 speeches. [Full step and output](../lab/Lab_Session_W9.html#r04c-plot-training-fit-in-r). Actual R plot from the exact displayed step. Console values and the full plot are in the Lab.
 
 :::
 
 
-<!-- W8:OPTIONAL_DIAGNOSTICS:END -->
+<!-- W9:OPTIONAL_DIAGNOSTICS:END -->
 
-<!-- W8:OPTIONAL_PRACTICE:START -->
+<!-- W9:OPTIONAL_PRACTICE:START -->
 
 
 
-<!-- W8:OPTIONAL_PRACTICE:END -->
+<!-- W9:OPTIONAL_PRACTICE:END -->
 
-<!-- W8:CASE_EXTENSIONS:START -->
+<!-- W9:CASE_EXTENSIONS:START -->
 
 ## Extended comparison: Issue classification
 
@@ -3248,7 +3248,7 @@ Reference: [Gilardi, Gessler, Kubli & Müller (2022)](https://doi.org/10.1080/10
 :::
 
 
-<!-- W8:CASE_EXTENSIONS:END -->
+<!-- W9:CASE_EXTENSIONS:END -->
 
 ## A validation plan for your project
 
@@ -3286,7 +3286,7 @@ Reference: [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/produc
 | [Eshima et al. (2024)](https://doi.org/10.1111/ajps.12779) | Keyword-assisted measurement |
 | [Gilardi et al. (2022)](https://doi.org/10.1080/10584609.2021.1910390) | Supervised issue classification |
 
-**Practice:** [E01–E05](../lab/Lab_Session_W8.html). Optional diagnostics appear before these closing pages.
+**Practice:** [E01–E05](../lab/Lab_Session_W9.html). Optional diagnostics appear before these closing pages.
 
 **Next:** readability, similarity and word embeddings.
 
@@ -3300,7 +3300,7 @@ Reference: [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/produc
 
 
 
-<!-- W8:APPENDIX:START -->
+<!-- W9:APPENDIX:START -->
 
 ## References: Methods and validation
 
@@ -3336,13 +3336,13 @@ Grimmer, J., M. E. Roberts, and B. M. Stewart. 2022. *Text as Data*. Princeton U
 
 Schoonvelde, M. 2026. *Introduction to Quantitative Text Analysis*. Essex Summer School, Day 7 slides and lab. [ESS course](https://essexsummerschool.com/course/ess-2026-course-list/1k/).
 
-W8 classroom practical: LDA and STM from texts to findings. [Full Lab](../lab/Lab_Session_W8.html) · [Student lab ZIP](../downloads/week8-lab.zip).
+W9 classroom practical: LDA and STM from texts to findings. [Full Lab](../lab/Lab_Session_W9.html) · [Student lab ZIP](../download/week9-lab.zip).
 
 ::::::
 
 ::: {.source}
 
-W8 sources, model recipes and input metadata accompany the classroom materials. Presenter notes remain outside the student package.
+W9 sources, model recipes and input metadata accompany the classroom materials. Presenter notes remain outside the student package.
 
 :::
 
@@ -3397,4 +3397,4 @@ Issue publication years are shown. Follow the linked original articles for sourc
 :::
 
 
-<!-- W8:APPENDIX:END -->
+<!-- W9:APPENDIX:END -->

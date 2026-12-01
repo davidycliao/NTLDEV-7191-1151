@@ -1,4 +1,4 @@
-# Student publication allowlist. Production and instructor files stay local.
+# Only reviewed student files and necessary Lab data are public.
 /*
 !/analysis/
 /analysis/*
@@ -6,8 +6,8 @@
 /assets/*
 !/classroom/
 /classroom/*
-!/downloads/
-/downloads/*
+!/download/
+/download/*
 !/lab/
 /lab/*
 !/slide/
@@ -22,7 +22,7 @@
 /lab/source/*
 !/.gitignore
 !/README.md
-!/W8_lab.Rproj
+!/W9_lab.Rproj
 !/_quarto.yml
 !/analysis/ess_lab/lda3.rds
 !/analysis/ess_lab/lda6.rds
@@ -60,17 +60,19 @@
 !/assets/ess-lab/stm-demo-topic4.png
 !/assets/ntu-logo.png
 !/assets/text-preparation.css
-!/assets/week8.css
-!/classroom/W8.R
-!/downloads/week8-lab.zip
-!/downloads/week8-student-source.zip
-!/lab/Lab_Session_W8.html
+!/assets/week9.css
+!/classroom/W9.R
+!/download/week9-lab.zip
+!/download/week9-student-source.zip
+!/lab/Lab_Session_W9.html
 !/lab/README.md
 !/lab/lab.css
-!/lab/source/Lab_Session_W8.qmd
-!/slide/week8.html
-!/slide/week8.pdf
-!/slide/week8.qmd
+!/lab/source/Lab_Session_W9.qmd
+!/lab/source/_quarto.yml
+!/slide/week9.html
+!/slide/week9.pdf
+!/slide/week9.qmd
 
 /.quarto/
+**/__pycache__/
 **/*.quarto_ipynb

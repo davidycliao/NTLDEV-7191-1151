@@ -1,5 +1,5 @@
-# W8 topic-model lab: student edition.
-# Open W8_lab.Rproj in RStudio. Keep one R session for all steps.
+# W9 topic-model lab: student edition.
+# Open W9_lab.Rproj in RStudio. Keep one R session for all steps.
 # Run ONE line or selected small block with Ctrl+Enter / Cmd+Enter.
 # Read Console, Environment and Plots; check before continuing.
 # Route labels: Before class / Run together / After class.
@@ -34,10 +34,10 @@ cat("Packages loaded:", paste(required, collapse = ", "), "\n")
 # Purpose: Locate the supplied speech sample and set the plotting colours.
 lab_file <- function(name) file.path("analysis", "ess_lab", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
-  stop("Open W8_lab.Rproj, then run R00b again.")
+  stop("Open W9_lab.Rproj, then run R00b again.")
 }
 party_colors <- c(Conservative = "#003B73", Labour = "#B00020")
-cat("W8 speech input found. Ready to build and fit both models.\n")
+cat("W9 speech input found. Ready to build and fit both models.\n")
 # Interpretation: lab_file() locates the speech input. We build the counts and fit both
 # models in the following steps.
 # Before you continue: The package list loads without an error.

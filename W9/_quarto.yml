@@ -1,0 +1,9 @@
+project:
+  type: default
+  render:
+    - slide/week9.qmd
+  resources:
+    - lab/Lab_Session_W9.html
+    - lab/lab.css
+    - classroom/W9.R
+    - W9_lab.Rproj

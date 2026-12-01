@@ -1,6 +1,7 @@
 ---
-title: "W8 Lab Topic Models"
+title: "W9 Lab Topic Models"
 subtitle: "Student edition · R step by step · topic models in R"
+date: "2026-11-06"
 format:
   html:
     embed-resources: true
@@ -19,10 +20,10 @@ This lab runs entirely in **R**. We build one DFM, fit LDA and STM, read the ori
 <div class="w8-learning-outcomes" data-w8-learning-outcomes="core-optional"><p><strong>What you should be able to explain</strong></p><p class="w8-analysis-mode" data-w8-analysis-mode="live-end-to-end">Build one count table from the same 719 speeches, fit LDA and check its topic labels, then fit STM and compare parties.</p><p><strong>Research question:</strong> Which issues do Conservative and Labour leaders discuss, and how does attention vary by party once we account for election period?</p><p><strong>By the end of the in-class route:</strong></p><ul><li>Define one document and explain what tokenization, cleaning and the count table change (R01 and its section check).</li><li>Fit LDA and read a complete topic mixture, explaining what a dominant-topic label leaves out (R02–R03a).</li><li>Support a provisional label with a document ID and quotation, and describe evidence that could challenge it (E02).</li><li>Fit STM with party and election period, report the comparison in percentage points, and explain its interval and causal limits (R05; E05).</li></ul><p><strong>Optional check after class:</strong></p><ul><li>Check how the same LDA and STM analyses change with topic resolution, using words, original texts and training fit; explain why the lowest training score cannot select a valid political measure (R04; E04).</li></ul></div>
 
 
-**ESS adaptation.** R01–R05 adapt Martijn Schoonvelde’s ESS 2026 Day 7 lab and answers for the parliamentary-speech corpus, text preparation, LDA and STM. This W8 version uses a fixed sample of 719 speeches and categorical election periods. [Original ESS course](https://essexsummerschool.com/course/ess-2026-course-list/1k/).
+**ESS adaptation.** R01–R05 adapt Martijn Schoonvelde’s ESS 2026 Day 7 lab and answers for the parliamentary-speech corpus, text preparation, LDA and STM. This W9 version uses a fixed sample of 719 speeches and categorical election periods. [Original ESS course](https://essexsummerschool.com/course/ess-2026-course-list/1k/).
 
-1. Download and extract the [Student Lab ZIP](../downloads/week8-lab.zip). Keep the complete `W8` folder structure.
-2. Open [W8_lab.Rproj](../W8_lab.Rproj) in RStudio, then open [classroom/W8.R](../classroom/W8.R).
+1. Download and extract the [Student Lab ZIP](../download/week9-lab.zip). Keep the complete `W9` folder structure.
+2. Open [W9_lab.Rproj](../W9_lab.Rproj) in RStudio, then open [classroom/W9.R](../classroom/W9.R).
 3. Choose **Session → Restart R** and begin with R00. Run the current line or a complete selected block with **Ctrl+Enter** on Windows/Linux or **Cmd+Enter** on macOS. Select the complete expression when parentheses or function calls span multiple lines. Do not Source the entire script; this lab is designed for step-by-step execution.
 4. After each step, inspect **Console, Environment, and Plots** and compare the result with the expected output. At the end of each R section, answer the short **Before you continue** questions. Keep the same R session throughout.
 
@@ -101,21 +102,21 @@ Packages loaded: quanteda, quanteda.textstats, seededlda, stm, dplyr, tidyr, ggp
 ```r
 lab_file <- function(name) file.path("analysis", "ess_lab", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
-  stop("Open W8_lab.Rproj, then run R00b again.")
+  stop("Open W9_lab.Rproj, then run R00b again.")
 }
 party_colors <- c(Conservative = "#003B73", Labour = "#B00020")
-cat("W8 speech input found. Ready to build and fit both models.\n")
+cat("W9 speech input found. Ready to build and fit both models.\n")
 ```
 
 **Check the expected output** (recorded output from the verified live run):
 
 ```text
-W8 speech input found. Ready to build and fit both models.
+W9 speech input found. Ready to build and fit both models.
 ```
 
 **How to interpret:** lab_file() locates the speech input. We build the counts and fit both models in the following steps.
 
-<!-- W8:GROUP-CHECK:R00 -->
+<!-- W9:GROUP-CHECK:R00 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -229,7 +230,7 @@ speeches features   tokens
 
 **How to interpret:** One DFM now contains 719 speeches, 2,831 features and 70,813 retained tokens. Rows are speeches, columns are words or compounded expressions, and cells are counts. Both models use these same counts.
 
-<!-- W8:GROUP-CHECK:R01 -->
+<!-- W9:GROUP-CHECK:R01 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -325,7 +326,7 @@ dominant_topic
 
 **How to interpret:** Each complete theta row sums to one before rounding. dominant_topic keeps only the number with the largest share and takes the first in a tie. This fixed rule is easy to reproduce but retains less information than the complete mixture.
 
-<!-- W8:GROUP-CHECK:R02 -->
+<!-- W9:GROUP-CHECK:R02 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -499,7 +500,7 @@ print(p_lda_party)
 
 ![Plot produced by R in step R03d](../../assets/ess-lab/step-R03d.png)
 
-<!-- W8:GROUP-CHECK:R03 -->
+<!-- W9:GROUP-CHECK:R03 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -660,7 +661,7 @@ print(p_perplexity)
 
 ![Plot produced by R in step R04c](../../assets/ess-lab/step-R04c.png)
 
-<!-- W8:GROUP-CHECK:R04 -->
+<!-- W9:GROUP-CHECK:R04 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -840,7 +841,7 @@ print(p_stm_adjusted)
 
 ![Plot produced by R in step R05e](../../assets/ess-lab/step-R05e.png)
 
-<!-- W8:GROUP-CHECK:R05 -->
+<!-- W9:GROUP-CHECK:R05 -->
 
 ::: {.w8-before-continue}
 **Before you continue**
@@ -869,7 +870,7 @@ Complete the matching section in the student R script, then write your interpret
 
 | Message or situation | What to do first |
 |---|---|
-| cannot open file | Reopen W8_lab.Rproj and confirm that the R script remains inside the complete folder structure. |
+| cannot open file | Reopen W9_lab.Rproj and confirm that the R script remains inside the complete folder structure. |
 | object not found | Return to the step that creates the missing object and run the steps in order from R00. |
 | The Console shows + and keeps waiting | The expression is incomplete. Press Esc, select the complete block including all parentheses, and run it again. Do not copy the + prompt into the script. |
 | there is no package called … | Return to the Packages section, install the missing package, and load it again. |
