@@ -12,7 +12,7 @@
 
 ## Announcements
 
-*Last updated November 28, 2026 (Taipei).*
+*Last updated December 1, 2026 (Taipei).*
 
 1. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
 
@@ -53,12 +53,12 @@ If the HTML link shows an external-content notice, select **Open the page** to v
 | Week 4 | Oct 2 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W4/slide/week4.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W4/slide/week4.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W4/downloads/week4-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W4/lab/Lab_Session_W4.html) · [R script](W4/lab/Lab_Session_W4.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W4/downloads/week4-lab.zip) · [Instructions](W4/lab/README.md) |
 | Week 5 | Oct 9 | **Compensation Holiday for Happy Double 10th Day** |  |
 | Week 6 | Oct 16 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W6/slide/week6.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/slide/week6.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W6/downloads/week6-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/lab/Lab_Session_W6.html) · [R script](W6/lab/Lab_Session_W6.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W6/downloads/week6-lab.zip) · [Instructions](W6/lab/README.md) |
-| Week 7 | Oct 23 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/slide/week7.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/slide/week7.html#/title-slide) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/downloads/week7-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/lab/Lab_Session_W7.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W7/lab/Lab_Session_W7.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/downloads/week7-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W7/lab/README.md) |
-| Week 8 | Oct 30 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/slide/week8.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/slide/week8.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/downloads/week8-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/lab/Lab_Session_W8.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W8/classroom/W8.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/downloads/week8-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W8/lab/README.md) |
-| Week 9 | Nov 6 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/slide/week9.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W9/slide/week9.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/downloads/week9-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W9/lab/Lab_Session_W9.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W9/classroom/W9-conText.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/downloads/week9-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W9/lab/README.md) |
-| Week 10 | Nov 13 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W10/slide/week10.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/786a6fefef00820ce4813ec336cb07ea9ed8aa5d/W10/slide/week10.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W10/downloads/week10-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/dd1f3ec59d4adc792b203676127ccbfed2fa1bbe/W10/lab/Lab_Session_W10.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W10/downloads/week10-lab.zip) · [Instructions](W10/lab/README.md) |
+| Week 7 | Oct 23 | **Typhoon Champi — No Class** |  |
+| Week 8 | Oct 30 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/slide/week7.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/slide/week7.html#/title-slide) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/downloads/week7-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/lab/Lab_Session_W7.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W7/lab/Lab_Session_W7.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W7/downloads/week7-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W7/lab/README.md) |
+| Week 9 | Nov 6 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/slide/week8.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/slide/week8.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/downloads/week8-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/lab/Lab_Session_W8.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W8/classroom/W8.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/downloads/week8-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W8/lab/README.md) |
+| Week 10 | Nov 13 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/slide/week9.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W9/slide/week9.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/downloads/week9-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W9/lab/Lab_Session_W9.html) · [R script](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W9/classroom/W9-conText.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/downloads/week9-lab.zip) · [Instructions](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/W9/lab/README.md) |
 | Week 11 | Nov 20 | **NTU Sports Day** |  |
-| Week 12 | Nov 27 |  |  |
+| Week 12 | Nov 27 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W10/slide/week10.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/786a6fefef00820ce4813ec336cb07ea9ed8aa5d/W10/slide/week10.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W10/downloads/week10-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/dd1f3ec59d4adc792b203676127ccbfed2fa1bbe/W10/lab/Lab_Session_W10.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W10/downloads/week10-lab.zip) · [Instructions](W10/lab/README.md) |
 | Week 13 | Dec 4 |  |  |
 | Week 14 | Dec 11 |  |  |
 | Week 15 | Dec 18 |  |  |
@@ -90,33 +90,35 @@ No class on October 9.
 
 Covers human coding, training-set construction, supervised document classification, validation, and performance metrics. Students connect coding rules and annotation quality to the substantive claims a classifier can support.
 
-### Week 7: Supervised, Unsupervised, and Semi-Supervised Scaling
+### Week 7: Typhoon Champi (No Class)
 
-Introduces Wordscores, Wordfish, and Latent Semantic Scaling (LSS) for estimating positions from text, with attention to anchors, assumptions, and external validation. **Individual research abstract due: October 23.**
+No class on October 23 due to Typhoon Champi. [Taipei City notice](https://eoc.gov.taipei/News/Detail/1600). **Individual research abstract due: October 23.**
 
-### Week 8: Topic Models and Their Variants
+### Week 8: Supervised, Unsupervised, and Semi-Supervised Scaling
+
+Introduces Wordscores, Wordfish, and Latent Semantic Scaling (LSS) for estimating positions from text, with attention to anchors, assumptions, and external validation.
+
+### Week 9: Topic Models and Their Variants
 
 Covers LDA, structural topic models, and keyword-assisted topic models, with emphasis on interpreting topics, comparing issue attention, and validating topics as social-science measures.
 
-### Week 9: Describing and Comparing Texts: Readability, Similarity, and Word Embeddings
+### Week 10: Describing and Comparing Texts: Readability, Similarity, and Word Embeddings
 
 Uses four political-science cases to study party positions, semantic change, nostalgia and differences in word use. The Lab introduces Flair word vectors and PCA figures, then uses conText to compare the contexts in which parties use a word. Readability and further model comparisons are available as supplementary exercises.
-
-### Week 10: Transformers: Concepts, Classification and NLI
-
-Introduces Transformer architecture, classification, and NLI through political science applications. The lab uses Flair and Hugging Face Transformers to compare supervised fine-tuning, zero-shot stance detection, printed outputs, and model evaluation.
 
 ### Week 11: NTU Sports Day (No Class)
 
 No class on November 20.
 
-### Week 12: Large Language Models and Multi-Agent Systems
+### Week 12: Transformers: Concepts, Classification and NLI
+
+Introduces Transformer architecture, classification, and NLI through political science applications. The lab uses Flair and Hugging Face Transformers to compare supervised fine-tuning, zero-shot stance detection, printed outputs, and model evaluation.
+
+### Week 13: Large Language Models and Multi-Agent Systems
 
 Introduces LLMs for annotation, classification, summarization, and multi-agent workflows. Students assess the reproducibility, validity, and bias of model outputs and consider when human evidence is still needed.
 
-### Week 13: New Forms of Textual Data: Multilingual and Multimodal Sources
-
-Explores research with multilingual texts, political speech recordings, and audiovisual sources. Students examine how machine translation, speech recognition, and model-generated annotations change the evidence available for political and social research, using published applications and a guided comparison of original and transformed text. **Midterm research design report due: December 4.**
+**Midterm research design report due: December 4.**
 
 ### Week 14: Poster Workshop: Format, Visual Presentation, and 5-Minute Talk
 
