@@ -1,0 +1,21 @@
+
+\begin{table}[ht]
+\caption{Comparison of Embedding Frameworks and Attributes}
+\vspace{-.5cm}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\resizebox{0.94\textwidth}{!}{
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}}
+\toprule
+\textbf{Characteristics} & \textbf{Static} & \textbf{Sequential} & \textbf{Dynamic} \\
+\midrule
+\textbf{Processing Level} & \textit{Word-level embeddings with subword tokenization} & \textit{Character-level sequential modelling with contextual embeddings} & \textit{Subword-level with global self-attention} \\
+\midrule
+\textbf{Inference Speed} & Fastest & Slowest & Medium \\
+\midrule
+\textbf{Languages} & \texttt{fastText (157)} and \texttt{BPE (275)} & \texttt{Forward and Backward (157)}& \texttt{XLM-RoBERTa (100)}, \texttt{Multilingual BERT (100)}\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:text-representation-comparison}
+\end{table}

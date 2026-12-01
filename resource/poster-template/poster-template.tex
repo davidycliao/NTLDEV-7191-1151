@@ -1,0 +1,254 @@
+% Gemini theme
+% See: https://rev.cs.uchicago.edu/k4rtik/gemini-uccs
+% A fork of https://github.com/anishathalye/gemini
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% \documentclass[portrait,a0paper,fontscale=0.285]{baposter}
+
+\usepackage[size=custom,width=118.8,height=84, scale=1.0]{beamerposter}
+
+\usepackage{anyfontsize}
+
+\usetheme{gemini}
+\usepackage{caption}
+\usecolortheme{uchicago}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{svg}
+ \usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{relsize}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{bm}
+\usepackage{url}
+\usepackage{multicol}
+
+\selectcolormodel{cmyk}
+
+
+\hypersetup{
+  colorlinks,
+  citecolor=violet,
+  linkcolor=red,
+  urlcolor=white}
+\pgfplotsset{compat=1.17}
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+% ====================
+% Title
+% ====================
+
+% \scriptsize\title{Embedding Regression in Multilingual Political Text:  An Application}
+
+
+
+% \author{\textbf{Yen-Chieh Liao}\inst{}}
+
+% \institute[shortinst]{\textbf{Email:} davidycliao@gmail.com | \textbf{GitHub:} davidycliao | \textbf{Website:} davidycliao.github.io }
+
+
+\title{Political Text Analysis with Embedding Regression: From Multilingual to Cross-lingual Application}
+
+\author{
+    \href{https://davidycliao.github.io/about}{\textbf{Yen-Chieh Liao}}\inst{1,2} \and
+    \href{https://zengchen.org}{\textbf{Chen Zeng}}\inst{3} \and
+    \href{https://www.winniexia.com}{\textbf{Winnie Xia}}\inst{4} \and
+    \href{https://sjankin.com}{\textbf{Slava Jankin}}\inst{1,2}
+}
+
+\institute[shortinst]{
+    \footnotesize
+    \inst{1}University of Birmingham, \href{https://www.birmingham.ac.uk/research/centres-institutes/centre-for-artificial-intelligence-in-government}{Centre for Artificial Intelligence in Government} \quad
+    \inst{2}University of Birmingham, \href{https://www.birmingham.ac.uk/research/centres-institutes/data-and-ai/our-people}{Institute for Data and AI}\\
+    \inst{3}King's College London, Department of European and International Studies \quad
+    \inst{4}Aarhus University, Department of Political Science
+    % \scriptsize
+    % \textbf{Correspondence:} davidycliao@gmail.com |
+    % \textbf{GitHub:} davidycliao |
+    % \textbf{Website:} davidycliao.github.io
+}
+% ====================
+% Footer (optional)
+% ====================
+% \footercontent{
+%     % \justifying
+%     % \textbf{Liao, Zeng, Xia and Jankin}
+%         \hfill
+%     \textbf{PolMeth Summer Meeting XLII 2025}
+%     \hfill
+%     % \textbf{University of Birmingham, King's College London, and Aarhus University}
+% }
+
+
+\footercontent{
+    \vspace{8pt}  % 往上移
+    \fontsize{35
+}{18}\selectfont
+    \centerline{\textbf{2025 Polmeth XLII  Emory University}}
+}
+
+
+% ====================
+% Logo (optional)
+% ====================
+
+% use this to include logos on the left and/or right side of the header:
+% \logoright{\includegraphics[height=7cm]{logo1.pdf}}
+% \logoleft{\includegraphics[height=7cm]{logo2.pdf}}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\addtobeamertemplate{headline}{}
+{
+    \begin{tikzpicture}[remember picture,overlay]
+      \node [anchor=north west, inner sep=3cm] at ([xshift=0.0cm,yshift=1.0cm]current page.north west)
+      {\includegraphics[height=4.9cm]{poster-files/PolMeth_XLII_2025-1024.jpeg}};
+    \end{tikzpicture}
+}
+
+\begin{frame}[t]
+
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+    \begin{alertblock}{Motivation}
+    \begin{itemize}
+                    \item \justifying  \textbf{Extension of Current Embedding Regression Techniques to Cross-lingual Applications}: Political communication occurs in multilingual contexts (e.g., EU Parliament and UN), but the current \texttt{ConText} R package  (Rodriguez, Spirling and Stewart, 2023) relies primarily on static embeddings (\texttt{GloVe}) with limited multilingual capabilities.
+
+                    \item \justifying   \textbf{Limitations}: The current implementation may have challenges in fully capturing sequential dependencies and bidirectional context. See an example in Figure \ref{fig:embedding-comparision}.
+
+                    \item \justifying   \textbf{Survey and Evaluation}:  We compare three embedding frameworks --- \textbf{\underline{static}} (concatenated multilingual \texttt{FastText}, \texttt{BytePair Embedding, BPE}),  \textbf{\underline{sequential}} (\texttt{Backward}, \texttt{Forward}, and \texttt{Backward+Forward}), and  \textbf{\underline{dynamic}} (\texttt{Multilingual BERT} and \texttt{XLM-RoBERTa}) (see Table \ref{tab:text-representation-comparison}) --- using European Parliament debates from 36 MEPs across 6 languages from Benoit et al. (2016)'s coal mining dataset (see Table \ref{tab:corpus_stat}), where speeches were coded by 3–5 coders with recorded votes available.
+    \end{itemize}
+    \end{alertblock}
+
+    \begin{block}{Main Findings}
+     \begin{itemize}
+        \item \textbf{\underline{Semantic Differentiation to Predict Stance }}: \justifying \texttt{XLM-RoBERTa}, \texttt{Byte Pair Encoding}, \texttt{Backward}, and \texttt{Forward+Backward} demonstrate strong performance (see Figure \ref{fig:coder-vote}). These models misclassify only \textbf{Herbert (DE)}, \textbf{Elmar (DE)}, and \textbf{Ivo (CZ)} --- cases previously identified by Benoit et al. (2016) as linguistically ambiguous (see Table \ref{tab:mep_analysis}). However, \textbf{Gunnar (SE)} represents an additional misclassification not covered by this pattern.
+
+        \item \textbf{\underline{To Predict Voting Results}}: \justifying \texttt{BPE} and \texttt{XLM-RoBERTa}  show high accuracy, with only one MEP (\textbf{Gunnar SE}) being misclassified. See Figure \ref{fig:vote-estimates}.
+
+        \item \textbf{\underline{Key Takeaway}}: While \texttt{XLM-RoBERTa} and sequence models (\texttt{Backward+Forward} and \texttt{Forward}) maintain consistent performance, \texttt{BPE} offers an optimal balance of high accuracy and computational efficiency. We are currently packaging this workflow as open source software.
+        \end{itemize}
+
+    \input{poster-files/embedding-comparision-poster}
+
+
+    \begin{figure}[!hb]
+        \centering
+        \caption{ Embedding Method Comparison: Static vs Sequential vs Dynamic}
+         \vspace{-0.5cm}
+        \includegraphics[width=1\linewidth]{figure/embedding-compare-v2.png}
+        \label{fig:embedding-comparision}
+    \end{figure}
+
+    \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+    \begin{block}{Survey and Application of Embedding Methods}
+
+    \input{poster-files/embedding-table-poster}
+
+
+    \end{block}
+
+
+    \begin{block}{The Results}
+
+
+\heading{MEPs' Reduced-Dimensional Embedding Space to Predict Mean Crowd Scores}
+
+    \begin{multicols}{2}
+    \columnbreak
+    \textbf{Grouped embeddings by MEP:} We extract the first PAC and calculated correlations with mean crowd scores from Benoit et al. (2016).
+
+    \input{poster-files/coal-debates}
+    \columnbreak
+    \begin{figure}
+    \centering
+    \caption{Correlation between PCA and Mean Crowd Scores}
+    \vspace{-1cm}
+    \includegraphics[width=0.9\linewidth]{figure/best_pc_plot.pdf}
+    \end{figure}
+    \end{multicols}
+
+    \begin{figure}[!ht]
+    \centering
+    \caption{Embedding Estimates vs. Mean Crowd Score}
+    \vspace{-1.1cm}
+    \includegraphics[width=0.92\linewidth, height=0.5\textheight]{figure/coal_figure_combined.pdf}
+    \label{fig:coder-vote}
+    \end{figure}
+
+\end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+    \heading{Embedding Regression}
+    \justifying Using the \texttt{conText} R package to regress the word \textbf{coal} by MEPs, we analyze how this word is used by MEPs to estiamte their positions on the policy. We found that \texttt{XLM-RoBERTa}, \texttt{BPE}, \texttt{Backward}, and \texttt{Forward+Backward} perform best compared to mean crowd scores (see Figure \ref{fig:coder-vote}).
+    \begin{figure}[!hb]
+        \centering
+        \
+        \caption{Multilingual Embedding Estimates vs. Voting}
+         \vspace{-4cm}
+        \includegraphics[width=1.05\linewidth, height=0.7\textheight]{figure/vote_boxplot_labels.pdf}
+        \label{fig:vote-estimates}
+    \end{figure}
+
+    \heading{Multilingual Embedding Estimates vs. Final Voting}
+       \justifying We find that \texttt{Backword}, \texttt{Forward+Backword},  \texttt{BPE} and \texttt{XLM-RoBERTa} models demonstrate good accuracy, with only one MEP (\textbf{Gunnar SE}) being misclassified in predicting the vote. See in Figure \ref{fig:vote-estimates}.
+
+   \input{poster-files/mis-poster}
+
+
+
+
+\end{column}
+
+\separatorcolumn
+
+\end{columns}
+
+
+\end{frame}
+
+
+\end{document}

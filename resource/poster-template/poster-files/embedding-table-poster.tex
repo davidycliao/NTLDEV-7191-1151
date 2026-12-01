@@ -1,0 +1,24 @@
+
+% Option 3: Keep your current style, just increase width
+\begin{table}[htbp]
+\centering
+\caption{Embedding Model Methods and Architectures}
+\vspace{-1.5cm}
+\label{tab:model_architecture_comparison}
+\vspace{-0.2cm}  % Adjust this value: more negative = closer
+\resizebox{1\textwidth}{!}{%  % Just increase this from 0.55
+\begin{tabular}{llcccc}  % Keep your current column alignment
+\toprule
+\textbf{Type} & \textbf{Embedding Models} & \textbf{Original Dimensions} & \textbf{Final Dimensions} & \textbf{Architecture} & \textbf{Language Support} \\
+\midrule
+Static      & \textbf{FastText}                         & 300 (per language) & 1,800 ($6 \times 300$)  & Word2Vec-based & 6 languages concatenated \\
+Static      & \textbf{Byte Pair Encoding, BPE}               & 600                & 600             & Subword-based  & 275 languages \\
+Sequential  &  \textbf{Backward}                   & 4,096             & 4,096           & Backward LSTM  & 12 languages \\
+Sequential  & \textbf{Forward}                    & 4,096             & 4,096           & Forward LSTM   & 12 languages \\
+Sequential  &  \textbf{Backward+Forward}           & 4,096 (per direction) & 8,192        & BiLSTM         & 12 languages \\
+Dynamic     & \textbf{Multilingual BERT (base)}  & 768                & 768             & Transformer    & 104 languages \\
+Dynamic     & \textbf{XLM-RoBERTa (base) }             & 768                & 768             & Transformer    & 100 languages \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

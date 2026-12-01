@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{\footnotesize MEPs with Inconsistent Byte-Pair Embedding vs. Crowd Scores}\label{tab:mep_analysis}
+\vspace{-0.1cm}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tabular}{p{0.2\textwidth}p{0.15\textwidth}ccp{0.5\textwidth}}  % Original Notes 使用30%寬度
+\toprule
+\textbf{MEPs} & \textbf{Vote} & \textbf{XLM-RoBERTs | BPE | Backward} & \textbf{Mean Scores} & \textbf{Original Notes} \\
+\midrule
+Herbert Reul  (DE)  & Yea & Pro Favor & Oppose (-0.086) & \textit{positive but questions Commission's proposal} \\
+Ivo Strejček      (CZ)  & Yea & Pro Favor & Oppose (-0.500) & \textit{positive but negative about subsidies} \\
+Elmar Brok     (DE)  & Yea & Pro Favor & Oppose (-0.238) & \textit{positive about proposal but speech focuses more on criticizing the Liberals' position} \\
+\bottomrule
+\end{tabular}%
+}
+% \vspace{0.2cm}
+% \parbox{0.99\textwidth}{
+% \textbf{Note:}  Original notes are from Benoit et al. (2016)'s replication files. We only present Byte-Pair Embedding results for comparison as it achieved the best performance among all embedding methods tested.
+% }
+\end{table}
