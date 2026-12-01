@@ -1,0 +1,12 @@
+project:
+  type: default
+  output-dir: ..
+  render:
+    - Lab_Session_W10.qmd
+    - Lab_Session_W10_earlier.qmd
+    - After_Class_W10.qmd
+    - Embedding_Regression_W10.qmd
+
+resource-path:
+  - .
+  - ..
