@@ -39,7 +39,7 @@ If the HTML link shows an external-content notice, select **Open the page** to v
 ## Resources
 
 - **Poster format guide:** [How to Make a Poster](https://yhoriuchi.github.io/academic-poster-guide/) by Yusaku Horiuchi. For the Week 14 workshop and Week 15 presentations.
-- **Poster template (LaTeX):** [Source files](resource/poster-template) · [Preview PDF](resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip). Upload the ZIP to Overleaf, select `poster-template.tex` as the main document, and use XeLaTeX.
+- **Poster template (LaTeX):** [Source files](resource/poster-template) · [Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip). Upload the ZIP to Overleaf, select `poster-template.tex` as the main document, and use XeLaTeX.
 - **Free short links and QR codes:** [URL Shortener](https://url-shortener.me). Create a short link and download its QR code for your poster.
 - [Course syllabus (PDF)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/NTLDEV_7191_1151.pdf)
 - **Git & GitHub guide for Mac users:** [Git 與 GitHub 新手實戰完全手冊 / Git & GitHub Practical Guide (PDF)](Ｗ1/resource/git-github-mac-guide.pdf). 感謝 **貴評（國發3）** 提供！
@@ -65,7 +65,7 @@ If the HTML link shows an external-content notice, select **Open the page** to v
 | Week 12 | Nov 27 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W12/slide/week12.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/slide/week12.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/lab/Lab_Session_W12.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-lab.zip) · [Instructions](W12/lab/README.md) |
 | Week 13 | Dec 4 |  |  |
 | Week 14 | Dec 11 |  |  |
-| Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) | [Poster Template](resource/poster-template) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
+| Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
 
 ## Course Schedule
