@@ -4,8 +4,8 @@ This week introduces word embeddings through four research cases, then a Flair a
 
 ## Student materials
 
-- [Slides HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W10/slide/week10.html) · [Slides PDF](slide/week10.pdf) · [Student source ZIP](download/week10-student-source.zip)
-- [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W10/lab/Lab_Session_W10.html) · [Lab ZIP](download/week10-lab.zip) · [Lab instructions](lab/README.md)
+- [Slides HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/eb8db54a51fda8bf0187e43bfe243b541cb3fbad/W10/slide/week10.html) · [Slides PDF](slide/week10.pdf) · [Student source ZIP](download/week10-student-source.zip)
+- [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/eb8db54a51fda8bf0187e43bfe243b541cb3fbad/W10/lab/Lab_Session_W10.html) · [Lab ZIP](download/week10-lab.zip) · [Lab instructions](lab/README.md)
 - [conText classroom R script](classroom/W10-conText.R) · [Flair R steps](lab/flair/flair_steps.R) · [Flair Python steps](lab/flair/flair_steps.py)
 - [Readings and DOI links](download/README.md)
 
