@@ -14,21 +14,23 @@
 
 *Last updated December 1, 2026 (Taipei).*
 
-1. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
+1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)**
 
-2. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
+2. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
 
-3. ~~**Call for Proposals: [84th Annual MPSA Conference (2027)](https://www.mpsanet.org/conference/).** **Paper proposal deadline: October 27, 2026.**~~
+3. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
 
-4. ~~**Call for Abstracts: IPSA World Congress of Political Science 2027 (Rome), panel “[Special Interest Influence and the Quality of Democratic Representation](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation).”** **The abstract deadline has been extended to November 11, 2026.** The panel welcomes theoretical, empirical, and comparative research from different approaches and areas. [IPSA submission instructions](https://wc2027.ipsa.org/wc/submit-paper).~~
+4. ~~**Call for Proposals: [84th Annual MPSA Conference (2027)](https://www.mpsanet.org/conference/).** **Paper proposal deadline: October 27, 2026.**~~
 
-5. ~~**Call for Papers: [EPSS 2027 Conference (Copenhagen)](https://epssnet.org/2027-copenhagen/call-for-papers-2/).** **Submission deadline: November 13, 2026, 23:59 CET** (November 14, 2026, 06:59 Taipei time).~~
+5. ~~**Call for Abstracts: IPSA World Congress of Political Science 2027 (Rome), panel “[Special Interest Influence and the Quality of Democratic Representation](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation).”** **The abstract deadline has been extended to November 11, 2026.** The panel welcomes theoretical, empirical, and comparative research from different approaches and areas. [IPSA submission instructions](https://wc2027.ipsa.org/wc/submit-paper).~~
 
-6. ~~**Call for Papers: [22nd TASPAA Annual Conference (2027)](https://www.taspaa.org/news_info.aspx?ID=258).** **Abstract and panel proposal deadline: December 1, 2026.** Conference: May 14–15, 2027, at National Taipei University, Sanxia Campus.~~
+6. ~~**Call for Papers: [EPSS 2027 Conference (Copenhagen)](https://epssnet.org/2027-copenhagen/call-for-papers-2/).** **Submission deadline: November 13, 2026, 23:59 CET** (November 14, 2026, 06:59 Taipei time).~~
 
-7. **Call for Papers: [6th European PolMeth Meeting (Berlin)](https://polmeth.eu/).** **Abstract submission deadline: December 15, 2026.** The meeting takes place May 24–25, 2027, at the Hertie School. [Submission form (300 words max.)](https://forms.cloud.microsoft/e/7WmRcpi3ky).
+7. ~~**Call for Papers: [22nd TASPAA Annual Conference (2027)](https://www.taspaa.org/news_info.aspx?ID=258).** **Abstract and panel proposal deadline: December 1, 2026.** Conference: May 14–15, 2027, at National Taipei University, Sanxia Campus.~~
 
-8. **Call for Papers: [9th International COMPTEXT Conference (Prague)](https://www.comptextconference.org/9th-annual-conference-2027/).** **Submission deadline: December 15, 2026.** The conference takes place May 27–29, 2027, at the Faculty of Social Sciences, Charles University. Acceptance notifications will be sent by January 20, 2027.
+8. **Call for Papers: [6th European PolMeth Meeting (Berlin)](https://polmeth.eu/).** **Abstract submission deadline: December 15, 2026.** The meeting takes place May 24–25, 2027, at the Hertie School. [Submission form (300 words max.)](https://forms.cloud.microsoft/e/7WmRcpi3ky).
+
+9. **Call for Papers: [9th International COMPTEXT Conference (Prague)](https://www.comptextconference.org/9th-annual-conference-2027/).** **Submission deadline: December 15, 2026.** The conference takes place May 27–29, 2027, at the Faculty of Social Sciences, Charles University. Acceptance notifications will be sent by January 20, 2027.
 
 Use **HTML** to view slides in your browser, **PDF** for a downloadable copy, and **Source ZIP** for editable slide files.
 
