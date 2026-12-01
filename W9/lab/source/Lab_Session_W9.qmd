@@ -100,7 +100,7 @@ Packages loaded: quanteda, quanteda.textstats, seededlda, stm, dplyr, tidyr, ggp
 **Run this R block:**
 
 ```r
-lab_file <- function(name) file.path("analysis", "ess_lab", name)
+lab_file <- function(name) file.path("lab", "data", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
   stop("Open W9_lab.Rproj, then run R00b again.")
 }

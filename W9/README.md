@@ -26,3 +26,11 @@ quarto render W9/lab/source/Lab_Session_W9.qmd
 ```
 
 The Lab adapts Martijn Schoonvelde's [ESS 2026 quantitative text analysis course](https://essexsummerschool.com/course/ess-2026-course-list/1k/). Keep the document IDs and original speeches when interpreting topic labels. Party comparisons are observational; training perplexity alone cannot validate a political measure.
+
+## Folder layout
+
+- `slide/`: student QMD, HTML and PDF.
+- `lab/`: current handout, editable QMD and compile settings; `lab/data/` holds the six supplied RDS files.
+- `classroom/W9.R`: the step-by-step student R script.
+- `assets/`: required figures, styles and logo.
+- `download/`: Source ZIP and Lab ZIP.

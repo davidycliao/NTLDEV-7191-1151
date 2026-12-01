@@ -33,4 +33,4 @@ From the repository root or extracted Lab ZIP, run:
 quarto render W9/lab/source/Lab_Session_W9.qmd
 ```
 
-The included project settings write `W9/lab/Lab_Session_W9.html` directly. The six RDS files under `analysis/ess_lab/` provide the original speech sample and the alternative fits used in R04; retain this folder when running the R script.
+The included project settings write `W9/lab/Lab_Session_W9.html` directly. The six RDS files under `lab/data/` provide the original speech sample and the alternative fits used in R04; retain this folder when running the R script.

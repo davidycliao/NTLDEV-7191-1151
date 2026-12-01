@@ -1,7 +1,5 @@
 # Only reviewed student files and necessary Lab data are public.
 /*
-!/analysis/
-/analysis/*
 !/assets/
 /assets/*
 !/classroom/
@@ -12,24 +10,18 @@
 /lab/*
 !/slide/
 /slide/*
-!/analysis/ess_lab/
-/analysis/ess_lab/*
 !/assets/cases/
 /assets/cases/*
 !/assets/ess-lab/
 /assets/ess-lab/*
+!/lab/data/
+/lab/data/*
 !/lab/source/
 /lab/source/*
 !/.gitignore
 !/README.md
 !/W9_lab.Rproj
 !/_quarto.yml
-!/analysis/ess_lab/lda3.rds
-!/analysis/ess_lab/lda6.rds
-!/analysis/ess_lab/lda9.rds
-!/analysis/ess_lab/sample_raw.rds
-!/analysis/ess_lab/stm5.rds
-!/analysis/ess_lab/stm6.rds
 !/assets/cases/applications-kraft-title.png
 !/assets/cases/applications-motolinia-title.png
 !/assets/cases/applications-mueller-web.png
@@ -66,6 +58,12 @@
 !/download/week9-student-source.zip
 !/lab/Lab_Session_W9.html
 !/lab/README.md
+!/lab/data/lda3.rds
+!/lab/data/lda6.rds
+!/lab/data/lda9.rds
+!/lab/data/sample_raw.rds
+!/lab/data/stm5.rds
+!/lab/data/stm6.rds
 !/lab/lab.css
 !/lab/source/Lab_Session_W9.qmd
 !/lab/source/_quarto.yml

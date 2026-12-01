@@ -2492,7 +2492,7 @@ Compare party means and training diagnostics after completing the core route
 </p>
 <p><strong>Purpose:</strong> Locate the supplied speech sample and set the plotting colours.</p>
 <p><strong>Run this R block:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lab_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) <span class="fu">file.path</span>(<span class="st">&quot;analysis&quot;</span>, <span class="st">&quot;ess_lab&quot;</span>, name)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lab_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) <span class="fu">file.path</span>(<span class="st">&quot;lab&quot;</span>, <span class="st">&quot;data&quot;</span>, name)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">lab_file</span>(<span class="st">&quot;sample_raw.rds&quot;</span>))) {</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Open W9_lab.Rproj, then run R00b again.&quot;</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span>

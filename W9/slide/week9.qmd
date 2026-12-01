@@ -1130,7 +1130,7 @@ Data source: Essex Summer School 2026, Day 7; British House of Commons party-lea
 ```r
 library(quanteda)
 
-data_dir <- "analysis/ess_lab"
+data_dir <- "lab/data"
 topic_docs <- readRDS(file.path(
   data_dir, "sample_raw.rds"))
 
@@ -2217,7 +2217,7 @@ R step-by-step Lab R00a. Same 719 speeches. [Full step and output](../lab/Lab_Se
 :::: {.w8-tab-panel .w8-tab-code .w8-code .w8-step-code id="w8-r00b-code-panel" role="tabpanel" aria-labelledby="w8-r00b-code-tab" aria-hidden="false"}
 
 ```r
-lab_file <- function(name) file.path("analysis", "ess_lab", name)
+lab_file <- function(name) file.path("lab", "data", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
   stop("Open W9_lab.Rproj, then run R00b again.")
 }

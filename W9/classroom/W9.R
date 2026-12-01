@@ -32,7 +32,7 @@ cat("Packages loaded:", paste(required, collapse = ", "), "\n")
 # ==== R00b Locate the speech input ====
 # Route: Before class
 # Purpose: Locate the supplied speech sample and set the plotting colours.
-lab_file <- function(name) file.path("analysis", "ess_lab", name)
+lab_file <- function(name) file.path("lab", "data", name)
 if (!file.exists(lab_file("sample_raw.rds"))) {
   stop("Open W9_lab.Rproj, then run R00b again.")
 }

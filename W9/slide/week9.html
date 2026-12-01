@@ -3721,7 +3721,7 @@ Right: the STM also shows a wider party gap; the Democratic line is roughly flat
 <div class="column" style="width:48%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a><span class="fu">library</span>(quanteda)</span>
 <span id="cb1-2"><a href></a></span>
-<span id="cb1-3"><a href></a>data_dir <span class="ot">&lt;-</span> <span class="st">&quot;analysis/ess_lab&quot;</span></span>
+<span id="cb1-3"><a href></a>data_dir <span class="ot">&lt;-</span> <span class="st">&quot;lab/data&quot;</span></span>
 <span id="cb1-4"><a href></a>topic_docs <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">file.path</span>(</span>
 <span id="cb1-5"><a href></a>  data_dir, <span class="st">&quot;sample_raw.rds&quot;</span>))</span>
 <span id="cb1-6"><a href></a></span>
@@ -4994,7 +4994,7 @@ Output
 
 </div>
 <div id="w8-r00b-code-panel" class="w8-tab-panel w8-tab-code w8-code w8-step-code" role="tabpanel" aria-labelledby="w8-r00b-code-tab" aria-hidden="false">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>lab_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) <span class="fu">file.path</span>(<span class="st">&quot;analysis&quot;</span>, <span class="st">&quot;ess_lab&quot;</span>, name)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>lab_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) <span class="fu">file.path</span>(<span class="st">&quot;lab&quot;</span>, <span class="st">&quot;data&quot;</span>, name)</span>
 <span id="cb14-2"><a href></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">lab_file</span>(<span class="st">&quot;sample_raw.rds&quot;</span>))) {</span>
 <span id="cb14-3"><a href></a>  <span class="fu">stop</span>(<span class="st">&quot;Open W9_lab.Rproj, then run R00b again.&quot;</span>)</span>
 <span id="cb14-4"><a href></a>}</span>
