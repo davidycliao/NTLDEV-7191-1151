@@ -4,8 +4,8 @@ Wordscores and Wordfish estimate positions in political texts. The lecture conne
 
 ## Student materials
 
-- [Slides HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/slide/week8.html) · [Slides PDF](slide/week8.pdf) · [Slide QMD](slide/week8.qmd) · [Source ZIP](download/week8-student-source.zip)
-- [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/lab/Lab_Session_W8.html) · [Lab QMD](lab/source/Lab_Session_W8.qmd) · [Lab ZIP](download/week8-lab.zip) · [Instructions](lab/README.md)
+- [Slides HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/3807d4fb0ce9559577e80be4fa4f9ec6d6e6d3c9/W8/slide/week8.html) · [Slides PDF](slide/week8.pdf) · [Slide QMD](slide/week8.qmd) · [Source ZIP](download/week8-student-source.zip)
+- [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/3807d4fb0ce9559577e80be4fa4f9ec6d6e6d3c9/W8/lab/Lab_Session_W8.html) · [Lab QMD](lab/source/Lab_Session_W8.qmd) · [Lab ZIP](download/week8-lab.zip) · [Instructions](lab/README.md)
 - [Student R script](classroom/W8.R) · [CSV texts and metadata](lab/data/irish_budget2010.csv) · [Data notes](lab/data/README.md)
 
 Open `W8_lab.Rproj` in RStudio, then `classroom/W8.R`. Run S01–S08b, including the lettered substeps, in one R session. The script loads the package corpus; the CSV copy supports reading and reuse. Compare estimates, read disagreements and check reference sensitivity before making a substantive interpretation.

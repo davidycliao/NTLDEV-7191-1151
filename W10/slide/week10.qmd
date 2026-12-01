@@ -103,7 +103,7 @@ execute:
 </div>
 </div>
 <div class="source">
-<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
+<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
 </div>
 
 ```
@@ -155,7 +155,7 @@ execute:
 </div>
 </div>
 <div class="source">
-<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
+<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
 </div>
 
 ```
@@ -207,7 +207,7 @@ execute:
 </div>
 </div>
 <div class="source">
-<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
+<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
 </div>
 
 ```
@@ -259,7 +259,7 @@ execute:
 </div>
 </div>
 <div class="source">
-<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
+<p><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/slide/week9.html#/political-positions-and-issue-attention">W9: issue attention</a> · Teaching diagram after <a href="https://speech.ee.ntu.edu.tw/~hylee/index.php">Hung-yi Lee</a> · <a href="https://books.google.com.tw/books?id=dL40EAAAQBAJ&amp;pg=PA78">Grimmer, Roberts &amp; Stewart (2022), <em>Text as Data</em>, Ch. 8, p. 78</a></p>
 </div>
 
 ```

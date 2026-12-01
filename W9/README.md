@@ -4,13 +4,13 @@ Use the same 719 political speeches to build a count table, fit LDA, check topic
 
 ## Slides
 
-- [View slides](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/slide/week9.html#/title-slide)
+- [View slides](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/slide/week9.html#/title-slide)
 - [Download PDF](slide/week9.pdf)
 - [Editable student slides and complete Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/download/week9-student-source.zip)
 
 ## R Lab
 
-- [View student Lab](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/4956278d56429c9ff53f895a0fa8a332a949fa7a/W9/lab/Lab_Session_W9.html)
+- [View student Lab](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/56c1a9a4fc9472b39beb2a100ec2659a3eb983d2/W9/lab/Lab_Session_W9.html)
 - [Download Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W9/download/week9-lab.zip)
 - [R script](classroom/W9.R) · [Instructions](lab/README.md)
 

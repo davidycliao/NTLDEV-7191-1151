@@ -1,6 +1,6 @@
 # W8 Lab: Scaling Political Texts
 
-[Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/lab/Lab_Session_W8.html) · [R script](../classroom/W8.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/download/week8-lab.zip)
+[Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/3807d4fb0ce9559577e80be4fa4f9ec6d6e6d3c9/W8/lab/Lab_Session_W8.html) · [R script](../classroom/W8.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W8/download/week8-lab.zip)
 
 We use Wordscores and Wordfish to examine support for the 2010 Irish budget. We compare their rankings, read a speech on which they disagree, and check sensitivity to a different positive reference text. This is ungraded practice; no submission is required. We allow 60–75 minutes, including discussion and speech reading.
 
@@ -43,4 +43,4 @@ quarto render W8/lab/source/Lab_Session_W8.qmd
 
 The included settings write `W8/lab/Lab_Session_W8.html` directly. Rendering executes the nineteen model checkpoints again with seed 7197; the supplied HTML already contains the executed results.
 
-[W8 student slides](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/slide/week8.html) · [Course homepage](https://github.com/davidycliao/NTLDEV-7191-1151#slides-and-lab-sessions)
+[W8 student slides](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/3807d4fb0ce9559577e80be4fa4f9ec6d6e6d3c9/W8/slide/week8.html) · [Course homepage](https://github.com/davidycliao/NTLDEV-7191-1151#slides-and-lab-sessions)
