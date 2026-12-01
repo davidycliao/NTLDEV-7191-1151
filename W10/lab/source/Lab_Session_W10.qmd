@@ -2,7 +2,7 @@
 title: "W10 Lab: Flair and conText"
 subtitle: "Static word vectors, PCA and context-specific comparisons"
 author: "Text as Data · National Taiwan University"
-date: "2026-11-12"
+date: "2026-11-13"
 format:
   html:
     embed-resources: true
