@@ -1,14 +1,14 @@
-# W12 readings · Classification and NLI applications
+# W12 downloads and supplementary materials
 
-Read the [brief application guide](applications.html) alongside the slides. Each paper has a continuous three-page sequence: an original first-page excerpt with a short introduction, followed by two pages of application evidence and substantive analysis.
+Download the [Lab ZIP](week12-lab.zip) or [student Source ZIP](week12-student-source.zip). Read the [brief application guide](applications.html) alongside the slides. The three full case-study papers are in [reading/](../reading/).
 
 ## Classification: three cases
 
 | Case | Main application | Read with the slides |
 |---|---|---|
-| **1 · Liao & Tang (2026)** | Geographically targeted oversight | [Case 1](../slide/week12.html#/liao-tang-paper-intro) · [Article](https://doi.org/10.1016/j.electstud.2025.103026) |
-| **2 · Schöll, Gallego & Le Mens (2024)** | Feedback and attention to gender issues | [Case 2](../slide/week12.html#/scholl-paper-intro) · [Article](https://doi.org/10.1111/ajps.12772) |
-| **3 · Bestvater & Monroe (2023)** | Women's March: VADER, fine-tuned BERT and human stance | [Case 3](../slide/week12.html#/bestvater-paper-intro) · [Article](https://doi.org/10.1017/pan.2022.10) |
+| **1 · Liao & Tang (2026)** | Geographically targeted oversight | [Case 1](../slide/week12.html#/liao-tang-paper-intro) · [PDF](../reading/Case1_LiaoTang2026.pdf) · [Article](https://doi.org/10.1016/j.electstud.2025.103026) |
+| **2 · Schöll, Gallego & Le Mens (2024)** | Feedback and attention to gender issues | [Case 2](../slide/week12.html#/scholl-paper-intro) · [PDF](../reading/Case2_SchollGallegoLeMens2024.pdf) · [Article](https://doi.org/10.1111/ajps.12772) |
+| **3 · Bestvater & Monroe (2023)** | Women's March: VADER, fine-tuned BERT and human stance | [Case 3](../slide/week12.html#/bestvater-paper-intro) · [PDF](../reading/Case3_BestvaterMonroe2023.pdf) · [Article](https://doi.org/10.1017/pan.2022.10) |
 
 For each case, identify the text unit, the human label, the classifier's output and the research measure built from the labels. Case 3 compares VADER dictionary sentiment, BERT fine-tuned on human stance labels, and the human reference for the Women's March. The NLI applications follow separately.
 

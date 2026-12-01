@@ -5,8 +5,9 @@ Text as Data · National Taiwan University · Fall 2026 (115-1)
 ## Materials
 
 - [Slides](slide/week12.html) · [Slide PDF](slide/week12.pdf)
-- [Reading guide](reading/README.md) · [Brief article applications](reading/applications.html)
-- [Lab handout](lab/Lab_Session_W12.html) · [Editable Lab QMD](lab/Lab_Session_W12.qmd) · [Student Lab package](downloads/week12-lab.zip)
+- **Case-study papers:** [Case 1 · Liao & Tang (PDF)](reading/Case1_LiaoTang2026.pdf) · [Case 2 · Schöll et al. (PDF)](reading/Case2_SchollGallegoLeMens2024.pdf) · [Case 3 · Bestvater & Monroe (PDF)](reading/Case3_BestvaterMonroe2023.pdf)
+- [Supplementary materials](download/README.md) · [Application guide](download/applications.html)
+- [Lab handout](lab/Lab_Session_W12.html) · [Editable Lab QMD](lab/Lab_Session_W12.qmd) · [Student Lab package](download/week12-lab.zip)
 - Original Lab notebooks: [Flair](lab/notebooks/2024_qta_lab_week_12_flair.ipynb) · [Hugging Face Transformers](lab/notebooks/2024_qta_lab_week_12_transformer.ipynb)
 
 ## Teaching sequence
@@ -28,4 +29,4 @@ The environmental-policy task demonstrates supervised classification. A separate
 
 Printed output pages follow the related Lab code. [Output records](lab/results/README.md) distinguish preparation checks, saved 2024 supervised-model results, and the new NLI inference recorded on 27 November 2026. No model was retrained to prepare these outputs. The three NLI teaching examples are not an accuracy benchmark or the paper's COVID-19 replication.
 
-Download the [Lab ZIP](downloads/week12-lab.zip) and extract it before starting. It contains the guide, two original notebooks, the NLI demonstration notebook, required dataset, data notes and referenced outputs. Open `notebooks/` as your working directory and follow the [Lab instructions](lab/README.md).
+Download the [Lab ZIP](download/week12-lab.zip) and extract it before starting. It contains the guide, two original notebooks, the NLI demonstration notebook, required dataset, data notes and referenced outputs. Open `notebooks/` as your working directory and follow the [Lab instructions](lab/README.md).
