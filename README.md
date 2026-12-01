@@ -61,7 +61,7 @@ If the HTML link shows an external-content notice, select **Open the page** to v
 | Week 12 | Nov 27 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W12/slide/week12.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/slide/week12.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/lab/Lab_Session_W12.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-lab.zip) · [Instructions](W12/lab/README.md) |
 | Week 13 | Dec 4 |  |  |
 | Week 14 | Dec 11 |  |  |
-| Week 15 | Dec 18 |  |  |
+| Week 15 | Dec 18 | [Fall 2026 GIND NTLDEV 7191 Poster Information](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) |  |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
 
 ## Course Schedule
