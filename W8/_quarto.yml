@@ -1,0 +1,9 @@
+project:
+  type: default
+  render:
+    - slide/week8.qmd
+  resources:
+    - lab/**
+    - classroom/W8.R
+    - W8_lab.Rproj
+    - assets/**

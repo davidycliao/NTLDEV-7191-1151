@@ -52,7 +52,7 @@ We begin with each study's political puzzle.
 
 ::: {.source}
 
-Reference: [W8 scaling](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W7/slide/week7.html); [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/products/text-as-data-9780691207551)
+Reference: [W8 scaling](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W8/slide/week8.html); [Grimmer, Roberts & Stewart (2022)](https://ingramacademic.com/products/text-as-data-9780691207551)
 
 :::
 

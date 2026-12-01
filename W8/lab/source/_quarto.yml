@@ -1,0 +1,9 @@
+project:
+  type: default
+  output-dir: ..
+  render:
+    - Lab_Session_W8.qmd
+
+resource-path:
+  - .
+  - ..

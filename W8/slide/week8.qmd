@@ -1,0 +1,4348 @@
+---
+title: "Text as Data"
+subtitle: "W8: Scaling Political Texts"
+author: "Yen-Chieh Liao 廖彥傑"
+date: "2026-10-30"
+date-format: "YYYY-MM-DD[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-10-30 12:33:35 (Asia/Taipei)</span>]"
+format:
+  revealjs:
+    output-file: week8.html
+    theme: default
+    css: [../assets/text-preparation.css, ../assets/week8.css]
+    width: 1050
+    height: 700
+    margin: 0.04
+    center: false
+    transition: none
+    background-transition: none
+    slide-number: c/t
+    show-slide-number: all
+    show-notes: false
+    controls: false
+    progress: true
+    hash: true
+    history: true
+    menu: true
+    auto-stretch: false
+    embed-resources: true
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    code-overflow: wrap
+    code-copy: true
+engine: knitr
+execute:
+  eval: false
+  echo: true
+---
+
+## Calls for papers: 2027 {#calls-for-papers-2027}
+
+:::::: {.slide-body .w7-cfp}
+
+- **[IPSA World Congress 2027 · Rome](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation){target="_blank"}**<br>
+  Panel: Special Interest Influence and the Quality of Democratic Representation<br>
+  **Abstract deadline: 4 November 2026**
+
+- **[EPSS 2027 Conference · Copenhagen](https://epssnet.org/2027-copenhagen/call-for-papers-2/){target="_blank"}**<br>
+  **Paper deadline: 13 November 2026, 23:59 CET**<br>
+  Taipei time: **14 November 2026, 06:59**
+
+- **[22nd TASPAA Annual Conference · 2027](https://www.taspaa.org/news_info.aspx?ID=258){target="_blank"}**<br>
+  **Abstract and panel proposal deadline: 1 December 2026**<br>
+  14–15 May 2027 · National Taipei University, Sanxia Campus
+
+::::::
+
+::: {.source}
+
+Official calls: [IPSA](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation) · [EPSS](https://epssnet.org/2027-copenhagen/call-for-papers-2/) · [TASPAA](https://www.taspaa.org/news_info.aspx?ID=258).
+
+:::
+
+
+## This weekend in Taipei {#weekend-in-taiwan}
+
+:::::: {.slide-body .w7-weekend}
+
+::: {.w7-weekend-date}
+
+**Saturday, 31 October 2026**
+
+:::
+
+::::: {.w7-weekend-columns}
+
+:::: {.w7-weekend-event}
+
+::: {.w7-weekend-heading}
+
+**[Development Studies Conference](https://tads.tw/Annual/Current){target="_blank"}**<br>
+[第十八屆發展研究年會](https://tads.tw/Annual/Current){target="_blank"}
+
+:::
+
+::: {.w7-weekend-picture}
+
+![](../assets/events/development-conference-2026.jpg){fig-alt="Official keynote poster for the 18th Annual Conference on Development Studies, 31 October 2026, at NTU's Graduate Institute of National Development."}
+
+:::
+
+::: {.w7-weekend-details}
+
+NTU · GIND（國發所）<br>
+Keynote 10:40–12:00 · Room 302
+
+:::
+
+::::
+
+:::: {.w7-weekend-event}
+
+::: {.w7-weekend-heading}
+
+**Taipei Pride**<br>
+第24屆臺灣同志遊行
+
+:::
+
+::: {.w7-weekend-picture}
+
+![](../assets/events/taiwan-pride-2026.jpg){fig-alt="Official 2026 Taiwan LGBT+ Pride banner, with rainbow paths and the date 31 October."}
+
+:::
+
+::: {.w7-weekend-details}
+
+Taipei City Hall Plaza<br>
+Gather from 13:00 · Parade starts at 14:05
+
+:::
+
+::::
+
+:::::
+
+::: {.w7-weekend-closing}
+
+**Have a good weekend. Enjoy Taiwan's diversity and inclusive spirit.**
+
+:::
+
+::::::
+
+::: {.source}
+
+Official event information and images: [Development Studies Conference](https://tads.tw/Home/News/N000000009) · [Taiwan LGBT+ Pride](https://www.taiwanpride.lgbt/2026-info-1).
+
+:::
+
+
+## Parliamentary origins: Ireland, 1991 {#history-irish-confidence}
+
+:::::: {.slide-body .compact-table .w7-irish-origins}
+
+**An early Wordscores application:** Laver & Benoit (2002).
+
+| Research choice | The Irish Dáil study |
+|---|---|
+| **Political setting** | **October 1991 confidence debate on the Fianna Fáil–PD government** |
+| Texts | 58 English-language speeches by individual legislators |
+| Measurement target | How strongly did each speaker support or oppose the government? |
+
+**Discuss:** what might speeches reveal beyond a final confidence vote?
+
+::::::
+
+::: {.source}
+
+Laver & Benoit (2002), *Irish Political Studies* 17(1): 59–73. [DOI](https://doi.org/10.1080/714003143) · [Original article](https://kenbenoit.net/pdfs/Laver_Benoit_IPS_2002.pdf#page=1).
+
+:::
+
+
+## Parliamentary origins: Ireland, 1991 {#history-irish-confidence-texts}
+
+:::::: {.slide-body .compact-table .w7-irish-origins}
+
+**An early Wordscores application:** Laver & Benoit (2002).
+
+| Research choice | The Irish Dáil study |
+|---|---|
+| Political setting | October 1991 confidence debate on the Fianna Fáil–PD government |
+| **Texts** | **58 English-language speeches by individual legislators** |
+| Measurement target | How strongly did each speaker support or oppose the government? |
+
+**Discuss:** what might speeches reveal beyond a final confidence vote?
+
+::::::
+
+::: {.source}
+
+Laver & Benoit (2002), *Irish Political Studies* 17(1): 59–73. [DOI](https://doi.org/10.1080/714003143) · [Original article](https://kenbenoit.net/pdfs/Laver_Benoit_IPS_2002.pdf#page=1).
+
+:::
+
+
+## Parliamentary origins: Ireland, 1991 {#history-irish-confidence-target}
+
+:::::: {.slide-body .compact-table .w7-irish-origins}
+
+**An early Wordscores application:** Laver & Benoit (2002).
+
+| Research choice | The Irish Dáil study |
+|---|---|
+| Political setting | October 1991 confidence debate on the Fianna Fáil–PD government |
+| Texts | 58 English-language speeches by individual legislators |
+| **Measurement target** | **How strongly did each speaker support or oppose the government?** |
+
+**Discuss:** what might speeches reveal beyond a final confidence vote?
+
+::::::
+
+::: {.source}
+
+Laver & Benoit (2002), *Irish Political Studies* 17(1): 59–73. [DOI](https://doi.org/10.1080/714003143) · [Original article](https://kenbenoit.net/pdfs/Laver_Benoit_IPS_2002.pdf#page=1).
+
+:::
+
+
+## From reference speeches to positions {#history-reference-speeches}
+
+:::::: {.slide-body .compact-table}
+
+| Step | The early parliamentary design |
+|---|---|
+| Assign reference positions | Haughey: **+1**. Bruton and de Rossa: **−1** |
+| Score the vocabulary | Learn word scores from those reference speeches |
+| Locate other speakers | Combine the scored words in each remaining speech |
+
+**Interpretation:** support for this government in this debate.
+
+**2002:** parliamentary application.<br>
+**2003:** the general Wordscores article, including this debate.
+
+::::::
+
+::: {.source}
+
+Laver & Benoit (2002), pp. 61–66, [reference speeches](https://kenbenoit.net/pdfs/Laver_Benoit_IPS_2002.pdf#page=8). Laver, Benoit & Garry (2003), pp. 326–328, [APSR](https://doi.org/10.1017/S0003055403000698).
+
+:::
+
+
+## Text labels and continuous positions
+
+:::::: {.slide-body .compact-table .w7-course-connection}
+
+| Research task | W6 connection | W8 question |
+|---|---|---|
+| Assign a category | Hate speech and grandstanding | Which texts belong together? |
+| Measure a degree | Julia Park's original grandstanding score (continuous) | Where does a text sit on a scale? |
+| Interpret the measure | Read errors and external evidence | What gives a position its meaning? |
+
+**Today:** Wordscores, Wordfish, Wordshoal and Latent Semantic Scaling (LSS).
+
+::::::
+
+::: {.source}
+
+Course connection: [W6: Human Coding and Document Classification](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/slide/week6.html). Original continuous measure: [Park (2021)](https://doi.org/10.1086/709147). Lecture context: Benoit (2018), pp. [3–4](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=3){target="_blank"}, [21–27](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=21){target="_blank"}.
+
+:::
+
+
+## Text labels and continuous positions {#text-labels-and-continuous-positions-w6}
+
+:::::: {.slide-body .compact-table .w7-course-connection}
+
+| Research task | **W6 connection** | W8 question |
+|---|---|---|
+| Assign a category | **Hate speech and grandstanding** | Which texts belong together? |
+| Measure a degree | **Julia Park's original grandstanding score (continuous)** | Where does a text sit on a scale? |
+| Interpret the measure | **Read errors and external evidence** | What gives a position its meaning? |
+
+**Today:** Wordscores, Wordfish, Wordshoal and Latent Semantic Scaling (LSS).
+
+::::::
+
+::: {.source}
+
+Course connection: [W6: Human Coding and Document Classification](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/slide/week6.html). Original continuous measure: [Park (2021)](https://doi.org/10.1086/709147). Lecture context: Benoit (2018), pp. [3–4](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=3){target="_blank"}, [21–27](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=21){target="_blank"}.
+
+:::
+
+
+## Text labels and continuous positions {#text-labels-and-continuous-positions-w7}
+
+:::::: {.slide-body .compact-table .w7-course-connection}
+
+| Research task | W6 connection | **W8 question** |
+|---|---|---|
+| Assign a category | Hate speech and grandstanding | **Which texts belong together?** |
+| Measure a degree | Julia Park's original grandstanding score (continuous) | **Where does a text sit on a scale?** |
+| Interpret the measure | Read errors and external evidence | **What gives a position its meaning?** |
+
+**Today:** Wordscores, Wordfish, Wordshoal and Latent Semantic Scaling (LSS).
+
+::::::
+
+::: {.source}
+
+Course connection: [W6: Human Coding and Document Classification](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/slide/week6.html). Original continuous measure: [Park (2021)](https://doi.org/10.1086/709147). Lecture context: Benoit (2018), pp. [3–4](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=3){target="_blank"}, [21–27](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=21){target="_blank"}.
+
+:::
+
+
+## Learning objectives
+
+:::::: {.slide-body}
+
+- Explain the problem each method addresses and its main assumptions.
+- Connect a published application to its texts and measurement target.
+- Distinguish reference scores, latent positions and seed words.
+- Read the texts and plan independent checks before fitting a model.
+
+**Sequence:** cases → method concepts<br>
+→ reading and validation → R tools and practice.
+
+::::::
+
+::: {.source}
+
+Research cases and original-study sources follow. Method selection depends on the question and available evidence.
+
+:::
+
+
+## Research cases in W8
+
+:::::: {.slide-body .compact-table .w7-overview .w7-study-index}
+
+| Study | Article | Method | Texts | Teaching connection |
+|---|---|---|---|---|
+| **Study 1** | Laver, Benoit & Garry (2003) | Wordscores | Party manifestos | Wordscores and reference positions |
+| **Study 2** | Slapin & Proksch (2008) | Wordfish | German manifestos | Wordfish and change over time |
+| **Study 6** | Lowe & Benoit (2013) | Wordfish | Irish budget speeches | Human judgments and model failure |
+| **Study 3** | Lauderdale & Herzog (2016) | Wordshoal | Legislative debates | Wordshoal and debate structure |
+| **Study 4** | Trubowitz & Watanabe (2021) | LSS | News summaries | LSS and geopolitical threat |
+| **Study 5** | Hjorth et al. (2015) | Both | Danish and German manifestos | External benchmarks and context |
+
+<p class="w7-method-key"><strong>Both</strong> = Wordscores + Wordfish. Wordshoal uses Wordfish within each debate.</p>
+
+::::::
+
+::: {.source}
+
+[Wordscores](https://doi.org/10.1017/S0003055403000698) · [Wordfish](https://doi.org/10.1111/j.1540-5907.2008.00338.x) · [Wordshoal](https://doi.org/10.1093/pan/mpw017) · [GTI](https://doi.org/10.1093/isq/sqab029) · [External benchmarks](https://doi.org/10.1177/2053168015580476) · [Human validation](https://doi.org/10.1093/pan/mpt002).
+
+:::
+
+
+## Wordscores: reference texts and new documents
+
+:::::: {.slide-body}
+
+**Situation:** some texts have credible positions on a defined dimension.
+
+- Use these documents as **reference texts**.
+- Learn how their words distinguish those positions.
+- Estimate positions for comparable new documents.
+
+**Example:** earlier party manifestos provide references for a later election.
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [APSR](https://doi.org/10.1017/S0003055403000698), pp. 312–314. Lecture context: Benoit (2018), pp. [4](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=4){target="_blank"}, [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## Wordscores: assumptions and scope
+
+:::::: {.slide-body .w7-wordscores-scope}
+
+::::: {.columns .w7-scope-columns}
+
+:::: {.column}
+
+- **Reference scores:** measure the concept we want.
+- **Comparable language:** words signal positions similarly.
+- **Coverage:** new texts contain enough scored words.
+- **Transfer:** word–position links carry over to new texts.
+
+::::
+
+:::: {.column .w7-scope-paper}
+
+![](../assets/cases/lowe-2008-understanding-wordscores-title.png){fig-alt="User-supplied title-page screenshot of Will Lowe's Understanding Wordscores, Political Analysis, 2008."}
+
+::: {.caption}
+
+**Will Lowe (2008)**
+
+*Political Analysis* 16(4): 356–371
+
+:::
+
+::::
+
+:::::
+
+**Discuss:** would a campaign manifesto be a suitable reference for a parliamentary interruption?
+
+::::::
+
+::: {.source}
+
+Model interpretation: Lowe (2008), [*Understanding Wordscores*](https://doi.org/10.1093/pan/mpn004). Course checks: Laver, Benoit & Garry (2003), pp. 314–315; Benoit (2018), pp. [18–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=18){target="_blank"}. Image: user-supplied article screenshot. Discussion prompt is a course application.
+
+:::
+
+
+## Laver, Benoit and Garry: party positions
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 1</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordscores}
+
+![](../assets/cases/wordscores-title.png){fig-alt="Original APSR article heading and authors, Laver, Benoit and Garry, 2003."}
+
+:::
+
+::: {.caption}
+
+**Michael Laver, Kenneth Benoit and John Garry**
+
+American Political Science Review, 2003
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Question:** how can texts locate parties on policy dimensions?
+- **References:** British 1992 manifestos and expert scores.
+- **New texts:** the parties' 1997 manifestos.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [“Extracting Policy Positions from Political Texts Using Words as Data”](https://doi.org/10.1017/S0003055403000698). Lecture walkthrough: Benoit (2018), pp. [5–8](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=5){target="_blank"}.
+
+:::
+
+
+## Wordscores: interpreting estimated change
+
+:::::: {.slide-body .w7-study-followup .w7-ws-walkthrough}
+
+<p class="w7-study-label"><strong>Study 1</strong></p>
+
+::::: {.columns .w7-ws-stage-columns}
+
+:::: {.column}
+
+<div class="w7-ws-figure">
+<img src="../assets/cases/wordscores-figure1.png" alt="Original Figure 1, with the 1992 reference manifestos marked by a blue arrow and outline.">
+<svg class="w7-ws-figure-overlay" viewBox="0 0 1470 945" aria-hidden="true" focusable="false">
+  <rect class="w7-ws-focus" x="228" y="174" width="190" height="390" rx="5"></rect>
+  <line class="w7-ws-pointer" x1="65" y1="280" x2="200" y2="280"></line>
+  <polygon class="w7-ws-pointer-head" points="226,280 193,260 193,300"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · reference texts → words → new texts
+
+:::
+
+::::
+
+:::: {.column .w7-ws-stage-explanation}
+
+<p class="w7-ws-stage-title"><strong>1 · 1992 references</strong></p>
+
+- Labour: **5.35**
+- Liberal Democrats: **8.21**
+- Conservatives: **17.21**
+
+<p class="w7-ws-scale-key">Economic policy:<br>lower = public services<br>higher = tax cuts</p>
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [APSR](https://doi.org/10.1017/S0003055403000698), Figure 1, p. 314. Original figure, including its transformation note. Lecture walkthrough: Benoit (2018), pp. [5–8](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=5){target="_blank"}, [15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=15){target="_blank"}. Blue arrows and outlines are course annotations.
+
+:::
+
+
+## Wordscores: interpreting estimated change {#wordscores-change-word-scores}
+
+:::::: {.slide-body .w7-study-followup .w7-ws-walkthrough}
+
+<p class="w7-study-label"><strong>Study 1</strong></p>
+
+::::: {.columns .w7-ws-stage-columns}
+
+:::: {.column}
+
+<div class="w7-ws-figure">
+<img src="../assets/cases/wordscores-figure1.png" alt="Original Figure 1, with the scored word list in the middle marked by a blue arrow and outline.">
+<svg class="w7-ws-figure-overlay" viewBox="0 0 1470 945" aria-hidden="true" focusable="false">
+  <rect class="w7-ws-focus" x="573" y="95" width="300" height="500" rx="5"></rect>
+  <line class="w7-ws-pointer" x1="1010" y1="140" x2="910" y2="140"></line>
+  <polygon class="w7-ws-pointer-head" points="885,140 918,120 918,160"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · reference texts → words → new texts
+
+:::
+
+::::
+
+:::: {.column .w7-ws-stage-explanation}
+
+<p class="w7-ws-stage-title"><strong>2 · From texts to words</strong></p>
+
+- Learn word scores from the 1992 references.
+- Combine them using word proportions in each 1997 manifesto.
+
+
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [APSR](https://doi.org/10.1017/S0003055403000698), Figure 1, p. 314. Original figure, including its transformation note. Lecture walkthrough: Benoit (2018), pp. [5–8](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=5){target="_blank"}, [15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=15){target="_blank"}. Blue arrows and outlines are course annotations.
+
+:::
+
+
+## Wordscores: interpreting estimated change {#wordscores-change-1997}
+
+:::::: {.slide-body .w7-study-followup .w7-ws-walkthrough}
+
+<p class="w7-study-label"><strong>Study 1</strong></p>
+
+::::: {.columns .w7-ws-stage-columns}
+
+:::: {.column}
+
+<div class="w7-ws-figure">
+<img src="../assets/cases/wordscores-figure1.png" alt="Original Figure 1, with the transformed 1997 manifesto estimates marked by a blue arrow and outline.">
+<svg class="w7-ws-figure-overlay" viewBox="0 0 1470 945" aria-hidden="true" focusable="false">
+  <rect class="w7-ws-focus" x="1045" y="174" width="195" height="410" rx="5"></rect>
+  <line class="w7-ws-pointer" x1="1390" y1="260" x2="1277" y2="260"></line>
+  <polygon class="w7-ws-pointer-head" points="1252,260 1285,240 1285,280"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · reference texts → words → new texts
+
+:::
+
+::::
+
+:::: {.column .w7-ws-stage-explanation}
+
+<p class="w7-ws-stage-title"><strong>3 · 1997 positions</strong></p>
+
+- Labour: **9.17**
+- Liberal Democrats: **5.00**
+- Conservatives: **17.18**
+
+<p class="w7-ws-stage-takeaway">Labour and the Liberal Democrats switch order.</p>
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [APSR](https://doi.org/10.1017/S0003055403000698), Figure 1, p. 314. Original figure, including its transformation note. Lecture walkthrough: Benoit (2018), pp. [5–8](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=5){target="_blank"}, [15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=15){target="_blank"}. Blue arrows and outlines are course annotations.
+
+:::
+
+
+## Wordscores: interpreting estimated change {#wordscores-change-transform}
+
+:::::: {.slide-body .w7-study-followup .w7-ws-walkthrough}
+
+<p class="w7-study-label"><strong>Study 1</strong></p>
+
+::::: {.columns .w7-ws-stage-columns}
+
+:::: {.column}
+
+<div class="w7-ws-figure">
+<img src="../assets/cases/wordscores-figure1.png" alt="Original Figure 1, with its bottom note on transformed scores and standard errors marked by a blue arrow and outline.">
+<svg class="w7-ws-figure-overlay" viewBox="0 0 1470 945" aria-hidden="true" focusable="false">
+  <rect class="w7-ws-focus" x="16" y="845" width="1420" height="77" rx="5"></rect>
+  <line class="w7-ws-pointer" x1="1395" y1="735" x2="1395" y2="809"></line>
+  <polygon class="w7-ws-pointer-head" points="1395,835 1375,802 1415,802"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · reference texts → words → new texts
+
+:::
+
+::::
+
+:::: {.column .w7-ws-stage-explanation}
+
+<p class="w7-ws-stage-title"><strong>4 · Read the note</strong></p>
+
+- Values are **transformed**.
+- Parentheses are **standard errors**.
+- Compare ordering; be cautious about distances.
+
+
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Laver, Benoit & Garry (2003), [APSR](https://doi.org/10.1017/S0003055403000698), Figure 1, p. 314. Original figure, including its transformation note. Lecture walkthrough: Benoit (2018), pp. [5–8](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=5){target="_blank"}, [15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=15){target="_blank"}. Blue arrows and outlines are course annotations.
+
+:::
+
+
+## Wordfish: positions without reference scores
+
+:::::: {.slide-body}
+
+**Situation:** we have comparable documents but no trusted position labels.
+
+- Estimate a latent dimension from patterns in word counts.
+- Account for document length and the baseline frequency of words.
+- Interpret the recovered dimension using texts and external evidence.
+
+**Example:** party manifestos from several elections, or speeches in one budget debate.
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x). Lowe & Benoit (2013), [Political Analysis](https://doi.org/10.1093/pan/mpt002). Lecture context: Benoit (2018), pp. [34–35](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=34){target="_blank"}, [37](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}.
+
+:::
+
+
+## Wordfish: assumptions about word counts
+
+:::::: {.slide-body .w7-wordfish-assumption-focus}
+
+- **Count model: word counts follow conditionally independent Poisson distributions.**
+- **One dimension:** a document position helps explain word use after accounting for document and word baselines.
+- **Political interpretation:** the dimension must track the concept we care about.
+
+**Possible complications:** changing topics, speaking roles, genre and historical vocabulary.
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [model specification](https://doi.org/10.1111/j.1540-5907.2008.00338.x), pp. 708–710. Interpretation also follows Lowe & Benoit (2013). Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [42–43](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=42){target="_blank"}.
+
+:::
+
+
+## Wordfish: assumptions about word counts {#wordfish-assumptions-dimension}
+
+:::::: {.slide-body .w7-wordfish-assumption-focus}
+
+- **Count model:** word counts follow conditionally independent Poisson distributions.
+- **One dimension: a document position helps explain word use after accounting for document and word baselines.**
+- **Political interpretation:** the dimension must track the concept we care about.
+
+**Possible complications:** changing topics, speaking roles, genre and historical vocabulary.
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [model specification](https://doi.org/10.1111/j.1540-5907.2008.00338.x), pp. 708–710. Interpretation also follows Lowe & Benoit (2013). Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [42–43](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=42){target="_blank"}.
+
+:::
+
+
+## Wordfish: assumptions about word counts {#wordfish-assumptions-interpretation}
+
+:::::: {.slide-body .w7-wordfish-assumption-focus}
+
+- **Count model:** word counts follow conditionally independent Poisson distributions.
+- **One dimension:** a document position helps explain word use after accounting for document and word baselines.
+- **Political interpretation: the dimension must track the concept we care about.**
+
+**Possible complications: changing topics, speaking roles, genre and historical vocabulary.**
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [model specification](https://doi.org/10.1111/j.1540-5907.2008.00338.x), pp. 708–710. Interpretation also follows Lowe & Benoit (2013). Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [42–43](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=42){target="_blank"}.
+
+:::
+
+
+## Slapin and Proksch: German manifestos {#slapin-proksch-wordfish-model}
+
+:::::: {.slide-body .w7-wordfish-walkthrough}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordfish}
+
+![](../assets/cases/wordfish-title.png){fig-alt="Original first-page heading of Slapin and Proksch's 2008 AJPS Wordfish article."}
+
+:::
+
+::: {.caption}
+
+**Jonathan B. Slapin and Sven-Oliver Proksch**
+
+American Journal of Political Science, 2008
+
+:::
+
+::::
+
+:::: {.column .w7-model-summary}
+
+**1 · Model the word counts**
+
+<div class="w7-equation w7-wf-annotated-equation">
+<div class="w7-wf-equation-row">y<sub>ij</sub> ∼ <span class="w7-wf-term is-focus" data-term="poisson">Poisson(μ<sub>ij</sub>)</span></div>
+<div class="w7-wf-equation-row">log μ<sub>ij</sub> = <span class="w7-wf-term" data-term="alpha">α<sub>i</sub></span> + <span class="w7-wf-term" data-term="psi">ψ<sub>j</sub></span> + <span class="w7-wf-term" data-term="interaction">β<sub>j</sub>θ<sub>i</sub></span></div>
+</div>
+
+- **yᵢⱼ:** observed word count.
+- **μᵢⱼ:** expected word count.
+- No reference scores supplied.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS, p. 709](https://doi.org/10.1111/j.1540-5907.2008.00338.x). Course notation: i indexes a manifesto, j a word. Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}. Red circles and arrows are course annotations.
+
+:::
+
+
+## Slapin and Proksch: German manifestos {#slapin-proksch-wordfish-baselines}
+
+:::::: {.slide-body .w7-wordfish-walkthrough}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordfish}
+
+![](../assets/cases/wordfish-title.png){fig-alt="Original first-page heading of Slapin and Proksch's 2008 AJPS Wordfish article."}
+
+:::
+
+::: {.caption}
+
+**Jonathan B. Slapin and Sven-Oliver Proksch**
+
+American Journal of Political Science, 2008
+
+:::
+
+::::
+
+:::: {.column .w7-model-summary}
+
+**2 · Allow different baselines**
+
+<div class="w7-equation w7-wf-annotated-equation">
+<div class="w7-wf-equation-row">y<sub>ij</sub> ∼ <span class="w7-wf-term" data-term="poisson">Poisson(μ<sub>ij</sub>)</span></div>
+<div class="w7-wf-equation-row">log μ<sub>ij</sub> = <span class="w7-wf-term is-focus" data-term="alpha">α<sub>i</sub></span> + <span class="w7-wf-term is-focus" data-term="psi">ψ<sub>j</sub></span> + <span class="w7-wf-term" data-term="interaction">β<sub>j</sub>θ<sub>i</sub></span></div>
+</div>
+
+- **αᵢ:** document baseline (partly length).
+- **ψⱼ:** word baseline (overall frequency).
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS, p. 709](https://doi.org/10.1111/j.1540-5907.2008.00338.x). Course notation: i indexes a manifesto, j a word. Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}. Red circles and arrows are course annotations.
+
+:::
+
+
+## Slapin and Proksch: German manifestos {#slapin-proksch-wordfish-positions}
+
+:::::: {.slide-body .w7-wordfish-walkthrough}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordfish}
+
+![](../assets/cases/wordfish-title.png){fig-alt="Original first-page heading of Slapin and Proksch's 2008 AJPS Wordfish article."}
+
+:::
+
+::: {.caption}
+
+**Jonathan B. Slapin and Sven-Oliver Proksch**
+
+American Journal of Political Science, 2008
+
+:::
+
+::::
+
+:::: {.column .w7-model-summary}
+
+**3 · Connect words and positions**
+
+<div class="w7-equation w7-wf-annotated-equation">
+<div class="w7-wf-equation-row">y<sub>ij</sub> ∼ <span class="w7-wf-term" data-term="poisson">Poisson(μ<sub>ij</sub>)</span></div>
+<div class="w7-wf-equation-row">log μ<sub>ij</sub> = <span class="w7-wf-term" data-term="alpha">α<sub>i</sub></span> + <span class="w7-wf-term" data-term="psi">ψ<sub>j</sub></span> + <span class="w7-wf-term is-focus" data-term="interaction">β<sub>j</sub>θ<sub>i</sub></span></div>
+</div>
+
+- **θᵢ:** manifesto position.
+- **βⱼ:** word loading (log scale).
+- Fit jointly across elections.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS, p. 709](https://doi.org/10.1111/j.1540-5907.2008.00338.x). Course notation: i indexes a manifesto, j a word. Lecture context: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}. Red circles and arrows are course annotations.
+
+:::
+
+
+## Slapin and Proksch: German manifestos
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordfish}
+
+![](../assets/cases/wordfish-title.png){fig-alt="Original first-page heading of Slapin and Proksch's 2008 AJPS Wordfish article."}
+
+:::
+
+::: {.caption}
+
+**Jonathan B. Slapin and Sven-Oliver Proksch**
+
+American Journal of Political Science, 2008
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Question:** how do party positions change over time?
+- **Texts:** German manifestos, 1990–2005.
+- **Evidence:** estimated positions and politically discriminating words.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [“A Scaling Model for Estimating Time-Series Party Positions from Texts”](https://doi.org/10.1111/j.1540-5907.2008.00338.x). Lecture example: Benoit (2018), p. [46](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=46){target="_blank"}.
+
+:::
+
+
+## German party positions across elections {#german-party-positions-across-elections}
+
+:::::: {.slide-body .w7-study-followup .w7-german-party-walkthrough}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-german-party-columns}
+
+:::: {.column}
+
+<div class="w7-german-party-figure">
+<img src="../assets/cases/wordfish-figure1-ab.png" alt="Slapin and Proksch Figure 1 panels A and B, showing German party positions from 1990 to 2005 for left-right and economic-policy scales.">
+<svg class="w7-german-party-overlay" viewBox="0 0 1410 795" role="img" aria-label="Red boxes identify panel A, Left–Right, and panel B, Economic Policy.">
+<rect class="w7-german-party-frame" x="250" y="86" width="234" height="49" rx="8"></rect>
+<rect class="w7-german-party-frame" x="924" y="86" width="351" height="49" rx="8"></rect>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · panels A and B · course annotations in red
+
+:::
+
+::::
+
+:::: {.column .w7-german-party-focus}
+
+**Panel A vs. panel B**
+
+- Compare parties **within each panel**.
+- **Panels use different policy scopes.**
+- A common time scale requires comparable word use.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 1, p. 714. Original panels A–B, cropped from the four-panel figure. Lecture example: Benoit (2018), p. [46](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=46){target="_blank"}.
+
+:::
+
+
+## German party positions across elections {#german-party-positions-spd}
+
+:::::: {.slide-body .w7-study-followup .w7-german-party-walkthrough}
+
+<p class="w7-study-label"><strong>Study 2</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-german-party-columns}
+
+:::: {.column}
+
+<div class="w7-german-party-figure">
+<img src="../assets/cases/wordfish-figure1-ab.png" alt="Slapin and Proksch Figure 1 panels A and B, showing German party positions from 1990 to 2005 for left-right and economic-policy scales.">
+<svg class="w7-german-party-overlay" viewBox="0 0 1410 795" role="img" aria-label="Red circles identify SPD in panel A in 1990 and 2002; a thin arrow follows time while leaving the original line visible.">
+<circle class="w7-german-party-focus-ring" cx="113" cy="343" r="18"></circle>
+<circle class="w7-german-party-focus-ring" cx="550" cy="488" r="18"></circle>
+<path class="w7-german-party-pointer" d="M 140 333 L 260 388 L 405 433 L 524 466"></path>
+<polygon class="w7-german-party-pointer-head" points="532,470 512,456 508,468"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · panels A and B · course annotations in red
+
+:::
+
+::::
+
+:::: {.column .w7-german-party-focus}
+
+**SPD: 1990–2002**
+
+- **Compare parties within each panel.**
+- Panels use different policy scopes.
+- A common time scale requires comparable word use.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 1, p. 714. Original panels A–B, cropped from the four-panel figure. Lecture example: Benoit (2018), p. [46](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=46){target="_blank"}.
+
+:::
+
+
+## Wordfish: reading the word plot {#wordfish-reading-word-plot}
+
+:::::: {.slide-body .w7-study-followup .w7-wordfish-wordplot .w7-wordplot-stage-weights}
+
+<p class="w7-study-label"><strong>Study 2 · word parameters</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordfish-wordplot-columns}
+
+:::: {.column}
+
+<div class="w7-wordplot-frame">
+<img src="../assets/cases/wordfish-figure2-word-weights.png" alt="Slapin and Proksch Figure 2: word weights on x and word fixed effects on y, with und high near zero loading and distinctive vocabulary on the lower sides.">
+<svg class="w7-wordplot-overlay" viewBox="0 0 1708 1750" role="img" aria-label="Red circle and arrow identify the horizontal Word Weights axis label.">
+<ellipse class="w7-wordplot-focus" cx="901" cy="1722" rx="105" ry="24"></ellipse>
+<path class="w7-wordplot-pointer" d="M 1120 1682 L 1030 1710"></path>
+<polygon class="w7-wordplot-pointer-head" points="1017,1714 1034,1700 1040,1717"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · word parameters · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordfish-wordplot-reading}
+
+**Read across, then up.**
+
+- **x: word weight (β).** Farther from 0 means more separation.
+- **y: word fixed effect (ψ).** Higher means more common baseline use.
+- **Top centre:** *und* (“and”) is common but has little weight.
+- **Lower sides:** read the distinctive words in context.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 2, p. 715. Original image supplied by the instructor.
+
+:::
+
+
+## Wordfish: reading the word plot {#wordfish-wordplot-baseline}
+
+:::::: {.slide-body .w7-study-followup .w7-wordfish-wordplot .w7-wordplot-stage-baseline}
+
+<p class="w7-study-label"><strong>Study 2 · word parameters</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordfish-wordplot-columns}
+
+:::: {.column}
+
+<div class="w7-wordplot-frame">
+<img src="../assets/cases/wordfish-figure2-word-weights.png" alt="Slapin and Proksch Figure 2: word weights on x and word fixed effects on y, with und high near zero loading and distinctive vocabulary on the lower sides.">
+<svg class="w7-wordplot-overlay" viewBox="0 0 1708 1750" role="img" aria-label="Red circle and arrow identify the vertical Word Fixed Effect axis label.">
+<ellipse class="w7-wordplot-focus" cx="28" cy="898" rx="22" ry="135"></ellipse>
+<path class="w7-wordplot-pointer" d="M 120 1040 L 69 998"></path>
+<polygon class="w7-wordplot-pointer-head" points="56,989 77,992 65,1008"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · word parameters · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordfish-wordplot-reading}
+
+**Read across, then up.**
+
+- **x: word weight (β).** Farther from 0 means more separation.
+- **y: word fixed effect (ψ).** Higher means more common baseline use.
+- **Top centre:** *und* (“and”) is common but has little weight.
+- **Lower sides:** read the distinctive words in context.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 2, p. 715. Original image supplied by the instructor.
+
+:::
+
+
+## Wordfish: reading the word plot {#wordfish-wordplot-und}
+
+:::::: {.slide-body .w7-study-followup .w7-wordfish-wordplot .w7-wordplot-stage-und}
+
+<p class="w7-study-label"><strong>Study 2 · word parameters</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordfish-wordplot-columns}
+
+:::: {.column}
+
+<div class="w7-wordplot-frame">
+<img src="../assets/cases/wordfish-figure2-word-weights.png" alt="Slapin and Proksch Figure 2: word weights on x and word fixed effects on y, with und high near zero loading and distinctive vocabulary on the lower sides.">
+<svg class="w7-wordplot-overlay" viewBox="0 0 1708 1750" role="img" aria-label="Red circle and arrow identify und near the top centre.">
+<ellipse class="w7-wordplot-focus" cx="930" cy="246" rx="36" ry="17"></ellipse>
+<path class="w7-wordplot-pointer" d="M 1105 217 L 990 242"></path>
+<polygon class="w7-wordplot-pointer-head" points="975,245 993,232 997,249"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · word parameters · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordfish-wordplot-reading}
+
+**Read across, then up.**
+
+- **x: word weight (β).** Farther from 0 means more separation.
+- **y: word fixed effect (ψ).** Higher means more common baseline use.
+- **Top centre:** *und* (“and”) is common but has little weight.
+- **Lower sides:** read the distinctive words in context.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 2, p. 715. Original image supplied by the instructor.
+
+:::
+
+
+## Wordfish: reading the word plot {#wordfish-wordplot-contrasts}
+
+:::::: {.slide-body .w7-study-followup .w7-wordfish-wordplot .w7-wordplot-stage-contrasts}
+
+<p class="w7-study-label"><strong>Study 2 · word parameters</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordfish-wordplot-columns}
+
+:::: {.column}
+
+<div class="w7-wordplot-frame">
+<img src="../assets/cases/wordfish-figure2-word-weights.png" alt="Slapin and Proksch Figure 2: word weights on x and word fixed effects on y, with und high near zero loading and distinctive vocabulary on the lower sides.">
+<svg class="w7-wordplot-overlay" viewBox="0 0 1708 1750" role="img" aria-label="Red circles and arrows identify emanzipation on the negative-weight side and einkommensbesteuerung on the positive-weight side.">
+<ellipse class="w7-wordplot-focus" cx="595" cy="1185" rx="110" ry="25"></ellipse>
+<ellipse class="w7-wordplot-focus" cx="1325" cy="1247" rx="195" ry="30"></ellipse>
+<path class="w7-wordplot-pointer" d="M 345 1125 L 460 1170 M 1600 1320 L 1530 1262"></path>
+<polygon class="w7-wordplot-pointer-head" points="474,1175 454,1161 448,1176"></polygon>
+<polygon class="w7-wordplot-pointer-head" points="1517,1254 1539,1251 1532,1271"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · word parameters · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordfish-wordplot-reading}
+
+**Read across, then up.**
+
+- **x: word weight (β).** Farther from 0 means more separation.
+- **y: word fixed effect (ψ).** Higher means more common baseline use.
+- **Top centre:** *und* (“and”) is common but has little weight.
+- **Lower sides:** read the distinctive words in context.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Slapin & Proksch (2008), [AJPS](https://doi.org/10.1111/j.1540-5907.2008.00338.x), Figure 2, p. 715. Original image supplied by the instructor.
+
+:::
+
+
+## Wordscores and Wordfish: strengths and limits {#wordscores-wordfish-comparison}
+
+:::::: {.slide-body .compact-table .w7-ws-wf-comparison .w7-ws-wf-focus}
+
+| Aspect | Wordscores | Wordfish |
+|---|---|---|
+| **Strength** | **Scores new texts using reference positions.** | Estimates positions without supplied position scores. |
+| **Assumptions** | **Trusted reference positions; comparable language; shared word–position links.** | One common dimension; conditionally independent Poisson counts; shared word effects. |
+| **Limits** | **Reference choice matters; unseen words lack scores; shared words pull raw scores inward.** | Topics or roles may drive the scale; small standard errors do not establish validity. |
+
+**Both need checks against the texts and independent evidence.**
+
+::::::
+
+::: {.source}
+
+Reference: [Laver et al. (2003)](https://doi.org/10.1017/S0003055403000698), [Slapin & Proksch (2008)](https://doi.org/10.1111/j.1540-5907.2008.00338.x), [Lowe & Benoit (2013)](https://doi.org/10.1093/pan/mpt002). Benoit (2018), pp. [18–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=18){target="_blank"}, [37–45](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## Wordscores and Wordfish: strengths and limits {#wordscores-wordfish-comparison-wordfish}
+
+:::::: {.slide-body .compact-table .w7-ws-wf-comparison .w7-ws-wf-focus}
+
+| Aspect | Wordscores | Wordfish |
+|---|---|---|
+| **Strength** | Scores new texts using reference positions. | **Estimates positions without supplied position scores.** |
+| **Assumptions** | Trusted reference positions; comparable language; shared word–position links. | **One common dimension; conditionally independent Poisson counts; shared word effects.** |
+| **Limits** | Reference choice matters; unseen words lack scores; shared words pull raw scores inward. | **Topics or roles may drive the scale; small standard errors do not establish validity.** |
+
+**Both need checks against the texts and independent evidence.**
+
+::::::
+
+::: {.source}
+
+Reference: [Laver et al. (2003)](https://doi.org/10.1017/S0003055403000698), [Slapin & Proksch (2008)](https://doi.org/10.1111/j.1540-5907.2008.00338.x), [Lowe & Benoit (2013)](https://doi.org/10.1093/pan/mpt002). Benoit (2018), pp. [18–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=18){target="_blank"}, [37–45](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## Wordscores and Wordfish: strengths and limits {#wordscores-wordfish-comparison-validation}
+
+:::::: {.slide-body .compact-table .w7-ws-wf-comparison .w7-ws-wf-focus}
+
+| Aspect | Wordscores | Wordfish |
+|---|---|---|
+| **Strength** | Scores new texts using reference positions. | Estimates positions without supplied position scores. |
+| **Assumptions** | Trusted reference positions; comparable language; shared word–position links. | One common dimension; conditionally independent Poisson counts; shared word effects. |
+| **Limits** | **Reference choice matters; unseen words lack scores; shared words pull raw scores inward.** | **Topics or roles may drive the scale; small standard errors do not establish validity.** |
+
+**Both need checks against the texts and independent evidence.**
+
+::::::
+
+::: {.source}
+
+Reference: [Laver et al. (2003)](https://doi.org/10.1017/S0003055403000698), [Slapin & Proksch (2008)](https://doi.org/10.1111/j.1540-5907.2008.00338.x), [Lowe & Benoit (2013)](https://doi.org/10.1093/pan/mpt002). Benoit (2018), pp. [18–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=18){target="_blank"}, [37–45](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}, [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## Lowe and Benoit: the Irish budget debate
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 6</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-validation-intro}
+
+:::: {.column}
+
+::: {.w7-validation-header}
+
+![](../assets/cases/validation-publisher-title.png){fig-alt="Enlarged Cambridge University Press article header showing the title Validating Estimates of Latent Traits from Textual Data Using Human Judgment as a Benchmark and authors Will Lowe and Kenneth Benoit."}
+
+:::
+
+::: {.caption}
+
+**Will Lowe and Kenneth Benoit**
+
+Political Analysis, 2013 · publisher page shown
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Texts:** 14 speeches on the 2010 Irish budget.
+- **Debate:** December 2009.
+- **Benchmark:** human judgments of budget support.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lowe & Benoit (2013), [Political Analysis](https://doi.org/10.1093/pan/mpt002), §3. Image: publisher page (user-provided screenshot).
+
+:::
+
+
+## Human judgments expose a model failure
+
+:::::: {.slide-body .w7-study-followup .w7-human-judgment-walkthrough}
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-human-judgment-columns}
+
+:::: {.column}
+
+<div class="w7-human-judgment-figure">
+<img src="../assets/cases/validation-figure3.png" alt="Original Figure 3 comparing human direct scaling on the horizontal axis with Poisson scaling (Wordfish) on the vertical axis. The two Sinn Féin speakers are Morgan and Ó Caoláin.">
+<svg class="w7-human-judgment-overlay" viewBox="0 0 1440 1365" role="img" aria-label="Red arrows identify the two Sinn Féin points.">
+  <path class="w7-human-judgment-pointer" d="M 235 570 L 329 674"></path>
+  <polygon class="w7-human-judgment-pointer-head" points="338,684 316,674 329,662"></polygon>
+  <path class="w7-human-judgment-pointer" d="M 205 640 L 313 717"></path>
+  <polygon class="w7-human-judgment-pointer-head" points="324,725 300,722 313,704"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 3 · red arrows identify Sinn Féin
+
+:::
+
+::::
+
+:::: {.column}
+
+<p class="w7-study-label"><strong>Study 6</strong></p>
+
+- Many positions broadly agree.
+- **Sinn Féin: strong opposition looks too moderate in Wordfish.**
+- A second political distinction complicates one dimension.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lowe & Benoit (2013), [Political Analysis](https://doi.org/10.1093/pan/mpt002), §§5–6. Figure 3 in the [author manuscript](https://kenbenoit.net/pdfs/HumanValidation_FINAL.pdf), p. 32. Dimensionality background: Benoit (2018), p. [63](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=63){target="_blank"}.
+
+:::
+
+
+## Human judgments expose a model failure {#human-judgments-model-failure-interpretation}
+
+:::::: {.slide-body .w7-study-followup .w7-human-judgment-walkthrough}
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-human-judgment-columns}
+
+:::: {.column}
+
+<div class="w7-human-judgment-figure">
+<img src="../assets/cases/validation-figure3.png" alt="Original Figure 3 comparing human direct scaling on the horizontal axis with Poisson scaling (Wordfish) on the vertical axis. The two Sinn Féin speakers are Morgan and Ó Caoláin.">
+<svg class="w7-human-judgment-overlay" viewBox="0 0 1440 1365" role="img" aria-label="Red arrows identify the two Sinn Féin points and the gray equal-estimates diagonal.">
+  <path class="w7-human-judgment-pointer" d="M 235 570 L 329 674"></path>
+  <polygon class="w7-human-judgment-pointer-head" points="338,684 316,674 329,662"></polygon>
+  <path class="w7-human-judgment-pointer" d="M 205 640 L 313 717"></path>
+  <polygon class="w7-human-judgment-pointer-head" points="324,725 300,722 313,704"></polygon>
+  <path class="w7-human-judgment-pointer" d="M 590 430 L 802 496"></path>
+  <polygon class="w7-human-judgment-pointer-head" points="815,500 791,503 798,481"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 3 · Sinn Féin and the gray agreement line
+
+:::
+
+::::
+
+:::: {.column}
+
+<p class="w7-study-label"><strong>Study 6</strong></p>
+
+- Many positions broadly agree.
+- **Sinn Féin:** strong opposition looks too moderate in Wordfish.
+- **A second political distinction complicates one dimension.**
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lowe & Benoit (2013), [Political Analysis](https://doi.org/10.1093/pan/mpt002), §§5–6. Figure 3 in the [author manuscript](https://kenbenoit.net/pdfs/HumanValidation_FINAL.pdf), p. 32. Dimensionality background: Benoit (2018), p. [63](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=63){target="_blank"}.
+
+:::
+
+
+## Reading budget speeches without party labels
+
+:::::: {.slide-body .w7-quote .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 6 · Reading exercise</strong></p>
+
+**Text A**
+
+> We have sought to do all of this in a manner that is fair and that protects the most vulnerable.
+
+**Text B**
+
+> This is a jobless and a joyless budget.
+
+**Discuss:** which passage supports the budget? What else would you read before assigning a position?
+
+::::::
+
+::: {.source}
+
+Verbatim excerpts from `quanteda.textmodels::data_corpus_irishbudget2010`. Speaker identities follow on the next slide. [Corpus documentation](https://cran.r-project.org/web/packages/quanteda.textmodels/quanteda.textmodels.pdf). Related reading example: Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## Budget support and speaking roles
+
+:::::: {.slide-body .w7-quote .w7-reading .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 6 · Reading exercise</strong></p>
+
+> We have sought to do all of this in a manner that is fair and that protects the most vulnerable.
+
+<p class="quote-attribution">Brian Lenihan (supports the budget) · Fianna Fáil · Minister for Finance</p>
+
+> This is a jobless and a joyless budget.
+
+<p class="quote-attribution">Richard Bruton (opposes the budget) · Fine Gael · opposition finance spokesperson</p>
+
+**Interpretation:** budget support, policy preferences and government responsibility can overlap in these speeches.
+
+::::::
+
+::: {.source}
+
+Irish 2010 budget corpus, Lenihan sentence 7 and Bruton sentence 6 under quanteda 4.3.1 sentence segmentation. Context: Lowe & Benoit (2013), [§3](https://doi.org/10.1093/pan/mpt002). Related role example: Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## Gormley: one speaker, two roles {#concept-gormley-roles}
+
+:::::: {.slide-body .w7-quote .w7-reading .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 6 · Lecture example</strong></p>
+
+**Benoit's fuller-speech example:** Green Party leader and government minister.
+
+> “As leader of the Green Party ...”
+
+The speaker sets out his party's budget position.
+
+> “I will now comment on some specific aspects of my Department's Estimate.”
+
+The speaker turns to departmental business.
+
+**Discuss:** which passages belong in a measure of budget support?
+
+::::::
+
+::: {.source}
+
+Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}; short excerpts from p. 65. The lecture's text scope differs from our classroom corpus.
+
+:::
+
+
+## Gormley: suggested answer {#gormley-budget-support-answer}
+
+:::::: {.slide-body .w7-gormley-answer .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 6 · Lecture example</strong></p>
+
+**Target:** support for or opposition to the budget.
+
+- **Keep:** passages that express support for or criticism of the budget.
+- **Leave out:** purely administrative details with no position on the budget.
+- **Why:** those details can change the vocabulary and shift the score.
+
+**Decide from the content of each passage.**
+
+::::::
+
+::: {.source}
+
+Reference: Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## Wordshoal: speakers across debates
+
+:::::: {.slide-body .w7-wordshoal-speaker-focus}
+
+**Situation: legislators speak about different issues in different debates.**
+
+- Compare speakers **within each debate** first.
+- Estimate a Wordfish position for each speaker in that debate.
+- Connect debate-specific positions through legislators who appear across debates.
+
+**Target:** a common summary of expressed positions across debates.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: speakers across debates {#wordshoal-speakers-within}
+
+:::::: {.slide-body .w7-wordshoal-speaker-focus}
+
+**Situation:** legislators speak about different issues in different debates.
+
+- **Compare speakers within each debate first.**
+- Estimate a Wordfish position for each speaker in that debate.
+- Connect debate-specific positions through legislators who appear across debates.
+
+**Target:** a common summary of expressed positions across debates.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: speakers across debates {#wordshoal-speakers-wordfish}
+
+:::::: {.slide-body .w7-wordshoal-speaker-focus}
+
+**Situation:** legislators speak about different issues in different debates.
+
+- Compare speakers **within each debate** first.
+- **Estimate a Wordfish position for each speaker in that debate.**
+- Connect debate-specific positions through legislators who appear across debates.
+
+**Target:** a common summary of expressed positions across debates.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: speakers across debates {#wordshoal-speakers-links}
+
+:::::: {.slide-body .w7-wordshoal-speaker-focus}
+
+**Situation:** legislators speak about different issues in different debates.
+
+- Compare speakers **within each debate** first.
+- Estimate a Wordfish position for each speaker in that debate.
+- **Connect debate-specific positions through legislators who appear across debates.**
+
+**Target:** a common summary of expressed positions across debates.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: speakers across debates {#wordshoal-speakers-target}
+
+:::::: {.slide-body .w7-wordshoal-speaker-focus}
+
+**Situation:** legislators speak about different issues in different debates.
+
+- Compare speakers **within each debate** first.
+- Estimate a Wordfish position for each speaker in that debate.
+- Connect debate-specific positions through legislators who appear across debates.
+
+**Target: a common summary of expressed positions across debates.**
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: a shoal of Wordfish {#wordshoal-a-shoal-of-wordfish}
+
+:::::: {.slide-body .w7-shoal-explainer}
+
+<div class="w7-shoal-diagram">
+<img src="../assets/concepts/wordshoal-shoal-schematic.svg" alt="Course schematic: three separate Wordfish fits for debates 1, 2 and 3 locate repeated speakers A, B and C. Shared speakers link the debate scales into common Wordshoal speaker positions. A group of fish illustrates the name shoal.">
+</div>
+
+::: {.caption}
+
+Course schematic · A, B and C are speakers who recur across debates.
+
+:::
+
+**One Wordfish fit per debate; shared speakers link the results.**
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), p. 374 n. 1 (name), pp. 377–378 (two stages). Course diagram; fish illustration generated with OpenAI.
+
+:::
+
+
+## Wordshoal: assumptions across debates
+
+:::::: {.slide-body .w7-wordshoal-assumption-focus}
+
+- **Within debates: word-use differences provide information about relative positions.**
+- **Across debates:** some position differences reflect a common dimension.
+- **Overlap:** repeated participants connect the debates.
+- **Participation:** selective speaking limits what observed positions represent.
+
+The common scale summarizes positions expressed in the debates legislators joined.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3 and 6. The second-stage model treats missing debate positions as missing at random. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: assumptions across debates {#wordshoal-assumptions-common-dimension}
+
+:::::: {.slide-body .w7-wordshoal-assumption-focus}
+
+- **Within debates:** word-use differences provide information about relative positions.
+- **Across debates: some position differences reflect a common dimension.**
+- **Overlap:** repeated participants connect the debates.
+- **Participation:** selective speaking limits what observed positions represent.
+
+The common scale summarizes positions expressed in the debates legislators joined.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3 and 6. The second-stage model treats missing debate positions as missing at random. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: assumptions across debates {#wordshoal-assumptions-overlap}
+
+:::::: {.slide-body .w7-wordshoal-assumption-focus}
+
+- **Within debates:** word-use differences provide information about relative positions.
+- **Across debates:** some position differences reflect a common dimension.
+- **Overlap: repeated participants connect the debates.**
+- **Participation:** selective speaking limits what observed positions represent.
+
+The common scale summarizes positions expressed in the debates legislators joined.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3 and 6. The second-stage model treats missing debate positions as missing at random. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: assumptions across debates {#wordshoal-assumptions-participation}
+
+:::::: {.slide-body .w7-wordshoal-assumption-focus}
+
+- **Within debates:** word-use differences provide information about relative positions.
+- **Across debates:** some position differences reflect a common dimension.
+- **Overlap:** repeated participants connect the debates.
+- **Participation: selective speaking limits what observed positions represent.**
+
+The common scale summarizes positions expressed in the debates legislators joined.
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3 and 6. The second-stage model treats missing debate positions as missing at random. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: assumptions across debates {#wordshoal-assumptions-summary}
+
+:::::: {.slide-body .w7-wordshoal-assumption-focus}
+
+- **Within debates:** word-use differences provide information about relative positions.
+- **Across debates:** some position differences reflect a common dimension.
+- **Overlap:** repeated participants connect the debates.
+- **Participation:** selective speaking limits what observed positions represent.
+
+**The common scale summarizes positions expressed in the debates legislators joined.**
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), §§2–3 and 6. The second-stage model treats missing debate positions as missing at random. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Lauderdale and Herzog: legislative speech
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 3</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-wordshoal}
+
+![](../assets/cases/wordshoal-title.png){fig-alt="Political Analysis advance article heading and authors, Lauderdale and Herzog, 2016."}
+
+:::
+
+::: {.caption}
+
+**Benjamin E. Lauderdale and Alexander Herzog**
+
+Political Analysis, 2016
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Question:** how can debates yield legislator-specific positions?
+- **Ireland:** 29th and 30th Dáil.
+- **United States:** 104th–113th Senates.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [“Measuring Political Positions from Legislative Speech”](https://doi.org/10.1093/pan/mpw017), §§3–5. Lecture example: Benoit (2018), pp. [47–50](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Government and opposition in the Irish Dáil
+
+:::::: {.slide-body .w7-study-followup .w7-wordshoal-panel-walkthrough}
+
+<p class="w7-study-label"><strong>Study 3</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordshoal-panel-columns}
+
+:::: {.column}
+
+<div class="w7-wordshoal-panel-figure">
+<img src="../assets/cases/wordshoal-figure1-ab.png" alt="Wordshoal Figure 1 panels a and b, comparing mean party positions with expert left-right positions and coalition status.">
+<svg class="w7-wordshoal-panel-overlay" viewBox="0 0 1080 453" role="img" aria-label="Red arrows and boxes identify the expert left-right and coalition-status horizontal axis labels.">
+  <rect class="w7-wordshoal-panel-focus" x="156" y="399" width="305" height="43" rx="10"></rect>
+  <rect class="w7-wordshoal-panel-focus" x="756" y="399" width="190" height="43" rx="10"></rect>
+  <path class="w7-wordshoal-panel-pointer" d="M 80 388 L 140 413"></path>
+  <polygon class="w7-wordshoal-panel-pointer-head" points="153,419 134,421 140,405"></polygon>
+  <path class="w7-wordshoal-panel-pointer" d="M 1030 390 L 962 412"></path>
+  <polygon class="w7-wordshoal-panel-pointer-head" points="949,416 963,403 968,418"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · panels a and b
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Compare two possible interpretations.**
+- The main dimension follows **coalition status**.
+- Left–right needs its own evidence.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), Figure 1(a–b), advance article p. 8. Original panels cropped from the full figure. Lecture example: Benoit (2018), p. [50](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=50){target="_blank"}.
+
+:::
+
+
+## Government and opposition in the Irish Dáil {#wordshoal-coalition-status}
+
+:::::: {.slide-body .w7-study-followup .w7-wordshoal-panel-walkthrough}
+
+<p class="w7-study-label"><strong>Study 3</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordshoal-panel-columns}
+
+:::: {.column}
+
+<div class="w7-wordshoal-panel-figure">
+<img src="../assets/cases/wordshoal-figure1-ab.png" alt="Wordshoal Figure 1 panels a and b, comparing mean party positions with expert left-right positions and coalition status.">
+<svg class="w7-wordshoal-panel-overlay" viewBox="0 0 1080 453" role="img" aria-label="Panel b is outlined in red. Red ellipses identify the party labels in the government and opposition groups.">
+  <rect class="w7-wordshoal-panel-frame" x="552" y="4" width="524" height="441" rx="10"></rect>
+  <ellipse class="w7-wordshoal-panel-focus" cx="916" cy="133" rx="95" ry="65"></ellipse>
+  <ellipse class="w7-wordshoal-panel-focus" cx="784" cy="225" rx="77" ry="52"></ellipse>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · panels a and b
+
+:::
+
+::::
+
+:::: {.column}
+
+- Compare two possible interpretations.
+- **The main dimension follows coalition status.**
+- Left–right needs its own evidence.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), Figure 1(a–b), advance article p. 8. Original panels cropped from the full figure. Lecture example: Benoit (2018), p. [50](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=50){target="_blank"}.
+
+:::
+
+
+## Government and opposition in the Irish Dáil {#wordshoal-benchmark-interpretation}
+
+:::::: {.slide-body .w7-study-followup .w7-wordshoal-panel-walkthrough}
+
+<p class="w7-study-label"><strong>Study 3</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordshoal-panel-columns}
+
+:::: {.column}
+
+<div class="w7-wordshoal-panel-figure">
+<img src="../assets/cases/wordshoal-figure1-ab.png" alt="Wordshoal Figure 1 panels a and b, comparing mean party positions with expert left-right positions and coalition status.">
+<svg class="w7-wordshoal-panel-overlay" viewBox="0 0 1080 453" role="img" aria-label="Red boxes identify the two panel titles, comparing expert location with coalition status.">
+  <rect class="w7-wordshoal-panel-focus" x="18" y="5" width="493" height="45" rx="8"></rect>
+  <rect class="w7-wordshoal-panel-focus" x="551" y="5" width="516" height="45" rx="8"></rect>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 1 · panels a and b
+
+:::
+
+::::
+
+:::: {.column}
+
+- Compare two possible interpretations.
+- The main dimension follows **coalition status**.
+- **Left–right needs its own evidence.**
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), Figure 1(a–b), advance article p. 8. Original panels cropped from the full figure. Lecture example: Benoit (2018), p. [50](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=50){target="_blank"}.
+
+:::
+
+
+## Wordshoal versus Wordfish: coalition status {#wordshoal-wordfish-coalition-comparison}
+
+:::::: {.slide-body .w7-study-followup .w7-wordshoal-figure2 .w7-figure2-stage-wordfish}
+
+<p class="w7-study-label"><strong>Study 3 · 30th Dáil</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordshoal-figure2-columns}
+
+:::: {.column}
+
+<div class="w7-wordshoal-figure2-frame">
+<img src="../assets/cases/wordshoal-figure2-government-opposition.png" alt="Lauderdale and Herzog Figure 2, panels a–d. Individual legislator scores, coalition status and 95 percent intervals in the 30th Dáil.">
+<svg class="w7-wordshoal-figure2-overlay" viewBox="0 0 1684 1462" role="img" aria-label="Red circle identifies Wordfish correlation 0.31. Brackets and arrows identify its overlapping government and opposition score distributions.">
+<ellipse class="w7-wordshoal-figure2-focus" cx="383" cy="158" rx="51" ry="25"></ellipse>
+<path class="w7-wordshoal-figure2-distribution" d="M 233 102 L 233 90 L 760 90 L 760 102 M 237 499 L 237 487 L 756 487 L 756 499"></path>
+<path class="w7-wordshoal-figure2-pointer" d="M 495 90 L 495 102 M 495 487 L 495 499"></path>
+<polygon class="w7-wordshoal-figure2-pointer-head" points="495,114 486,101 504,101"></polygon>
+<polygon class="w7-wordshoal-figure2-pointer-head" points="495,511 486,498 504,498"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · individual legislators · panels a–d · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordshoal-figure2-reading}
+
+**Individual legislators**
+
+- **Wordfish: r = 0.31.** Government and opposition scores overlap.
+- **Wordshoal: r = 0.94.** Much clearer separation in this session.
+- Bottom panels show positions and **95% intervals**.
+
+*r* is the correlation with coalition status.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), Figure 2, p. 382; interpretation, p. 383. Screenshot supplied by the instructor.
+
+:::
+
+
+## Wordshoal versus Wordfish: coalition status {#wordshoal-wordfish-coalition-wordshoal}
+
+:::::: {.slide-body .w7-study-followup .w7-wordshoal-figure2 .w7-figure2-stage-wordshoal}
+
+<p class="w7-study-label"><strong>Study 3 · 30th Dáil</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-wordshoal-figure2-columns}
+
+:::: {.column}
+
+<div class="w7-wordshoal-figure2-frame">
+<img src="../assets/cases/wordshoal-figure2-government-opposition.png" alt="Lauderdale and Herzog Figure 2, panels a–d. Individual legislator scores, coalition status and 95 percent intervals in the 30th Dáil.">
+<svg class="w7-wordshoal-figure2-overlay" viewBox="0 0 1684 1462" role="img" aria-label="Red circle identifies Wordshoal correlation 0.94. Brackets and arrows identify its more separated government and opposition score distributions.">
+<ellipse class="w7-wordshoal-figure2-focus" cx="1154" cy="157" rx="52" ry="25"></ellipse>
+<path class="w7-wordshoal-figure2-distribution" d="M 1210 102 L 1210 90 L 1527 90 L 1527 102 M 1005 499 L 1005 487 L 1255 487 L 1255 499"></path>
+<path class="w7-wordshoal-figure2-pointer" d="M 1352 90 L 1352 102 M 1105 487 L 1105 499"></path>
+<polygon class="w7-wordshoal-figure2-pointer-head" points="1352,114 1343,101 1361,101"></polygon>
+<polygon class="w7-wordshoal-figure2-pointer-head" points="1105,511 1096,498 1114,498"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · individual legislators · panels a–d · red overlays
+
+:::
+
+::::
+
+:::: {.column .w7-wordshoal-figure2-reading}
+
+**Individual legislators**
+
+- **Wordfish: r = 0.31.** Government and opposition scores overlap.
+- **Wordshoal: r = 0.94.** Much clearer separation in this session.
+- Bottom panels show positions and **95% intervals**.
+
+*r* is the correlation with coalition status.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Lauderdale & Herzog (2016), [Political Analysis](https://doi.org/10.1093/pan/mpw017), Figure 2, p. 382; interpretation, p. 383. Screenshot supplied by the instructor.
+
+:::
+
+
+## Debate structure and research scope
+
+:::::: {.slide-body .w7-mini-matrix .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 3</strong></p>
+
+| Speaker | Budget | Health | Foreign policy |
+|---|:---:|:---:|:---:|
+| A | Speaks | Speaks | — |
+| B | Speaks | — | Speaks |
+| C | — | Speaks | Speaks |
+
+**Teaching example:** shared speakers link different debates.
+
+A single budget debate provides no cross-debate structure. A disconnected set of speakers requires additional identifying information.
+
+::::::
+
+::: {.source}
+
+Illustrative participation table created for this course. Method connection: Lauderdale & Herzog (2016), [§3](https://doi.org/10.1093/pan/mpw017). Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## LSS: seed words and a defined concept
+
+:::::: {.slide-body}
+
+**Situation:** we can name a concept's poles but have few labelled documents.
+
+- Provide words that express each end of the intended dimension.
+- Learn semantic relationships from a relevant corpus.
+- Use proximity to the seeds to score words, then documents.
+
+**Hostility (+1):** *enemy, foe, hostile*.<br>
+**Friendliness (−1):** *ally, friend, peaceful*.
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [“Latent Semantic Scaling”](https://doi.org/10.1080/19312458.2020.1832976). Seed examples from Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029). Plural forms and other seeds omitted here.
+
+:::
+
+
+## LSS: assumptions about meaning and context
+
+:::::: {.slide-body}
+
+- **Seeds:** words express the intended poles in this domain.
+- **Semantics:** co-occurrence patterns contain useful information about that distinction.
+- **Aggregation:** word scores provide a meaningful summary at the document level.
+- **Target:** polarity relates to the actor or issue we intend to measure.
+
+**Discuss:** could a negative news story describe an ally sympathetically?
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). LSX: [seed selection](https://koheiw.github.io/LSX/articles/pkgdown/seedwords.html) and [target-specific example](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Discussion is a course application.
+
+:::
+
+
+## Trubowitz and Watanabe: geopolitical threat
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-gti}
+
+![](../assets/cases/gti-title.png){fig-alt="Original article heading and authors of The Geopolitical Threat Index, Trubowitz and Watanabe, 2021."}
+
+:::
+
+::: {.caption}
+
+**Peter Trubowitz and Kohei Watanabe**
+
+International Studies Quarterly, 2021
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Texts:** New York Times summaries, 1861–2017.
+- **Models:** Newsmap and LSS.
+- **Target:** reported hostile foreign military behavior.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Trubowitz & Watanabe (2021), [“The Geopolitical Threat Index”](https://doi.org/10.1093/isq/sqab029). LSS method: [Watanabe (2021)](https://doi.org/10.1080/19312458.2020.1832976). Image: published advance article from LSE Research Online.
+
+:::
+
+
+## Hostility words and the threat index
+
+:::::: {.slide-body .w7-study-followup .w7-gti-walkthrough .w7-gti-stage-words}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-columns}
+
+:::: {.column}
+
+<div class="w7-gti-word-figure">
+<img src="../assets/cases/gti-figure2.png" alt="GTI Figure 2 showing word polarity and frequency, including neutral and hostile or friendly terms.">
+<svg class="w7-gti-word-overlay" viewBox="0 0 1500 744" role="img" aria-label="Red labels, circles and arrows locate Friends, Armies and the horizontal polarity-score axis.">
+  <ellipse class="w7-gti-word-focus" cx="125" cy="301" rx="50" ry="21"></ellipse>
+  <ellipse class="w7-gti-word-focus" cx="1340" cy="299" rx="60" ry="17"></ellipse>
+  <text class="w7-gti-word-label" x="84" y="220">Friends</text>
+  <path class="w7-gti-word-pointer" d="M 152 230 L 137 270"></path>
+  <polygon class="w7-gti-word-pointer-head" points="132,282 130,262 146,268"></polygon>
+  <text class="w7-gti-word-label" x="1116" y="173">Armies</text>
+  <path class="w7-gti-word-pointer" d="M 1220 183 L 1298 273"></path>
+  <polygon class="w7-gti-word-pointer-head" points="1308,284 1287,276 1301,262"></polygon>
+  <rect class="w7-gti-word-focus" x="662" y="704" width="173" height="36" rx="7"></rect>
+  <path class="w7-gti-word-pointer" d="M 920 695 L 848 716"></path>
+  <polygon class="w7-gti-word-pointer-head" points="837,720 852,707 857,723"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 2 · learned word polarity
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Seeds specify hostility.**
+- Countries and relevant stories require separate identification.
+- GTI aggregates the share of hostile military stories.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Figure 2 and “Geopolitical Threat Index.” GTI is a proportion, distinct from a mean polarity score.
+
+:::
+
+
+## Hostility words and the threat index {#gti-country-story-selection}
+
+:::::: {.slide-body .w7-study-followup .w7-gti-walkthrough .w7-gti-stage-selection}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-columns}
+
+:::: {.column}
+
+<div class="w7-gti-word-figure">
+<img src="../assets/cases/gti-figure2.png" alt="GTI Figure 2 showing word polarity and frequency, including neutral and hostile or friendly terms.">
+</div>
+
+::: {.caption}
+
+**Figure 2 · learned word polarity**
+
+:::
+
+::::
+
+:::: {.column}
+
+- Seeds specify **hostility**.
+- **Countries and relevant stories require separate identification.**
+- GTI aggregates the share of hostile military stories.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Figure 2 and “Geopolitical Threat Index.” GTI is a proportion, distinct from a mean polarity score.
+
+:::
+
+
+## Hostility words and the threat index {#gti-hostile-story-share}
+
+:::::: {.slide-body .w7-study-followup .w7-gti-walkthrough .w7-gti-stage-index}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-columns}
+
+:::: {.column}
+
+<div class="w7-gti-word-figure">
+<img src="../assets/cases/gti-figure2.png" alt="GTI Figure 2 showing word polarity and frequency, including neutral and hostile or friendly terms.">
+</div>
+
+::: {.caption}
+
+**Figure 2 · learned word polarity**
+
+:::
+
+::::
+
+:::: {.column}
+
+- Seeds specify **hostility**.
+- Countries and relevant stories require separate identification.
+- **GTI aggregates the share of hostile military stories.**
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Figure 2 and “Geopolitical Threat Index.” GTI is a proportion, distinct from a mean polarity score.
+
+:::
+
+
+## Validation depends on the level of analysis
+
+:::::: {.slide-body .w7-study-followup .w7-gti-validation-walkthrough .w7-gti-validation-stage-aggregate}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-validation-columns}
+
+:::: {.column}
+
+<div class="w7-gti-validation-figure">
+<img src="../assets/cases/gti-figure4.png" alt="GTI Figure 4: human and LSS hostile-story proportions by decade, correlation 0.82, and by country, correlation 0.94.">
+<svg class="w7-gti-validation-overlay" viewBox="0 0 1290 603" role="img" aria-label="Red boxes identify decade and country grouping and their correlations; arrows identify one aggregate observation in each panel.">
+  <rect class="w7-gti-validation-focus" x="369" y="11" width="122" height="46" rx="8"></rect>
+  <rect class="w7-gti-validation-focus" x="947" y="11" width="128" height="46" rx="8"></rect>
+  <rect class="w7-gti-validation-focus" x="223" y="90" width="82" height="34" rx="7"></rect>
+  <rect class="w7-gti-validation-focus" x="802" y="90" width="84" height="34" rx="7"></rect>
+  <path class="w7-gti-validation-pointer" d="M 480 58 L 503 99"></path>
+  <polygon class="w7-gti-validation-pointer-head" points="510,110 494,103 508,94"></polygon>
+  <path class="w7-gti-validation-pointer" d="M 1007 58 L 986 178"></path>
+  <polygon class="w7-gti-validation-pointer-head" points="982,190 977,169 994,173"></polygon>
+</svg>
+</div>
+
+::: {.caption}
+
+Figure 4 · aggregate hostile-story proportions
+
+:::
+
+::::
+
+:::: {.column}
+
+- **By decade: r = 0.82.**
+- **By country: r = 0.94.**
+- Individual summaries: about **59% agreement**.
+
+<p class="w7-gti-validation-takeaway">Check the same unit your claim is about.</p>
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Reference: Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Fig. 4; fn. 18.
+
+:::
+
+
+## Validation depends on the level of analysis {#gti-validation-summary-agreement}
+
+:::::: {.slide-body .w7-study-followup .w7-gti-validation-walkthrough .w7-gti-validation-stage-summary}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-validation-columns}
+
+:::: {.column}
+
+<div class="w7-gti-validation-figure">
+<img src="../assets/cases/gti-figure4.png" alt="GTI Figure 4: human and LSS hostile-story proportions by decade, correlation 0.82, and by country, correlation 0.94.">
+</div>
+
+::: {.caption}
+
+**Figure 4 · aggregate hostile-story proportions**
+
+:::
+
+::::
+
+:::: {.column}
+
+- By decade: **r = 0.82**.
+- By country: **r = 0.94**.
+- **Individual summaries: about 59% agreement.**
+
+<p class="w7-gti-validation-takeaway">Check the same unit your claim is about.</p>
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Reference: Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Fig. 4; fn. 18.
+
+:::
+
+
+## Validation depends on the level of analysis {#gti-validation-claim-level}
+
+:::::: {.slide-body .w7-study-followup .w7-gti-validation-walkthrough .w7-gti-validation-stage-claim}
+
+<p class="w7-study-label"><strong>Study 4</strong></p>
+
+::::: {.columns .paper-figure-columns .w7-figure .w7-gti-validation-columns}
+
+:::: {.column}
+
+<div class="w7-gti-validation-figure">
+<img src="../assets/cases/gti-figure4.png" alt="GTI Figure 4: human and LSS hostile-story proportions by decade, correlation 0.82, and by country, correlation 0.94.">
+</div>
+
+::: {.caption}
+
+Figure 4 · aggregate hostile-story proportions
+
+:::
+
+::::
+
+:::: {.column}
+
+- By decade: **r = 0.82**.
+- By country: **r = 0.94**.
+- Individual summaries: about **59% agreement**.
+
+<p class="w7-gti-validation-takeaway"><strong>Check the same unit your claim is about.</strong></p>
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Reference: Trubowitz & Watanabe (2021), [ISQ](https://doi.org/10.1093/isq/sqab029), Fig. 4; fn. 18.
+
+:::
+
+
+## Supervision, units and outputs
+
+:::::: {.slide-body .compact-table .w7-overview .w7-study-followup}
+
+<p class="w7-study-label"><strong>Studies 1–4</strong></p>
+
+| Method | Guidance supplied | Structure | Main output |
+|---|---|---|---|
+| Wordscores | Reference document scores | Comparable reference and new texts | New document positions |
+| Wordfish | No position labels | One count matrix | Relative document positions |
+| Wordshoal | No position labels | Speakers across debates | Common speaker positions |
+| LSS | Seed words and polarity | Corpus semantic relationships | Word and document polarity |
+
+**Next:** connect speakers across debates with Wordshoal.
+
+::::::
+
+::: {.source}
+
+[Laver et al. (2003)](https://doi.org/10.1017/S0003055403000698) · [Slapin & Proksch (2008)](https://doi.org/10.1111/j.1540-5907.2008.00338.x) · [Lauderdale & Herzog (2016)](https://doi.org/10.1093/pan/mpw017) · [Watanabe (2021)](https://doi.org/10.1080/19312458.2020.1832976). Lecture context: Benoit (2018), pp. [4](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=4){target="_blank"}, [34–35](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=34){target="_blank"}, [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: linking debate positions {#wordshoal-linking-debate-positions}
+
+:::::: {.slide-body .compact-table .w7-wordshoal-linking-focus}
+
+**First stage: estimate a Wordfish position zᵢⱼ within each debate j.**
+
+<div class="w7-equation w7-wordshoal-link-equation"><span class="w7-wsh-term is-focus" data-term="z"><strong>z<sub>ij</sub></strong></span> = <span class="w7-wsh-term" data-term="a">a<sub>j</sub></span> + <span class="w7-wsh-term" data-term="b">b<sub>j</sub></span><span class="w7-wsh-term is-focus" data-term="theta"><strong>θ<sub>i</sub></strong></span> + <span class="w7-wsh-term" data-term="epsilon">ε<sub>ij</sub></span></div>
+
+| Quantity | Meaning |
+|---|---|
+| **θᵢ** | **Speaker's common position** |
+| bⱼ | Direction and strength of a debate's connection |
+| <span class="w7-wsh-missing">Missing zᵢⱼ</span> | The legislator did not speak in that debate |
+
+Debate scales can connect with different signs and strengths.
+
+::::::
+
+::: {.source}
+
+Teaching notation for Lauderdale & Herzog (2016), [§3.2](https://doi.org/10.1093/pan/mpw017). The original second-stage model also specifies speaker precision and priors. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: linking debate positions {#wordshoal-linking-debate-parameters}
+
+:::::: {.slide-body .compact-table .w7-wordshoal-linking-focus}
+
+**First stage:** estimate a Wordfish position zᵢⱼ within each debate j.
+
+<div class="w7-equation w7-wordshoal-link-equation"><span class="w7-wsh-term" data-term="z">z<sub>ij</sub></span> = <span class="w7-wsh-term is-focus" data-term="a"><strong>a<sub>j</sub></strong></span> + <span class="w7-wsh-term is-focus" data-term="b"><strong>b<sub>j</sub></strong></span><span class="w7-wsh-term" data-term="theta">θ<sub>i</sub></span> + <span class="w7-wsh-term" data-term="epsilon">ε<sub>ij</sub></span></div>
+
+| Quantity | Meaning |
+|---|---|
+| θᵢ | Speaker's common position |
+| **bⱼ** | **Direction and strength of a debate's connection** |
+| <span class="w7-wsh-missing">Missing zᵢⱼ</span> | The legislator did not speak in that debate |
+
+**Debate scales can connect with different signs and strengths.**
+
+::::::
+
+::: {.source}
+
+Teaching notation for Lauderdale & Herzog (2016), [§3.2](https://doi.org/10.1093/pan/mpw017). The original second-stage model also specifies speaker precision and priors. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: linking debate positions {#wordshoal-linking-missing-speeches}
+
+:::::: {.slide-body .compact-table .w7-wordshoal-linking-focus}
+
+**First stage:** estimate a Wordfish position zᵢⱼ within each debate j.
+
+<div class="w7-equation w7-wordshoal-link-equation"><span class="w7-wsh-term" data-term="z">z<sub>ij</sub></span> = <span class="w7-wsh-term" data-term="a">a<sub>j</sub></span> + <span class="w7-wsh-term" data-term="b">b<sub>j</sub></span><span class="w7-wsh-term" data-term="theta">θ<sub>i</sub></span> + <span class="w7-wsh-term" data-term="epsilon">ε<sub>ij</sub></span></div>
+
+| Quantity | Meaning |
+|---|---|
+| θᵢ | Speaker's common position |
+| bⱼ | Direction and strength of a debate's connection |
+| <span class="w7-wsh-missing is-focus"><strong>Missing zᵢⱼ</strong></span> | **The legislator did not speak in that debate** |
+
+Debate scales can connect with different signs and strengths.
+
+::::::
+
+::: {.source}
+
+Teaching notation for Lauderdale & Herzog (2016), [§3.2](https://doi.org/10.1093/pan/mpw017). The original second-stage model also specifies speaker precision and priors. Lecture context: Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}.
+
+:::
+
+
+## Wordshoal: align debate scales first {#concept-wordshoal-alignment}
+
+:::::: {.slide-body .w7-theory .compact-table}
+
+**Constructed example:** two debates encode the same ordering with opposite signs.
+
+| Speaker | Debate A position | Debate B position | Naive average |
+|---|---:|---:|---:|
+| A | −1 | +1 | 0 |
+| B | 0 | 0 | 0 |
+| C | +1 | −1 | 0 |
+
+A common model must align debate locations, scales and directions before interpreting shared positions.
+
+**Discuss:** why does a negative debate loading not necessarily indicate an absence of common structure?
+
+::::::
+
+::: {.source}
+
+Benoit (2018), pp. [47–49](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=47){target="_blank"}; [Lauderdale & Herzog (2016)](https://doi.org/10.1093/pan/mpw017). This is not output from a Wordshoal fit.
+
+:::
+
+
+## LSS: semantic information and aggregation
+
+:::::: {.slide-body .compact-table .w7-lss-aggregation-focus}
+
+| Step | Information used |
+|---|---|
+| **Define poles** | **Concept-specific seed words and polarity** |
+| Estimate semantic relationships | Word co-occurrence, typically across sentences |
+| Score words | Similarity to the seed words in a reduced semantic space |
+| Score documents | Frequency-weighted average of word scores |
+
+**Units matter:** sentence-level learning can support article-level scoring and later country-year aggregation.
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). [LSX workflow and grouping](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Country-year aggregation refers to the GTI application. Vector background: Benoit (2018), pp. [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## LSS: semantic information and aggregation {#lss-aggregation-semantic-relationships}
+
+:::::: {.slide-body .compact-table .w7-lss-aggregation-focus}
+
+| Step | Information used |
+|---|---|
+| Define poles | Concept-specific seed words and polarity |
+| **Estimate semantic relationships** | **Word co-occurrence, typically across sentences** |
+| Score words | Similarity to the seed words in a reduced semantic space |
+| Score documents | Frequency-weighted average of word scores |
+
+**Units matter:** sentence-level learning can support article-level scoring and later country-year aggregation.
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). [LSX workflow and grouping](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Country-year aggregation refers to the GTI application. Vector background: Benoit (2018), pp. [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## LSS: semantic information and aggregation {#lss-aggregation-word-scores}
+
+:::::: {.slide-body .compact-table .w7-lss-aggregation-focus}
+
+| Step | Information used |
+|---|---|
+| Define poles | Concept-specific seed words and polarity |
+| Estimate semantic relationships | Word co-occurrence, typically across sentences |
+| **Score words** | **Similarity to the seed words in a reduced semantic space** |
+| Score documents | Frequency-weighted average of word scores |
+
+**Units matter:** sentence-level learning can support article-level scoring and later country-year aggregation.
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). [LSX workflow and grouping](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Country-year aggregation refers to the GTI application. Vector background: Benoit (2018), pp. [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## LSS: semantic information and aggregation {#lss-aggregation-document-scores}
+
+:::::: {.slide-body .compact-table .w7-lss-aggregation-focus}
+
+| Step | Information used |
+|---|---|
+| Define poles | Concept-specific seed words and polarity |
+| Estimate semantic relationships | Word co-occurrence, typically across sentences |
+| Score words | Similarity to the seed words in a reduced semantic space |
+| **Score documents** | **Frequency-weighted average of word scores** |
+
+**Units matter:** sentence-level learning can support article-level scoring and later country-year aggregation.
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). [LSX workflow and grouping](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Country-year aggregation refers to the GTI application. Vector background: Benoit (2018), pp. [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## LSS: semantic information and aggregation {#lss-aggregation-units}
+
+:::::: {.slide-body .compact-table .w7-lss-aggregation-focus}
+
+| Step | Information used |
+|---|---|
+| Define poles | Concept-specific seed words and polarity |
+| Estimate semantic relationships | Word co-occurrence, typically across sentences |
+| Score words | Similarity to the seed words in a reduced semantic space |
+| Score documents | Frequency-weighted average of word scores |
+
+**Units matter: sentence-level learning can support article-level scoring and later country-year aggregation.**
+
+::::::
+
+::: {.source}
+
+Watanabe (2021), [CMM](https://doi.org/10.1080/19312458.2020.1832976). [LSX workflow and grouping](https://koheiw.github.io/LSX/articles/pkgdown/basic.html). Country-year aggregation refers to the GTI application. Vector background: Benoit (2018), pp. [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## LSS: from vectors to word polarity {#concept-lss-vectors}
+
+:::::: {.slide-body .w7-theory .compact-table}
+
+Use singular value decomposition (**SVD**) to reduce sentence–word counts to **k dimensions**.
+
+<div class="w7-equation">g<sub>j</sub> = (1 / |S|) ∑<sub>s∈S</sub> cos(v<sub>s</sub>, v<sub>j</sub>) p<sub>s</sub></div>
+
+| Quantity | Meaning |
+|---|---|
+| vⱼ | Word vector learned from sentence contexts |
+| pₛ | Researcher-assigned polarity of seed s, such as −1 or +1 |
+| gⱼ | Word polarity: similarity weighted by the seed polarities |
+
+Document scores then average word polarities using token frequencies.
+
+::::::
+
+::: {.source}
+
+[Watanabe (2021)](https://doi.org/10.1080/19312458.2020.1832976), “Latent Semantic Scaling,” Eqs. 1–2. Representation background: Benoit (2018), pp. [54](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=54){target="_blank"}, [68–69](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=68){target="_blank"}.
+
+:::
+
+
+## From W6 evaluation to W8 validation {#w6-to-w7-validation}
+
+:::::: {.slide-body .compact-table .w7-overview}
+
+| Question | W6 classification practice | W8 scaling |
+|---|---|---|
+| What is evaluated? | Predicted categories | Positions on a stated dimension |
+| What is the evidence? | Reserved human labels; F1 | External measures; rank agreement |
+| What do we read? | Errors and coding boundaries | Surprising positions and their language |
+
+Hjorth et al. test convergence across measures. This differs from k-fold cross-validation.
+
+**Next:** do Wordscores and Wordfish agree with external measures of party positions?
+
+::::::
+
+::: {.source}
+
+Course synthesis connecting [W6](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W6/slide/week6.html), [Hjorth et al. (2015)](https://doi.org/10.1177/2053168015580476) and [Lowe & Benoit (2013)](https://doi.org/10.1093/pan/mpt002). Validation framework: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## Hjorth et al.: validating party positions {#hjorth-case}
+
+:::::: {.slide-body}
+
+<p class="w7-study-label"><strong>Study 5</strong></p>
+
+::::: {.columns .paper-intro-columns .w7-paper .w7-article-intro}
+
+:::: {.column}
+
+::: {.w7-article-header .w7-header-hjorth}
+
+![](../assets/cases/hjorth-title.png){fig-alt="Original title, authors and journal information for Computers, Coders, and Voters, Hjorth and colleagues, Research and Politics, 2015."}
+
+:::
+
+::: {.caption}
+
+**Frederik Hjorth, Robert Klemmensen, Sara Hobolt, Martin Ejnar Hansen and Peter Kurrild-Klitgaard**
+
+Research & Politics, 2015
+
+:::
+
+::::
+
+:::: {.column}
+
+- **Question:** do text scales agree with other measures of party positions?
+- **Comparison:** Wordscores and Wordfish.
+- **Scope:** 254 manifestos across 33 elections.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+Hjorth et al. (2015), [“Computers, Coders, and Voters”](https://doi.org/10.1177/2053168015580476), pp. 1–2. Original article heading, CC BY-NC 3.0.
+
+:::
+
+
+## Two countries, three validation benchmarks {#hjorth-design}
+
+:::::: {.slide-body .compact-table .w7-overview .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 5</strong></p>
+
+| Country | Elections | Manifestos | Mean words |
+|---|---:|---:|---:|
+| Denmark, 1945–2007 | 24 | 212 | 1,232 |
+| Germany, 1980–2009 | 9 | 42 | 10,306 |
+
+- **Experts:** published assessments of party positions.
+- **Voters:** mean left–right self-placement of each party's supporters.
+- **CMP RILE:** a left–right index from human-coded manifestos.
+
+**Assumption to examine:** do these benchmarks address the same political dimension?
+
+::::::
+
+::: {.source}
+
+Hjorth et al. (2015), [pp. 2–4 and Table 1](https://doi.org/10.1177/2053168015580476). Mean word counts rounded. CMP = Comparative Manifesto Project.
+
+:::
+
+
+## Validation differs across the two countries {#hjorth-results}
+
+:::::: {.slide-body .compact-table .w7-overview .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 5</strong></p>
+
+**Original Table 3:** mean Spearman rank correlations across elections.
+
+| Country | Method | CMP | Experts | Voters |
+|---|---|---:|---:|---:|
+| Denmark | Wordscores | 0.7 | 0.8 | 0.8 |
+| Denmark | Wordfish | 0.2 | 0.2 | 0.1 |
+| Germany | Wordscores | 0.8 | 0.8 | 0.8 |
+| Germany | Wordfish | 0.8 | 0.7 | 0.7 |
+
+Rank agreement supports an ordering; it does not establish meaningful distances.
+
+**Discuss:** why might Wordfish agree with the benchmarks in one country more than the other?
+
+::::::
+
+::: {.source}
+
+Hjorth et al. (2015), [Table 3, p. 7](https://doi.org/10.1177/2053168015580476). Published correlations transcribed; estimation times omitted. These are not classification accuracies.
+
+:::
+
+
+## Why did Wordfish do better in Germany? {#hjorth-length}
+
+:::::: {.slide-body .compact-table .w7-theory .w7-study-followup}
+
+<p class="w7-study-label"><strong>Study 5</strong></p>
+
+| Explanation | What the authors report |
+|---|---|
+| **Text length: checked** | Randomly shorten German manifestos to a Danish-like average. About half of Germany's Wordfish advantage disappears. |
+| **Political vocabulary: inferred** | Shortened German texts still do better. The authors link the remaining advantage to more ideologically polarized language. |
+
+**Evidence limit:** this is the authors' rough attribution. Vocabulary was not separately tested.
+
+::::::
+
+::: {.source}
+
+Hjorth et al. (2015), [“Difference in cross-validity,” p. 4, and discussion, pp. 5–6](https://doi.org/10.1177/2053168015580476). Approximate attribution on p. 4. Detailed shortening results are in the authors' online appendix.
+
+:::
+
+
+## Anchors and independent validation
+
+:::::: {.slide-body .compact-table}
+
+| Evidence | What it does | What it leaves to check |
+|---|---|---|
+| Wordscores references | Define the learned scale | Performance on other texts |
+| Wordfish `dir` | Choose an orientation | Meaning of the dimension |
+| LSS seeds | Specify a semantic direction | Concept and target in context |
+| Independent judgments | Check an intended interpretation | Agreement, coverage and scope |
+
+Party separation and agreement between models provide partial evidence.
+
+::::::
+
+::: {.source}
+
+Course synthesis of [Lowe & Benoit (2013)](https://doi.org/10.1093/pan/mpt002) and the model documentation. Judgments used to tune a measure should be separated from its final evaluation. Validation framework: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## Robustness and uncertainty
+
+:::::: {.slide-body}
+
+**Sensitivity:** replace references or seeds, change the text scope, and compare reasonable preprocessing choices.
+
+**Uncertainty:** distinguish model intervals, human disagreement and variation across specifications.
+
+**Evaluation:** reserve judgments that did not guide those choices.
+
+**Discuss:** which choice would you vary first, and what evidence would you reserve?
+
+::::::
+
+::: {.source}
+
+Lowe & Benoit (2013), [uncertainty and model assumptions](https://doi.org/10.1093/pan/mpt002). Watanabe, [seed-word evaluation](https://koheiw.github.io/LSX/articles/pkgdown/seedwords.html). Evaluation design is a course synthesis. Lecture context: Benoit (2018), pp. [60–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=60){target="_blank"}.
+
+:::
+
+
+## A validation plan for your research abstract
+
+:::::: {.slide-body}
+
+1. **Concept:** what does a high score mean?
+2. **Unit:** which text, speaker or period receives the score?
+3. **Design:** what information and structure does the method require?
+4. **Assumption:** which condition is most likely to fail in your data?
+5. **Evidence:** what independent observation could reveal that failure?
+
+**Research title and abstract:** due **October 23, 2026, before 23:59**.
+
+::::::
+
+::: {.source}
+
+[Course schedule](https://github.com/davidycliao/NTLDEV-7191-1151#course-schedule). Deadline follows the W6 announcement. Validation questions synthesize the W8 research cases. Validation framework: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## R tools for text scaling
+
+:::::: {.slide-body .compact-table}
+
+| Task | Package | Main interface |
+|---|---|---|
+| Prepare texts and counts | `quanteda` | Corpus, tokens and DFM |
+| Reference-based scaling | `quanteda.textmodels` | `textmodel_wordscores()` |
+| Latent count scaling | `quanteda.textmodels` | `textmodel_wordfish()` |
+| Plot estimated positions | `quanteda.textplots` | `textplot_scale1d()` |
+| Cross-debate scaling | `wordshoal` | `textmodel_wordshoal()` |
+| Semantic scaling | `LSX` | `textmodel_lss()` |
+
+**R practice:** Wordscores and Wordfish on one budget debate.
+
+::::::
+
+::: {.source}
+
+[quanteda](https://quanteda.io/) · [quanteda.textmodels](https://github.com/quanteda/quanteda.textmodels) · [wordshoal](https://github.com/kbenoit/wordshoal) · [LSX](https://koheiw.github.io/LSX/).
+
+:::
+
+
+<!-- BEGIN W8 CLASSROOM PRACTICE -->
+
+## R practice: one debate, two models {#w7-r-practice}
+
+:::::: {.slide-body}
+
+**Target:** support for the 2010 Irish budget.
+
+- Fit Wordscores and Wordfish to the same fourteen speeches.
+- Compare rankings and read the largest disagreement.
+- Replace one reference and assess sensitivity.
+
+**Work in pairs.** Run S01–S08b, including lettered substeps, in one R session.<br>
+[Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}, [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## S01: Packages and the Irish corpus {#code-s01}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S01.**
+
+```r
+# S01: Packages and the built-in corpus
+# install.packages(c("quanteda", "quanteda.textmodels",
+#                    "quanteda.textplots"))
+library(quanteda)
+library(quanteda.textmodels)
+library(quanteda.textplots)
+quanteda_options(threads = 1)
+options(width = 72, digits = 4)
+corp_irish <- data_corpus_irishbudget2010
+c(quanteda = as.character(packageVersion("quanteda")),
+  textmodels = as.character(packageVersion("quanteda.textmodels")),
+  textplots = as.character(packageVersion("quanteda.textplots")))
+ndoc(corp_irish)
+```
+
+The corpus is included in quanteda.textmodels. Keep this R session open for all later steps.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S01 output: packages and documents {#output-s01}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>  <span class="w7-output-focus">quanteda textmodels  textplots</span> 
+   &quot;4.3.1&quot;   &quot;0.9.10&quot;   &quot;0.96.1&quot; 
+<span class="w7-output-focus">[1] 14</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- The built-in corpus contains fourteen speeches, each kept as one document.
+- Version strings identify the installed software, helping us trace differences between runs.
+- `[1]` marks the first printed value; `14` is the document count.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S02a: Speakers and document IDs {#code-s02a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S02a.**
+
+```r
+# S02a: Speakers and stable document IDs
+meta <- data.frame(
+  doc_id = paste0("ie_", docvars(corp_irish, "number")),
+  speaker = docvars(corp_irish, "name"),
+  party = docvars(corp_irish, "party"))
+docnames(corp_irish) <- meta$doc_id
+print(meta, row.names = FALSE)
+```
+
+Each row is one speech. The stable IDs keep texts, references and model results aligned.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S02a output: the fourteen speakers {#output-s02a}
+
+:::::: {.slide-body .w7-console .w7-console-table .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code> <span class="w7-output-focus">doc_id  speaker party</span>
+  <span class="w7-output-focus">ie_01  Lenihan    FF</span>
+  ie_02   Bruton    FG
+  <span class="w7-output-focus">ie_03   Burton   LAB</span>
+  ie_04   Morgan    SF
+  ie_05    Cowen    FF
+  ie_06    Kenny    FG
+  ie_07 ODonnell    FG
+  ie_08  Gilmore   LAB
+  ie_09  Higgins   LAB
+  ie_10    Quinn   LAB
+  ie_11  Gormley Green
+  ie_12     Ryan Green
+  ie_13    Cuffe Green
+  ie_14 OCaolain    SF</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- IDs come from speech numbers, so each score can be matched to the correct text after sorting.
+- `speaker` and `party` describe the speeches; neither model uses the party column to fit positions.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S02b: Tokenize a working copy {#code-s02b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S02b.**
+
+```r
+# S02b: Tokenize a working copy
+toks_irish <- tokens(corp_irish, remove_punct = TRUE,
+  remove_symbols = TRUE, remove_numbers = TRUE)
+toks_irish <- tokens_tolower(toks_irish)
+head(as.list(toks_irish)[[1]], 12)
+```
+
+Remove punctuation, symbols and numbers, then lowercase the working tokens. Keep the original corpus for reading.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S02b output: words from the first speech {#output-s02b}
+
+:::::: {.slide-body .w7-console .w7-output-explained .w7-output-wide}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code> <span class="w7-output-focus">[1] &quot;when&quot;</span>          &quot;i&quot;             &quot;presented&quot;     &quot;the&quot;          
+ <span class="w7-output-focus">[5] &quot;supplementary&quot;</span> &quot;budget&quot;        &quot;to&quot;            &quot;this&quot;         
+ <span class="w7-output-focus">[9] &quot;house&quot;</span>         &quot;last&quot;          &quot;april&quot;         &quot;i&quot;            </code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- The twelve words stay in speech order because this previews tokens, before counting them.
+- `[1]`, `[5]`, and `[9]` mark token positions, not frequencies.
+- Lowercase words and missing punctuation follow our cleaning choices; the later matrix also removes order.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip).
+
+:::
+
+
+## S02c: Build the count matrix {#code-s02c}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S02c.**
+
+```r
+# S02c: Build the common count matrix
+counts <- dfm(toks_irish)
+dim(counts)
+any(ntoken(counts) == 0)
+topfeatures(counts, 6)
+```
+
+Both methods start from these token counts. No TF-IDF weighting is applied.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}.
+
+:::
+
+
+## S02c output: counts and common words {#output-s02c}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code><span class="w7-output-focus">[1]   14 4885</span>
+<span class="w7-output-focus">[1] FALSE</span>
+ the   to   of  and   in    a 
+<span class="w7-output-focus">3598</span> 1633 1537 1359 1231 1013 </code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- `14 4885` reflects fourteen speeches and their combined vocabulary; cells count word occurrences.
+- `FALSE` confirms cleaning left words in every speech.
+- We kept stopwords, so `the` remains common: 3,598 occurrences alone do not distinguish political positions.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}.
+
+:::
+
+
+## S03: Define the Wordscores references {#code-s03}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S03.**
+
+```r
+# S03: Define the Wordscores references
+ref_scores <- rep(NA_real_, ndoc(counts))
+names(ref_scores) <- docnames(counts)
+ref_ids <- c("ie_01", "ie_02")
+ref_scores[ref_ids] <- c(1, -1)
+print(data.frame(speaker = meta$speaker[match(ref_ids, meta$doc_id)],
+  reference = ref_scores[ref_ids]), row.names = FALSE)
+```
+
+Assign +1 to Lenihan and −1 to Bruton for budget support. Leave the other twelve positions unknown.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## S03 output: the reference design {#output-s03}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code> speaker reference
+ <span class="w7-output-focus">Lenihan         1</span>
+  <span class="w7-output-focus">Bruton        -1</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- We assign Lenihan `+1` because he defends the budget, and Bruton `−1` because he criticizes it.
+- These inputs set the intended direction; the other twelve positions stay `NA` because we have not supplied them.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## S04a: Fit Wordscores and read word scores {#code-s04a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S04a.**
+
+```r
+# S04a: Fit Wordscores and inspect word scores
+ws <- textmodel_wordscores(counts, y = ref_scores, smooth = 0)
+probe_words <- c("budget", "government", "tax",
+                 "jobs", "fair", "recovery")
+print(data.frame(word = probe_words,
+  score = round(coef(ws)[probe_words], 3)), row.names = FALSE)
+```
+
+With smooth = 0, words must occur in the reference vocabulary to receive a score.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [9–13](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=9){target="_blank"}.
+
+:::
+
+
+## S04a output: six learned word scores {#output-s04a}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>       word  score
+     budget -0.384
+ government  0.140
+        <span class="w7-output-focus">tax  0.665</span>
+       jobs  0.379
+       <span class="w7-output-focus">fair -0.229</span>
+   recovery  0.403</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- `tax` scores `+0.665` because it is proportionally more frequent in Lenihan’s positive reference.
+- `fair` scores `−0.229` because it is proportionally more frequent in Bruton’s negative reference.
+- Scores follow reference usage, so ordinary positive or negative sentiment does not determine their signs.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [9–13](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=9){target="_blank"}.
+
+:::
+
+
+## S04b: Check the scoring vocabulary {#code-s04b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S04b.**
+
+```r
+# S04b: Align the scoring vocabulary and inspect coverage
+ws_counts <- dfm_match(counts, features = names(coef(ws)))
+ws_coverage <- ntoken(ws_counts) / ntoken(counts)
+dim(ws_counts)
+summary(ws_coverage)
+```
+
+Match the DFM to words scored by the references. Coverage is the share of each speech's processed tokens that remain.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [14](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}, [19](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=19){target="_blank"}.
+
+:::
+
+
+## S04b output: vocabulary and token coverage {#output-s04b}
+
+:::::: {.slide-body .w7-console .w7-output-explained .w7-output-wide}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code><span class="w7-output-focus">[1]   14 2131</span>
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  <span class="w7-output-focus">0.836   0.850   0.874   0.886   0.887   1.000</span> </code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Only 2,131 of 4,885 features occur in the references and receive scores; all fourteen speeches remain.
+- Coverage is 83.6%–100%, with median 87.4%, because speeches use different amounts of scored vocabulary.
+- Repeated occurrences count toward coverage; this measures retained language, not prediction accuracy.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [14](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}, [19](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=19){target="_blank"}.
+
+:::
+
+
+## S04c: Predict raw Wordscores {#code-s04c}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S04c.**
+
+```r
+# S04c: Predict raw Wordscores for every speech
+ws_pred <- predict(ws, newdata = ws_counts, rescaling = "none")
+results <- meta
+results$reference <- ref_scores
+results$ws_raw <- as.numeric(ws_pred)
+results$coverage <- ws_coverage
+print(data.frame(speaker = results$speaker, party = results$party,
+  reference = results$reference,
+  ws_raw = round(results$ws_raw, 3)), row.names = FALSE)
+```
+
+The reference column records assigned inputs. ws_raw records predictions, including reference-text rescoring.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [14–15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}.
+
+:::
+
+
+## S04c output: reference and new speech scores {#output-s04c}
+
+:::::: {.slide-body .w7-console .w7-console-table .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>  speaker party reference ws_raw
+  <span class="w7-output-focus">Lenihan    FF         1  0.339</span>
+   <span class="w7-output-focus">Bruton    FG        -1 -0.339</span>
+   <span class="w7-output-focus">Burton   LAB        NA -0.001</span>
+   Morgan    SF        NA  0.023
+    Cowen    FF        NA  0.180
+    Kenny    FG        NA -0.020
+ ODonnell    FG        NA -0.029
+  Gilmore   LAB        NA -0.012
+  Higgins   LAB        NA -0.040
+    Quinn   LAB        NA -0.023
+  Gormley Green        NA  0.159
+     Ryan Green        NA -0.012
+    Cuffe Green        NA  0.003
+ OCaolain    SF        NA  0.026</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Assigned `+1` and `−1` teach word scores; rescoring averages those scores, yielding Lenihan `+0.339` and Bruton `−0.339`.
+- Shared vocabulary pulls raw averages toward the centre.
+- `NA` marks twelve speeches whose reference positions were not supplied; `ws_raw` contains their predictions.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [14–15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}.
+
+:::
+
+
+## S04d: Plot raw Wordscores positions {#code-s04d}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S04d.**
+
+```r
+# S04d: Plot raw Wordscores with model-based intervals
+ws_plot <- predict(ws, newdata = ws_counts,
+  se.fit = TRUE, rescaling = "none")
+ws_labels <- paste0(meta$speaker,
+  ifelse(is.na(ref_scores), "", " [reference]"))
+textplot_scale1d(ws_plot, doclabels = ws_labels, sort = TRUE) +
+  ggplot2::labs(x = NULL, y = "Raw Wordscores") +
+  ggplot2::theme_minimal(base_size = 24)
+```
+
+Plot all fourteen raw predictions. The two reference speeches are labelled; their dots are rescored values, not assigned endpoints.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Plot: [quanteda example](https://quanteda.io/articles/pkgdown/examples/plotting.html#plot-fitted-scaling-models). Concepts: Benoit (2018), pp. [14–15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}.
+
+:::
+
+
+## S04d output: Wordscores positions and intervals {#output-s04d}
+
+:::::: {.slide-body .w7-practice-figure .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+<div class="w7-output-plot" style="aspect-ratio:1200/825"><img src="../assets/practice/s04d-wordscores.png" alt="Fourteen raw Wordscores predictions with approximate 95 percent intervals. Lenihan and Bruton are marked as reference speeches; their predictions are about plus and minus 0.339."><svg class="w7-output-overlay" viewBox="0 0 1200 825" role="img" aria-label="Red circles mark the two rescored reference points; the arrow points to Burton near zero."><ellipse cx="1128" cy="50" rx="29" ry="20"></ellipse><ellipse cx="392" cy="673" rx="29" ry="20"></ellipse><ellipse cx="759" cy="338" rx="28" ry="20"></ellipse><path d="M 880 380 L 789 349"></path><polygon points="789,349 814,347 806,369"></polygon></svg></div>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Reference dots near `+0.339` and `−0.339` show rescored word averages, rather than assigned endpoints.
+- Burton near zero reflects a word-score average; it does not establish neutral budget support.
+- Bars show approximate 95% uncertainty under the scoring method; reference-choice uncertainty is excluded.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Plot: [quanteda example](https://quanteda.io/articles/pkgdown/examples/plotting.html#plot-fitted-scaling-models). Concepts: Benoit (2018), pp. [14–15](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=14){target="_blank"}.
+
+:::
+
+
+## S05a: Fit Wordfish and set its direction {#code-s05a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S05a.**
+
+```r
+# S05a: Fit Wordfish and fix its orientation
+wf_dir <- match(c("ie_02", "ie_01"), docnames(counts))
+set.seed(7197)
+wf <- textmodel_wordfish(counts, dir = wf_dir,
+  dispersion = "poisson")
+data.frame(speaker = meta$speaker[wf_dir],
+  theta = round(wf$theta[wf_dir], 3))
+```
+
+Estimate all positions jointly. dir asks for Bruton below Lenihan, using document indices found from stable IDs.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [39–41](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=39){target="_blank"}.
+
+:::
+
+
+## S05a output: the orientation check {#output-s05a}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>  speaker  theta
+1  <span class="w7-output-focus">Bruton -0.585</span>
+2 <span class="w7-output-focus">Lenihan  1.775</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Bruton (−0.585) is below Lenihan (1.775) because `dir` chooses that ordering.
+- The positions are estimated from counts, not fixed at −1/+1. Direction alone does not establish budget-support meaning.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [39–41](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=39){target="_blank"}.
+
+:::
+
+
+## S05b: Read Wordfish positions {#code-s05b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S05b.**
+
+```r
+# S05b: Inspect Wordfish positions and model standard errors
+results$wf_theta <- wf$theta
+results$wf_se <- wf$se.theta
+print(data.frame(speaker = results$speaker, party = results$party,
+  theta = round(results$wf_theta, 3),
+  se = round(results$wf_se, 3)), row.names = FALSE)
+```
+
+theta gives relative positions. se reports uncertainty under this fitted model and its assumptions.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [59–61](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S05b output: positions and standard errors {#output-s05b}
+
+:::::: {.slide-body .w7-console .w7-console-table .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>  speaker party  theta    se
+  Lenihan    FF  1.775 0.021
+   Bruton    FG -0.585 0.029
+   <span class="w7-output-focus">Burton   LAB -1.150 0.016</span>
+   Morgan    SF -0.093 0.029
+    Cowen    FF  1.794 0.024
+    Kenny    FG -0.789 0.026
+ ODonnell    FG -0.493 0.044
+  Gilmore   LAB -0.587 0.030
+  Higgins   LAB -0.979 0.041
+    Quinn   LAB -0.921 0.042
+  <span class="w7-output-focus">Gormley Green  1.122 0.075</span>
+     Ryan Green  0.212 0.065
+    Cuffe Green  0.793 0.073
+ OCaolain    SF -0.098 0.039</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Burton has `theta = −1.150` and `se = 0.016`; Gormley’s `se = 0.075` is larger.
+- Burton’s smaller standard error gives a narrower model interval; it does not prove the scale measures budget support.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [59–61](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S05c: Read Wordfish word parameters {#code-s05c}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S05c.**
+
+```r
+# S05c: Inspect word discrimination and baseline frequency
+word_id <- match(probe_words, wf$features)
+print(data.frame(word = probe_words,
+  beta = round(wf$beta[word_id], 3),
+  psi = round(wf$psi[word_id], 3)), row.names = FALSE)
+```
+
+beta links word use to position. psi represents the word's baseline frequency.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}.
+
+:::
+
+
+## S05c output: discrimination and baseline frequency {#output-s05c}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>       word  beta   psi
+     <span class="w7-output-focus">budget 0.042 2.711</span>
+ government 0.173 2.612
+        tax 0.396 2.194
+       <span class="w7-output-focus">jobs 0.505 1.842</span>
+       fair 0.191 0.860
+   recovery 0.358 0.897</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Budget’s `psi` (2.711) describes baseline commonness; its small `beta` (0.042) means little change along theta.
+- Jobs’ `beta` (0.505) gives stronger log expected-count change per `theta` unit, with other effects fixed.
+- `psi` is not raw frequency; positive `beta` is not positive sentiment.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [37–38](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=37){target="_blank"}.
+
+:::
+
+
+## S05d: Plot Wordfish positions {#code-s05d}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S05d.**
+
+```r
+# S05d: Plot Wordfish positions with model-based intervals
+textplot_scale1d(wf, doclabels = meta$speaker, sort = TRUE) +
+  ggplot2::labs(x = NULL, y = "Wordfish position (theta)") +
+  ggplot2::theme_minimal(base_size = 24)
+```
+
+Plot the fourteen estimated positions before comparing models. The horizontal bars use the fitted model standard errors.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Plot: [quanteda example](https://quanteda.io/articles/pkgdown/examples/plotting.html#plot-fitted-scaling-models). Concepts: Benoit (2018), pp. [59–61](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S05d output: Wordfish positions and intervals {#output-s05d}
+
+:::::: {.slide-body .w7-practice-figure .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+<div class="w7-output-plot" style="aspect-ratio:1200/825"><img src="../assets/practice/s05d-wordfish.png" alt="Fourteen Wordfish speech positions with approximate 95 percent model intervals, sorted by theta. Burton is near minus 1.15; Cowen and Lenihan are near plus 1.79 and plus 1.78."><svg class="w7-output-overlay" viewBox="0 0 1200 825" role="img" aria-label="A red frame marks Cowen and Lenihan at the high end; the arrow points to Burton at the low end."><rect x="1091" y="27" width="58" height="94" rx="10"></rect><ellipse cx="239" cy="673" rx="29" ry="20"></ellipse><path d="M 380 625 L 270 663"></path><polygon points="270,663 287,644 295,666"></polygon></svg></div>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Cowen (1.794) and Lenihan (1.775) lie to the right of Burton (−1.150) on the theta axis.
+- Approximate 95% bars use `theta ± 1.96 × se`; smaller standard errors produce narrower intervals.
+- Intervals describe model uncertainty; they do not establish budget-support meaning.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Plot: [quanteda example](https://quanteda.io/articles/pkgdown/examples/plotting.html#plot-fitted-scaling-models). Concepts: Benoit (2018), pp. [59–61](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S06a: Compare the twelve new texts {#code-s06a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S06a.**
+
+```r
+# S06a: Compare rankings among the twelve new texts
+comparison <- results[is.na(results$reference), ]
+comparison$ws_rank <- rank(comparison$ws_raw)
+comparison$wf_rank <- rank(comparison$wf_theta)
+comparison$gap <- abs(comparison$ws_rank - comparison$wf_rank)
+comparison <- comparison[order(-comparison$gap, comparison$doc_id), ]
+round(cor(comparison$ws_raw, comparison$wf_theta,
+  method = "spearman"), 3)
+print(head(comparison[c("speaker", "ws_rank", "wf_rank", "gap")], 6),
+  row.names = FALSE)
+```
+
+Exclude both Wordscores references. Rank 1 is the lower end of each scale, after fixing a common orientation.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S06a output: ranking agreement and disagreements {#output-s06a}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code><span class="w7-output-focus">[1] 0.734</span>
+  speaker ws_rank wf_rank gap
+   <span class="w7-output-focus">Burton       7       1   6</span>
+ ODonnell       2       6   4
+     Ryan       6       9   3
+ OCaolain      10       7   3
+    Cuffe       8      10   2
+   Morgan       9       8   1</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- `ws_rank = 7` and `wf_rank = 1` give Burton an absolute `gap = 6`; rank 1 means lower.
+- Spearman 0.734 summarizes twelve speeches: overall agreement can coexist with one large disagreement. It is not accuracy.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+## S06b: Plot the two scales {#code-s06b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S06b.**
+
+```r
+# S06b: Plot the new texts on both scales
+plot(comparison$ws_raw, comparison$wf_theta,
+  type = "n", xlim = c(-0.08, 0.24),
+  xlab = "Wordscores (raw)", ylab = "Wordfish (theta)")
+abline(h = 0, v = 0, col = "grey45", lty = 2, lwd = 1.8)
+points(comparison$ws_raw, comparison$wf_theta,
+  pch = 19, col = "#0271bb")
+text(comparison$ws_raw[1:3], comparison$wf_theta[1:3],
+  labels = comparison$speaker[1:3], pos = 4, cex = 0.85)
+```
+
+Each point is one of the twelve new texts. Labels identify the three largest ranking disagreements.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), p. [41](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=41){target="_blank"}.
+
+:::
+
+
+## S06b output: two scales for the new texts {#output-s06b}
+
+:::::: {.slide-body .w7-practice-figure .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+<div class="w7-output-plot" style="aspect-ratio:1200/720"><img src="../assets/practice/s06b-comparison.png" alt="Actual classroom estimates: raw Wordscores and Wordfish theta for twelve new speeches, with three rank disagreements labelled."><svg class="w7-output-overlay" viewBox="0 0 1200 720" role="img" aria-label="A red circle and arrow mark Burton: near zero in raw Wordscores and low in Wordfish."><ellipse cx="444" cy="536" rx="21" ry="17"></ellipse><path d="M 625 450 L 465 522"></path><polygon points="465,522 480,501 490,523"></polygon></svg></div>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Burton is near zero in Wordscores but low in Wordfish: ranks 7 versus 1.
+- Wordscores uses two reference speeches; Wordfish fits all speeches’ word-count patterns.
+- The axes have different units. Read her argument before treating near-zero as neutral.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), p. [41](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=41){target="_blank"}.
+
+:::
+
+
+## S07a: Read a ranking disagreement {#code-s07a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S07a.**
+
+```r
+# S07a: Identify and read the largest ranking disagreement
+read_id <- comparison$doc_id[1]
+print(comparison[1, c("doc_id", "speaker", "ws_rank", "wf_rank")],
+  row.names = FALSE)
+read_sentences <- as.character(corpus_reshape(
+  corp_irish[read_id], to = "sentences"))
+cat(strwrap(read_sentences[1], width = 66), sep = "\n")
+```
+
+Use the largest ranking gap to select a speech, then return to its original wording.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}, [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## S07a output: the selected speech and its opening {#output-s07a}
+
+:::::: {.slide-body .w7-console .w7-output-explained .w7-output-prose .w7-output-wide}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code> doc_id speaker ws_rank wf_rank
+  <span class="w7-output-focus">ie_03  Burton       7       1</span>
+The other day, <span class="w7-output-focus">Goldman Sachs</span> circulated a note about the Irish
+budget which referred to the <span class="w7-output-focus">remarkable degree of consensus</span> in
+Ireland about the necessity for budget adjustments.</code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Burton was selected because her model ranks differ most: Wordscores 7, Wordfish 1.
+- The consensus claim comes from a Goldman Sachs note she reports, so it does not establish her approval.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}, [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## S07b: Read the surrounding argument {#code-s07b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S07b.**
+
+```r
+# S07b: Read more of the same speech
+# In this corpus, the selected speech is Burton's. Read sentences 5-7.
+cat(strwrap(paste(read_sentences[5:7], collapse = " "),
+  width = 66), sep = "\n")
+# For the full speech in your console:
+# cat(as.character(corp_irish[read_id]))
+```
+
+Read sentences 5–7 in Burton's speech. The original corpus preserves their punctuation and wording.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## S07b output: more of the same speech {#output-s07b}
+
+:::::: {.slide-body .w7-console .w7-output-explained .w7-output-prose .w7-output-wide}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>One could never have imagined one&#x27;s party giving such an
+advantageous start to any Government. This could have been a
+<span class="w7-output-focus">consensus budget</span> as it was a classic &quot;all jump together&quot; moment,
+an opportunity for burden sharing by everyone but the Minister
+<span class="w7-output-focus">blew it.</span> The budget is straight out of the Leona Helmsley school
+of thought in which burden sharing, like taxation, is only for
+<span class="w7-output-focus">the little people.</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- A `consensus budget` is something Burton says the Minister failed to achieve; she criticizes burden sharing.
+- Words like consensus appear inside criticism, so a near-zero score need not mean moderate support.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [64–66](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=64){target="_blank"}.
+
+:::
+
+
+## S08a: Change one reference text {#code-s08a}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S08a.**
+
+```r
+# S08a: Replace the positive reference and refit Wordscores
+ref_alt <- ref_scores
+ref_alt[c("ie_01", "ie_05")] <- c(NA, 1)
+ws_alt <- textmodel_wordscores(counts, y = ref_alt, smooth = 0)
+ws_alt_counts <- dfm_match(counts, features = names(coef(ws_alt)))
+ws_alt_pred <- predict(ws_alt, newdata = ws_alt_counts,
+  rescaling = "none")
+print(data.frame(speaker = meta$speaker[!is.na(ref_alt)],
+  reference = ref_alt[!is.na(ref_alt)]), row.names = FALSE)
+```
+
+Replace Lenihan with Cowen at +1. Keep Bruton at −1 and use the same preprocessing and raw scoring rule.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## S08a output: the alternative reference design {#output-s08a}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code> speaker reference
+  <span class="w7-output-focus">Bruton        -1</span>
+   <span class="w7-output-focus">Cowen         1</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- `reference` lists assigned inputs: Cowen +1 replaces Lenihan +1; Bruton −1 stays.
+- A different reference speech supplies different word shares, so word scores and scoring vocabulary can change despite identical endpoints.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## S08b: Compare a common set of new texts {#code-s08b}
+
+:::::: {.slide-body .w7-code}
+
+**Copy and run S08b.**
+
+```r
+# S08b: Compare ranks within the same eleven new texts
+common_new <- is.na(ref_scores) & is.na(ref_alt)
+sensitivity <- meta[common_new, c("doc_id", "speaker")]
+sensitivity$before <- rank(ws_pred[common_new])
+sensitivity$after <- rank(ws_alt_pred[common_new])
+sensitivity$change <- sensitivity$after - sensitivity$before
+print(sensitivity[c("speaker", "before", "after", "change")],
+  row.names = FALSE)
+```
+
+Recalculate both rankings within the same eleven texts. Exclude Lenihan, Bruton and Cowen from this comparison.
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## S08b output: sensitivity to the positive reference {#output-s08b}
+
+:::::: {.slide-body .w7-console .w7-output-explained}
+
+::::: {.w7-output-columns}
+
+:::: {.w7-output-result}
+
+::: {.console-output-label}
+
+R console output
+
+:::
+
+<pre class="w7-annotated-console"><code>  speaker <span class="w7-output-focus">before after change</span>
+   Burton      7     5     -2
+   Morgan      9     8     -1
+    Kenny      4     2     -2
+ ODonnell      2     4      2
+  Gilmore      5     6      1
+  Higgins      1     1      0
+    Quinn      3     3      0
+  Gormley     11    11      0
+     <span class="w7-output-focus">Ryan      6     9      3</span>
+    Cuffe      8    10      2
+ <span class="w7-output-focus">OCaolain     10     7     -3</span></code></pre>
+
+::::
+
+:::: {.w7-output-reading}
+
+**Explanation**
+
+- Ryan: 6→9 (+3); O’Caolain: 10→7 (−3). These are the largest absolute changes.
+- `change = after − before`, with both rankings recalculated among the same eleven speeches.
+- Changing reference language changes learned word scores, so rankings can move without any policy change.
+
+::::
+
+:::::
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), pp. [17–20](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=17){target="_blank"}.
+
+:::
+
+
+## Reporting a text-scaling analysis {#w7-scaling-report}
+
+:::::: {.slide-body .compact-table}
+
+| Decision | What to report |
+|---|---|
+| Corpus and representation | Debate, speakers, preprocessing and counts |
+| Wordscores | Reference texts, assigned values, coverage and raw/rescaled scores |
+| Wordfish | Direction, model settings and the interpretation of theta |
+| Assessment | Ranking disagreements, passages read and sensitivity |
+
+**Return to Lowe & Benoit:** what independent reader judgments would test our budget-support interpretation?
+
+::::::
+
+::: {.source}
+
+W8 run: Irish 2010 budget corpus (`quanteda.textmodels`). [Lab HTML](../lab/Lab_Session_W8.html) · [Lab ZIP](../download/week8-lab.zip). Concepts: Benoit (2018), p. [59](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=59){target="_blank"}.
+
+:::
+
+
+<!-- END W8 CLASSROOM PRACTICE -->
+
+## References: text scaling foundations
+
+:::::: {.slide-body .w7-references}
+
+**Benoit, Kenneth. 2018.** [*Scaling Text*](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=1){target="_blank"}. Quants 3: Quantitative Text Analysis, Trinity College Dublin, March 23. Lecture reference for the concept walkthrough, pp. 3–27, 34–50, 54–55, 59–70.
+
+**Laver, Michael, and Kenneth Benoit. 2002.** “Locating TDs in Policy Spaces: Wordscoring Dáil Speeches.” *Irish Political Studies* 17(1): 59–73. [DOI](https://doi.org/10.1080/714003143).
+
+**Laver, Michael, Kenneth Benoit, and John Garry. 2003.** “Extracting Policy Positions from Political Texts Using Words as Data.” *American Political Science Review* 97(2): 311–331. [DOI](https://doi.org/10.1017/S0003055403000698).
+
+**Slapin, Jonathan B., and Sven-Oliver Proksch. 2008.** “A Scaling Model for Estimating Time-Series Party Positions from Texts.” *American Journal of Political Science* 52(3): 705–722. [DOI](https://doi.org/10.1111/j.1540-5907.2008.00338.x).
+
+**Lauderdale, Benjamin E., and Alexander Herzog. 2016.** “Measuring Political Positions from Legislative Speech.” *Political Analysis* 24(3): 374–394. [DOI](https://doi.org/10.1093/pan/mpw017).
+
+::::::
+
+
+## References: validation and semantic scaling
+
+:::::: {.slide-body .w7-references}
+
+**Hjorth, Frederik, Robert Klemmensen, Sara Hobolt, Martin Ejnar Hansen, and Peter Kurrild-Klitgaard. 2015.** “Computers, Coders, and Voters: Comparing Automated Methods for Estimating Party Positions.” *Research & Politics* 2(2): 1–9. [DOI](https://doi.org/10.1177/2053168015580476).
+
+**Lowe, Will, and Kenneth Benoit. 2013.** “Validating Estimates of Latent Traits from Textual Data Using Human Judgment as a Benchmark.” *Political Analysis* 21(3): 298–313. [DOI](https://doi.org/10.1093/pan/mpt002).
+
+**Watanabe, Kohei. 2021.** “Latent Semantic Scaling: A Semisupervised Text Analysis Technique for New Domains and Languages.” *Communication Methods and Measures* 15(2): 81–102. [DOI](https://doi.org/10.1080/19312458.2020.1832976).
+
+**Trubowitz, Peter, and Kohei Watanabe. 2021.** “The Geopolitical Threat Index: A Text-Based Computational Approach to Identifying Foreign Threats.” *International Studies Quarterly* 65(3): 852–865. [DOI](https://doi.org/10.1093/isq/sqab029).
+
+::::::
+
+
+## Software and source materials
+
+:::::: {.slide-body .w7-references}
+
+- [quanteda](https://quanteda.io/) and [quanteda.textmodels](https://github.com/quanteda/quanteda.textmodels): corpus preparation, Wordscores and Wordfish.
+- [wordshoal](https://github.com/kbenoit/wordshoal): cross-debate scaling and implementation documentation.
+- [LSX](https://koheiw.github.io/LSX/): semantic scaling and seed-word evaluation.
+- [Quanteda scaling tutorials](https://tutorials.quanteda.io/machine-learning/wordscores/): worked model examples.
+
+Article images reproduce the original research evidence. The participation table and numerical Wordscores example are teaching illustrations. Speech excerpts retain their original wording.
+
+::::::
+
+::: {.source}
+
+Benoit lecture: [PDF](https://kenbenoit.net/assets/courses/tcd2018qta/QTA_TCD_Day5.pdf#page=1){target="_blank"} · Page guide.
+
+:::
+
+
