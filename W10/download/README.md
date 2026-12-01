@@ -2,7 +2,7 @@
 
 本週以四個案例介紹詞嵌入在政治學中的用途，再以 Flair 與 conText 完成三十分鐘 Lab。以下區分本週指定閱讀、補充案例與 W12 選讀；原 2024 課件屬於本課自有材料。
 
-[Student slides](../slide/week10.html) · [Lab](../lab/Lab_Session_W10.html) · [Supplement](../handout/Word_Embeddings_Supplement.html)
+[Student slides](../slide/week10.html) · [Lab](../lab/Lab_Session_W10.html) · [Supplement](../slide/week10.html#/prediction-training)
 
 <a id="assigned-readings"></a>
 ## W10 assigned readings
@@ -50,8 +50,8 @@ These brief examples extend Case 4; they do not add four more main cases.
 
 - **Grimmer, Justin, Margaret E. Roberts, and Brandon M. Stewart. 2022.** *Text as Data: A New Framework for Machine Learning and the Social Sciences*, Chapter 8. [Princeton University Press](https://press.princeton.edu/books/paperback/9780691207551/text-as-data) · [Authorized preview](https://books.google.com.tw/books?id=dL40EAAAQBAJ&pg=PA78). The chapter introduces learned representations, aggregation and evaluation.
 - **Schoonvelde, Martijn. 2026.** Essex Summer School, *Introduction to Quantitative Text Analysis*, Day 3, “Comparing representations.” The course's document/word diagrams, cosine example and security illustration support the W10 concepts. [ESS course](https://essexsummerschool.com/course/ess-2026-course-list/1k/) · [Author](https://github.com/hjmschoonvelde).
-- **Our original 2024 Week 11 Lab.** [HTML with word-vector and PCA figures](../lab/reference/2024_qta_lab_week_11.html). The W10 Lab uses the same eleven-word GloVe example, adds security comparisons and then moves to conText.
-- [W10 supplement](../handout/Word_Embeddings_Supplement.html) and [after-class exercises](../lab/After_Class_W10.html).
+- **Our original 2024 Week 11 Lab.** HTML with word-vector and PCA figures. The W10 Lab uses the same eleven-word GloVe example, adds security comparisons and then moves to conText.
+- [W10 supplement](../slide/week10.html#/prediction-training) and [after-class exercises](../lab/Lab_Session_W10.html#flair-after-class-pca).
 
 ## Multilingual resources
 

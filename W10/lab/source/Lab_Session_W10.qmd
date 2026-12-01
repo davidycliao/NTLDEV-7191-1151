@@ -64,7 +64,7 @@ In **E06, 17:50–17:52**, we explain the two matrix sizes and cosine 1. The **P
 
 For **E04, by 18:10**, we explain one ALC observation, connect a neighbour to its context and interpret the conditional party coefficient. The conText example uses its own 300-dimensional vectors and matching transformation. We keep those coordinates separate from Flair's 100-dimensional GloVe.
 
-The classroom sources are [our 2024 Week 11 Lab with figures](reference/2024_qta_lab_week_11.html) and the [official conText Quick Start](https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md). The three-security comparison extends the original word-list exercise.
+The classroom sources are our 2024 Week 11 Lab with figures and the [official conText Quick Start](https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md). The three-security comparison extends the original word-list exercise.
 
 After the **17:35–17:40 break**, we begin with [Flair](#flair-mini-lab), move to [C00](#ct00) at **17:55**, and return to [research design, slide 92](../slide/week10.html#/design-an-embedding-study-in-one-paragraph) at **18:10**.
 
@@ -76,7 +76,7 @@ After the **17:31–17:35 guide** and **17:35–17:40 break**, we begin the **17
 
 We work through **W10 slides 81–85** after the guide on slides 77–79. For each operation, we read the Code tab, switch to Output on the same slide and discuss the saved result. We can read the saved results below or follow the code in an environment prepared before class. [Open the Flair slides](../slide/week10.html#/flair-setup/-1)
 
-This part adapts [our 2024 Week 11 Lab, including its figures](reference/2024_qta_lab_week_11.html): pretrained GloVe, the eleven-word list and PCA. The three-security comparison is the W10 extension.
+This part adapts our 2024 Week 11 Lab, including its figures: pretrained GloVe, the eleven-word list and PCA. The three-security comparison is the W10 extension.
 
 | Classroom stage | Slides | Time and checkpoint |
 |---|---|---|
@@ -367,14 +367,14 @@ This table helps us check the setup before class or fix it afterward. During cla
 | F00 works, F01 fails | Use F02. For R, restart and verify the executable selected before any import. |
 | Cached model not found | Preload with `--download-glove`, or provide the gensim file and its companion vectors file. |
 
-We use Flair's **classic static word embeddings**, as in [our original 2024 Lab](reference/2024_qta_lab_week_11.html). Putting words in a `Sentence` container lets us process them together; their GloVe vectors still come from a fixed lookup.
+We use Flair's **classic static word embeddings**, as in our original 2024 Lab. Putting words in a `Sentence` container lets us process them together; their GloVe vectors still come from a fixed lookup.
 
 
 ### PCA: read the original word-vector figures {#flair-after-class-pca}
 
 [Code](../slide/week10.html#/flair-pca-after-class/-1) → [Output](../slide/week10.html#/flair-pca-after-class/0)
 
-At **17:52–17:55**, we return to the eleven-word list and the **Dimension Reduction (PCA)** exercise in [our 2024 Week 11 Lab](reference/2024_qta_lab_week_11.html). We project the **same 11 × 100 GloVe matrix** from Step 2 into fewer dimensions. Each plotted point is one listed word; the table, 2D figure and 3D view all use the same centered, standardized PCA run.
+At **17:52–17:55**, we return to the eleven-word list and the **Dimension Reduction (PCA)** exercise in our 2024 Week 11 Lab. We project the **same 11 × 100 GloVe matrix** from Step 2 into fewer dimensions. Each plotted point is one listed word; the table, 2D figure and 3D view all use the same centered, standardized PCA run.
 
 **Core call · prepared word matrix:**
 
@@ -833,7 +833,7 @@ We began with fixed word vectors, then used surrounding words to compare individ
 
 ## Sources and recorded run
 
-- [Our 2024 QTA Week 11 Lab](reference/2024_qta_lab_week_11.html): Flair's pretrained GloVe, the eleven-word list and PCA figures. The three-security comparison is the W10 extension.
+- Our 2024 QTA Week 11 Lab: Flair's pretrained GloVe, the eleven-word list and PCA figures. The three-security comparison is the W10 extension.
 - [Official conText Quick Start](https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md): contexts, ALC embeddings, nearest words, nearest contexts and embedding regression. The results shown here come from our saved run.
 - [Classroom conText script](../classroom/W10-conText.R).
 

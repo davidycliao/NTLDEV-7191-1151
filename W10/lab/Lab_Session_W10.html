@@ -2390,7 +2390,7 @@ th, td {overflow-wrap: anywhere;}
 </tbody>
 </table>
 <p>For <strong>E04, by 18:10</strong>, we explain one ALC observation, connect a neighbour to its context and interpret the conditional party coefficient. The conText example uses its own 300-dimensional vectors and matching transformation. We keep those coordinates separate from Flair’s 100-dimensional GloVe.</p>
-<p>The classroom sources are <a href="reference/2024_qta_lab_week_11.html">our 2024 Week 11 Lab with figures</a> and the <a href="https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md">official conText Quick Start</a>. The three-security comparison extends the original word-list exercise.</p>
+<p>The classroom sources are our 2024 Week 11 Lab with figures and the <a href="https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md">official conText Quick Start</a>. The three-security comparison extends the original word-list exercise.</p>
 <p>After the <strong>17:35–17:40 break</strong>, we begin with <a href="#flair-mini-lab">Flair</a>, move to <a href="#ct00">C00</a> at <strong>17:55</strong>, and return to <a href="../slide/week10.html#/design-an-embedding-study-in-one-paragraph">research design, slide 92</a> at <strong>18:10</strong>.</p>
 </section>
 </section>
@@ -2398,7 +2398,7 @@ th, td {overflow-wrap: anywhere;}
 <h2 class="anchored" data-anchor-id="flair-mini-lab">F00–F03 Flair with R or Python</h2>
 <p>After the <strong>17:31–17:35 guide</strong> and <strong>17:35–17:40 break</strong>, we begin the <strong>17:40–17:55</strong> block with our original 2024 Lab. We load GloVe, get vectors for eleven words and read their PCA map. We also place security in three sentences to see whether its vector changes with its use. At 17:55, we turn to conText to represent each occurrence through its surrounding words.</p>
 <p>We work through <strong>W10 slides 81–85</strong> after the guide on slides 77–79. For each operation, we read the Code tab, switch to Output on the same slide and discuss the saved result. We can read the saved results below or follow the code in an environment prepared before class. <a href="../slide/week10.html#/flair-setup/-1">Open the Flair slides</a></p>
-<p>This part adapts <a href="reference/2024_qta_lab_week_11.html">our 2024 Week 11 Lab, including its figures</a>: pretrained GloVe, the eleven-word list and PCA. The three-security comparison is the W10 extension.</p>
+<p>This part adapts our 2024 Week 11 Lab, including its figures: pretrained GloVe, the eleven-word list and PCA. The three-security comparison is the W10 extension.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2700,12 +2700,12 @@ Energy security matters for jobs.</code></pre>
 </tr>
 </tbody>
 </table>
-<p>We use Flair’s <strong>classic static word embeddings</strong>, as in <a href="reference/2024_qta_lab_week_11.html">our original 2024 Lab</a>. Putting words in a <code>Sentence</code> container lets us process them together; their GloVe vectors still come from a fixed lookup.</p>
+<p>We use Flair’s <strong>classic static word embeddings</strong>, as in our original 2024 Lab. Putting words in a <code>Sentence</code> container lets us process them together; their GloVe vectors still come from a fixed lookup.</p>
 </section>
 <section id="flair-after-class-pca" class="level3">
 <h3 class="anchored" data-anchor-id="flair-after-class-pca">PCA: read the original word-vector figures</h3>
 <p><a href="../slide/week10.html#/flair-pca-after-class/-1">Code</a> → <a href="../slide/week10.html#/flair-pca-after-class/0">Output</a></p>
-<p>At <strong>17:52–17:55</strong>, we return to the eleven-word list and the <strong>Dimension Reduction (PCA)</strong> exercise in <a href="reference/2024_qta_lab_week_11.html">our 2024 Week 11 Lab</a>. We project the <strong>same 11 × 100 GloVe matrix</strong> from Step 2 into fewer dimensions. Each plotted point is one listed word; the table, 2D figure and 3D view all use the same centered, standardized PCA run.</p>
+<p>At <strong>17:52–17:55</strong>, we return to the eleven-word list and the <strong>Dimension Reduction (PCA)</strong> exercise in our 2024 Week 11 Lab. We project the <strong>same 11 × 100 GloVe matrix</strong> from Step 2 into fewer dimensions. Each plotted point is one listed word; the table, 2D figure and 3D view all use the same centered, standardized PCA run.</p>
 <p><strong>Core call · prepared word matrix:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pca_result <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(word_vectors,</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">TRUE</span>, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3099,7 +3099,7 @@ Full runnable step
 <section id="sources-and-recorded-run" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-recorded-run">Sources and recorded run</h2>
 <ul>
-<li><a href="reference/2024_qta_lab_week_11.html">Our 2024 QTA Week 11 Lab</a>: Flair’s pretrained GloVe, the eleven-word list and PCA figures. The three-security comparison is the W10 extension.</li>
+<li>Our 2024 QTA Week 11 Lab: Flair’s pretrained GloVe, the eleven-word list and PCA figures. The three-security comparison is the W10 extension.</li>
 <li><a href="https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md">Official conText Quick Start</a>: contexts, ALC embeddings, nearest words, nearest contexts and embedding regression. The results shown here come from our saved run.</li>
 <li><a href="../classroom/W10-conText.R">Classroom conText script</a>.</li>
 </ul>
