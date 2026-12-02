@@ -4,17 +4,19 @@
 
 <br clear="right">
 
-**National Taiwan University (NTU) / 國立臺灣大學**  
-**Semester:** Fall 2026 (115-1)
+**National Taiwan University (NTU) / 國立臺灣大學**<br>
+**College of Social Sciences / 社會科學院**<br>
+**GIND / 國家發展研究所**<br>
+**Semester:** Fall 2026 (115-1)<br>
 **Instructor:** Yen-Chieh Liao 廖彥傑
 
 **Office hours:** [Instructor](https://calendly.com/ycliao/text-as-data-instructor?month=2026-09) · [TA (Matt Lee)](https://calendly.com/ycliao/text-as-data-ta?month=2026-09)
 
-**Acknowledgments / 致謝**
+## Acknowledgments
 
 This course is supported by the Fall 2026 (115-1) English-medium instruction subsidy from NTU's Office of International Affairs (OIA) and by NTU's start-up funding for new faculty.
 
-本課程獲國立臺灣大學國際事務處（OIA）115 學年度第 1 學期英語授課補助及本校新進教師啟動基金支持，謹此致謝。
+The course design draws primarily on [Stefan Müller](https://github.com/stefan-mueller)'s quantitative text analysis syllabus. Lab exercises and teaching materials are adapted from [Martijn Schoonvelde](https://github.com/hjmschoonvelde)'s materials for the 2026 Essex Summer School course *Introduction to QTA*.
 
 ## Announcements
 
@@ -59,7 +61,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 
 | Week | Date | Slides | Lab |
 | :---: | :---: | :--- | :--- |
-| Week 1 | Sep 11 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](Ｗ1/slide/week1.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/%EF%BC%B71/slide/week1.html#1) · [Source ZIP](Ｗ1/downloads/week1-student-source.zip) |  |
+| Week 1 | Sep 11 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](Ｗ1/slide/week1.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/%EF%BC%B71/slide/week1.html#1) · [Source ZIP](Ｗ1/downloads/week1-student-source.zip) | [R installation](https://cran.r-project.org/doc/manuals/r-release/R-admin.html) · [Python setup](https://docs.python.org/3/using/) · [RStudio guide](https://docs.posit.co/ide/user/ide/get-started/index.html) · [Positron setup](https://positron.posit.co/download.html) |
 | Week 2 | Sep 18 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W2/slide/week2.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/refs/heads/main/W2/slide/week2.html) · [Source ZIP](W2/downloads/week2-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W2/lab/Lab_Session_W2.html) · [R script](W2/lab/Lab_Session_W2.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W2/downloads/week2-lab.zip) · [Instructions](W2/lab/README.md) |
 | Week 3 | Sep 25 | **Mid-Autumn Festival** |  |
 | Week 4 | Oct 2 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W4/slide/week4.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W4/slide/week4.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W4/downloads/week4-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W4/lab/Lab_Session_W4.html) · [R script](W4/lab/Lab_Session_W4.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W4/downloads/week4-lab.zip) · [Instructions](W4/lab/README.md) |
@@ -143,7 +145,3 @@ Students present final research posters, deliver 5-minute presentations, join in
 ### Week 16: Constitution Day Holiday (No Class)
 
 No class on December 25. Students revise their projects independently after the poster session. **Manuscript due: TBA. Bonus claim deadline: TBA.** Submit the final research paper through Overleaf with instructor editing access; include any bonus claim and its supporting documents in a shared Overleaf project.
-
----
-
-*Acknowledgments: The design of this course draws primarily on Stefan Müller's quantitative text analysis syllabus ([@stefan-mueller](https://github.com/stefan-mueller)). The lab exercises and teaching materials are adapted from those developed by Martijn Schoonvelde ([@hjmschoonvelde](https://github.com/hjmschoonvelde)) for the 2026 Essex Summer School course “Introduction to QTA.”*
