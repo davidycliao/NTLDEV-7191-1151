@@ -1,5 +1,7 @@
 # Poster template (LaTeX / Overleaf)
 
+[All course resources](https://github.com/davidycliao/NTLDEV-7191-1151/tree/main/resource)
+
 An editable, three-column research poster using the Gemini theme. The example is **Political Text Analysis with Embedding Regression: From Multilingual to Cross-lingual Application**, by Yen-Chieh Liao, Chen Zeng, Winnie Xia and Slava Jankin, presented at PolMeth XLII (2025).
 
 ## Use in Overleaf
@@ -9,7 +11,7 @@ An editable, three-column research poster using the Gemini theme. The example is
 3. Set **Main document** to `poster-template.tex` and **Compiler** to **XeLaTeX**, then recompile.
 4. Replace the title, authors, affiliations, conference logo and footer, research text, tables and figures with your own material. Keep the existing folders so relative file paths continue to work.
 
-[Preview PDF](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/resource/poster-template/poster-template-preview.pdf)
+[Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf)
 
 ## Files and layout
 

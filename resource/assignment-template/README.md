@@ -4,7 +4,7 @@
 
 We use this bilingual template for course reports and research notes in NTLDEV 7191 and NTLDEV 7192.
 
-[PDF 預覽 / Preview PDF](https://github.com/davidycliao/NTLDEV-7191-1151/blob/main/%EF%BC%B71/resource/assignment-template/assignment-template-preview.pdf) · [下載完整 ZIP / Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/%EF%BC%B71/resource/assignment-template/assignment-template.zip)
+[PDF 預覽 / Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/assignment-template/assignment-template-preview.pdf) · [下載完整 ZIP / Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/assignment-template/assignment-template.zip)
 
 ## 1. 上傳 Overleaf / Upload to Overleaf
 
@@ -98,3 +98,5 @@ We retain biblatex and Biber with `natbib=true`. We use starred commands for ful
 - [文獻設定 / Bibliography management with biblatex](https://www.overleaf.com/learn/latex/Bibliography_management_with_biblatex)
 
 模板原始致謝 / Original template credit: adapted from Gui-Ping (Roy) Liang.
+
+[課程資源 / Course resources](https://github.com/davidycliao/NTLDEV-7191-1151/tree/main/resource)
