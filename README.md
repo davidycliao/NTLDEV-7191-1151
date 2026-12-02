@@ -10,6 +10,12 @@
 
 **Office hours:** [Instructor](https://calendly.com/ycliao/text-as-data-instructor?month=2026-09) · [TA (Matt Lee)](https://calendly.com/ycliao/text-as-data-ta?month=2026-09)
 
+**Acknowledgments / 致謝**
+
+This course is supported by the Fall 2026 (115-1) English-medium instruction subsidy from NTU's Office of International Affairs (OIA) and by NTU's start-up funding for new faculty.
+
+本課程獲國立臺灣大學國際事務處（OIA）115 學年度第 1 學期英語授課補助及本校新進教師啟動基金支持，謹此致謝。
+
 ## Announcements
 
 *Last updated December 1, 2026 (Taipei).*
