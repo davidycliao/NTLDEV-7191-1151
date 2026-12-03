@@ -1,4 +1,4 @@
-# W13 · Large Language Models and Multi-Agent Systems
+# W13 · Large Language Models and Multi-Agent Systems for Social Science Research
 
 Text as Data · National Taiwan University · Fall 2026 (115-1)
 
@@ -11,27 +11,29 @@ Text as Data · National Taiwan University · Fall 2026 (115-1)
 ## Teaching sequence
 
 1. **LLMs as text measurement tools:** Case 1 compares annotators; Case 2 studies cross-lingual stance; Case 3 estimates policy positions; Case 4, *How Citizens Explain Partisan Conflict: Causal Accounts and Political Attitudes*, follows citizens' words through human and AI coding to graph summaries.
-2. **LLMs as simulated respondents:** Case 5 uses rich self-reports, Case 6 compares simulations with a human experiment, and Case 7 studies a multi-agent survey in Taiwan.
-3. **LLMs as research subjects:** Case 8 examines state media and model responses.
+2. **LLMs in behavioral simulations:** Case 5 predicts answers from rich self-reports, Case 6 compares simulations with a human experiment, Case 7 coordinates a multi-agent survey in Taiwan, and Case 8 gives agents formal bargaining choices.
+3. **LLMs as research subjects:** Case 9 examines state media and model responses; Case 10 compares the reliability and governance choices of open-weight models.
 4. **Practical tools:** Ollama, LM Studio, Microsoft AutoGen, Microsoft Agent Framework and LangGraph distinguish running a model from coordinating a workflow.
-5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), build a thirteen-country workflow, read its generated statements, apply a 1–7 willingness-to-help rubric, and compare the result with the supplied human-survey figure.
+5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we follow the original thirteen-country workflow and its 1–7 ratings, compare independent 0–10 answers before and after persona adjustment, then use Wordfish to examine lexical differences in the saved statements.
 
-The **73-slide deck** includes eight studies, five tools, twenty-four Lab slides and three reference slides. Use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
+The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides and four reference slides. We use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
 
 | Section | Slides |
 |---|---|
 | Course connections and research-role map | 2–4 |
 | Cases 1–3 · Annotation, stance and policy positions | 5–14 |
 | Case 4 · Citizens' causal accounts, coding and DAGs | 15–23 |
-| Cases 5–7 · Simulated respondents and multi-agent roles | 24–34 |
-| Case 8 · Model behavior, followed by the cross-role comparison | 35–39 |
-| Practical tools and workflow choices | 40–46 |
-| Lab · Setup, model connection and role profiles | 47–51 |
-| Lab · Agents, personas, route and country statements | 52–59 |
-| Lab · Ratings and checks against the generated text | 60–64 |
-| Lab · Compare with the survey article | 65–67 |
-| Lab · Saved files and human review | 68–70 |
-| References | 71–73 |
+| Cases 5–8 · Simulated behavior, surveys and game choices | 24–37 |
+| Cases 9–10 · Model behavior, followed by the cross-role comparison | 38–45 |
+| Practical tools and workflow choices | 46–52 |
+| Lab · Setup, model connection and role profiles | 53–57 |
+| Lab · Agents, personas, route and country statements | 58–65 |
+| Lab · Ratings and checks against the generated text | 66–70 |
+| Lab · Compare with the survey article | 71–73 |
+| Lab · Saved files and human review | 74–76 |
+| Lab · Persona adjustment and repeated survey answers | 77–79 |
+| Lab · Wordfish results for the generated statements | 80 |
+| References | 81–84 |
 
 ## Notebook Lab
 
@@ -40,6 +42,10 @@ We download the [Lab ZIP](download/week13-lab.zip), extract it, and open the [La
 All thirteen country roles use one local **Mistral 7B Instruct v0.3, Q4_K_M** model. Romania, Hungary and Germany illustrate how persona instructions shape replies; the route determines which messages each role receives. A research-assistant role rates all completed statements. We check willingness against the wording and role fidelity against the supplied prompt.
 
 The recorded statements were generated at **17:12 Taipei on December 3, 2026**, then rerated at **18:16** without regenerating them. The comparison table follows the original Figure 1 row order. Its human-survey item remains **0–10**, distinct from the Lab's **1–7** judgments. Lab midrank records ordering among thirteen statements, not another rating scale. [Output records](lab/results/README.md).
+
+In [persona-calibration.ipynb](lab/notebooks/persona-calibration.ipynb), we instead ask the original 0–10 survey question in fresh conversations. Original and adjusted profiles each receive ten draws for thirteen countries: **260 recorded calls on December 4, 2026**. The mean absolute gap from approximate figure readings falls from approximately **2.235 to 0.535**; adjusted-profile means range from **5.0 to 7.7**. Reference values are approximate figure readings at 0.05-point increments, and the personas use the survey pattern as calibration input. This is a calibration demonstration, not independent validation or a representative human sample.
+
+We also apply **Wordfish** to the thirteen saved full statements. Its fitted coordinate describes lexical differences, with no preset willingness-to-help meaning. The lecture shows the result; the R code and supporting files stay in the Lab.
 
 ## Edit and render
 
@@ -51,4 +57,4 @@ quarto render W13/lab/Lab_Session_W13.qmd --to html
 quarto render W13/lab/LM_Studio_Setup.qmd --to html
 ```
 
-The QMD files use `execute: eval: false`. Keep the included folders in place; rendering displays code and saved outputs without running a model. The Lab ZIP has its own instructions for rendering from its extracted folder.
+The QMD files use `execute: eval: false`. We keep the included folders in place; rendering displays code and saved outputs without running a model. The Lab ZIP has its own instructions for rendering from its extracted folder.

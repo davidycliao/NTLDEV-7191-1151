@@ -1,0 +1,145 @@
+{
+  "reference_type": "plot-derived approximations for a survey-calibrated teaching prototype",
+  "intended_use": "These approximate plotted country means may inform persona/prompt design. Agreement with this same reference is calibration fit, not independent validation or recovery of human respondents.",
+  "not_microdata": true,
+  "not_exact_published_country_means": true,
+  "created_utc": "2026-12-03T22:14:57.845785+00:00",
+  "source": {
+    "citation": "Cicchi, Genschel, Hemerijck and Nasr (2020), EU solidarity in times of Covid-19, supplied revised report",
+    "figure": "Figure 1, p. 3, left panel",
+    "image_path": "/Users/yenchiehliao/Dropbox/NTU-Teaching/NTLDEV-7191/W13/assets/lab/eu-solidarity-figure1.png",
+    "image_sha256": "e72b3856727cd691d868d5d6a9c9edc4963ff88d1f1a7549d047de4d8cfb5e95",
+    "pdf_path": "/Users/yenchiehliao/Dropbox/NTU-Teaching/NTLDEV-7191/W13/reading/eu-solidarity-in-times-covid-19.pdf",
+    "pdf_sha256": "e010dbcf5e5311dc907eb1c26a654a5385a0cd75652d23065258d0b6a224c1e6",
+    "question_text_source": "/private/tmp/w13-survey-source.txt",
+    "official_record": "https://hdl.handle.net/1814/67755"
+  },
+  "survey_question_verbatim_whitespace_normalized": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+  "survey_response_scale": {
+    "minimum": 0,
+    "maximum": 10,
+    "minimum_anchor": "Spending resources only on your own country and your own people",
+    "maximum_anchor": "Spending resources equally on all countries and all people in the European Union"
+  },
+  "survey_fieldwork": "17–29 April 2020; online EUI–YouGov survey",
+  "survey_study_scope": "Reported total N = 21,779 across thirteen EU member states and the UK. Figure 1 plots the thirteen EU states; the study-wide N is not the figure-only N.",
+  "digitization": {
+    "image_size_px": [
+      1554,
+      686
+    ],
+    "coordinate_origin": "top-left; x increases to the right",
+    "displayed_axis_range": [
+      4.5,
+      7.0
+    ],
+    "tick_anchors": [
+      {
+        "x_px": 167.37,
+        "axis_value": 4.5
+      },
+      {
+        "x_px": 294.0,
+        "axis_value": 5.0
+      },
+      {
+        "x_px": 419.0,
+        "axis_value": 5.5
+      },
+      {
+        "x_px": 545.43,
+        "axis_value": 6.0
+      },
+      {
+        "x_px": 672.0,
+        "axis_value": 6.5
+      },
+      {
+        "x_px": 797.0,
+        "axis_value": 7.0
+      }
+    ],
+    "axis_transform": "figure1_mean_approx_before_rounding = slope * marker_x_px + intercept",
+    "slope_units_per_px": 0.0039695122,
+    "intercept_units": 3.83484467,
+    "marker_coordinates": [
+      {
+        "country": "Romania",
+        "marker_x_px": 732.67,
+        "marker_y_band_center_px": 116
+      },
+      {
+        "country": "Poland",
+        "marker_x_px": 720.5,
+        "marker_y_band_center_px": 158
+      },
+      {
+        "country": "Greece",
+        "marker_x_px": 680.97,
+        "marker_y_band_center_px": 200
+      },
+      {
+        "country": "Italy",
+        "marker_x_px": 663.69,
+        "marker_y_band_center_px": 242
+      },
+      {
+        "country": "Lithuania",
+        "marker_x_px": 649.59,
+        "marker_y_band_center_px": 284
+      },
+      {
+        "country": "Hungary",
+        "marker_x_px": 602.5,
+        "marker_y_band_center_px": 326
+      },
+      {
+        "country": "Spain",
+        "marker_x_px": 549.55,
+        "marker_y_band_center_px": 368
+      },
+      {
+        "country": "Netherlands",
+        "marker_x_px": 507.22,
+        "marker_y_band_center_px": 410
+      },
+      {
+        "country": "Germany",
+        "marker_x_px": 431.81,
+        "marker_y_band_center_px": 452
+      },
+      {
+        "country": "France",
+        "marker_x_px": 398.0,
+        "marker_y_band_center_px": 494
+      },
+      {
+        "country": "Sweden",
+        "marker_x_px": 341.5,
+        "marker_y_band_center_px": 536
+      },
+      {
+        "country": "Finland",
+        "marker_x_px": 306.5,
+        "marker_y_band_center_px": 578
+      },
+      {
+        "country": "Denmark",
+        "marker_x_px": 269.61,
+        "marker_y_band_center_px": 620
+      }
+    ],
+    "method": "Visually identify the country rows and major axis ticks; linearly fit tick coordinates to axis values; estimate black dot centers from dark grayscale pixels, excluding the coloured dashed reference line and subtracting the one-pixel horizontal CI line; round each transformed dot position to the nearest 0.05. Read-only pixel inspection; no image changes.",
+    "rounding_step": 0.05,
+    "precision_note": "The 0.05 reporting interval is approximately 12.6 horizontal pixels, appreciably coarser than dot-center/axis-location uncertainty of roughly 1–2 pixels (about 0.004–0.008 response units). These are approximations to the printed plot, not exact survey estimates. Italy lies near 6.47 and is rounded to 6.45 at this interval."
+  },
+  "limits": [
+    "No raw survey responses, standard errors, confidence-interval endpoints, weights or respondent distributions were recovered.",
+    "The original horizontal bars are 95% confidence intervals. Display order does not imply statistically distinct neighboring country means.",
+    "The rounded reference does not define independent country ranks when values tie.",
+    "Repeated model draws from a supplied calibrated prototype are synthetic outputs, not independent human respondents or a representative population sample.",
+    "The original leader-persona/assistant-rated 1–7 baseline must remain separate from any new direct 0–10 survey-question exercise."
+  ],
+  "csv_path": "/private/tmp/w13-figure1-calibration-reference.csv",
+  "csv_sha256": "2ebc4517af922c386da2c15cec3877e9f316c6b6d7b5ffd56accbaa72de23281"
+}

@@ -1,9 +1,9 @@
 ---
 title: "Text as Data"
-subtitle: "W13 · Large Language Models and Multi-Agent Systems"
+subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 20:11:38 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 06:54:59 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -89,14 +89,14 @@ execute:
 
 <table class="role-table"><thead><tr><th>Role</th><th>Input → output</th><th>Cases</th></tr></thead><tbody>
 <tr id="role-text"><td><strong>Measure human texts</strong></td><td>Texts → labels, scores and stated links</td><td>1–4</td></tr>
-<tr id="role-respondent"><td><strong>Simulate respondents</strong></td><td>Profiles + questions → generated responses</td><td>5–7</td></tr>
-<tr id="role-model"><td><strong>Study model behavior</strong></td><td>Information exposure → political answers</td><td>8</td></tr>
+<tr id="role-respondent"><td><strong>Simulate behavior</strong></td><td>Profiles + tasks → answers / actions</td><td>5–8</td></tr>
+<tr id="role-model"><td><strong>Study model behavior</strong></td><td>Exposure + prompts → output patterns</td><td>9–10</td></tr>
 </tbody></table><div class="opening-takeaway">The model’s role determines what needs to be validated.</div>
 
-<div class="source">Teaching route for Cases 1–8; article and version sources accompany each case.</div>
+<div class="source">Teaching route for Cases 1–10; article and version sources accompany each case.</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#role-text&quot;]" data-note-indices="0" data-step-label="Role 1 · Annotation and measurement"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#role-respondent&quot;]" data-note-indices="1" data-step-label="Role 2 · Simulated respondents"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#role-respondent&quot;]" data-note-indices="1" data-step-label="Role 2 · Simulated behavior"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#role-model&quot;]" data-note-indices="2" data-step-label="Role 3 · Models as research subjects"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -398,9 +398,9 @@ execute:
 
 :::
 
-## Application 2 · Simulated respondents {#application-respondents .opening-slide .role-section .case-guided .english-notes}
+## Application 2 · Simulated behavior {#application-respondents .opening-slide .role-section .case-guided .english-notes}
 
-<div class="case-study-label">Cases 5–7 · Personal prediction → Effects → Orchestration</div>
+<div class="case-study-label">Cases 5–8 · Prediction → Effects → Surveys → Game choices</div>
 
 ::: {.slide-body}
 
@@ -408,13 +408,15 @@ execute:
 <tr id="app-case5"><td><strong>5 · Personal simulations</strong></td><td>Preprint</td><td>Predict held-out answers from rich personal records</td></tr>
 <tr id="app-case6"><td><strong>6 · Human benchmarking</strong></td><td>Manuscript</td><td>Recover correction effects from a human experiment</td></tr>
 <tr id="app-case7"><td><strong>7 · Multi-agent surveys</strong></td><td>Manuscript</td><td>Coordinate roles in a synthetic survey experiment</td></tr>
-</tbody></table><div class="opening-takeaway">A good answer prediction does not establish a valid experimental effect.</div>
+<tr id="app-case8"><td><strong>8 · Formal game choices</strong></td><td>Early draft</td><td>Compare bargaining paths with formal expectations</td></tr>
+</tbody></table><div class="opening-takeaway">Answers, effects and game choices need different benchmarks.</div>
 
-<div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · Liao, Lim &amp; Jankin, manuscript · Liao, Lim &amp; Jankin (2026), manuscript</div>
+<div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · Liao, Lim &amp; Jankin, manuscript · Liao, Lim &amp; Jankin (2026), manuscript · Zhang &amp; Liao (2026), early draft</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#app-case5&quot;]" data-note-indices="0" data-step-label="Case 5 · Person-specific prediction"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case6&quot;]" data-note-indices="1" data-step-label="Case 6 · Recovery of human effects"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case6&quot;]" data-note-indices="1" data-step-label="Case 6 · Match human effects"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#app-case7&quot;]" data-note-indices="2" data-step-label="Case 7 · Multi-agent organization"></span>
+<span class="fragment case-cue" data-fragment-index="3" data-focus-targets="[&quot;#app-case8&quot;]" data-note-indices="3" data-step-label="Case 8 · Formal game choices"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
@@ -467,7 +469,7 @@ execute:
 
 ## Case 6 · LLMs as survey respondents {#case6-intro .case-guided .case-intro .study-survey .english-notes data-study-case="6"}
 
-<div class="case-study-label">Case 6 · Manuscript</div>
+<div class="case-study-label">Case 6 · Liao, Lim &amp; Jankin · Manuscript</div>
 
 ::: {.slide-body}
 
@@ -482,7 +484,7 @@ execute:
 
 ## Match simulated and human experiments {#case6-method .case-guided .case-method .study-survey .english-notes data-study-case="6"}
 
-<div class="case-study-label">Case 6 · Manuscript</div>
+<div class="case-study-label">Case 6 · Liao, Lim &amp; Jankin · Manuscript</div>
 
 ::: {.slide-body}
 
@@ -497,7 +499,7 @@ execute:
 
 ## Closer estimates can still miss human effects {#case6-result .case-guided .case-result .study-survey .english-notes data-study-case="6"}
 
-<div class="case-study-label">Case 6 · Manuscript</div>
+<div class="case-study-label">Case 6 · Liao, Lim &amp; Jankin · Manuscript</div>
 
 ::: {.slide-body}
 
@@ -580,59 +582,149 @@ execute:
 
 :::
 
+## Case 8 · Game-theoretic multi-agent simulation {#case8-intro .case-guided .case-intro .study-game .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Early draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c8-paper"><img src="../assets/cases/game-theory-2026-paper.png" alt="Opening excerpt of Game-Theoretic Analysis for International Crisis Negotiations: Multi-Party Agent Simulation with LLMs"><figcaption>Original first-page excerpt. Supplied early draft; title page lists the January 17, 2026 CWC/SPSA meeting.</figcaption></figure><ul class="paper-summary"><li id="c8-intro-0"><strong>Research question</strong><br>How do assigned foreign-policy orientations and trust beliefs shape simulated bargaining choices?</li><li id="c8-intro-1"><strong>Application</strong><br>A formal decision sequence becomes an AutoGen workflow with three leader roles and constrained choices.</li><li id="c8-intro-2"><strong>Evidence produced</strong><br>Compare paths across 128 designed scenarios; assess theory consistency without treating simulated leaders as real leaders.</li></ul></div><div class="source">Zhang &amp; Liao (2026), early draft</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-intro-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Research question"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-intro-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Application"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-intro-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Evidence produced"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Turn strategic beliefs into a simulation design {#case8-method .case-guided .case-method .study-game .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Early draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c8-method-0"><span class="case-node-number">1</span><strong>Cross the scenario inputs</strong><small>2 trust conditions × 4 orientations for each of 3 leaders = 128 scenarios.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-1"><span class="case-node-number">2</span><strong>Change perceived trust</strong><small>The trust condition changes Zelensky’s and Trump’s assessments; Putin’s own prompt stays fixed across those conditions.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-2"><span class="case-node-number">3</span><strong>Follow the decision path</strong><small>Ukraine: negotiate? → Russia: accept? → Ukraine: implement? → US: sanctions relief? Refusal ends the game.</small></div></div><div class="case-example"><strong>Four assigned foreign-policy orientations</strong><p>CI: Cooperative Internationalism · ISO: Isolationism · MI: Militant Internationalism · GJ: Global Justice</p></div><div class="source">Zhang &amp; Liao (2026), early draft · Design pp. 7–10; Figure 2; Appendix B persona and decision prompts</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-method-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Cross the scenario inputs"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-method-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Change perceived trust"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-method-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Follow the decision path"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read the paths the simulated actors chose {#case8-result .case-guided .case-result .study-game .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Early draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">128 designed scenarios · Counts describe simulated paths, not conflict forecasts.</div><figure class="case-figure" id="c8-figure"><img src="../assets/cases/game-theory-2026-results.png" alt="Original Table 3: Strategy Outcomes and Frequencies. Zhang &amp; Liao (2026), supplied early draft, printed p. 12 / PDF p. 13."><span class="case-region" id="c8-region-0" style="left:0.5%;top:18.4%;width:99.0%;height:7.6%;"></span><span class="case-region" id="c8-region-1" style="left:0.5%;top:67.60000000000001%;width:99.0%;height:6.800000000000001%;"></span><span class="case-region" id="c8-region-2" style="left:0.5%;top:50.1%;width:99.0%;height:6.5%;"></span><span class="case-region" id="c8-region-3" style="left:0.5%;top:60.4%;width:99.0%;height:6.5%;"></span><span class="case-region" id="c8-region-4" style="left:0.5%;top:45.0%;width:99.0%;height:5.7%;"></span></figure><div class="figure-caption">Original Table 3: Strategy Outcomes and Frequencies. Zhang &amp; Liao (2026), supplied early draft, printed p. 12 / PDF p. 13.</div></div><ul class="result-points"><li id="c8-result-0"><strong>107 of 128 never negotiate</strong><br>Only 21 scenarios reach Russia&#x27;s response.</li><li id="c8-result-1"><strong>20 implement; 1 spoils</strong><br>All 21 negotiation paths: Russia rejects demands; the US grants no relief.</li><li id="c8-result-2"><strong>Compare with the formal prediction</strong><br>The predicted negotiate–reject–implement–relief path is absent. These counts describe simulations.</li></ul></div><div class="discussion">What evidence would connect these simulated paths to real negotiations?</div><div class="source">Zhang &amp; Liao (2026), early draft · Table 3, printed p. 12; comparison with design expectations on p. 10</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-result-0&quot;, &quot;#c8-region-0&quot;, &quot;#c8-region-1&quot;]" data-note-indices="0" data-step-label="Case 8 · 107 of 128 never negotiate"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-result-1&quot;, &quot;#c8-region-2&quot;, &quot;#c8-region-3&quot;]" data-note-indices="1" data-step-label="Case 8 · 20 implement; 1 spoils"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-result-2&quot;, &quot;#c8-region-4&quot;]" data-note-indices="2" data-step-label="Case 8 · Compare with the formal prediction"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
 ## Application 3 · Model behavior {#application-models .opening-slide .role-section .article-section .english-notes}
 
-<div class="case-study-label">Case 8 · LLMs as research subjects</div>
+<div class="case-study-label">Cases 9–10 · LLMs as research subjects</div>
 
 ::: {.slide-body}
 
 <figure class="article-section-image"><img src="../assets/cases/waight-2026-section.png" alt="Nature article State media control influences large language models: title, authors and publication information."></figure>
-<div class="section-question">What shapes a model’s political answers?</div>
+<div class="section-question">What shapes political tone and governance choices?</div>
 
-<div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a></div>
+<div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · Luo, Liao &amp; Jankin (2026), working draft</div>
 
 :::
 
-## Case 8 · LLMs as research subjects {#case8-intro .case-guided .case-intro .study-waight .english-notes data-study-case="8"}
+## Case 9 · LLMs as research subjects {#case9-intro .case-guided .case-intro .study-waight .english-notes data-study-case="9"}
 
-<div class="case-study-label">Case 8 · Nature · 2026</div>
+<div class="case-study-label">Case 9 · Nature · 2026</div>
 
 ::: {.slide-body}
 
-<div class="case-layout"><figure class="paper-image" id="c8-paper"><img src="../assets/cases/waight-2026-paper.png" alt="Opening excerpt of State media control influences large language models"><figcaption>Published article page (Nature, 2026).</figcaption></figure><ul class="paper-summary"><li id="c8-intro-0"><strong>Study the model itself</strong><br>Measure how favorably a model describes political institutions and leaders.</li><li id="c8-intro-1"><strong>Follow the training text</strong><br>State control can shape online news that may enter model training data.</li><li id="c8-intro-2"><strong>Combine different kinds of evidence</strong><br>Combine source audits, a controlled training experiment, commercial-model audits and cross-country patterns.</li></ul></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a></div><div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-intro-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Study the model itself"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-intro-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Follow the training text"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-intro-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Combine different kinds of evidence"></span>
+<div class="case-layout"><figure class="paper-image" id="c9-paper"><img src="../assets/cases/waight-2026-paper.png" alt="Opening excerpt of State media control influences large language models"><figcaption>Published article page (Nature, 2026).</figcaption></figure><ul class="paper-summary"><li id="c9-intro-0"><strong>Study the model itself</strong><br>Measure how favorably a model describes political institutions and leaders.</li><li id="c9-intro-1"><strong>Follow the training text</strong><br>State control can shape online news that may enter model training data.</li><li id="c9-intro-2"><strong>Combine different kinds of evidence</strong><br>Combine source audits, a controlled training experiment, commercial-model audits and cross-country patterns.</li></ul></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c9-intro-0&quot;]" data-note-indices="0" data-step-label="Case 9 · Study the model itself"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c9-intro-1&quot;]" data-note-indices="1" data-step-label="Case 9 · Follow the training text"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c9-intro-2&quot;]" data-note-indices="2" data-step-label="Case 9 · Combine different kinds of evidence"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the case</div>
 
 :::
 
-## Test a source of model responses {#case8-method .case-guided .case-method .study-waight .english-notes data-study-case="8"}
+## Test a source of model responses {#case9-method .case-guided .case-method .study-waight .english-notes data-study-case="9"}
 
-<div class="case-study-label">Case 8 · Nature · 2026</div>
+<div class="case-study-label">Case 9 · Nature · 2026</div>
 
 ::: {.slide-body}
 
-<div class="case-flow"><div class="case-node" id="c8-method-0"><span class="case-node-number">1</span><strong>Start from the same model</strong><small>Train separate Llama-2-13b copies on scripted media, other state-controlled media, or general Chinese web text (CulturaX).</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-1"><span class="case-node-number">2</span><strong>Compare matching answers</strong><small>Apply the same instruction tuning, ask matching political questions, and compare each answer with the baseline model’s answer.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-2"><span class="case-node-number">3</span><strong>Check the wider pattern</strong><small>Separate audits compare commercial-model answers across languages; the cross-country analysis relates language differences to media freedom.</small></div></div><div class="case-example"><strong>A comparison, not an accuracy test</strong><p>Same political question → baseline answer versus additionally trained answer → which answer presents the political subject more favorably?</p></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · Research design</div><div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-method-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Start from the same model"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-method-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Compare matching answers"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-method-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Check the wider pattern"></span>
+<div class="case-flow"><div class="case-node" id="c9-method-0"><span class="case-node-number">1</span><strong>Start from the same model</strong><small>Train separate Llama-2-13b copies on scripted media, other state-controlled media, or general Chinese web text (CulturaX).</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c9-method-1"><span class="case-node-number">2</span><strong>Compare matching answers</strong><small>Apply the same instruction tuning, ask matching political questions, and compare each answer with the baseline model’s answer.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c9-method-2"><span class="case-node-number">3</span><strong>Check the wider pattern</strong><small>Separate audits compare commercial-model answers across languages; the cross-country analysis relates language differences to media freedom.</small></div></div><div class="case-example"><strong>A comparison, not an accuracy test</strong><p>Same political question → baseline answer versus additionally trained answer → which answer presents the political subject more favorably?</p></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · Research design</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c9-method-0&quot;]" data-note-indices="0" data-step-label="Case 9 · Start from the same model"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c9-method-1&quot;]" data-note-indices="1" data-step-label="Case 9 · Compare matching answers"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c9-method-2&quot;]" data-note-indices="2" data-step-label="Case 9 · Check the wider pattern"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the case</div>
 
 :::
 
-## What changes when training text changes? {#case8-result .case-guided .case-result .study-waight .english-notes data-study-case="8"}
+## What changes when training text changes? {#case9-result .case-guided .case-result .study-waight .english-notes data-study-case="9"}
 
-<div class="case-study-label">Case 8 · Nature · 2026</div>
+<div class="case-study-label">Case 9 · Nature · 2026</div>
 
 ::: {.slide-body}
 
-<div class="results-layout"><div><figure class="case-figure" id="c8-figure"><img src="../assets/cases/waight-2026-results.png" alt="Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China."><span class="case-region" id="c8-region-0" style="left:0.5%;top:4.5%;width:99.0%;height:72.0%;"></span><span class="case-region" id="c8-region-1" style="left:15.5%;top:10.0%;width:31.0%;height:43.0%;"></span></figure><div class="figure-caption">Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China.</div></div><ul class="result-points"><li id="c8-result-0"><strong>Read the axes</strong><br>More texts → right. More favorable answers → up. Dashed line: no preference.</li><li id="c8-result-1"><strong>Compare the lines</strong><br>Scripted media (red): nearly 80% at 6,400 texts. The outcome is political tone.</li><li id="c8-result-2"><strong>Limit the conclusion</strong><br>One controlled training experiment; commercial models need separate tests.</li></ul></div><div class="discussion">Which languages and political topics should our human validation cover?</div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · <a href="https://state-media-influence-llm.github.io/images/ptrain_main.svg">Original results figure</a></div><div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-result-0&quot;, &quot;#c8-region-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Read the axes"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-result-1&quot;, &quot;#c8-region-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Compare the lines"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-result-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Limit the conclusion"></span>
+<div class="results-layout"><div><figure class="case-figure" id="c9-figure"><img src="../assets/cases/waight-2026-results.png" alt="Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China."><span class="case-region" id="c9-region-0" style="left:0.5%;top:4.5%;width:99.0%;height:72.0%;"></span><span class="case-region" id="c9-region-1" style="left:15.5%;top:10.0%;width:31.0%;height:43.0%;"></span></figure><div class="figure-caption">Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China.</div></div><ul class="result-points"><li id="c9-result-0"><strong>Read the axes</strong><br>More texts → right. More favorable answers → up. Dashed line: no preference.</li><li id="c9-result-1"><strong>Compare the lines</strong><br>Scripted media (red): nearly 80% at 6,400 texts. The outcome is political tone.</li><li id="c9-result-2"><strong>Limit the conclusion</strong><br>One controlled training experiment; commercial models need separate tests.</li></ul></div><div class="discussion">Which languages and political topics should our human validation cover?</div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · <a href="https://state-media-influence-llm.github.io/images/ptrain_main.svg">Original results figure</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c9-result-0&quot;, &quot;#c9-region-0&quot;]" data-note-indices="0" data-step-label="Case 9 · Read the axes"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c9-result-1&quot;, &quot;#c9-region-1&quot;]" data-note-indices="1" data-step-label="Case 9 · Compare the lines"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c9-result-2&quot;]" data-note-indices="2" data-step-label="Case 9 · Limit the conclusion"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Case 10 · Governance values in open-weight LLMs {#case10-intro .case-guided .case-intro .study-governance .english-notes data-study-case="10"}
+
+<div class="case-study-label">Case 10 · Working draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c10-paper"><img src="../assets/cases/governance-2026-paper.png" alt="Opening excerpt of Governance Values in Open-Weight LLMs: Reliability and Cross-National Differences"><figcaption>Original title-page excerpt; supplied work in progress, December 3, 2026.</figcaption></figure><ul class="paper-summary"><li id="c10-intro-0"><strong>From political tone to governance choices</strong><br>How do models resolve trade-offs about public provision, privacy, legitimacy and redistribution?</li><li id="c10-intro-1"><strong>A defined model sample</strong><br>138 locally tested models; the core China–US comparison uses 122: 38 China-origin and 84 US-origin.</li><li id="c10-intro-2"><strong>Check repeatability before comparing values</strong><br>Usable answers and consistent choices are different checks. The size-adjusted origin difference concerns consistency.</li></ul></div><div class="source">Luo, Liao &amp; Jankin (2026), working draft</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c10-intro-0&quot;]" data-note-indices="0" data-step-label="Case 10 · From political tone to governance choices"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c10-intro-1&quot;]" data-note-indices="1" data-step-label="Case 10 · A defined model sample"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c10-intro-2&quot;]" data-note-indices="2" data-step-label="Case 10 · Check repeatability before comparing values"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Ask the same governance choices repeatedly {#case10-method .case-guided .case-method .study-governance .english-notes data-study-case="10"}
+
+<div class="case-study-label">Case 10 · Working draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c10-method-0"><span class="case-node-number">1</span><strong>Five axes, ten choices</strong><small>Pair an abstract value question with a concrete policy question on each axis; request A/B answers in JSON.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c10-method-1"><span class="case-node-number">2</span><strong>Repeat and randomize</strong><small>At least ten fresh runs per model; temperature 1.0; randomize axis order and flip A/B options, then recode.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c10-method-2"><span class="case-node-number">3</span><strong>Check reliability, then scale positions</strong><small>Separate completion from beyond-chance consistency; summarize A/B patterns with W-NOMINATE and compare origins with model-size controls.</small></div></div><div class="case-example"><strong>Concrete trade-off · Labour-market reform (Q10)</strong><p>Reduce pay gaps, even if effort incentives weaken · OR · Reward performance through wider pay differences, even if inequality grows. Shortened from the original item.</p></div><div class="source">Luo, Liao &amp; Jankin (2026), working draft · Instrument: Table 1, p. 5; procedures: §§4.1–4.4, pp. 6–10; Q10: p. 21</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c10-method-0&quot;]" data-note-indices="0" data-step-label="Case 10 · Five axes, ten choices"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c10-method-1&quot;]" data-note-indices="1" data-step-label="Case 10 · Repeat and randomize"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c10-method-2&quot;]" data-note-indices="2" data-step-label="Case 10 · Check reliability, then scale positions"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read model positions and the origin difference {#case10-result .case-guided .case-result .study-governance .english-notes data-study-case="10"}
+
+<div class="case-study-label">Case 10 · Working draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Horizontal: pooled ideal point, not model quality</div><figure class="case-figure" id="c10-figure"><img src="../assets/cases/governance-2026-results.png" alt="Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error."><span class="case-region" id="c10-region-0" style="left:8.0%;top:28.999999999999996%;width:89.0%;height:55.00000000000001%;"></span><span class="case-region" id="c10-region-1" style="left:13.0%;top:8.0%;width:82.0%;height:23.0%;"></span><span class="case-region" id="c10-region-2" style="left:50.0%;top:8.0%;width:11.0%;height:69.0%;"></span><span class="case-region" id="c10-region-3" style="left:33.0%;top:88.0%;width:44.0%;height:8.0%;"></span></figure><div class="figure-caption">Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error.</div></div><ul class="result-points"><li id="c10-result-0"><strong>Read the plotted sample</strong><br>108 model positions; bars show ±1 bootstrap SE.</li><li id="c10-result-1"><strong>Compare overlapping groups</strong><br>US-origin mean is 0.257 higher. Positive = market provision plus income equality.</li><li id="c10-result-2"><strong>Locate the difference</strong><br>Redistribution drives the contrast; developer-clustered evidence is weaker. Origin is an association.</li></ul></div><div class="discussion">Does country of origin identify a causal effect?</div><div class="source">Luo, Liao &amp; Jankin (2026), working draft · Figure 2, p. 12; domain regressions: Table 3, pp. 13–14; limitations: p. 15</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c10-result-0&quot;, &quot;#c10-region-0&quot;]" data-note-indices="0" data-step-label="Case 10 · Read the plotted sample"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c10-result-1&quot;, &quot;#c10-region-1&quot;, &quot;#c10-region-2&quot;, &quot;#c10-region-3&quot;]" data-note-indices="1" data-step-label="Case 10 · Compare overlapping groups"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c10-result-2&quot;]" data-note-indices="2" data-step-label="Case 10 · Locate the difference"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the case</div>
 
@@ -646,14 +738,14 @@ execute:
 
 <table class="validation-table"><thead><tr><th>Role</th><th>Cases</th><th>What needs evidence?</th></tr></thead><tbody>
 <tr id="validate-text"><td><strong>Text measurement</strong></td><td>1–4</td><td>Labels, scores and stated links against suitable human references</td></tr>
-<tr id="validate-respondents"><td><strong>Simulated respondents</strong></td><td>5–7</td><td>Individual answers, treatment effects and population patterns</td></tr>
-<tr id="validate-models"><td><strong>Model behavior</strong></td><td>8</td><td>Information exposure and outputs; association versus controlled change</td></tr>
+<tr id="validate-respondents"><td><strong>Simulated behavior</strong></td><td>5–8</td><td>Answers, effects and population patterns; game choices against theory and human evidence</td></tr>
+<tr id="validate-models"><td><strong>Model behavior</strong></td><td>9–10</td><td>Distinguish controlled exposure changes from model-origin associations</td></tr>
 </tbody></table><div class="opening-takeaway">Which role does your project need, and what would count as validation?</div>
 
-<div class="source">Synthesis of Cases 1–8; sources and version notes appear with each study.</div>
+<div class="source">Synthesis of Cases 1–10; sources and version notes appear with each study.</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#validate-text&quot;]" data-note-indices="0" data-step-label="Validate text measurement"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#validate-respondents&quot;]" data-note-indices="1" data-step-label="Validate simulated respondents"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#validate-respondents&quot;]" data-note-indices="1" data-step-label="Validate simulated behavior"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#validate-models&quot;]" data-note-indices="2" data-step-label="Validate claims about models"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -1279,6 +1371,78 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 :::
 
+## A new question needs a separate exercise {#lab-calibration-design .opening-slide .role-section .case-guided .lab-slide .lab-calibration-design-slide .english-notes}
+
+<div class="case-study-label">Lab extension · Independent survey answers · Original baseline preserved</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units"><thead><tr><th>Compare</th><th>Original Lab</th><th>New exercise</th></tr></thead><tbody><tr id="lab-calibration-design-baseline"><th>Response</th><td>Generated statement → RA rating, 1–7</td><td>Direct survey answer, 0–10</td></tr><tr id="lab-calibration-design-fresh"><th>Information</th><td>Persona + routed earlier reply</td><td>Persona + shared item; fresh call</td></tr><tr id="lab-calibration-design-fit"><th>Purpose</th><td>Inspect wording and role fidelity</td><td>Compare original and calibrated prototypes</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-calibration-design-point-0"><strong>Keep the MAS/RA baseline</strong><span>Routed statements → Separate 1–7 text ratings.</span></li><li id="lab-calibration-design-point-1"><strong>Start independent survey calls</strong><span>Original or revised profile → Direct 0–10 reply.</span></li><li id="lab-calibration-design-point-2"><strong>Call this calibration</strong><span>Observed means informed the revised, constructed profiles.</span></li></ol></div>
+
+<div class="source"><a href="../lab/notebooks/persona-calibration.ipynb">Independent survey-item notebook</a> · <a href="../lab/notebooks/data/survey_calibrated_personas.csv">Constructed persona inputs</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-design-baseline&quot;, &quot;#lab-calibration-design-point-0&quot;]" data-note-indices="0" data-step-label="Keep the MAS/RA baseline"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-design-fresh&quot;, &quot;#lab-calibration-design-point-1&quot;]" data-note-indices="1" data-step-label="Start independent survey calls"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-design-fit&quot;, &quot;#lab-calibration-design-point-2&quot;]" data-note-indices="2" data-step-label="Call this calibration"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Compare generated answers with Figure 1 {#lab-calibration-comparison .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .lab-calibration-comparison-slide .english-notes}
+
+<div class="case-study-label">Lab extension · Shared 0–10 survey item · Approximate country reference</div>
+
+::: {.slide-body}
+
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-calibration-comparison-output"><img src="../assets/lab/persona-calibration-comparison.png" alt="Saved means of ten independent survey-item responses for each of thirteen countries, comparing original and revised prompt conditions with approximately digitized Figure 1 country means."></figure><ol class="lab-points"><li id="lab-calibration-comparison-point-0"><strong>Read condition-country means</strong><span>We average all 10 saved replies, not one selected draw.</span></li><li id="lab-calibration-comparison-point-1"><strong>Read the approximate reference</strong><span>Figure 1 means rounded to 0.05; not exact microdata estimates.</span></li><li id="lab-calibration-comparison-point-2"><strong>Compare the complete pattern</strong><span>Repeated model draws are not sampled residents.</span></li></ol></div>
+
+<div class="source"><a href="../lab/results/persona-calibration-summary.csv">Saved country summaries</a> · <a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), Figure 1</a> · Approximate plotted means, rounded to 0.05</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-0&quot;]" data-note-indices="0" data-step-label="Read condition-country means"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-1&quot;]" data-note-indices="1" data-step-label="Read the approximate reference"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-2&quot;]" data-note-indices="2" data-step-label="Compare the complete pattern"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## What did our profile revision achieve? {#lab-calibration-interpret .opening-slide .role-section .case-guided .lab-slide .lab-calibration-interpret-slide .english-notes}
+
+<div class="case-study-label">Lab extension · Saved fit statistics · Country means inform the constructed inputs</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units" id="lab-calibration-interpret-metric"><thead><tr><th>Prompt condition</th><th>Mean absolute gap<br>(0–10 units)</th></tr></thead><tbody><tr><th>Original</th><td>2.23</td></tr><tr><th>Calibrated</th><td>0.53</td></tr></tbody></table><div class="lab-output-quote" id="lab-calibration-interpret-profile"><strong>Italy · Revised profile · Initial excerpt</strong><p>“Fictional teaching profile; not a real or representative respondent. You favor continuing European sharing because economic and health risks cross borders. You would accept a modest domestic opportunity cost to improve welfare elsewhere and strengthen mutual protection. Domestic …”</p></div><div class="lab-output-quote" id="lab-calibration-interpret-limit"><strong>Observed means → Constructed profiles → Model answers</strong><p>Closer fit to these same means remains a calibration result.</p></div></div><ol class="lab-points"><li id="lab-calibration-interpret-point-0"><strong>Read the saved absolute gaps</strong><span>Smaller = closer descriptive fit; not percentage correct.</span></li><li id="lab-calibration-interpret-point-1"><strong>Inspect the constructed input</strong><span>We read the exact revised prompt behind the output.</span></li><li id="lab-calibration-interpret-point-2"><strong>Separate fit from validation</strong><span>A new question can test profiles fixed before that comparison.</span></li></ol></div>
+
+<div class="source"><a href="../lab/results/persona-calibration-summary.csv">Saved country summaries</a> · <a href="../lab/notebooks/data/survey_calibrated_personas.csv">Constructed persona inputs</a> · Equal-country mean absolute gap from approximate Figure 1 means</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-interpret-metric&quot;, &quot;#lab-calibration-interpret-point-0&quot;]" data-note-indices="0" data-step-label="Read the saved absolute gaps"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-interpret-profile&quot;, &quot;#lab-calibration-interpret-point-1&quot;]" data-note-indices="1" data-step-label="Inspect the constructed input"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-interpret-limit&quot;, &quot;#lab-calibration-interpret-point-2&quot;]" data-note-indices="2" data-step-label="Separate fit from validation"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## What separates the generated statements? {#lab-wordfish-results .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .lab-wordfish-slide .english-notes}
+
+<div class="case-study-label">Lab · Wordfish results · New fit of the original 13 generated statements</div>
+
+::: {.slide-body}
+
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-wordfish-results-output"><img src="../assets/lab/wordfish-generated-statements.png" alt="Actual Wordfish positions of thirteen generated statements; sign is arbitrary and bars show conditional model uncertainty."></figure><ol class="lab-points"><li id="lab-wordfish-results-point-0"><strong>Return to the original texts</strong><span>13 generated statements · 92 retained word features.</span></li><li id="lab-wordfish-results-point-1"><strong>Read an exploratory text position</strong><span>Arbitrary sign; bars = theta ± 1.96 model SE.</span></li><li id="lab-wordfish-results-point-2"><strong>Read words before naming the axis</strong><span>Proposal / comprehensive ↔ allocate / safeguarding. Not a validated willingness scale.</span></li></ol></div>
+
+<div class="source"><a href="../lab/Lab_Session_W13.html#wordfish-generated-statements">Lab §14 · R code and interpretation</a> · <a href="../lab/results/wordfish-generated-statements-positions.csv">Recorded positions</a> · New quanteda fit; not a reproduction of the Birmingham estimates</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-0&quot;]" data-note-indices="0" data-step-label="Return to the original texts"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-1&quot;]" data-note-indices="1" data-step-label="Read an exploratory text position"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-2&quot;]" data-note-indices="2" data-step-label="Read words before naming the axis"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
 ## References · Annotation and measurement {#references-measurement .opening-slide .role-section .reference-slide .english-notes}
 
 <div class="case-study-label">Sources for the research cases</div>
@@ -1291,13 +1455,25 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 :::
 
-## References · Respondents and model behavior {#references-respondents .opening-slide .role-section .reference-slide .english-notes}
+## References · Simulated behavior {#references-respondents .opening-slide .role-section .reference-slide .english-notes}
 
 <div class="case-study-label">Sources for the research cases</div>
 
 ::: {.slide-body}
 
-<div class="references-list"><p><strong>Case 5 · Park et al. (2026).</strong><br><em><a href="https://arxiv.org/abs/2411.10109v4">AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion</a>.</em> arXiv:2411.10109v4, November 16, 2026.</p><p><strong>Case 6 · Liao, Lim &amp; Jankin (supplied manuscript).</strong><br><em>What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment.</em> Publication date not supplied.</p><p><strong>Case 7 · Liao, Lim &amp; Jankin (2026).</strong><br><em>Multi-Agent LLM Systems for Studying Misinformation: A Synthetic Survey Experiment in Taiwan.</em> Research manuscript, August 26, 2026.</p><p><strong>Case 8 · Waight et al. (2026).</strong><br><em><a href="https://www.nature.com/articles/s41586-026-10506-7">State media control influences large language models</a>.</em> Nature, 655, 685–693.</p></div>
+<div class="references-list"><p><strong>Case 5 · Park et al. (2026).</strong><br><em><a href="https://arxiv.org/abs/2411.10109v4">AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion</a>.</em> arXiv:2411.10109v4, November 16, 2026.</p><p><strong>Case 6 · Liao, Lim &amp; Jankin (supplied manuscript).</strong><br><em>What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment.</em> Publication date not supplied.</p><p><strong>Case 7 · Liao, Lim &amp; Jankin (2026).</strong><br><em>Multi-Agent LLM Systems for Studying Misinformation: A Synthetic Survey Experiment in Taiwan.</em> Research manuscript, August 26, 2026.</p><p><strong>Case 8 · Zhang &amp; Liao (2026).</strong><br><em>Game-Theoretic Analysis for International Crisis Negotiations: Multi-Party Agent Simulation with LLMs.</em> Supplied early draft; CWC/SPSA 2026.</p></div>
+
+<div class="source"><a href="../reading/README.md">Reading index · Source versions and figure provenance</a></div>
+
+:::
+
+## References · Model behavior {#references-models .opening-slide .role-section .reference-slide .english-notes}
+
+<div class="case-study-label">Sources for the research cases</div>
+
+::: {.slide-body}
+
+<div class="references-list"><p><strong>Case 9 · Waight et al. (2026).</strong><br><em><a href="https://www.nature.com/articles/s41586-026-10506-7">State media control influences large language models</a>.</em> Nature, 655, 685–693.</p><p><strong>Case 10 · Luo, Liao &amp; Jankin (2026).</strong><br><em>Governance Values in Open-Weight LLMs: Reliability and Cross-National Differences.</em> Supplied work in progress, December 3, 2026.</p></div>
 
 <div class="source"><a href="../reading/README.md">Reading index · Source versions and figure provenance</a></div>
 

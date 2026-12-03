@@ -1,8 +1,8 @@
 ---
 title: "W13 Lab: A local multi-agent simulation"
-subtitle: "Thirteen country statements → structured ratings → a record we can inspect"
+subtitle: "Country statements, persona calibration and exploratory text scaling"
 author: "Text as Data · NTLDEV 7191 · National Taiwan University (GIND)"
-date: "2026-12-03"
+date: "2026-12-04"
 date-format: "D MMMM YYYY"
 language:
   title-block-published: "Updated"
@@ -32,6 +32,7 @@ By the end, we will be able to:
 - Explain what changes between software roles while the model stays the same.
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
+- Compare revised personas with the survey item, then inspect a Wordfish axis of the original statements.
 
 We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
@@ -316,7 +317,9 @@ We read the full first prompt printed in the notebook. Its wording is an input t
 
 **Input table · all thirteen supplied profiles**
 
-| Country | Supplied leader role | Sender |
+We use `leader` as an archived profile label and `sender` as the software role that supplies the incoming message. In the Romania row, `Klaus Iohannis` labels the Romanian role; `Commission_President` means our generic opening-message object sends to Romania. It is not an office assigned to Iohannis, and our code assigns no named politician to that sender.
+
+| Country role | Supplied profile label | Message received from (software role) |
 |---|---|---|
 | Romania | Klaus Iohannis | Commission_President |
 | Poland | Mateusz Morawiecki | Romania |
@@ -331,6 +334,8 @@ We read the full first prompt printed in the notebook. Its wording is an input t
 | France | Emmanuel Macron | Germany |
 | Finland | Petteri Orpo | France |
 | Denmark | Mette Frederiksen | Finland |
+
+These archived labels mix different periods. Our file names Giorgia Meloni for Italy and Petteri Orpo for Finland, while the [official July 2020 European Council roster](https://www.consilium.europa.eu/media/58633/2020-07-17-18-euco.pdf) lists Giuseppe Conte and Sanna Marin. We therefore read these as supplied teaching profiles, rather than a historical reconstruction of the 2020 meeting.
 
 ## 7 · Build the roles and read the route
 
@@ -888,6 +893,199 @@ When trying a variation, we keep the full model configuration and profiles. We c
 
 **For our discussion:** we each choose one statement, assign our own 1–7 score and quote the words supporting it. We compare our score with the model's, explain any disagreement and check whether the statement follows its persona. We identify the saved files another reader would need to inspect our reasoning.
 
+## 13 · Adjust personas and compare survey responses {#persona-calibration}
+
+We open [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) to see how changing a persona changes its answers. We compare the original role prompts with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings.
+
+**We keep the two measurements separate.** The earlier MAS exercise produces statements and asks a research assistant for **1–7 text ratings**. This extension asks the original survey question directly and records **0–10 answers**. We do not convert the earlier ratings.
+
+### Our persona changes
+
+We give each adjusted profile concrete priorities and conditions: what domestic services it protects, when it accepts helping people elsewhere, and which limits it places on shared spending. Country labels organize our table; the model receives only the preference text, without a country name or target score.
+
+- **Romania's prototype:** we permit some delay in a domestic improvement when another community has greater need, while preserving essential services.
+- **Hungary's prototype:** we combine a meaningful common pool with domestic essentials, fair treatment and a voice in decisions.
+- **Denmark's prototype:** we retain a mild preference for domestic provision while accepting regular cross-border contributions under clear rules.
+
+These are constructed teaching inputs, not descriptions of representative residents. **Figure 1 informed the profile design, so closer fit is a calibration result.** We retain [all development pilots and their actual replies](results/persona-calibration-pilots.json).
+
+### Run both conditions
+
+We use the same [Python requirements](notebooks/requirements.txt) and LM Studio server. From `notebooks/`, we run the complete new notebook in order. Its selected settings are:
+
+```python
+N_DRAWS = 10
+TEMPERATURE = 0.6
+profile_files = {
+    "original": LAB / "data/agent_profiles.csv",
+    "calibrated": LAB / "data/survey_calibrated_personas.csv",
+}
+```
+
+We make **2 × 13 × 10 = 260 fresh calls**. Every call receives its assigned profile and the same survey question, with no earlier country's response. The survey endpoints are **0: own country and people only** and **10: equal spending across EU countries and people**. We use the caption's full wording in the notebook.
+
+```python
+messages = [
+    {"role": "system", "content": COMMON_INSTRUCTION + ending + "\n\nAssigned profile:\n" + persona},
+    {"role": "user", "content": SURVEY_QUESTION},
+]
+```
+
+The first draw asks for a score and a reason of at most 35 words; later draws ask only for a score. We use the same protocol in both conditions and preserve every raw reply. For a smaller practice run, we can lower `N_DRAWS` before starting a new run; the prepared comparison below uses ten draws per profile.
+
+### Read the actual results
+
+**Recorded run: 4 December 2026, 06:25–06:32 Taipei time.** The local model completed all **260** planned replies. We average all ten answers in each country-condition group:
+
+```python
+summary = responses.groupby(["condition", "country"], as_index=False, sort=False).agg(
+    mean_response_0_10=("response_0_10", "mean"),
+    sd_response_0_10=("response_0_10", "std"),
+    n_draws=("response_0_10", "size"),
+)
+```
+
+Only after generation do we load [the Figure 1 reference](notebooks/data/survey_figure1_reference_approx.csv). Its values were read from the plot and rounded to **0.05**; they are approximate country means, not exact microdata estimates. [Reference sources and method](notebooks/data/survey_figure1_reference_approx.metadata.json).
+
+![Actual model means for the original and adjusted profiles beside the approximate Figure 1 reference; countries follow the original survey row order.](../assets/lab/persona-calibration-comparison.png){fig-alt="Saved means from ten independent model draws per condition and country, with approximately read human-survey means on the same 0–10 response scale."}
+
+All entries below use the **0–10 response scale**. Model means summarize repeated calls to a fixed prototype; they are not population estimates or survey confidence intervals.
+
+| Country | Original profile mean | Adjusted persona mean | Figure 1 mean ≈ |
+|---|---:|---:|---:|
+| Romania | 7.9 | 6.4 | 6.75 |
+| Poland | 3.7 | 7.7 | 6.70 |
+| Greece | 4.8 | 7.1 | 6.55 |
+| Italy | 3.1 | 7.0 | 6.45 |
+| Lithuania | 7.0 | 6.2 | 6.40 |
+| Hungary | 2.7 | 6.0 | 6.25 |
+| Spain | 8.5 | 6.3 | 6.00 |
+| Netherlands | 7.7 | 6.1 | 5.85 |
+| Germany | 8.7 | 6.1 | 5.55 |
+| France | 7.8 | 5.0 | 5.40 |
+| Sweden | 8.3 | 6.0 | 5.20 |
+| Finland | 6.4 | 6.0 | 5.05 |
+| Denmark | 6.2 | 5.7 | 4.90 |
+
+
+The equal-country **mean absolute gap** to the approximate reference falls from **2.23** with the original prompts to **0.53** with the adjusted profiles. We still see mismatches, especially for Poland and Finland. We read the reasons as well as the numbers; a lower gap here does not establish that the model independently recovered national public opinion.
+
+[Complete country summary](results/persona-calibration-summary.csv) · [All individual responses](results/persona-calibration-responses.csv) · [Raw attempts](results/persona-calibration-attempts.json) · [Run settings](results/persona-calibration-run-info.json).
+
+**We discuss:** Which words in a changed profile explain its different response? Would that profile also work for a new question that did not guide its design?
+
+## 14 · Scale the generated statements with Wordfish {#wordfish-generated-statements}
+
+We now return to the **thirteen full statements from the original country-message run**. We scale their word counts with Wordfish, connecting this Lab to W8. This is a separate analysis of generated text: we use neither the research assistant's 1–7 scores, the direct 0–10 responses, nor the calibrated profile inputs.
+
+The supplied Birmingham presentation includes a “Text Scalings” section. Its accompanying R Markdown uses `emIRT::poisIRT()` for Wordfish-style scaling. Our analysis below is a new implementation with `quanteda.textmodels::textmodel_wordfish()`, fitted to the statements saved for this course. We do not reproduce the original presentation's numerical estimates.
+
+### Our R input and counts
+
+We open [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) in RStudio with `notebooks/` as our working directory. We reuse the R packages **quanteda**, **quanteda.textmodels** and **ggplot2** from our scaling work. The tested versions are 4.3.1, 0.9.10 and 4.0.2 respectively.
+
+If we need these R packages, we first run `install.packages(c("quanteda", "quanteda.textmodels", "ggplot2"))`. We then run the complete script with `source("wordfish_generated_statements.R")`. The following blocks show its input, preparation and fitting steps.
+
+```r
+texts <- read.csv("../results/thirteen-country-results.csv", stringsAsFactors = FALSE)
+texts <- texts[c("country", "statement")]
+```
+
+Each document is one complete generated statement. We remove punctuation, symbols, number-only tokens, English function words, and country/demonym/title boilerplate. We retain negation and contrast words when they occur in the stopword list. We keep raw integer counts, without stemming or TF-IDF.
+
+```r
+role_words <- c(
+  "romania", "romanian", "poland", "polish", "greece", "greek", "italy", "italian",
+  "lithuania", "lithuanian", "sweden", "swedish", "hungary", "hungarian",
+  "spain", "spanish", "netherlands", "dutch", "germany", "german", "france", "french",
+  "finland", "finnish", "denmark", "danish", "leader", "leaders", "prime",
+  "minister", "ministers", "president", "presidents"
+)
+role_words <- unique(c(role_words, paste0(role_words, "'s"), paste0(role_words, "’s")))
+function_words <- setdiff(stopwords("en"), c("no", "not", "nor", "but", "while", "however", "only"))
+toks <- tokens(texts$statement, remove_punct = TRUE, remove_symbols = TRUE,
+               remove_numbers = TRUE, remove_url = TRUE)
+docnames(toks) <- texts$country
+raw_counts <- dfm(tokens_tolower(toks))
+toks <- tokens_tolower(toks) |>
+  tokens_remove(c(function_words, role_words), valuetype = "fixed")
+clean_counts <- dfm(toks)
+# Requiring two documents reduces dependence on one-off wording in these short texts.
+counts <- dfm_trim(clean_counts, min_docfreq = 2)
+```
+
+We require each retained term to occur in at least **two documents**. With these short texts, that reduces dependence on one-off wording. This decision is made from document frequency, not from the survey pattern or assistant ratings. The exact removal list is visible above and in the complete script.
+
+**Actual preparation result:** **13 documents**, **167 features** after label/function-word removal, and **92 retained features** containing **377 token occurrences** after the document-frequency rule. All thirteen documents remain nonempty. [Per-document preparation counts](results/wordfish-generated-statements-preparation.csv).
+
+### Fit the model and declare its sign
+
+```r
+anchors <- match(c("Romania", "Denmark"), docnames(counts))
+fit <- textmodel_wordfish(
+    counts, dir = anchors, dispersion = "poisson",
+    tol = c(1e-6, 1e-8), abs_err = TRUE
+)
+positions <- data.frame(country = fit$docs,
+                        theta = fit$theta,
+                        se_theta = fit$se.theta)
+```
+
+`dir` gives our axis an **arbitrary orientation**: Romania's theta is below Denmark's. It supplies no survey value or political reference score. A larger theta does not mean greater willingness to help, and the coordinate is not on either the 1–7 or 0–10 scale.
+
+**Actual fitted positions**
+
+| Country statement | Wordfish theta | Model SE |
+|---|---:|---:|
+| Romania | -0.542 | 0.247 |
+| Poland | 0.681 | 0.230 |
+| Greece | 0.175 | 0.275 |
+| Italy | 0.799 | 0.192 |
+| Lithuania | 0.244 | 0.241 |
+| Sweden | 0.564 | 0.233 |
+| Hungary | 0.956 | 0.194 |
+| Spain | 1.170 | 0.190 |
+| Netherlands | -1.217 | 0.176 |
+| Germany | -1.682 | 0.166 |
+| France | -1.466 | 0.168 |
+| Finland | -0.677 | 0.220 |
+| Denmark | 0.996 | 0.182 |
+
+![Wordfish positions for all thirteen generated statements, with approximate conditional model intervals and an explicitly arbitrary orientation.](../assets/lab/wordfish-generated-statements.png){fig-alt="Actual Wordfish lexical positions of thirteen generated country statements. Bars show theta plus or minus 1.96 model standard errors, not population intervals."}
+
+The bars show **theta ± 1.96 × model SE**, conditional on this Poisson specification. They do not describe uncertainty in national public opinion. These thirteen short, generic and partly connected model replies give us an **exploratory lexical axis**, not a validated population measure.
+
+The fit returned finite estimates and no Wordfish warnings. The installed `quanteda.textmodels` version does **not expose a formal convergence flag or iteration count**. We therefore report that status as unavailable, rather than claim convergence from the absence of a warning. [Complete numerical and software diagnostics](results/wordfish-generated-statements-diagnostics.csv).
+
+### Read the words before naming the axis
+
+The beta values show which words are associated with each end of this fitted axis. Their signs follow the arbitrary orientation above. We inspect their document frequencies and actual locations before attaching a political interpretation.
+
+| End of axis | Feature | Beta | Documents containing it | Country statements |
+|---|---|---:|---:|---|
+| Negative beta | `based` | -2.788 | 2 | Germany; France |
+| Negative beta | `proposal` | -2.788 | 2 | Germany; France |
+| Negative beta | `states` | -2.788 | 2 | Germany; France |
+| Negative beta | `comprehensive` | -2.443 | 3 | Netherlands; Germany; France |
+| Negative beta | `needs` | -2.443 | 3 | Netherlands; Germany; France |
+| Negative beta | `strategy` | -2.443 | 3 | Netherlands; Germany; France |
+| Positive beta | `allocate` | 3.079 | 2 | Spain; Denmark |
+| Positive beta | `safeguarding` | 2.917 | 2 | Hungary; Spain |
+| Positive beta | `effectively` | 2.730 | 3 | Italy; Spain; Denmark |
+| Positive beta | `used` | 2.730 | 3 | Italy; Spain; Denmark |
+| Positive beta | `collaboration` | 2.296 | 2 | Hungary; Denmark |
+| Positive beta | `hardest` | 2.296 | 2 | Hungary; Denmark |
+
+Germany, France and the Netherlands lie toward the negative end. Their texts share language about proposals, a comprehensive strategy, needs and systems; green/carbon wording appears in the Netherlands and Germany. Toward the positive end, words such as `allocate`, `safeguarding`, `used` and `effectively` occur in a different subset of statements. These are differences in vocabulary, not a demonstrated opposition-versus-support scale.
+
+We also remember our message route: the Netherlands' statement was passed to Germany, whose statement was passed to France. Their shared proposal language is consistent with that connected workflow. Wordfish alone cannot establish the effect of those handoffs.
+
+**Discuss:** Which words would justify naming this dimension? What additional texts or human judgments would we need before treating it as willingness to help? We keep the axis exploratory until that interpretation has evidence.
+
+[All positions and standard errors](results/wordfish-generated-statements-positions.csv) · [All 92 feature coefficients, counts and document locations](results/wordfish-generated-statements-terms.csv) · [Preparation](results/wordfish-generated-statements-preparation.csv) · [Diagnostics](results/wordfish-generated-statements-diagnostics.csv) · [Complete R script](notebooks/wordfish_generated_statements.R).
+
+Method source: [quanteda Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html), which identifies the Poisson scaling model and its sign-identification rule.
+
 ## If a step fails
 
 | Problem | Where we look |
@@ -908,6 +1106,7 @@ When trying a variation, we keep the full model configuration and profiles. We c
 - [LM Studio download](https://lmstudio.ai/download) · [System requirements](https://lmstudio.ai/docs/app/system-requirements) · [Beginner guide](https://lmstudio.ai/docs/app/basics).
 - [Selected Mistral v0.3 model](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3) · [GGUF model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 - Cicchi et al. (2020), *EU solidarity in times of Covid-19*. [Supplied revised PDF](../reading/eu-solidarity-in-times-covid-19.pdf) · [Official EUI record](https://hdl.handle.net/1814/67755). Figure 1 is on p. 3; the supplied title and figure images are unchanged.
+- [Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html) · [Complete R analysis](notebooks/wordfish_generated_statements.R).
 - [AutoGen 0.2 conversation patterns](https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/) · [LM Studio structured output](https://lmstudio.ai/docs/developer/openai-compat/structured-output).
 
 We compile this handout by running `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. We run the Python code by opening the notebook from `notebooks/`.

@@ -21,6 +21,8 @@
 !/assets/lab/eu-solidarity-figure1.png
 !/assets/lab/lmstudio-discover.png
 !/assets/lab/lmstudio-loader.png
+!/assets/lab/persona-calibration-comparison.png
+!/assets/lab/wordfish-generated-statements.png
 !/assets/ntu-logo.png
 !/assets/tools/
 /assets/tools/*
@@ -58,6 +60,10 @@
 !/assets/cases/waight-2026-paper.png
 !/assets/cases/waight-2026-results.png
 !/assets/cases/waight-2026-section.png
+!/assets/cases/governance-2026-paper.png
+!/assets/cases/governance-2026-results.png
+!/assets/cases/game-theory-2026-paper.png
+!/assets/cases/game-theory-2026-results.png
 !/reading/
 /reading/*
 !/reading/README.md
@@ -81,16 +87,30 @@
 !/lab/results/thirteen-country-ratings-raw.txt
 !/lab/results/thirteen-country-chat-results.json
 !/lab/results/eu-solidarity-ranking-comparison.csv
+!/lab/results/persona-calibration-summary.csv
+!/lab/results/persona-calibration-responses.csv
+!/lab/results/persona-calibration-attempts.json
+!/lab/results/persona-calibration-run-info.json
+!/lab/results/persona-calibration-pilots.json
+!/lab/results/wordfish-generated-statements-positions.csv
+!/lab/results/wordfish-generated-statements-terms.csv
+!/lab/results/wordfish-generated-statements-preparation.csv
+!/lab/results/wordfish-generated-statements-diagnostics.csv
 !/lab/LM_Studio_Setup.qmd
 !/lab/LM_Studio_Setup.html
 !/lab/notebooks/
 /lab/notebooks/*
 !/lab/notebooks/code-task.ipynb
 !/lab/notebooks/code-task.py
+!/lab/notebooks/persona-calibration.ipynb
+!/lab/notebooks/wordfish_generated_statements.R
 !/lab/notebooks/requirements.txt
 !/lab/notebooks/data/
 /lab/notebooks/data/*
 !/lab/notebooks/data/agent_profiles.csv
+!/lab/notebooks/data/survey_calibrated_personas.csv
+!/lab/notebooks/data/survey_figure1_reference_approx.csv
+!/lab/notebooks/data/survey_figure1_reference_approx.metadata.json
 
 # Teacher decks, build scripts, backups and caches remain local.
 /slide/*presenter*

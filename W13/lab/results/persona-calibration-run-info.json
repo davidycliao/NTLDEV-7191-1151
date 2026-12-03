@@ -1,0 +1,102 @@
+{
+  "started_utc": "2026-12-03T22:25:29.005746+00:00",
+  "status": "completed",
+  "model": "mistralai/mistral-7b-instruct-v0.3",
+  "base_url": "http://localhost:1234/v1",
+  "temperature": 0.6,
+  "n_draws": 10,
+  "conditions": [
+    "original",
+    "calibrated"
+  ],
+  "countries": [
+    "Romania",
+    "Poland",
+    "Greece",
+    "Italy",
+    "Lithuania",
+    "Sweden",
+    "Hungary",
+    "Spain",
+    "Netherlands",
+    "Germany",
+    "France",
+    "Finland",
+    "Denmark"
+  ],
+  "planned_requests": 260,
+  "survey_question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+  "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. ",
+  "first_draw": {
+    "max_tokens": 150,
+    "requested_reason_words": 35,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "later_draws": {
+    "max_tokens": 24,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "context": "Fresh messages per request; no earlier country responses; no assistant rater.",
+  "calibration_provenance": "The Figure 1 survey pattern informed the calibrated profiles. Development attempts and complete runs are retained. Fit to this reference is calibration, not independent validation.",
+  "retention": "Every request attempt is saved before sending; raw replies are saved before parsing. Failed or invalid attempts remain in attempts.json.",
+  "profile_files": {
+    "original": {
+      "source": "data/agent_profiles.csv",
+      "sha256": "82f1ab128af44cf5d91f64c310506dd0740bb0b9efd1a9df783f513211c50296"
+    },
+    "calibrated": {
+      "source": "data/survey_calibrated_personas.csv",
+      "sha256": "4c12b04d72dac57297d4772b9bbda5b294be52d623944dc25a173e7d278170ca"
+    }
+  },
+  "python": "3.10.11",
+  "packages": {
+    "openai": "1.109.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9"
+  },
+  "completed_utc": "2026-12-03T22:32:46.421662+00:00",
+  "completed_requests": 260,
+  "attempt_count": 260,
+  "evaluation_reference": {
+    "source": "data/survey_figure1_reference_approx.csv",
+    "sha256": "2ebc4517af922c386da2c15cec3877e9f316c6b6d7b5ffd56accbaa72de23281",
+    "type": "Plot-derived approximations; nearest 0.05; calibration reference, not an independent test."
+  },
+  "summary_note": "Means and SD describe repeated model draws. Draw 1 also requests a reason. No population mean or confidence interval is estimated.",
+  "recorded_run_folder": "persona-calibration-20261203T222529-005765Z",
+  "recorded_for_class": "2026-12-04 Asia/Taipei",
+  "development_pilots_file": "persona-calibration-pilots.json",
+  "reference_metadata_file": "../notebooks/data/survey_figure1_reference_approx.metadata.json",
+  "country_label_note": "Calibrated country names are metadata labels; the model receives only the fictional preference profile and common survey question."
+}

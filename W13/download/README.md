@@ -1,18 +1,20 @@
 # W13 downloads and supplementary materials
 
-- [Lab ZIP](week13-lab.zip): handout and editable QMD, setup guide, runnable notebook and script, role profiles, recorded outputs, required figures and survey reading.
+- [Lab ZIP](week13-lab.zip): handout and editable QMD, setup guide, original multi-agent notebook/script, persona-adjustment notebook, Wordfish R analysis, inputs, recorded outputs, required figures and survey reading.
 - [Student Source ZIP](week13-student-source.zip): student slides and the Lab, with their required compilation files.
 - [Slides](../slide/week13.html) · [PDF](../slide/week13.pdf) · [Readings](../reading/README.md).
 - [Lab HTML](../lab/Lab_Session_W13.html) · [Instructions](../lab/README.md).
 - [Park et al.: current arXiv version 4](https://arxiv.org/abs/2411.10109v4): read *AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion* alongside Case 5.
-- [Waight et al.: interactive companion](https://state-media-influence-llm.github.io/): explore the training-data and model-response evidence alongside Case 8.
+- [Waight et al.: interactive companion](https://state-media-influence-llm.github.io/): explore the training-data and model-response evidence alongside Case 9.
 
-Extract the Source ZIP and run `quarto render W13/slide/week13.qmd` from the extracted `week13-student-source/` folder. The archive contains the 73-slide deck, eight studies, five tool introductions with official screenshots, a twenty-four-slide Lab, three reference slides, and the required compilation files. The studies are organized by the LLM’s research role: annotation and measurement, simulated respondents, and models as research subjects. Tool documentation and project-status notes appear in the reading index.
+We extract the Source ZIP and run `quarto render W13/slide/week13.qmd` from its `week13-student-source/` folder. The archive contains the **84-slide deck**, ten studies, five tools, **twenty-eight Lab slides**, **four reference slides**, and the required compilation files. The studies are organized around text measurement, simulated behavior and models as research subjects. Tool documentation and manuscript-version notes appear in the reading index.
 
-Case 2 reads the supplied prompting-workflow figure. Case 4 expands the path from original words to named factors, stated links, coding checks and descriptive graph summaries.
+Case 2 reads the supplied prompting-workflow figure. Case 4 follows original words through coding and graph summaries. Case 8 adds formal bargaining choices; Cases 9–10 examine political tone and governance values. Unpublished studies appear as selected excerpts, with their draft status identified.
 
-For the standalone Lab, extract `week13-lab.zip` and open `Lab_Session_W13.html`. The guide, setup QMD/HTML, `notebooks/`, `results/`, `assets/lab/` and `reading/` are kept together. Run the Python notebook with `notebooks/` as its working directory. Follow the package README to recompile either guide from the extracted folder.
+For the standalone Lab, we extract `week13-lab.zip` and open `Lab_Session_W13.html`. We keep the guide, setup QMD/HTML, `notebooks/`, `results/`, `assets/lab/` and `reading/` together. We run the notebooks with `notebooks/` as the Python working directory and follow the package README to recompile either guide.
 
-The Lab runs all thirteen countries using local Mistral v0.3; installation steps are included in the handout. Persona examples from Romania, Hungary and Germany distinguish roleplaying instructions from the multi-agent message route. The recorded 17:12 Taipei statements from December 3, 2026 are rerated later that day with a **1–7 willingness-to-help rubric**, without generating new statements or rescaling earlier scores. Role fidelity is checked separately from scoring the generated wording. Model weights and Python environments are downloaded or created on each student’s computer.
+The original Lab runs all thirteen countries with local Mistral v0.3. Persona examples from Romania, Hungary and Germany distinguish role instructions from the message route. Its December 3 statements and later **1–7 ratings** remain intact. We check role fidelity separately from willingness expressed in the generated text. Model weights and Python environments are downloaded or created on each computer.
 
-The survey comparison follows Figure 1's original country-label order. Its human-survey item remains 0–10, with an axis zoomed to 4.5–7.0; those means are not equivalent to the Lab's 1–7 judgments. Lab midrank records relative position among thirteen statements.
+The added persona experiment asks the original **0–10 survey question** independently under original and adjusted profiles: ten draws per country and condition, **260 recorded calls on December 4, 2026**. The mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**, with adjusted means of **5.0–7.7**. Those reference values are approximate figure readings at 0.05-point increments, and the profiles were calibrated using the survey pattern; this is not an independent validation or a human population estimate.
+
+The Wordfish step reads the thirteen saved full statements in R, with no new model calls. Its estimated text coordinate has no preset willingness meaning. The lecture shows the results; the executable R code stays in the Lab. Packages contain the required student files and selected excerpts, without teacher notes or full unpublished papers.

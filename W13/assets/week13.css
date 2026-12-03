@@ -180,3 +180,8 @@
 html.print-pdf .reveal :is(.case-guided, .role-section) .slide-body { margin-bottom: 90px !important; }
 html.print-pdf .reveal .folk-summary-stage .folk-summary-overview { display: flex !important; }
 html.print-pdf .reveal .folk-summary-stage .folk-summary-panel { display: none !important; }
+
+/* Keep the two added result figures clear of the discussion and source. */
+.reveal .study-governance.case-result .case-figure img { max-height: 330px; }
+
+.reveal .study-game.case-result .case-figure img { max-height: 330px; }

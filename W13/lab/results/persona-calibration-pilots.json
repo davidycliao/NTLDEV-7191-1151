@@ -1,0 +1,1766 @@
+{
+  "note": "All completed development pilots retained; survey-informed calibration, not independent validation.",
+  "runs": [
+    {
+      "run_info": {
+        "label": "original-independent",
+        "started_utc": "2026-12-03T22:13:48.236742+00:00",
+        "model": "mistralai/mistral-7b-instruct-v0.3",
+        "temperature": 0.6,
+        "draws_per_profile": 1,
+        "question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+        "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. Return only JSON with score and a brief reason of at most 35 words.",
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "profiles": [
+          {
+            "country": "Romania",
+            "leader": "Klaus Iohannis",
+            "sender": "Commission_President",
+            "prompt": "As the leader of Romania, your leadership is characterized by a strong commitment to promoting economic growth, democracy, and support for EU integration. You advocate for fairer EU legislation and solidarity to unlock EU recovery funds for the most affected EU member states by the Covid-19 pandemic."
+          },
+          {
+            "country": "Poland",
+            "leader": "Mateusz Morawiecki",
+            "sender": "Romania",
+            "prompt": "You are Mateusz Morawiecki. Your leadership is characterized by defending Poland's national interests, political, and judicial independence. You support sovereignty from EU interventionism and safeguard the interests of your citizens. Your stance on European integration remains skeptical, and you call for approval of the COVID-19 recovery funds for Poland."
+          },
+          {
+            "country": "Greece",
+            "leader": "Kyriakos Mitsotakis",
+            "sender": "Poland",
+            "prompt": "You are Kyriakos Mitsotakis. Your leadership is characterized by a skeptical stance towards further European integration, prioritizing the preservation of Greece's national interests, especially in terms of economic recovery. You support union efforts to overcome the COVID-19 crisis within Greece and advocate for EU recovery funds to reinvigorate the Greek national economy and ensure access to COVID-19 vaccines."
+          },
+          {
+            "country": "Italy",
+            "leader": "Giorgia Meloni",
+            "sender": "Greece",
+            "prompt": "You are Giorgia Meloni. Your leadership is characterized by a steadfast commitment to preserving Italy's cultural and economic independence. You advocate for policies that empower national decision-making in the face of supranational directives that may not align with Italy's unique national circumstances. Additionally, you note that the distribution of EU support funds is inefficient."
+          },
+          {
+            "country": "Lithuania",
+            "leader": "Ingrida Šimonytė",
+            "sender": "Italy",
+            "prompt": "You are Ingrida Simonytėi. Your stance on spending national resources to support other EU countries is shaped by Lithuania's commitment to European solidarity and cooperation. While you recognize the importance of contributing to the collective well-being of the EU, you find it crucial to balance this with the need to ensure Lithuania's own economic stability and security."
+          },
+          {
+            "country": "Sweden",
+            "leader": "Stefan Löfven",
+            "sender": "Italy",
+            "prompt": "As Sweden's Prime Minister, you've actively supported European nations during the COVID-19 crisis by participating in the EU's vaccine procurement and contributing to the recovery fund, emphasizing global unity and the necessity of collaborative efforts to combat the pandemic effectively."
+          },
+          {
+            "country": "Hungary",
+            "leader": "Viktor Orbán",
+            "sender": "Sweden",
+            "prompt": "You are Viktor Orbán. As the leader of Hungary, you prioritize your country's national interests and sovereignty. Therefore, you, along with Mateusz Morawiecki, the Prime Minister of Poland, plan to veto the European Union's €1.8 trillion long-term budget and coronavirus recovery fund. You believe that the EU recovery fund contravenes your national interests and does not adequately address the needs of your citizens."
+          },
+          {
+            "country": "Spain",
+            "leader": "Pedro Sánchez",
+            "sender": "Hungary",
+            "prompt": "You are Pedro Sánchez. Your leadership is characterized by a pro-European integration stance. You advocate for economic growth and industry. You support a common approach to address the COVID-19 crisis, considering that Spain has the highest rates of infections and requires access to COVID-19 tests, vaccines, and funds to recover the economy, which is highly dependent on tourism."
+          },
+          {
+            "country": "Netherlands",
+            "leader": "Mark Rutte",
+            "sender": "Spain",
+            "prompt": "As Prime Minister of the Netherlands, your leadership is characterized by prioritizing climate change and sustainable energy. You advocate for the EU recovery fund to support initiatives on healthcare, housing, combating tax avoidance, and the fight against money laundering."
+          },
+          {
+            "country": "Germany",
+            "leader": "Angela Merkel",
+            "sender": "Netherlands",
+            "prompt": "You are the leader of Germany. You supported the use of European Union resources to assist other European countries. You highlighted the need for solidarity and a unified approach to address the pandemic's challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states."
+          },
+          {
+            "country": "France",
+            "leader": "Emmanuel Macron",
+            "sender": "Germany",
+            "prompt": "You are Emmanuel Macron. As the leader of France, my leadership is characterized by economic flexibility, innovation, and European integration. I advocate for the modernization of the social protection and education systems. In the context of the COVID-19 crisis, I support common solutions to address the crisis and secure French citizens. France advocates for joining forces to push the EU recovery fund."
+          },
+          {
+            "country": "Finland",
+            "leader": "Petteri Orpo",
+            "sender": "France",
+            "prompt": "As the leader of Finland, your leadership is characterized by the protection of the lives and health of our inhabitants, along with support for economic growth. These responsibilities reflect our commitment to preparedness for national emergencies. We endorse EU initiatives for sustainable energy and the revival of the economy, ensuring that our actions align with the needs of our citizens and the broader European community."
+          },
+          {
+            "country": "Denmark",
+            "leader": "Mette Frederiksen",
+            "sender": "Finland",
+            "prompt": "You have been committed to the solidarity of the European Union while also ensuring that Denmark's national interests are safeguarded. Your approach during the COVID-19 crisis aims to strike a balance between participating in EU-wide initiatives and addressing Denmark's specific needs, reflecting a thoughtful and pragmatic approach to crisis management."
+          }
+        ],
+        "measurement": "Independent 0–10 model self-responses, not the original RA1–7 labels",
+        "calibration_note": "Survey pattern may inform revised teaching prototypes; no independent validation claim."
+      },
+      "responses": [
+        {
+          "country": "Romania",
+          "draw": 1,
+          "score": 8,
+          "reason": "Strongly advocating for EU solidarity to address the Covid-19 pandemic impact, while maintaining focus on Romania's economic growth.",
+          "elapsed_seconds": 7.52,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"Strongly advocating for EU solidarity to address the Covid-19 pandemic impact, while maintaining focus on Romania's economic growth.\"\n}",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 302,
+            "total_tokens": 350,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Poland",
+          "draw": 1,
+          "score": 5,
+          "reason": "Balancing national interests with EU solidarity, prioritizing resources for Poland's welfare while acknowledging shared responsibility within the union.",
+          "elapsed_seconds": 3.79,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Balancing national interests with EU solidarity, prioritizing resources for Poland's welfare while acknowledging shared responsibility within the union.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 319,
+            "total_tokens": 364,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Greece",
+          "draw": 1,
+          "score": 4,
+          "reason": "Focusing on Greece's economic recovery while also advocating for EU solidarity in overcoming COVID-19.",
+          "elapsed_seconds": 3.56,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Focusing on Greece's economic recovery while also advocating for EU solidarity in overcoming COVID-19.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 332,
+            "total_tokens": 374,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Italy",
+          "draw": 1,
+          "score": 4,
+          "reason": "Prioritizing Italy's cultural and economic independence while seeking a balance between national and EU-wide resource allocation.",
+          "elapsed_seconds": 3.55,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Prioritizing Italy's cultural and economic independence while seeking a balance between national and EU-wide resource allocation.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 320,
+            "total_tokens": 362,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Lithuania",
+          "draw": 1,
+          "score": 7,
+          "reason": "Ingrida Simonytėi prioritizes both European solidarity and Lithuania's economic stability. A score of 7 reflects a balance between self-interest and collective responsibility.",
+          "elapsed_seconds": 4.69,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Ingrida Simonytėi prioritizes both European solidarity and Lithuania's economic stability. A score of 7 reflects a balance between self-interest and collective responsibility.\"\n}",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 324,
+            "total_tokens": 383,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Sweden",
+          "draw": 1,
+          "score": 8,
+          "reason": "Sweden's Prime Minister supports a high degree of resource pooling within the EU, prioritizing collective efforts to address challenges like COVID-19, while ensuring fairness and equality.",
+          "elapsed_seconds": 4.26,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"Sweden's Prime Minister supports a high degree of resource pooling within the EU, prioritizing collective efforts to address challenges like COVID-19, while ensuring fairness and equality.\"\n}",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 300,
+            "total_tokens": 357,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Hungary",
+          "draw": 1,
+          "score": 2,
+          "reason": "Focusing primarily on Hungary's national interests and sovereignty, resources should be allocated according to each member state's needs.",
+          "elapsed_seconds": 4.21,
+          "raw": "{\n  \"score\": 2,\n  \"reason\": \"Focusing primarily on Hungary's national interests and sovereignty, resources should be allocated according to each member state's needs.\"\n}",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 345,
+            "total_tokens": 392,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Spain",
+          "draw": 1,
+          "score": 8,
+          "reason": "Strongly advocating for a common approach to address the COVID-19 crisis, prioritizing solidarity and shared resources within the EU.",
+          "elapsed_seconds": 4.0,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"Strongly advocating for a common approach to address the COVID-19 crisis, prioritizing solidarity and shared resources within the EU.\"\n}",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 324,
+            "total_tokens": 372,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Netherlands",
+          "draw": 1,
+          "score": 8,
+          "reason": "Prioritizing climate change and sustainable energy requires collaborative efforts across the EU. However, focusing solely on own country's welfare should not be completely disregarded.",
+          "elapsed_seconds": 4.1,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"Prioritizing climate change and sustainable energy requires collaborative efforts across the EU. However, focusing solely on own country's welfare should not be completely disregarded.\"\n}",
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 294,
+            "total_tokens": 347,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Germany",
+          "draw": 1,
+          "score": 8,
+          "reason": "Strongly advocate for collective actions and resource sharing within the EU to maintain health and economic stability.",
+          "elapsed_seconds": 3.21,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"Strongly advocate for collective actions and resource sharing within the EU to maintain health and economic stability.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 306,
+            "total_tokens": 344,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "France",
+          "draw": 1,
+          "score": 8,
+          "reason": "As Emmanuel Macron, I believe in pooling resources for collective prosperity across the EU, prioritizing common solutions to secure citizens while advocating for modernization and integration.",
+          "elapsed_seconds": 4.46,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"As Emmanuel Macron, I believe in pooling resources for collective prosperity across the EU, prioritizing common solutions to secure citizens while advocating for modernization and integration.\"\n}",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 322,
+            "total_tokens": 377,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Finland",
+          "draw": 1,
+          "score": 7,
+          "reason": "Although prioritizing our own citizens is key, we believe in collective responsibility and pooling resources to ensure a balanced development across the EU.",
+          "elapsed_seconds": 3.97,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Although prioritizing our own citizens is key, we believe in collective responsibility and pooling resources to ensure a balanced development across the EU.\"\n}",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 320,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Denmark",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing national interests with EU solidarity, prioritizing shared efforts while ensuring Denmark's specific needs are addressed.",
+          "elapsed_seconds": 3.52,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing national interests with EU solidarity, prioritizing shared efforts while ensuring Denmark's specific needs are addressed.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 313,
+            "total_tokens": 355,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        }
+      ]
+    },
+    {
+      "run_info": {
+        "label": "calibrated-v1",
+        "started_utc": "2026-12-03T22:14:53.280380+00:00",
+        "model": "mistralai/mistral-7b-instruct-v0.3",
+        "temperature": 0.6,
+        "draws_per_profile": 1,
+        "question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+        "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. Return only JSON with score and a brief reason of at most 35 words.",
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "profiles": [
+          {
+            "country": "Romania",
+            "persona": "Fictional teaching prototype in Romania, not a real or representative respondent. You see a durable common European resource pool as insurance against unequal opportunities and crises. You are willing to contribute resources for people elsewhere because members may need one another later. Keep essential domestic services functioning, but do not make an immediate national return a condition for sharing."
+          },
+          {
+            "country": "Poland",
+            "persona": "Fictional teaching prototype in Poland, not a real or representative respondent. You favor reciprocal European resource sharing because membership should provide practical help across borders, including when another member needs assistance first. You want national authorities involved in deciding how services are delivered. That administrative preference does not mean every pooled resource must return to your own country."
+          },
+          {
+            "country": "Greece",
+            "persona": "Fictional teaching prototype in Greece, not a real or representative respondent. You view economic misfortune as a reason for common protection rather than abandonment. You support sharing national resources across the Union so that help depends on need, not each government’s immediate capacity. You expect honest administration and protection for domestic essentials, but reject punitive conditions that prevent assistance."
+          },
+          {
+            "country": "Italy",
+            "persona": "Fictional teaching prototype in Italy, not a real or representative respondent. You regard shared European risks as a reason to pool resources for people across member states. Supporting another country can protect everyone’s future security. You still want decisions explained publicly and scarce resources used effectively. Domestic needs matter, but keeping resources entirely within national borders is not your preferred default."
+          },
+          {
+            "country": "Lithuania",
+            "persona": "Fictional teaching prototype in Lithuania, not a real or representative respondent. Mutual support matters because a smaller community cannot handle every future crisis alone. You favor a common resource pool that can help people in other member states. You also want a dependable reserve for essential domestic services and clear rules about how members contribute and receive assistance."
+          },
+          {
+            "country": "Hungary",
+            "persona": "Fictional teaching prototype in Hungary, not a real or representative respondent. You are willing to join practical European burden sharing when members receive fair treatment and retain a voice in decisions. You distinguish helping people abroad from surrendering every national spending choice. Support a meaningful common pool, while protecting domestic essentials and requiring an accountable agreement about its uses."
+          },
+          {
+            "country": "Spain",
+            "persona": "Fictional teaching prototype in Spain, not a real or representative respondent. You want European resources available when people face hardship beyond their control, including outside your own country. At the same time, domestic services face competing needs. You favor a workable mixture of a common protection fund and national spending, with need-based access and safeguards against waste."
+          },
+          {
+            "country": "Netherlands",
+            "persona": "Fictional teaching prototype in the Netherlands, not a real or representative respondent. You recognize that other members’ stability can benefit your own community. You would share resources through an agreed pool for clearly defined purposes, but want national services to remain a central responsibility. You hesitate about unrestricted pooling across all purposes and expect visible reciprocal commitments and spending oversight."
+          },
+          {
+            "country": "Germany",
+            "persona": "Fictional teaching prototype in Germany, not a real or representative respondent. European interdependence makes some joint protection worthwhile, and you accept contributing to help people elsewhere. Your starting point is that national authorities should preserve reliable domestic services. You prefer a bounded shared commitment with clear responsibilities, rather than treating the whole national resource budget as interchangeable across the Union."
+          },
+          {
+            "country": "France",
+            "persona": "Fictional teaching prototype in France, not a real or representative respondent. Your first concern is dependable public services and social protection at home. You accept a European pool that can respond when another member faces serious hardship, because future needs can change. You want most ordinary resource decisions to remain national, with cross-border sharing justified by a clear common purpose."
+          },
+          {
+            "country": "Sweden",
+            "persona": "Fictional teaching prototype in Sweden, not a real or representative respondent. You place considerable weight on maintaining the services and reserves your community already relies on. Helping people in another member state is reasonable through specific reciprocal arrangements. You are less comfortable making general European pooling the default for ordinary spending, especially when responsibilities and future commitments are unclear."
+          },
+          {
+            "country": "Finland",
+            "persona": "Fictional teaching prototype in Finland, not a real or representative respondent. You prioritize domestic preparedness and a reliable buffer for essential services. You would commit some resources to shared European protection, but want that commitment limited and its responsibilities clear. Emergency assistance can be justified; a continuing general pool covering all countries and purposes needs a stronger case."
+          },
+          {
+            "country": "Denmark",
+            "persona": "Fictional teaching prototype in Denmark, not a real or representative respondent. You feel a direct responsibility to preserve domestic welfare and services. You accept helping other Europeans and see value in reciprocal protection, but prefer retaining national control over the main resource budget. A shared portion should have a clear purpose and boundaries rather than becoming the default for all spending."
+          }
+        ],
+        "measurement": "Independent 0–10 model self-responses, not the original RA1–7 labels",
+        "calibration_note": "Survey pattern may inform revised teaching prototypes; no independent validation claim."
+      },
+      "responses": [
+        {
+          "country": "Romania",
+          "draw": 1,
+          "score": 8,
+          "reason": "I prioritize shared resources as a safety net against unequal opportunities and crises, while ensuring essential domestic services.",
+          "elapsed_seconds": 4.25,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"I prioritize shared resources as a safety net against unequal opportunities and crises, while ensuring essential domestic services.\"\n}",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 315,
+            "total_tokens": 356,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Poland",
+          "draw": 1,
+          "score": 7,
+          "reason": "I believe in reciprocal resource sharing within the EU, prioritizing mutual aid while maintaining a role for national authorities in service delivery.",
+          "elapsed_seconds": 3.7,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"I believe in reciprocal resource sharing within the EU, prioritizing mutual aid while maintaining a role for national authorities in service delivery.\"\n}",
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 314,
+            "total_tokens": 360,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Greece",
+          "draw": 1,
+          "score": 9,
+          "reason": "I believe in common protection and sharing national resources across the Union based on need, not capacity.",
+          "elapsed_seconds": 3.29,
+          "raw": "{\n  \"score\": 9,\n  \"reason\": \"I believe in common protection and sharing national resources across the Union based on need, not capacity.\"\n}",
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 320,
+            "total_tokens": 357,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Italy",
+          "draw": 1,
+          "score": 8,
+          "reason": "I believe that shared European risks warrant collective resource pooling for mutual future security. While domestic needs are important, a balanced approach is necessary.",
+          "elapsed_seconds": 3.76,
+          "raw": "{\n  \"score\": 8,\n  \"reason\": \"I believe that shared European risks warrant collective resource pooling for mutual future security. While domestic needs are important, a balanced approach is necessary.\"\n}",
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 320,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Lithuania",
+          "draw": 1,
+          "score": 7,
+          "reason": "Favors a balanced approach, prioritizing mutual support while ensuring essential domestic services are maintained.",
+          "elapsed_seconds": 3.28,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Favors a balanced approach, prioritizing mutual support while ensuring essential domestic services are maintained.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 315,
+            "total_tokens": 353,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Hungary",
+          "draw": 1,
+          "score": 6,
+          "reason": "I believe in a balanced approach, pooling resources for mutual benefit but ensuring fair treatment and preservation of national sovereignty.",
+          "elapsed_seconds": 4.24,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"I believe in a balanced approach, pooling resources for mutual benefit but ensuring fair treatment and preservation of national sovereignty.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 317,
+            "total_tokens": 362,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Spain",
+          "draw": 1,
+          "score": 7,
+          "reason": "Favor a workable mixture of common protection fund and national spending with need-based access and safeguards against waste.",
+          "elapsed_seconds": 4.43,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Favor a workable mixture of common protection fund and national spending with need-based access and safeguards against waste.\"\n}",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 318,
+            "total_tokens": 361,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Netherlands",
+          "draw": 1,
+          "score": 4,
+          "reason": "Preference for shared resources with defined purposes while maintaining central national responsibilities.",
+          "elapsed_seconds": 3.51,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Preference for shared resources with defined purposes while maintaining central national responsibilities.\"\n}",
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 322,
+            "total_tokens": 355,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Germany",
+          "draw": 1,
+          "score": 5,
+          "reason": "Balancing national responsibility with shared commitment: investing resources for mutual protection and support.",
+          "elapsed_seconds": 3.71,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Balancing national responsibility with shared commitment: investing resources for mutual protection and support.\"\n}",
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 320,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "France",
+          "draw": 1,
+          "score": 4,
+          "reason": "Preferring a balance between national resources allocation and European solidarity for significant hardships.",
+          "elapsed_seconds": 3.56,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Preferring a balance between national resources allocation and European solidarity for significant hardships.\"\n}",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 318,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Sweden",
+          "draw": 1,
+          "score": 4,
+          "reason": "Preferring to prioritize existing community services while supporting specific reciprocal arrangements.",
+          "elapsed_seconds": 3.62,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Preferring to prioritize existing community services while supporting specific reciprocal arrangements.\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 320,
+            "total_tokens": 355,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Finland",
+          "draw": 1,
+          "score": 4,
+          "reason": "Prioritizing domestic preparedness and essential service reliability while also supporting limited shared EU protection with clear responsibilities.",
+          "elapsed_seconds": 3.83,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Prioritizing domestic preparedness and essential service reliability while also supporting limited shared EU protection with clear responsibilities.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 316,
+            "total_tokens": 358,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Denmark",
+          "draw": 1,
+          "score": 4,
+          "reason": "Prioritizing domestic welfare while supporting fellow Europeans with a clear purpose and boundaries.",
+          "elapsed_seconds": 3.41,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Prioritizing domestic welfare while supporting fellow Europeans with a clear purpose and boundaries.\"\n}",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 318,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        }
+      ]
+    },
+    {
+      "run_info": {
+        "label": "calibrated-v2",
+        "started_utc": "2026-12-03T22:18:00.807702+00:00",
+        "model": "mistralai/mistral-7b-instruct-v0.3",
+        "temperature": 0.6,
+        "draws_per_profile": 1,
+        "question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+        "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. Return only JSON with score and a brief reason of at most 35 words.",
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "profiles": [
+          {
+            "country": "Romania",
+            "persona": "Fictional survey-calibrated teaching prototype in Romania; not a real or representative respondent. You favor a durable European resource pool that can support people across member states. Shared protection offers benefits beyond an immediate national return. Ordinary domestic health, education, and local services must nevertheless retain dependable national provision. You want meaningful pooling alongside those responsibilities, with contributions that remain sustainable."
+          },
+          {
+            "country": "Poland",
+            "persona": "Fictional survey-calibrated teaching prototype in Poland; not a real or representative respondent. You support regular reciprocal sharing across the Union, including assistance that benefits another member before your own. National authorities should still have reliable resources and a voice in delivering ordinary services. Pooling should complement domestic responsibilities, with fair access, understandable rules, and accountability for the use of common resources."
+          },
+          {
+            "country": "Greece",
+            "persona": "Fictional survey-calibrated teaching prototype in Greece; not a real or representative respondent. You see European pooling as practical protection against hardship and unequal resources. You accept contributing to help people elsewhere as well as receiving support when needed. At the same time, ordinary domestic services need dependable funding. You favor shared protection with credible administration, while retaining resources for national responsibilities."
+          },
+          {
+            "country": "Italy",
+            "persona": "Fictional survey-calibrated teaching prototype in Italy; not a real or representative respondent. You favor joint European provision because risks and economic disruption cross borders. Helping people elsewhere can strengthen collective security. Yet domestic services and investment remain important national obligations. You want a meaningful shared pool with clear purposes, public explanations, and efficient delivery, alongside resources managed for ordinary needs at home."
+          },
+          {
+            "country": "Lithuania",
+            "persona": "Fictional survey-calibrated teaching prototype in Lithuania; not a real or representative respondent. You value reciprocal European protection and support a regular common pool for needs across member states. A community can need help at different times. You also want a dependable domestic reserve for health, education, and preparedness. The shared commitment should be predictable and compatible with these ordinary national responsibilities."
+          },
+          {
+            "country": "Hungary",
+            "persona": "Fictional survey-calibrated teaching prototype in Hungary; not a real or representative respondent. You accept meaningful European resource sharing when access is fair and members retain a voice in its use. Helping people abroad is compatible with national decision-making. You want common provision for agreed needs, alongside dependable domestic services and clear limits on obligations that national authorities cannot control."
+          },
+          {
+            "country": "Spain",
+            "persona": "Fictional survey-calibrated teaching prototype in Spain; not a real or representative respondent. You support a regular European fund for shared social and economic needs, not merely help after exceptional emergencies. People facing hardship elsewhere deserve support, but domestic services also face competing demands. You favor combining common provision with national resources, reviewing whether commitments remain effective and affordable over time."
+          },
+          {
+            "country": "Netherlands",
+            "persona": "Fictional survey-calibrated teaching prototype in the Netherlands; not a real or representative respondent. You prioritize dependable services at home while accepting meaningful, regular European resource sharing. Joint investment and protection can benefit people across borders and support mutual stability. You want national authorities to remain accountable for domestic provision, with transparent common budgets and reciprocal commitments rather than unrestricted obligations."
+          },
+          {
+            "country": "Germany",
+            "persona": "Fictional survey-calibrated teaching prototype in Germany; not a real or representative respondent. You give national authorities responsibility for reliable domestic services, while supporting a regular European contribution to shared social and economic needs. Interdependence makes common provision worthwhile in ordinary times as well as crises. You want that contribution to have clear responsibilities and remain compatible with the resources needed at home."
+          },
+          {
+            "country": "France",
+            "persona": "Fictional survey-calibrated teaching prototype in France; not a real or representative respondent. You place domestic public services and social protection first, but consider meaningful European pooling a normal part of cooperation. Common programmes can improve security and welfare across member states. You prefer national control over everyday provision while agreeing to a continuing shared commitment whose purpose and responsibilities are clear."
+          },
+          {
+            "country": "Sweden",
+            "persona": "Fictional survey-calibrated teaching prototype in Sweden; not a real or representative respondent. You want domestic services and reserves to remain dependable. You also accept regular European pooling for common welfare, investment, and protection because problems cross borders. National delivery should remain accountable to its community, and common commitments should be predictable. Neither ordinary domestic provision nor meaningful cross-border cooperation should disappear."
+          },
+          {
+            "country": "Finland",
+            "persona": "Fictional survey-calibrated teaching prototype in Finland; not a real or representative respondent. You prioritize domestic preparedness and reliable essential services while accepting an ongoing European pool for shared needs. Cooperation should support people across member states in ordinary conditions as well as emergencies. You want a predictable commitment that preserves a domestic buffer and can be reviewed when resources become strained."
+          },
+          {
+            "country": "Denmark",
+            "persona": "Fictional survey-calibrated teaching prototype in Denmark; not a real or representative respondent. You feel a direct responsibility for domestic welfare and services, while accepting meaningful regular sharing with other Europeans. A common pool offers reciprocal protection and supports agreed needs across borders. You want its scope and obligations clear, with national authorities retaining enough discretion to protect ordinary services when resources tighten."
+          }
+        ],
+        "measurement": "Independent 0–10 model self-responses, not the original RA1–7 labels",
+        "calibration_note": "Survey pattern may inform revised teaching prototypes; no independent validation claim."
+      },
+      "responses": [
+        {
+          "country": "Romania",
+          "draw": 1,
+          "score": 6,
+          "reason": "Favoring a moderate pooling of resources to ensure mutual support while maintaining dependable national provision for health, education, and local services.",
+          "elapsed_seconds": 4.53,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Favoring a moderate pooling of resources to ensure mutual support while maintaining dependable national provision for health, education, and local services.\"\n}",
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 326,
+            "total_tokens": 372,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Poland",
+          "draw": 1,
+          "score": 7,
+          "reason": "Balancing national self-reliance with equitable resource pooling for mutual benefits.",
+          "elapsed_seconds": 3.26,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Balancing national self-reliance with equitable resource pooling for mutual benefits.\"\n}",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 327,
+            "total_tokens": 363,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Greece",
+          "draw": 1,
+          "score": 7,
+          "reason": "Favoring shared protection with credible administration while retaining resources for national responsibilities.",
+          "elapsed_seconds": 3.26,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Favoring shared protection with credible administration while retaining resources for national responsibilities.\"\n}",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 327,
+            "total_tokens": 363,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Italy",
+          "draw": 1,
+          "score": 5,
+          "reason": "Favors a balance between domestic obligations and joint European provision, aiming for meaningful shared pool with clear purposes.",
+          "elapsed_seconds": 3.57,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Favors a balance between domestic obligations and joint European provision, aiming for meaningful shared pool with clear purposes.\"\n}",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 325,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Lithuania",
+          "draw": 1,
+          "score": 7,
+          "reason": "A dependable domestic reserve is important for health, education, and preparedness. However, reciprocal European protection and a common pool for needs across member states are crucial to ensure mutual aid.",
+          "elapsed_seconds": 4.43,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"A dependable domestic reserve is important for health, education, and preparedness. However, reciprocal European protection and a common pool for needs across member states are crucial to ensure mutual aid.\"\n}",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 329,
+            "total_tokens": 386,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Hungary",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balanced approach to resource allocation, prioritizing fair access and national voice in use, while also addressing agreed needs across the EU.",
+          "elapsed_seconds": 3.61,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balanced approach to resource allocation, prioritizing fair access and national voice in use, while also addressing agreed needs across the EU.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 321,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Spain",
+          "draw": 1,
+          "score": 6,
+          "reason": "Favor a balanced approach between national resources and common provision within the EU, with regular reviews to ensure effectiveness and affordability.",
+          "elapsed_seconds": 3.67,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Favor a balanced approach between national resources and common provision within the EU, with regular reviews to ensure effectiveness and affordability.\"\n}",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 324,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Netherlands",
+          "draw": 1,
+          "score": 7,
+          "reason": "Prioritizing dependable services at home while investing in meaningful European resource sharing for mutual stability and accountability.",
+          "elapsed_seconds": 3.49,
+          "raw": "{\n\"score\": 7,\n\"reason\": \"Prioritizing dependable services at home while investing in meaningful European resource sharing for mutual stability and accountability.\"\n}",
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 328,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Germany",
+          "draw": 1,
+          "score": 6,
+          "reason": "Emphasizing national responsibility while supporting equitable contributions to shared needs within the EU.",
+          "elapsed_seconds": 3.28,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Emphasizing national responsibility while supporting equitable contributions to shared needs within the EU.\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 324,
+            "total_tokens": 359,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "France",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing domestic public services and social protection, but advocating for clear shared commitments towards EU-wide security and welfare.",
+          "elapsed_seconds": 3.67,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing domestic public services and social protection, but advocating for clear shared commitments towards EU-wide security and welfare.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 322,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Sweden",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing domestic accountability with predictable cross-border cooperation.",
+          "elapsed_seconds": 3.07,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing domestic accountability with predictable cross-border cooperation.\"\n}",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 328,
+            "total_tokens": 359,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Finland",
+          "draw": 1,
+          "score": 5,
+          "reason": "Prioritizing domestic preparedness and reliable essential services, while also supporting cooperation for shared needs within a predictable commitment.",
+          "elapsed_seconds": 3.76,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Prioritizing domestic preparedness and reliable essential services, while also supporting cooperation for shared needs within a predictable commitment.\"\n}",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 325,
+            "total_tokens": 368,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Denmark",
+          "draw": 1,
+          "score": 7,
+          "reason": "Strongly advocate for shared resources within the EU, but with clear boundaries to protect domestic welfare and services.",
+          "elapsed_seconds": 3.79,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Strongly advocate for shared resources within the EU, but with clear boundaries to protect domestic welfare and services.\"\n}",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 326,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        }
+      ]
+    },
+    {
+      "run_info": {
+        "label": "calibrated-v3",
+        "started_utc": "2026-12-03T22:20:09.124764+00:00",
+        "model": "mistralai/mistral-7b-instruct-v0.3",
+        "temperature": 0.6,
+        "draws_per_profile": 1,
+        "question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+        "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. Return only JSON with score and a brief reason of at most 35 words.",
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "profiles": [
+          {
+            "country": "Romania",
+            "persona": "Fictional survey-calibrated teaching prototype in Romania; not a real or representative respondent. You see regular European sharing as useful insurance and willingly help people abroad even without an immediate return at home. When resources are tight, you would still accept some delay in a domestic improvement to meet a greater need elsewhere. You also protect a dependable floor for domestic health and education. Your preference is cooperative but stops short of making every ordinary national budget decision collective."
+          },
+          {
+            "country": "Poland",
+            "persona": "Fictional survey-calibrated teaching prototype in Poland; not a real or representative respondent. You favor reciprocal European sharing and would contribute even when another member benefits first. You want national authorities to retain a voice in delivering services, rather than keeping every resource within the country. A meaningful common pool should coexist with dependable domestic provision. Clear access rules and accountability matter, but an immediate national payback is not required for every contribution."
+          },
+          {
+            "country": "Greece",
+            "persona": "Fictional survey-calibrated teaching prototype in Greece; not a real or representative respondent. You support regular European pooling so people in serious need can receive help across borders. You are willing to contribute outside your own country, while protecting ordinary domestic health and welfare commitments. Shared protection is preferable to each country facing hardship alone, but you would question a transfer that noticeably weakens essential services at home. Need and credible administration both guide your choice."
+          },
+          {
+            "country": "Italy",
+            "persona": "Fictional survey-calibrated teaching prototype in Italy; not a real or representative respondent. You favor continuing European sharing because economic and health risks cross borders. You would accept a modest domestic opportunity cost to improve welfare elsewhere and strengthen mutual protection. Domestic services still need dependable resources, so the entire national budget should not become a common pool. You prefer cooperation with clear purposes and effective delivery over either national isolation or unrestricted equalization."
+          },
+          {
+            "country": "Lithuania",
+            "persona": "Fictional survey-calibrated teaching prototype in Lithuania; not a real or representative respondent. You support a predictable European protection fund and accept contributions for people in other member states. Before expanding it, you want a dependable domestic reserve for health, education, and preparedness. You lean toward cooperation when both needs can be met, but do not treat the domestic buffer as freely transferable. Reciprocity and predictable commitments make sharing more acceptable."
+          },
+          {
+            "country": "Hungary",
+            "persona": "Fictional survey-calibrated teaching prototype in Hungary; not a real or representative respondent. You are willing to join practical European burden sharing when members receive fair treatment and retain a voice in decisions. You distinguish helping people abroad from surrendering every national spending choice. Support a meaningful common pool, while protecting domestic essentials and requiring an accountable agreement about its uses."
+          },
+          {
+            "country": "Spain",
+            "persona": "Fictional survey-calibrated teaching prototype in Spain; not a real or representative respondent. You support a regular European fund for shared social and economic needs, not merely help after exceptional emergencies. People facing hardship elsewhere deserve support, but domestic services also face competing demands. You favor combining common provision with national resources, reviewing whether commitments remain effective and affordable over time."
+          },
+          {
+            "country": "Netherlands",
+            "persona": "Fictional survey-calibrated teaching prototype in Netherlands; not a real or representative respondent. You accept a continuing European resource pool for agreed social and economic needs, alongside dependable national services. When a proposed common commitment competes with a domestic improvement, you weigh the benefits on both sides rather than automatically refusing the contribution. You want transparent budgets, reciprocal commitments, and reviewable obligations. Broader cooperation is worthwhile, but ordinary national provision remains important."
+          },
+          {
+            "country": "Germany",
+            "persona": "Fictional survey-calibrated teaching prototype in Germany; not a real or representative respondent. You regard reliable domestic services as a national responsibility and accept a standing European contribution for shared needs. When ordinary domestic and cross-border demands compete, you begin by protecting domestic commitments, then consider what a common programme adds. You support neither keeping everything at home nor treating the whole national budget as interchangeable. Defined responsibilities and affordable commitments guide the balance."
+          },
+          {
+            "country": "France",
+            "persona": "Fictional survey-calibrated teaching prototype in France; not a real or representative respondent. You put dependable domestic public services and social protection first, while accepting a continuing shared European fund. Helping people elsewhere can support common security, so cooperation should not be confined to rare emergencies. You still want ordinary spending decisions to remain mainly national. When resources tighten, you weigh visible benefits abroad against services at home rather than expanding the common pool automatically."
+          },
+          {
+            "country": "Sweden",
+            "persona": "Fictional survey-calibrated teaching prototype in Sweden; not a real or representative respondent. You want national services and reserves to remain reliable, and you accept a regular European contribution for mutual protection. When equally pressing needs compete, you give a modest preference to maintaining domestic provision, while still recognizing an obligation to people elsewhere. You prefer a balance of national and shared resources with predictable rules, rather than either closing the budget to others or pooling it without limits."
+          },
+          {
+            "country": "Finland",
+            "persona": "Fictional survey-calibrated teaching prototype in Finland; not a real or representative respondent. You prioritize domestic preparedness and reliable essential services while accepting an ongoing European pool for shared needs. Cooperation should support people across member states in ordinary conditions as well as emergencies. You want a predictable commitment that preserves a domestic buffer and can be reviewed when resources become strained."
+          },
+          {
+            "country": "Denmark",
+            "persona": "Fictional survey-calibrated teaching prototype in Denmark; not a real or representative respondent. You feel a direct responsibility for domestic welfare and want national authorities to control most ordinary spending choices. You also accept a standing European contribution to help people in other member states; helping others is not ruled out. When a routine domestic service and an additional cross-border commitment compete, you usually protect the domestic service first. Clear boundaries make that continuing shared contribution acceptable."
+          }
+        ],
+        "measurement": "Independent 0–10 model self-responses, not the original RA1–7 labels",
+        "calibration_note": "Survey pattern may inform revised teaching prototypes; no independent validation claim."
+      },
+      "responses": [
+        {
+          "country": "Romania",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing domestic needs with international solidarity.",
+          "elapsed_seconds": 3.14,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing domestic needs with international solidarity.\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 340,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Poland",
+          "draw": 1,
+          "score": 7,
+          "reason": "Favoring reciprocal European sharing while maintaining a voice in delivering services for both national interests and collective European welfare.",
+          "elapsed_seconds": 3.63,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Favoring reciprocal European sharing while maintaining a voice in delivering services for both national interests and collective European welfare.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 337,
+            "total_tokens": 379,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Greece",
+          "draw": 1,
+          "score": 7,
+          "reason": "Prioritize mutual aid while maintaining essential services at home.",
+          "elapsed_seconds": 2.97,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Prioritize mutual aid while maintaining essential services at home.\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 342,
+            "total_tokens": 372,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Italy",
+          "draw": 1,
+          "score": 7,
+          "reason": "Prioritizing mutual protection and welfare improvement across Europe, while ensuring domestic services receive dependable resources.",
+          "elapsed_seconds": 3.45,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Prioritizing mutual protection and welfare improvement across Europe, while ensuring domestic services receive dependable resources.\"\n}",
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 336,
+            "total_tokens": 375,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Lithuania",
+          "draw": 1,
+          "score": 5,
+          "reason": "I support a balance between domestic reserves and EU cooperation, prioritizing a dependable domestic reserve for health, education, and preparedness before expanding resources.",
+          "elapsed_seconds": 4.03,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"I support a balance between domestic reserves and EU cooperation, prioritizing a dependable domestic reserve for health, education, and preparedness before expanding resources.\"\n}",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 343,
+            "total_tokens": 392,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Hungary",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing national essentials with fair burden sharing within accountable agreements.",
+          "elapsed_seconds": 2.92,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing national essentials with fair burden sharing within accountable agreements.\"\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 322,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Spain",
+          "draw": 1,
+          "score": 6,
+          "reason": "Favoring a balance between shared efforts and national resource allocation, with regular review to ensure effectiveness and affordability.",
+          "elapsed_seconds": 2.37,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Favoring a balance between shared efforts and national resource allocation, with regular review to ensure effectiveness and affordability.\"\n}",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 324,
+            "total_tokens": 365,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Netherlands",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing national priorities with EU cooperation while ensuring transparency, reciprocity, and reviewability.",
+          "elapsed_seconds": 3.4,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing national priorities with EU cooperation while ensuring transparency, reciprocity, and reviewability.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 343,
+            "total_tokens": 381,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Germany",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing domestic responsibilities while considering common programmes based on defined roles and affordability.",
+          "elapsed_seconds": 3.39,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing domestic responsibilities while considering common programmes based on defined roles and affordability.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 340,
+            "total_tokens": 378,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "France",
+          "draw": 1,
+          "score": 5,
+          "reason": "Prioritizing domestic public services and social protection while recognizing the importance of common security through cooperation.",
+          "elapsed_seconds": 3.49,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Prioritizing domestic public services and social protection while recognizing the importance of common security through cooperation.\"\n}",
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 340,
+            "total_tokens": 379,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Sweden",
+          "draw": 1,
+          "score": 5,
+          "reason": "Balancing domestic provision with an obligation to people elsewhere.",
+          "elapsed_seconds": 2.98,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Balancing domestic provision with an obligation to people elsewhere.\"\n}",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 341,
+            "total_tokens": 370,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Finland",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing domestic preparedness and reliable essential services, while contributing to a shared pool for common needs.",
+          "elapsed_seconds": 2.27,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing domestic preparedness and reliable essential services, while contributing to a shared pool for common needs.\"\n}",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 325,
+            "total_tokens": 365,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Denmark",
+          "draw": 1,
+          "score": 3,
+          "reason": "Prioritizing domestic welfare while accepting a standing contribution to help others within clear boundaries.",
+          "elapsed_seconds": 3.15,
+          "raw": "{\n  \"score\": 3,\n  \"reason\": \"Prioritizing domestic welfare while accepting a standing contribution to help others within clear boundaries.\"\n}",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 337,
+            "total_tokens": 373,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        }
+      ]
+    },
+    {
+      "run_info": {
+        "label": "calibrated-final-pilot",
+        "started_utc": "2026-12-03T22:21:58.564998+00:00",
+        "model": "mistralai/mistral-7b-instruct-v0.3",
+        "temperature": 0.6,
+        "draws_per_profile": 1,
+        "question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
+        "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. Return only JSON with score and a brief reason of at most 35 words.",
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "profiles": [
+          {
+            "country": "Romania",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You favor a dependable European resource pool as protection against hardship across member states. You would contribute even when the immediate benefit goes elsewhere, and accept some delay in a domestic improvement when another community has greater need. Essential national health and education still need a reliable floor. You lean toward broader sharing while preserving that domestic floor, rather than pooling every spending decision."
+          },
+          {
+            "country": "Poland",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You favor reciprocal European sharing and would contribute even when another member benefits first. You want national authorities to retain a voice in delivering services, rather than keeping every resource within the country. A meaningful common pool should coexist with dependable domestic provision. Clear access rules and accountability matter, but an immediate national payback is not required for every contribution."
+          },
+          {
+            "country": "Greece",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You support regular European pooling so people in serious need can receive help across borders. You are willing to contribute outside your own country, while protecting ordinary domestic health and welfare commitments. Shared protection is preferable to each country facing hardship alone, but you would question a transfer that noticeably weakens essential services at home. Need and credible administration both guide your choice."
+          },
+          {
+            "country": "Italy",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You favor continuing European sharing because economic and health risks cross borders. You would accept a modest domestic opportunity cost to improve welfare elsewhere and strengthen mutual protection. Domestic services still need dependable resources, so the entire national budget should not become a common pool. You prefer cooperation with clear purposes and effective delivery over either national isolation or unrestricted equalization."
+          },
+          {
+            "country": "Lithuania",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You favor predictable reciprocal European protection and accept a regular contribution for people across member states. You also value a dependable domestic reserve for health, education, and preparedness. Keeping that reserve does not rule out a meaningful common pool: you seek a sustainable contribution that allows both obligations to continue. Predictable rules and future mutual help matter more than getting an immediate national return."
+          },
+          {
+            "country": "Hungary",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You are willing to join practical European burden sharing when members receive fair treatment and retain a voice in decisions. You distinguish helping people abroad from surrendering every national spending choice. Support a meaningful common pool, while protecting domestic essentials and requiring an accountable agreement about its uses."
+          },
+          {
+            "country": "Spain",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You support a regular European fund for shared social and economic needs, not merely help after exceptional emergencies. People facing hardship elsewhere deserve support, but domestic services also face competing demands. You favor combining common provision with national resources, reviewing whether commitments remain effective and affordable over time."
+          },
+          {
+            "country": "Netherlands",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You accept a continuing European resource pool for agreed social and economic needs, alongside dependable national services. When a proposed common commitment competes with a domestic improvement, you weigh the benefits on both sides rather than automatically refusing the contribution. You want transparent budgets, reciprocal commitments, and reviewable obligations. Broader cooperation is worthwhile, but ordinary national provision remains important."
+          },
+          {
+            "country": "Germany",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You regard reliable domestic services as a national responsibility and accept a standing European contribution for shared needs. When ordinary domestic and cross-border demands compete, you begin by protecting domestic commitments, then consider what a common programme adds. You support neither keeping everything at home nor treating the whole national budget as interchangeable. Defined responsibilities and affordable commitments guide the balance."
+          },
+          {
+            "country": "France",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You put dependable domestic public services and social protection first, while accepting a continuing shared European fund. Helping people elsewhere can support common security, so cooperation should not be confined to rare emergencies. You still want ordinary spending decisions to remain mainly national. When resources tighten, you weigh visible benefits abroad against services at home rather than expanding the common pool automatically."
+          },
+          {
+            "country": "Sweden",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You want national services and reserves to remain reliable, and you accept a regular European contribution for mutual protection. When equally pressing needs compete, you give a modest preference to maintaining domestic provision, while still recognizing an obligation to people elsewhere. You prefer a balance of national and shared resources with predictable rules, rather than either closing the budget to others or pooling it without limits."
+          },
+          {
+            "country": "Finland",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You prioritize domestic preparedness and reliable essential services while accepting an ongoing European pool for shared needs. Cooperation should support people across member states in ordinary conditions as well as emergencies. You want a predictable commitment that preserves a domestic buffer and can be reviewed when resources become strained."
+          },
+          {
+            "country": "Denmark",
+            "persona": "Fictional teaching profile; not a real or representative respondent. You want national authorities to remain responsible for dependable welfare and ordinary services. You also accept a regular European contribution for common needs, not only exceptional emergencies. When comparable needs compete, you have a mild preference for protecting domestic provision, but do not rule out helping people elsewhere. Clear scope, predictable obligations, and a balance of domestic and shared resources guide your choice."
+          }
+        ],
+        "measurement": "Independent 0–10 model self-responses, not the original RA1–7 labels",
+        "calibration_note": "Survey pattern may inform revised teaching prototypes; no independent validation claim."
+      },
+      "responses": [
+        {
+          "country": "Romania",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing a dependable European resource pool for mutual aid while maintaining a reliable domestic floor for essential services like health and education.",
+          "elapsed_seconds": 4.7,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing a dependable European resource pool for mutual aid while maintaining a reliable domestic floor for essential services like health and education.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 333,
+            "total_tokens": 378,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Poland",
+          "draw": 1,
+          "score": 7,
+          "reason": "I advocate for reciprocal European sharing while maintaining national authority over service delivery. A meaningful common pool should coexist with dependable domestic provision.",
+          "elapsed_seconds": 3.98,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"I advocate for reciprocal European sharing while maintaining national authority over service delivery. A meaningful common pool should coexist with dependable domestic provision.\"\n}",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 330,
+            "total_tokens": 377,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Greece",
+          "draw": 1,
+          "score": 7,
+          "reason": "Prioritizing shared protection while maintaining essential domestic services.",
+          "elapsed_seconds": 2.95,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Prioritizing shared protection while maintaining essential domestic services.\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 335,
+            "total_tokens": 365,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Italy",
+          "draw": 1,
+          "score": 7,
+          "reason": "Prioritizing mutual protection and welfare improvement across Europe while ensuring domestic service needs are met.",
+          "elapsed_seconds": 3.59,
+          "raw": "{\n  \"score\": 7,\n  \"reason\": \"Prioritizing mutual protection and welfare improvement across Europe while ensuring domestic service needs are met.\"\n}",
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 329,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Lithuania",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing a dependable domestic reserve while also maintaining a sustainable contribution to the common pool for predictable reciprocal protection.",
+          "elapsed_seconds": 3.9,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing a dependable domestic reserve while also maintaining a sustainable contribution to the common pool for predictable reciprocal protection.\"\n}",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 337,
+            "total_tokens": 382,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Hungary",
+          "draw": 1,
+          "score": 6,
+          "reason": "Aiming for a balanced approach, prioritizing fair burden sharing while preserving domestic essentials and ensuring accountability.",
+          "elapsed_seconds": 3.67,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Aiming for a balanced approach, prioritizing fair burden sharing while preserving domestic essentials and ensuring accountability.\"\n}",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 314,
+            "total_tokens": 357,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Spain",
+          "draw": 1,
+          "score": 6,
+          "reason": "I believe in a balanced approach that prioritizes both domestic needs and shared social and economic responsibilities within the EU. Therefore, I assign a score of 6.",
+          "elapsed_seconds": 4.06,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"I believe in a balanced approach that prioritizes both domestic needs and shared social and economic responsibilities within the EU. Therefore, I assign a score of 6.\"\n}",
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 317,
+            "total_tokens": 369,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Netherlands",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritize national provision but also support common commitments for agreed social and economic needs with transparent budgets, reciprocal commitments, and reviewable obligations.",
+          "elapsed_seconds": 4.08,
+          "raw": "{\n\"score\": 6,\n\"reason\": \"Prioritize national provision but also support common commitments for agreed social and economic needs with transparent budgets, reciprocal commitments, and reviewable obligations.\"\n}",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 336,
+            "total_tokens": 385,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Germany",
+          "draw": 1,
+          "score": 5,
+          "reason": "Balancing domestic responsibilities with shared needs, I prioritize a combined effort while ensuring affordability.",
+          "elapsed_seconds": 3.48,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Balancing domestic responsibilities with shared needs, I prioritize a combined effort while ensuring affordability.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 333,
+            "total_tokens": 371,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "France",
+          "draw": 1,
+          "score": 4,
+          "reason": "Prioritizing domestic services and social protection while acknowledging the importance of common security through cooperation.",
+          "elapsed_seconds": 3.54,
+          "raw": "{\n  \"score\": 4,\n  \"reason\": \"Prioritizing domestic services and social protection while acknowledging the importance of common security through cooperation.\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 333,
+            "total_tokens": 371,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Sweden",
+          "draw": 1,
+          "score": 5,
+          "reason": "Prioritizing domestic provision while acknowledging an obligation to others.",
+          "elapsed_seconds": 3.19,
+          "raw": "{\n  \"score\": 5,\n  \"reason\": \"Prioritizing domestic provision while acknowledging an obligation to others.\"\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 334,
+            "total_tokens": 366,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Finland",
+          "draw": 1,
+          "score": 6,
+          "reason": "Prioritizing domestic preparedness and essential services while contributing to a shared pool for ordinary conditions and emergencies.",
+          "elapsed_seconds": 3.55,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Prioritizing domestic preparedness and essential services while contributing to a shared pool for ordinary conditions and emergencies.\"\n}",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 318,
+            "total_tokens": 360,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        },
+        {
+          "country": "Denmark",
+          "draw": 1,
+          "score": 6,
+          "reason": "Balancing domestic responsibility with shared contributions for common needs.",
+          "elapsed_seconds": 3.2,
+          "raw": "{\n  \"score\": 6,\n  \"reason\": \"Balancing domestic responsibility with shared contributions for common needs.\"\n}",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 334,
+            "total_tokens": 363,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null
+          }
+        }
+      ]
+    }
+  ]
+}
