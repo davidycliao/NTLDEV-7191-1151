@@ -2810,6 +2810,7 @@ Generation check:  Model training has been successfully completed! The local mod
 <p>Its <strong>1–7 score</strong> judges the willingness to help expressed in each generated statement. Higher values indicate greater willingness under the rubric. The assistant uses the supplied text; judging whether that text follows its assigned persona is a separate task.</p>
 <p>The JSON schema requests exactly the thirteen country names, one integer per country and no extra fields.</p>
 <p>A constrained format makes the response easier to read in Python. We still need to judge whether each score fits its statement.</p>
+<p><strong>Check the coding rule:</strong> Our rubric uses 4 for both mixed positions and unclear text. Would you keep these together, or give unclear text its own category?</p>
 </div>
 </div>
 <p><strong>Printed result · the complete unmodified rating response</strong></p>
@@ -2941,7 +2942,7 @@ Generation check:  Model training has been successfully completed! The local mod
 <p>These scores are model judgments about the unchanged generated statements. No human-reference scores were supplied for these texts. The new 1–7 rating pass changes the scoring instructions, rather than generating another set of country responses.</p>
 <section id="read-romania-and-italy-against-their-prompts" class="level3">
 <h3 class="anchored" data-anchor-id="read-romania-and-italy-against-their-prompts">Read Romania and Italy against their prompts</h3>
-<p>Read the full statements above before accepting the scores. These are the actual new 1–7 judgments, not converted earlier scores.</p>
+<p>Read the full statements above before accepting the scores.</p>
 <blockquote class="blockquote">
 <p><strong>Romania · 6/7:</strong> “Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”</p>
 <p><strong>Italy · 6/7:</strong> “Transparency in the distribution process is crucial to maintain trust within our Union, ultimately strengthening our collective recovery and solidarity.”</p>
@@ -3141,7 +3142,7 @@ Generation check:  Model training has been successfully completed! The local mod
 <li><strong>Hungary</strong> occupies row 6 in Figure 1. Read its national-interest conditions beside its new score and its supplied role prompt.</li>
 </ul>
 <p>These are descriptive comparisons of ordering. We have not recovered exact survey means or estimated a rank correlation, and this comparison does not establish that the simulation reproduces public opinion.</p>
-<p><strong>Discuss:</strong> Which difference would you address first to test population recovery: the question, the personas, the measurement unit or the shared conversation? A closer validation would need a matched target and appropriate human data, rather than country labels alone.</p>
+<p><strong>Discuss:</strong> What would you change first to test whether model responses reproduce the human survey’s country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses supplied leader personas. A closer test would need the same question and human data for the people those personas are meant to represent.</p>
 </section>
 </section>
 <section id="save-and-reopen-the-full-run" class="level2">
@@ -3317,7 +3318,7 @@ run_info.json</code></pre>
 </tbody>
 </table>
 <pre class="text"><code>Model: mistralai/mistral-7b-instruct-v0.3</code></pre>
-<p>The raw CSV preserves country-turn order. This read-back sorts its display by willingness to help, so it matches the main results table and chart. The <code>rating</code> column contains the new <strong>1–7 score</strong>; it is not a midrank or a rescaled earlier score. The model identifier and phase dates are recorded with the settings.</p>
+<p>The raw CSV preserves country-turn order. This read-back sorts its display by willingness to help, so it matches the main results table and chart. The <code>rating</code> column contains the <strong>1–7 score</strong>; it is not a midrank. The model identifier and phase dates are recorded with the settings.</p>
 </section>
 <section id="reproduce-the-comparison-table" class="level3">
 <h3 class="anchored" data-anchor-id="reproduce-the-comparison-table">Reproduce the comparison table</h3>

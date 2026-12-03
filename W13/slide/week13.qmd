@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:41:27 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 20:02:42 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -89,7 +89,7 @@ execute:
 
 <table class="role-table"><thead><tr><th>Role</th><th>Input → output</th><th>Cases</th></tr></thead><tbody>
 <tr id="role-text"><td><strong>Measure human texts</strong></td><td>Texts → labels, scores and stated links</td><td>1–4</td></tr>
-<tr id="role-respondent"><td><strong>Simulate respondents</strong></td><td>Personal data + questions → generated responses</td><td>5–7</td></tr>
+<tr id="role-respondent"><td><strong>Simulate respondents</strong></td><td>Profiles + questions → generated responses</td><td>5–7</td></tr>
 <tr id="role-model"><td><strong>Study model behavior</strong></td><td>Information exposure → political answers</td><td>8</td></tr>
 </tbody></table><div class="opening-takeaway">The model’s role determines what needs to be validated.</div>
 
@@ -148,7 +148,7 @@ execute:
 
 ::: {.slide-body}
 
-<div class="case-flow"><div class="case-node" id="c1-method-0"><span class="case-node-number">1</span><strong>Four datasets</strong><small>6,183 tweets and news articles include content-moderation discussions, US congressional tweets, and a new 2023 sample.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-1"><span class="case-node-number">2</span><strong>Shared coding rules</strong><small>Researchers supply the same codebooks to trained coders, MTurk workers, and zero-shot ChatGPT, then repeat model annotations.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-2"><span class="case-node-number">3</span><strong>Two evaluation questions</strong><small>Accuracy measures agreement with trained-coder references. Repeat agreement measures whether two annotators or two model runs produce matching labels.</small></div></div><div class="case-example"><strong>Example task: stance toward Section 230</strong><p>For a text about Section 230, apply the codebook and assign keep, repeal, or neutral.</p></div><div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Research design</div><div class="case-cues" aria-hidden="true">
+<div class="case-flow"><div class="case-node" id="c1-method-0"><span class="case-node-number">1</span><strong>Four datasets</strong><small>6,183 tweets and news articles include content-moderation discussions, US congressional tweets, and a new 2023 sample.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-1"><span class="case-node-number">2</span><strong>Shared coding rules</strong><small>Researchers supply the same codebooks to trained coders, MTurk workers, and zero-shot ChatGPT, then repeat model annotations.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-2"><span class="case-node-number">3</span><strong>Two evaluation questions</strong><small>Accuracy measures agreement with trained-coder references. Repeat agreement measures whether two annotators or two model runs produce matching labels.</small></div></div><div class="case-example"><strong>Example task: stance toward Section 230</strong><p>Section 230 is a U.S. rule about platforms&#x27; responsibility for users&#x27; posts. Apply the codebook: keep, repeal, or neutral.</p></div><div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Research design</div><div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c1-method-0&quot;]" data-note-indices="0" data-step-label="Case 1 · Four datasets"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c1-method-1&quot;]" data-note-indices="1" data-step-label="Case 1 · Shared coding rules"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c1-method-2&quot;]" data-note-indices="2" data-step-label="Case 1 · Two evaluation questions"></span>
@@ -516,7 +516,7 @@ execute:
 
 ::: {.slide-body}
 
-<div class="shared-text">An <strong>agent</strong> combines a model with a role, instructions and a defined workflow.</div>
+<div class="shared-text">An <strong>agent</strong> is a software role keeping instructions, history and settings. Model calls are optional.</div>
 <div class="case-flow">
 <div class="case-node" id="agent-manager"><span class="case-node-number">1</span><strong>Manage the survey</strong><small>Survey Manager presents the assigned questions and messages.</small></div>
 <span class="case-arrow" aria-hidden="true">→</span>
@@ -853,11 +853,14 @@ TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TA
 ::: {.slide-body}
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-model-check-code-0">client = OpenAI(base_url=BASE_URL, api_key=API_KEY, timeout=180, max_retries=0)
-available = [model.id for model in client.models.list().data]</span><span class="lab-code-group" id="lab-model-check-code-1">print(&quot;Selected model:&quot;, MODEL_ID)
+available = [model.id for model in client.models.list().data]</span><span class="lab-code-group" id="lab-model-check-code-1">check = client.chat.completions.create(
+    model=MODEL_ID, messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with: Local model is ready.&quot;}],
+    temperature=0, max_tokens=24,
+)
 print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><span class="lab-code-group" id="lab-model-check-code-2">llm_config = {
     &quot;config_list&quot;: [{&quot;model&quot;: MODEL_ID, &quot;base_url&quot;: BASE_URL, &quot;api_key&quot;: API_KEY, &quot;price&quot;: [0, 0]}],
     &quot;temperature&quot;: TEMPERATURE, &quot;max_tokens&quot;: 192, &quot;cache_seed&quot;: None, &quot;timeout&quot;: 180,
-}</span></code></pre></div><ol class="lab-points"><li id="lab-model-check-point-0"><strong>List available models</strong><span>Check the server connection first.</span></li><li id="lab-model-check-point-1"><strong>Check a short reply</strong><span>Generation must work before the country turns.</span></li><li id="lab-model-check-point-2"><strong>Reuse one configuration</strong><span>All country roles call the same model.</span></li></ol></div>
+}</span></code></pre></div><ol class="lab-points"><li id="lab-model-check-point-0"><strong>List available models</strong><span>Check the server connection first.</span></li><li id="lab-model-check-point-1"><strong>Check a short reply</strong><span>One inference request; no training occurs.</span></li><li id="lab-model-check-point-2"><strong>Reuse one configuration</strong><span>All country roles call the same model.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
@@ -919,7 +922,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Instructions → Software role → Coordinated workflow</div><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-persona"><strong>Persona prompt</strong><p>Role + priorities + requested position</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-agent"><strong>Agent</strong><p>Persona + conversation history + model settings</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-system"><strong>Multi-agent system (MAS)</strong><p>Multiple agents + message routes + turn control</p></div><div class="lab-output-label">One local language model supplies the generated replies.</div></div><ol class="lab-points"><li id="lab-persona-mas-point-0"><strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span></li><li id="lab-persona-mas-point-1"><strong>Agent → software object</strong><span>Keeps the prompt, history and settings; calls the shared model.</span></li><li id="lab-persona-mas-point-2"><strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Instructions → Software role → Coordinated workflow</div><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-persona"><strong>Persona prompt</strong><p>Role + priorities + requested position</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-agent"><strong>Agent</strong><p>Instructions + conversation history + settings</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-system"><strong>Multi-agent system (MAS)</strong><p>Multiple agents + message routes + turn control</p></div><div class="lab-output-label">One local language model supplies the generated replies.</div></div><ol class="lab-points"><li id="lab-persona-mas-point-0"><strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span></li><li id="lab-persona-mas-point-1"><strong>Agent → software object</strong><span>Keeps instructions, history and settings; model calls are optional.</span></li><li id="lab-persona-mas-point-2"><strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
 <div class="case-cues" aria-hidden="true">

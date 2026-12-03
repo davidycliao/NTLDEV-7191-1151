@@ -158,7 +158,7 @@ Hello! How can I help you today?
 If authentication is enabled, put your local token in `LM_STUDIO_API_KEY`.
 You do not need an OpenAI account.
 
-**Ready for the Lab:** the model responds from Python. Continue with the notebook's role profiles and agent conversations.
+**Ready for the Lab:** the model responds from Python. Return to [code-task.ipynb](notebooks/code-task.ipynb) and run its cells from the settings cell in order.
 
 The [terminal script](notebooks/code-task.py) is another way to run the exercise. Use the project's `.venv` Python interpreter from `notebooks/`. It saves `message-route.png` and `ratings.png` inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout's [rerun instructions](Lab_Session_W13.html#rerun-workflow) when changing country prompts or repeating ratings.
 
@@ -177,7 +177,7 @@ The [terminal script](notebooks/code-task.py) is another way to run the exercise
 
 ## Editable source
 
-This guide's source is `LM_Studio_Setup.qmd`. Keep `lmstudio-discover.png` and `lmstudio-loader.png` in `../assets/lab/`.
+This guide's source is `LM_Studio_Setup.qmd`. Keep `lab.css` beside this QMD, and keep `lmstudio-discover.png` and `lmstudio-loader.png` in `../assets/lab/`.
 With Quarto installed, render it from this folder:
 
 ```bash

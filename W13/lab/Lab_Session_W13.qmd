@@ -548,6 +548,8 @@ The JSON schema requests exactly the thirteen country names, one integer per cou
 
 A constrained format makes the response easier to read in Python. We still need to judge whether each score fits its statement.
 
+**Check the coding rule:** Our rubric uses 4 for both mixed positions and unclear text. Would you keep these together, or give unclear text its own category?
+
 :::
 
 ::::
@@ -642,7 +644,7 @@ These scores are model judgments about the unchanged generated statements. No hu
 
 ### Read Romania and Italy against their prompts
 
-Read the full statements above before accepting the scores. These are the actual new 1–7 judgments, not converted earlier scores.
+Read the full statements above before accepting the scores.
 
 > **Romania · 6/7:** “Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”
 >
@@ -732,7 +734,7 @@ Read several examples:
 
 These are descriptive comparisons of ordering. We have not recovered exact survey means or estimated a rank correlation, and this comparison does not establish that the simulation reproduces public opinion.
 
-**Discuss:** Which difference would you address first to test population recovery: the question, the personas, the measurement unit or the shared conversation? A closer validation would need a matched target and appropriate human data, rather than country labels alone.
+**Discuss:** What would you change first to test whether model responses reproduce the human survey's country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses supplied leader personas. A closer test would need the same question and human data for the people those personas are meant to represent.
 
 ## 12 · Save and reopen the full run
 
@@ -854,7 +856,7 @@ print("Model:", saved_run["model"])
 Model: mistralai/mistral-7b-instruct-v0.3
 ```
 
-The raw CSV preserves country-turn order. This read-back sorts its display by willingness to help, so it matches the main results table and chart. The `rating` column contains the new **1–7 score**; it is not a midrank or a rescaled earlier score. The model identifier and phase dates are recorded with the settings.
+The raw CSV preserves country-turn order. This read-back sorts its display by willingness to help, so it matches the main results table and chart. The `rating` column contains the **1–7 score**; it is not a midrank. The model identifier and phase dates are recorded with the settings.
 
 ### Reproduce the comparison table
 

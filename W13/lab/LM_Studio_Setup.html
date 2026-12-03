@@ -2355,7 +2355,7 @@ main th, main td { overflow-wrap: anywhere; }
 <p>Example reply:</p>
 <pre class="text"><code>Hello! How can I help you today?</code></pre>
 <p><code>lm-studio</code> is a placeholder for a server without authentication. If authentication is enabled, put your local token in <code>LM_STUDIO_API_KEY</code>. You do not need an OpenAI account.</p>
-<p><strong>Ready for the Lab:</strong> the model responds from Python. Continue with the notebook’s role profiles and agent conversations.</p>
+<p><strong>Ready for the Lab:</strong> the model responds from Python. Return to <a href="notebooks/code-task.ipynb">code-task.ipynb</a> and run its cells from the settings cell in order.</p>
 <p>The <a href="notebooks/code-task.py">terminal script</a> is another way to run the exercise. Use the project’s <code>.venv</code> Python interpreter from <code>notebooks/</code>. It saves <code>message-route.png</code> and <code>ratings.png</code> inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout’s <a href="Lab_Session_W13.html#rerun-workflow">rerun instructions</a> when changing country prompts or repeating ratings.</p>
 </section>
 <section id="if-something-does-not-work" class="level2">
@@ -2409,7 +2409,7 @@ main th, main td { overflow-wrap: anywhere; }
 </section>
 <section id="editable-source" class="level2">
 <h2 class="anchored" data-anchor-id="editable-source">Editable source</h2>
-<p>This guide’s source is <code>LM_Studio_Setup.qmd</code>. Keep <code>lmstudio-discover.png</code> and <code>lmstudio-loader.png</code> in <code>../assets/lab/</code>. With Quarto installed, render it from this folder:</p>
+<p>This guide’s source is <code>LM_Studio_Setup.qmd</code>. Keep <code>lab.css</code> beside this QMD, and keep <code>lmstudio-discover.png</code> and <code>lmstudio-loader.png</code> in <code>../assets/lab/</code>. With Quarto installed, render it from this folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render LM_Studio_Setup.qmd <span class="at">--to</span> html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The HTML includes its screenshots and styles, so you can read it offline. Downloads and documentation links need an Internet connection.</p>
 </section>

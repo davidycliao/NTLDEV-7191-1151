@@ -1659,7 +1659,7 @@ Yen-Chieh Liao
 </div>
 </div>
 
-  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:41:27 (Asia/Taipei)</span></p>
+  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 20:02:42 (Asia/Taipei)</span></p>
 </section>
 <section id="course-connection" class="slide level2 opening-slide role-section case-guided english-notes">
 <h2>LLMs and our earlier research questions</h2>
@@ -1829,7 +1829,7 @@ Texts → labels, scores and stated links
 <strong>Simulate respondents</strong>
 </td>
 <td>
-Personal data + questions → generated responses
+Profiles + questions → generated responses
 </td>
 <td>
 5–7
@@ -2001,7 +2001,7 @@ Case 1 · PNAS · 2023
 <div class="case-example">
 <strong>Example task: stance toward Section 230</strong>
 <p>
-For a text about Section 230, apply the codebook and assign keep, repeal, or neutral.
+Section 230 is a U.S. rule about platforms&#39; responsibility for users&#39; posts. Apply the codebook: keep, repeal, or neutral.
 </p>
 </div>
 <div class="source">
@@ -2948,7 +2948,7 @@ Multi-agent systems · Brief extension
 </div>
 <div class="slide-body">
 <div class="shared-text">
-An <strong>agent</strong> combines a model with a role, instructions and a defined workflow.
+An <strong>agent</strong> is a software role keeping instructions, history and settings. Model calls are optional.
 </div>
 <div class="case-flow">
 <div id="agent-manager" class="case-node">
@@ -3725,7 +3725,10 @@ Lab · Local multi-agent simulation
 Notebook code excerpts
 </div>
 <pre class="lab-code"><code><span class="lab-code-group" id="lab-model-check-code-0">client = OpenAI(base_url=BASE_URL, api_key=API_KEY, timeout=180, max_retries=0)
-available = [model.id for model in client.models.list().data]</span><span class="lab-code-group" id="lab-model-check-code-1">print(&quot;Selected model:&quot;, MODEL_ID)
+available = [model.id for model in client.models.list().data]</span><span class="lab-code-group" id="lab-model-check-code-1">check = client.chat.completions.create(
+    model=MODEL_ID, messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply with: Local model is ready.&quot;}],
+    temperature=0, max_tokens=24,
+)
 print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><span class="lab-code-group" id="lab-model-check-code-2">llm_config = {
     &quot;config_list&quot;: [{&quot;model&quot;: MODEL_ID, &quot;base_url&quot;: BASE_URL, &quot;api_key&quot;: API_KEY, &quot;price&quot;: [0, 0]}],
     &quot;temperature&quot;: TEMPERATURE, &quot;max_tokens&quot;: 192, &quot;cache_seed&quot;: None, &quot;timeout&quot;: 180,
@@ -3736,7 +3739,7 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
 <strong>List available models</strong><span>Check the server connection first.</span>
 </li>
 <li id="lab-model-check-point-1">
-<strong>Check a short reply</strong><span>Generation must work before the country turns.</span>
+<strong>Check a short reply</strong><span>One inference request; no training occurs.</span>
 </li>
 <li id="lab-model-check-point-2">
 <strong>Reuse one configuration</strong><span>All country roles call the same model.</span>
@@ -3855,7 +3858,7 @@ Role + priorities + requested position
 <div id="lab-persona-mas-agent" class="lab-output-quote lab-persona-node">
 <strong>Agent</strong>
 <p>
-Persona + conversation history + model settings
+Instructions + conversation history + settings
 </p>
 </div>
 <span class="case-arrow" aria-hidden="true">↓</span>
@@ -3874,7 +3877,7 @@ One local language model supplies the generated replies.
 <strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span>
 </li>
 <li id="lab-persona-mas-point-1">
-<strong>Agent → software object</strong><span>Keeps the prompt, history and settings; calls the shared model.</span>
+<strong>Agent → software object</strong><span>Keeps instructions, history and settings; model calls are optional.</span>
 </li>
 <li id="lab-persona-mas-point-2">
 <strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span>
