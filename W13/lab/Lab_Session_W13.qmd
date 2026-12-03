@@ -14,36 +14,13 @@ format:
     toc-depth: 2
     toc-location: right
     code-copy: true
-    code-fold: false
+    code-fold: show
     embed-resources: true
     link-external-newwindow: true
-    include-in-header:
-      text: |
-        <style>
-        body { color: #27383c; font-size: 1.04rem; line-height: 1.6; }
-        h1, h2, h3 { color: #315858; font-weight: 650; }
-        h2 { margin-top: 2.5rem; }
-        a { color: #206a81; }
-        .lab-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(220px,1fr); gap: 1.3rem; align-items: start; margin: 1.1rem 0; }
-        .lab-grid > div { min-width: 0; }
-        .lab-explain { border-left: 3px solid #91b5a6; padding-left: 1rem; }
-        .lab-explain p:last-child { margin-bottom: 0; }
-        pre, pre code, pre code span { white-space: pre-wrap !important; overflow-wrap: anywhere; }
-        pre code { font-size: .84rem; }
-        :not(pre) > code { overflow-wrap: anywhere; }
-        figure img { border: 1px solid #dde5e7; }
-        figcaption { font-size: .86rem; color: #586b73; }
-        th, td { vertical-align: top; }
-        .result-table td:nth-child(2) { min-width: 15rem; }
-        @media (max-width: 1000px) { .lab-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 600px) {
-          main table { width: 100%; table-layout: fixed; font-size: .92rem; }
-          main th, main td { min-width: 0 !important; overflow-wrap: anywhere; }
-        }
-        @media print { .lab-grid { display: block; } .lab-explain { margin: 1rem 0; } }
-        </style>
+    css: lab.css
 execute:
   eval: false
+  echo: true
 ---
 
 In the lecture, we asked how a model's output becomes research evidence. Here we follow a complete simulation: give thirteen country roles different instructions, pass their statements in order, ask a research-assistant role to assign scores, and read each score beside the text it describes.

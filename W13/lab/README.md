@@ -4,6 +4,7 @@
 - [LM Studio installation in the Lab](Lab_Session_W13.html#install-lm-studio) · [Separate setup guide](LM_Studio_Setup.html) · [Setup QMD](LM_Studio_Setup.qmd)
 - [Run the notebook](notebooks/code-task.ipynb) · [Python script](notebooks/code-task.py)
 - [Packages](notebooks/requirements.txt) · [Role profiles](notebooks/data/agent_profiles.csv)
+- [Shared stylesheet](lab.css)
 - [Recorded thirteen-country run](results/README.md)
 
 Run all thirteen countries in one notebook session. Each country uses the same local Mistral v0.3 model with a different role prompt. The research assistant reads all completed statements, assigns **1–7 willingness-to-help scores**, and returns them together for review. Scores describe the generated wording; following the assigned persona requires a separate check against the prompt.
@@ -17,6 +18,8 @@ To use the terminal script from inside `notebooks/`, run `.venv/bin/python code-
 The recorded statements were generated on **3 December 2026 at 17:12 Taipei time**. Later that day, the assistant rerates those unchanged texts with the new 1–7 rubric. This is a new rating inference, not a new set of country statements or an arithmetic rescaling. The profiles are supplied teaching personas drawn from different periods; the statements are not quotations from the named political figures.
 
 ## Render the handout
+
+Keep `lab.css` beside `Lab_Session_W13.qmd` and `LM_Studio_Setup.qmd` when copying or rendering the guides.
 
 Run these commands from `W13/lab/` in the repository. After extracting the Lab ZIP, run them from the extracted `week13-lab/` folder instead.
 

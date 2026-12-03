@@ -12,29 +12,15 @@ format:
     theme: cosmo
     toc: true
     toc-depth: 2
-    toc-location: left
+    toc-location: right
     code-copy: true
-    code-fold: false
+    code-fold: show
     embed-resources: true
     link-external-newwindow: true
-    include-in-header:
-      text: |
-        <style>
-        body { color: #27383c; font-size: 1.06rem; line-height: 1.65; }
-        h1, h2, h3 { color: #315858; font-weight: 650; }
-        h2 { margin-top: 2.5rem; }
-        a { color: #206a81; }
-        pre, pre code, pre code span { white-space: pre-wrap !important; overflow-wrap: anywhere; }
-        pre code { font-size: .89rem; }
-        :not(pre) > code { overflow-wrap: anywhere; }
-        figure { margin: 1.6rem 0; }
-        figure img { border: 1px solid #dde5e7; }
-        figcaption { font-size: .85rem; color: #586b73; }
-        th, td { vertical-align: top; }
-        blockquote { border-left-color: #91b5a6; color: #315858; }
-        </style>
+    css: lab.css
 execute:
   eval: false
+  echo: true
 ---
 
 Set up LM Studio before opening [the multi-agent Lab notebook](notebooks/code-task.ipynb).
