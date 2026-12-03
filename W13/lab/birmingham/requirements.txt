@@ -1,0 +1,6 @@
+pyautogen==0.2.35
+openai==1.109.1
+pandas==2.3.3
+networkx==3.4.2
+matplotlib==3.10.9
+ipykernel==6.31.0

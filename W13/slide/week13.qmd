@@ -1,0 +1,1314 @@
+---
+title: "Text as Data"
+subtitle: "W13 · Large Language Models and Multi-Agent Systems"
+author: "Yen-Chieh Liao"
+date: "2026-12-04"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:01:27 (Asia/Taipei)</span>]"
+format:
+  revealjs:
+    output-file: week13.html
+    theme: default
+    css: [../assets/course.css, ../assets/week13.css, ../assets/lab-slides.css]
+    width: 1050
+    height: 700
+    margin: 0.04
+    center: false
+    transition: none
+    background-transition: none
+    slide-number: c/t
+    slide-level: 2
+    controls: false
+    progress: true
+    hash: true
+    history: true
+    menu: true
+    auto-stretch: false
+    embed-resources: true
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    html-math-method: mathml
+    include-after-body:
+      text: |
+        <script src="../assets/case-steps.js"></script>
+execute:
+  eval: false
+---
+
+## LLMs and our earlier research questions {#course-connection .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">Research questions → Representations → Model outputs</div>
+
+::: {.slide-body}
+
+<table class="bridge-table"><thead><tr><th>Research task</th><th>Political question</th></tr></thead><tbody>
+<tr id="bridge-measures"><td><strong>W8–9 · Scaling and topics</strong></td><td>Where do actors stand? What do they discuss?</td></tr>
+<tr id="bridge-representations"><td><strong>W10 · Embeddings<br>W12 · Transformers and NLI</strong></td><td>How can learned representations and context help us compare and classify texts?</td></tr>
+<tr id="bridge-llms"><td><strong>W13 · Large language models</strong></td><td>Can instructions help us produce useful labels and political measures?</td></tr>
+</tbody></table>
+<div class="opening-takeaway" id="bridge-evidence">Text → Model output → Validation → Political evidence</div>
+
+<div class="source"><a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W9/slide/week9.html">W9 · Scaling and issue attention</a> · <a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W10/slide/week10.html">W10 · Word embeddings</a> · <a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W12/slide/week12.html">W12 · Transformers and NLI</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#bridge-measures&quot;]" data-note-indices="0" data-step-label="Political questions"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#bridge-representations&quot;]" data-note-indices="1" data-step-label="Representations and context"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#bridge-llms&quot;, &quot;#bridge-evidence&quot;]" data-note-indices="2" data-step-label="Instructions and validation"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Three ways to classify the same text {#three-classification-workflows .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">Same task · Stance toward Trump’s policies</div>
+
+::: {.slide-body}
+
+<div class="shared-text"><strong>Text:</strong> “I oppose Trump's policies.”</div>
+<table class="workflow-table"><thead><tr><th>Workflow</th><th>What goes in?</th><th>What comes out?</th></tr></thead><tbody>
+<tr id="workflow-classifier"><td><strong>Fine-tuned classifier</strong></td><td>The text; the task was learned from labeled examples</td><td>Class scores → <strong>Oppose</strong></td></tr>
+<tr id="workflow-nli"><td><strong>Existing NLI model</strong></td><td>Text + “The author opposes Trump's policies.”</td><td>Relation scores → rule → <strong>Oppose</strong></td></tr>
+<tr id="workflow-llm"><td><strong>Instructed LLM</strong></td><td>Codebook + “Return one stance label” + text</td><td>Generated “Oppose” → check the label</td></tr>
+</tbody></table>
+<div class="opening-takeaway">The task can stay the same while the input and decision rule change.</div>
+
+<div class="source">Constructed inputs and illustrative outputs; no model run. Builds on <a href="https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W12/slide/week12.html">W12 classification and NLI</a>.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#workflow-classifier&quot;]" data-note-indices="0" data-step-label="Fine-tuned classification"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#workflow-nli&quot;]" data-note-indices="1" data-step-label="NLI with a complete hypothesis"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#workflow-llm&quot;]" data-note-indices="2" data-step-label="Instruction-based LLM use"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Three research roles for LLMs {#course-role-map .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">Organize cases by inputs, outputs and validation</div>
+
+::: {.slide-body}
+
+<table class="role-table"><thead><tr><th>Role</th><th>Input → output</th><th>Cases</th></tr></thead><tbody>
+<tr id="role-text"><td><strong>Measure human texts</strong></td><td>Texts → labels, scores and stated links</td><td>1–4</td></tr>
+<tr id="role-respondent"><td><strong>Simulate respondents</strong></td><td>Personal data + questions → generated responses</td><td>5–7</td></tr>
+<tr id="role-model"><td><strong>Study model behavior</strong></td><td>Information exposure → political answers</td><td>8</td></tr>
+</tbody></table><div class="opening-takeaway">The model’s role determines what needs to be validated.</div>
+
+<div class="source">Teaching route for Cases 1–8; article and version sources accompany each case.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#role-text&quot;]" data-note-indices="0" data-step-label="Role 1 · Annotation and measurement"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#role-respondent&quot;]" data-note-indices="1" data-step-label="Role 2 · Simulated respondents"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#role-model&quot;]" data-note-indices="2" data-step-label="Role 3 · Models as research subjects"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Application 1 · Text measurement {#application-text .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">Cases 1–4 · Human texts become research variables</div>
+
+::: {.slide-body}
+
+<table class="route-table"><thead><tr><th>Case</th><th>Journal / status</th><th>Model contribution</th></tr></thead><tbody>
+<tr id="app-case1"><td><strong>1 · Text labels</strong></td><td><em>PNAS</em></td><td>Apply a codebook; compare with human annotations</td></tr>
+<tr id="app-case2"><td><strong>2 · Multilingual stance</strong></td><td>Manuscript</td><td>Compare transfer, prompting and retrieved examples</td></tr>
+<tr id="app-case3"><td><strong>3 · Policy positions</strong></td><td><em>AJPS</em></td><td>Summarize documents and estimate issue positions</td></tr>
+<tr id="app-case4"><td><strong>4 · Causal accounts</strong></td><td>Working draft</td><td>Compare RA and AI coding; preserve stated arrows</td></tr>
+</tbody></table><div class="opening-takeaway">Labels → transfer → scores → structured accounts</div>
+
+<div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Liao &amp; Müller (2026), manuscript · <a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a> · Liao, Tang &amp; Jankin (2026), working draft</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#app-case1&quot;]" data-note-indices="0" data-step-label="Case 1 · Shared coding rules"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case2&quot;]" data-note-indices="1" data-step-label="Case 2 · Transfer across languages"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#app-case3&quot;]" data-note-indices="2" data-step-label="Case 3 · Continuous political measures"></span>
+<span class="fragment case-cue" data-fragment-index="3" data-focus-targets="[&quot;#app-case4&quot;]" data-note-indices="3" data-step-label="Case 4 · Structured causal accounts"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Case 1 · LLMs as text annotators {#case1-intro .case-guided .case-intro .study-gilardi .english-notes data-study-case="1"}
+
+<div class="case-study-label">Case 1 · PNAS · 2023</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c1-paper"><img src="../assets/cases/gilardi-2023-paper.png" alt="Opening excerpt of ChatGPT outperforms crowd workers for text-annotation tasks"><figcaption>Author-version first-page excerpt; published in PNAS (2023).</figcaption></figure><ul class="paper-summary"><li id="c1-intro-0"><strong>Research task</strong><br>Label stance, topics and frames with an existing codebook.</li><li id="c1-intro-1"><strong>Comparison</strong><br>Compare ChatGPT, MTurk workers and trained research assistants using the same coding rules.</li><li id="c1-intro-2"><strong>Research use</strong><br>Build training data or research measures; validate labels for the intended task.</li></ul></div><div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c1-intro-0&quot;]" data-note-indices="0" data-step-label="Case 1 · Research task"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c1-intro-1&quot;]" data-note-indices="1" data-step-label="Case 1 · Comparison"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c1-intro-2&quot;]" data-note-indices="2" data-step-label="Case 1 · Research use"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Compare annotators with the same codebook {#case1-method .case-guided .case-method .study-gilardi .english-notes data-study-case="1"}
+
+<div class="case-study-label">Case 1 · PNAS · 2023</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c1-method-0"><span class="case-node-number">1</span><strong>Four datasets</strong><small>6,183 tweets and news articles include content-moderation discussions, US congressional tweets, and a new 2023 sample.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-1"><span class="case-node-number">2</span><strong>Shared coding rules</strong><small>Researchers supply the same codebooks to trained coders, MTurk workers, and zero-shot ChatGPT, then repeat model annotations.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c1-method-2"><span class="case-node-number">3</span><strong>Two evaluation questions</strong><small>Accuracy measures agreement with trained-coder references. Repeat agreement measures whether two annotators or two model runs produce matching labels.</small></div></div><div class="case-example"><strong>Example task: stance toward Section 230</strong><p>For a text about Section 230, apply the codebook and assign keep, repeal, or neutral.</p></div><div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Research design</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c1-method-0&quot;]" data-note-indices="0" data-step-label="Case 1 · Four datasets"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c1-method-1&quot;]" data-note-indices="1" data-step-label="Case 1 · Shared coding rules"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c1-method-2&quot;]" data-note-indices="2" data-step-label="Case 1 · Two evaluation questions"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read accuracy against a human reference {#case1-result .case-guided .case-result .study-gilardi .english-notes data-study-case="1"}
+
+<div class="case-study-label">Case 1 · PNAS · 2023</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><figure class="case-figure" id="c1-figure"><img src="../assets/cases/gilardi-2023-results.png" alt="Figure 1, panel A only: tweets from 2020–2021. Original shared legend arranged in two rows. Gilardi et al. (2023), CC BY 4.0."><span class="case-region" id="c1-region-0" style="left:15.0%;top:13.0%;width:82.0%;height:63.0%;"></span><span class="case-region" id="c1-region-1" style="left:15.0%;top:25.0%;width:38.0%;height:48.0%;"></span><span class="case-region" id="c1-region-2" style="left:56.00000000000001%;top:13.0%;width:41.0%;height:63.0%;"></span></figure><div class="figure-caption">Figure 1, panel A only: tweets from 2020–2021. Original shared legend arranged in two rows. Gilardi et al. (2023), CC BY 4.0.</div></div><ul class="result-points"><li id="c1-result-0"><strong>Read two measures</strong><br>Accuracy compares labels with trained coders; repeat agreement checks label consistency.</li><li id="c1-result-1"><strong>Compare tasks</strong><br>ChatGPT leads for stance and frames; MTurk performs better on topic accuracy here.</li><li id="c1-result-2"><strong>Check errors</strong><br>Consistent labels can still be wrong. Validate each new task and model version.</li></ul></div><div class="discussion">If a model repeats the same wrong label, which plot would reveal the problem?</div><div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Original results figure</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c1-result-0&quot;, &quot;#c1-region-0&quot;]" data-note-indices="0" data-step-label="Case 1 · Read two measures"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c1-result-1&quot;, &quot;#c1-region-1&quot;]" data-note-indices="1" data-step-label="Case 1 · Compare tasks"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c1-result-2&quot;, &quot;#c1-region-2&quot;]" data-note-indices="2" data-step-label="Case 1 · Check errors"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Case 2 · Stance across languages {#case2-intro .case-guided .case-intro .study-crossstance .english-notes data-study-case="2"}
+
+<div class="case-study-label">Case 2 · Manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c2-paper"><img src="../assets/cases/crossstance-2026-paper.png" alt="Opening excerpt of Cross-Lingual Stance Detection in Political Texts: Comparison and Application"><figcaption>Manuscript dated December 2, 2026; first-page excerpt.</figcaption></figure><ul class="paper-summary"><li id="c2-intro-0"><strong>Ask about transfer</strong><br>Can automated stance labels transfer to a parliamentary debate across six languages and a new policy setting?</li><li id="c2-intro-1"><strong>Keep the political target clear</strong><br>Thirty-six MEP speeches concern coal subsidies; six languages produce seven separately crowd-coded annotation versions.</li><li id="c2-intro-2"><strong>Compare complete pipelines</strong><br>Compare externally fine-tuned encoders with small prompted LLMs, then check their agreement with non-expert crowd labels.</li></ul></div><div class="source">Liao &amp; Müller (2026), manuscript</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c2-intro-0&quot;]" data-note-indices="0" data-step-label="Case 2 · Ask about transfer"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c2-intro-1&quot;]" data-note-indices="1" data-step-label="Case 2 · Keep the political target clear"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c2-intro-2&quot;]" data-note-indices="2" data-step-label="Case 2 · Compare complete pipelines"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Three prompting strategies for stance {#case2-method .case-guided .case-method .study-crossstance .english-notes data-study-case="2"}
+
+<div class="case-study-label">Case 2 · Manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="stance-workflow-layout"><div><figure class="stance-workflow-figure" id="c2-workflow"><img src="../assets/cases/crossstance-2026-workflow.png" alt="Three alternative LLM stance prompting conditions share instructions, the target sentence and a three-label output: zero-shot, fixed few-shot and retrieval-augmented few-shot."><span class="case-region" id="c2-workflow-region-0" style="left:29.677419354838708%;top:1.198501872659176%;width:40.64516129032258%;height:10.861423220973784%;"></span><span class="case-region" id="c2-workflow-region-1" style="left:18.387096774193548%;top:72.80898876404494%;width:63.2258064516129%;height:26.96629213483146%;"></span><span class="case-region" id="c2-workflow-region-2" style="left:1.2903225806451613%;top:20.674157303370784%;width:64.51612903225806%;height:17.97752808988764%;"></span><span class="case-region" id="c2-workflow-region-3" style="left:66.64516129032259%;top:20.674157303370784%;width:32.25806451612903%;height:47.640449438202246%;"></span></figure><div class="stance-workflow-caption">Figure 1 · Three alternative prompting conditions.</div></div><ul class="stance-workflow-points"><li id="c2-method-0"><strong>Same task and labels</strong><br>Shared instructions, target sentence and three labels.</li><li id="c2-method-1"><strong>Zero-shot or fixed examples</strong><br>No demonstrations versus three fixed examples, one per label.</li><li id="c2-method-2"><strong>Retrieve similar examples (RAG)</strong><br>Three similar labeled examples, chosen for each target sentence.</li></ul></div><div class="source">Liao &amp; Müller (2026), manuscript · Supplied manuscript, Figure 1 · LLM prompting strategies</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c2-method-0&quot;, &quot;#c2-workflow-region-0&quot;, &quot;#c2-workflow-region-1&quot;]" data-note-indices="0" data-step-label="Case 2 · Same task and labels"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c2-method-1&quot;, &quot;#c2-workflow-region-2&quot;]" data-note-indices="1" data-step-label="Case 2 · Zero-shot or fixed examples"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c2-method-2&quot;, &quot;#c2-workflow-region-3&quot;]" data-note-indices="2" data-step-label="Case 2 · Retrieve similar examples (RAG)"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read agreement with crowd-coded stance {#case2-result .case-guided .case-result .study-crossstance .english-notes data-study-case="2"}
+
+<div class="case-study-label">Case 2 · Manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Macro-F1 against crowd labels · higher means closer agreement</div><figure class="case-figure" id="c2-figure"><img src="../assets/cases/crossstance-2026-results.png" alt="Original Figure 2: four selected rows and the cross-lingual average column, rearranged. Numerical cells unchanged."><span class="case-region" id="c2-region-0" style="left:63.5%;top:1.0%;width:35.0%;height:96.0%;"></span><span class="case-region" id="c2-region-1" style="left:1.0%;top:19.0%;width:95.0%;height:79.0%;"></span></figure><div class="figure-caption">Original Figure 2: four selected rows and the cross-lingual average column, rearranged. Numerical cells unchanged.</div></div><ul class="result-points"><li id="c2-result-0"><strong>Read the benchmark</strong><br>Macro-F1 balances the three classes. Higher means closer crowd agreement.</li><li id="c2-result-1"><strong>Compare pipelines</strong><br>Qwen: .62 zero-shot → .68 fixed → .73 retrieval. Best encoder: .59.</li><li id="c2-result-2"><strong>Limit the comparison</strong><br>Different adaptation data; this does not isolate architecture quality.</li></ul></div><div class="discussion">How would you test this pipeline on a new language or policy issue?</div><div class="source">Liao &amp; Müller (2026), manuscript · Supplied manuscript, Figure 2, p. 11</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c2-result-0&quot;, &quot;#c2-region-0&quot;]" data-note-indices="0" data-step-label="Case 2 · Read the benchmark"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c2-result-1&quot;, &quot;#c2-region-1&quot;]" data-note-indices="1" data-step-label="Case 2 · Compare pipelines"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c2-result-2&quot;]" data-note-indices="2" data-step-label="Case 2 · Limit the comparison"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Case 3 · LLMs as political measures {#case3-intro .case-guided .case-intro .study-benoit .english-notes data-study-case="3"}
+
+<div class="case-study-label">Case 3 · American Journal of Political Science · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c3-paper"><img src="../assets/cases/benoit-2026-paper.png" alt="Opening excerpt of Using large language models to analyze political texts through natural language understanding"><figcaption>Published article page (AJPS, 2026).</figcaption></figure><ul class="paper-summary"><li id="c3-intro-0"><strong>Ask about stated positions</strong><br>Can LLMs recover the policy positions stated in long political documents?</li><li id="c3-intro-1"><strong>Read documents across languages</strong><br>The study uses 235 manifestos in 21 languages and 23 coalition agreements, examining six policy dimensions.</li><li id="c3-intro-2"><strong>Build a validation strategy</strong><br>Check expert agreement, repeatability, and whether coalition positions fall between the positions of their member parties.</li></ul></div><div class="source"><a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c3-intro-0&quot;]" data-note-indices="0" data-step-label="Case 3 · Ask about stated positions"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c3-intro-1&quot;]" data-note-indices="1" data-step-label="Case 3 · Read documents across languages"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c3-intro-2&quot;]" data-note-indices="2" data-step-label="Case 3 · Build a validation strategy"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## From a manifesto to an issue position {#case3-method .case-guided .case-method .study-benoit .english-notes data-study-case="3"}
+
+<div class="case-study-label">Case 3 · American Journal of Political Science · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c3-method-0"><span class="case-node-number">1</span><strong>Extract an issue summary</strong><small>Read the original-language document and produce a 300–400-word English summary for each of six policy dimensions.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c3-method-1"><span class="case-node-number">2</span><strong>Apply a defined scale</strong><small>Use a 1–7 scale with defined endpoints. Return NA (not enough evidence) when the document gives no position.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c3-method-2"><span class="case-node-number">3</span><strong>Compare and combine estimates</strong><small>Compare scores across three models, average repeated estimates, and test agreement with political benchmarks.</small></div></div><div class="case-example"><strong>Taxes versus spending · Define the endpoints</strong><p>1 = high public spending and high taxation · 7 = low public spending and low taxation · NA = no clear position.</p></div><div class="source"><a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a> · <a href="https://kenbenoit.net/pdfs/Benoit_etal_2025_AJPS.pdf">Author manuscript, Appendix A4 · Taxes-versus-spending prompts</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c3-method-0&quot;]" data-note-indices="0" data-step-label="Case 3 · Extract an issue summary"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c3-method-1&quot;]" data-note-indices="1" data-step-label="Case 3 · Apply a defined scale"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c3-method-2&quot;]" data-note-indices="2" data-step-label="Case 3 · Compare and combine estimates"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Agreement changes across issues {#case3-result .case-guided .case-result .study-benoit .english-notes data-study-case="3"}
+
+<div class="case-study-label">Case 3 · American Journal of Political Science · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Horizontal: expert rating · Vertical: LLM score</div><figure class="case-figure" id="c3-figure"><img src="../assets/cases/benoit-2026-results.png" alt="Figure 1, Social and Decentralization panels. Author manuscript, July 2025; article published 2026. Scales differ; red lines show fitted trends."><span class="case-region" id="c3-region-0" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%;"></span><span class="case-region" id="c3-region-1" style="left:0%;top:0%;width:100%;height:100%;"></span><span class="case-region" id="c3-region-2" style="left:51.0%;top:0.0%;width:49.0%;height:100.0%;"></span></figure><div class="figure-caption">Figure 1, Social and Decentralization panels. Author manuscript, July 2025; article published 2026. Scales differ; red lines show fitted trends.</div></div><ul class="result-points"><li id="c3-result-0"><strong>Read the axes</strong><br>Each dot compares an expert rating with an LLM score for one manifesto.</li><li id="c3-result-1"><strong>Compare the issues</strong><br>Social policy: r = .92. Decentralization: r = .49. These are correlations, not accuracy rates.</li><li id="c3-result-2"><strong>Define the target</strong><br>The document’s position may differ from an expert’s overall party judgment.</li></ul></div><div class="discussion">Are we measuring the position stated in a document, or the broader political position of its author?</div><div class="source"><a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a> · Original results figure</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c3-result-0&quot;, &quot;#c3-region-0&quot;]" data-note-indices="0" data-step-label="Case 3 · Read the axes"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c3-result-1&quot;, &quot;#c3-region-1&quot;]" data-note-indices="1" data-step-label="Case 3 · Compare the issues"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c3-result-2&quot;, &quot;#c3-region-2&quot;]" data-note-indices="2" data-step-label="Case 3 · Define the target"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Case 4 · How Citizens Explain Partisan Conflict {#case4-intro .case-guided .case-intro .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Causal Accounts and Political Attitudes · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c4-paper"><img src="../assets/cases/folk-causal-2026-paper.png" alt="Opening excerpt of How Citizens Explain Partisan Conflict: Causal Accounts and Political Attitudes"><figcaption>Original title-page excerpt, working draft dated November 30, 2026.</figcaption></figure><ul class="paper-summary"><li id="c4-intro-0"><strong>Study 1 · Explain the conflict</strong><br>An original survey asks 1,200 U.S. adults to explain why Democrats and Republicans have become hostile.</li><li id="c4-intro-1"><strong>RA coding and AI comparison</strong><br>Two research assistants code independently; a separate language model uses the same codebook for comparison with human consensus.</li><li id="c4-intro-2"><strong>DAGs preserve stated links</strong><br>A directed acyclic graph records named causes and stated arrows; main regressions use indicators for mentioned factors.</li></ul></div><div class="source">Liao, Tang &amp; Jankin (2026), working draft</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-intro-0&quot;]" data-note-indices="0" data-step-label="Case 4 · Study 1 · Explain the conflict"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-intro-1&quot;]" data-note-indices="1" data-step-label="Case 4 · RA coding and AI comparison"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-intro-2&quot;]" data-note-indices="2" data-step-label="Case 4 · DAGs preserve stated links"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## The Respondent’s Words {#case4-words .case-guided .study-causal-extended .folk-words-slide .case-words .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="folk-words-layout"><p class="folk-subtitle">Actual answer · Democratic respondent</p><blockquote class="folk-quote folk-quote-large" id="c4-words-quote">Honestly I blame what people watch and scroll all day. The right lives on <span class="folk-info">Fox and talk radio</span>, the left on <span class="folk-info">MSNBC</span>, and then <span class="folk-info">Facebook and the feeds</span> serve everyone an angrier version of the other side. After a while you stop seeing them as fellow Americans and start treating politics like <span class="folk-identity">rooting against an enemy team</span>, and that&#x27;s how <span class="folk-outcome">Democrats and Republicans came to hate each other</span>.</blockquote><div class="folk-step-grid"><div class="folk-step-card" id="c4-words-step-0"><strong>Name the media</strong><p>Fox, talk radio and MSNBC map to partisan media; Facebook and feeds map to social media.</p></div><div class="folk-step-card" id="c4-words-step-1"><strong>Identify tribal language</strong><p>“Rooting against an enemy team” describes a tribal view of political opponents.</p></div><div class="folk-step-card" id="c4-words-step-2"><strong>Locate the outcome</strong><p>Hatred between Democrats and Republicans is the outcome this person is trying to explain.</p></div></div></div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Table 1, Democratic Example 1 · Original wording; stated claims are not established effects.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-words-step-0&quot;, &quot;#case4-words .folk-info&quot;]" data-note-indices="0" data-step-label="Case 4 · Name the media"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-words-step-1&quot;, &quot;#case4-words .folk-identity&quot;]" data-note-indices="1" data-step-label="Case 4 · Identify tribal language"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-words-step-2&quot;, &quot;#case4-words .folk-outcome&quot;]" data-note-indices="2" data-step-label="Case 4 · Locate the outcome"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Coding the Causal Links {#case4-links .case-guided .study-causal-extended .folk-links-slide .case-links .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="folk-links-layout"><div class="folk-answer"><p class="folk-subtitle">Same original answer · Democratic respondent</p><blockquote class="folk-quote" id="c4-links-quote">Honestly I blame what people watch and scroll all day. The right lives on <span class="folk-info">Fox and talk radio</span>, the left on <span class="folk-info">MSNBC</span>, and then <span class="folk-info">Facebook and the feeds</span> <span class="folk-link">serve everyone an angrier version of the other side</span>. <span class="folk-link">After a while you stop seeing them as fellow Americans and start treating politics like</span> <span class="folk-identity">rooting against an enemy team</span>, <span class="folk-link">and that&#x27;s how</span> <span class="folk-outcome">Democrats and Republicans came to hate each other</span>.</blockquote></div><div class="folk-coded-example"><figure class="case-figure folk-example-figure" id="c4-links-figure"><img src="../assets/cases/folk-democratic-example-dag.png" alt="The paper’s simplified coded representation: partisan and social media lead to tribalism, then affective polarization."><span class="case-region" id="c4-links-region-0" style="left:3.13480%;top:8.19672%;width:52.50784%;height:41.96721%;"></span><span class="case-region" id="c4-links-region-1" style="left:28.84013%;top:49.18033%;width:32.60188%;height:21.31148%;"></span><span class="case-region" id="c4-links-region-2" style="left:49.05956%;top:67.86885%;width:45.92476%;height:26.88525%;"></span><span class="case-region" id="c4-links-region-3" style="left:6.89655%;top:32.78689%;width:51.72414%;height:54.09836%;"></span><svg class="folk-direction-overlay" id="c4-links-direction" viewBox="0 0 638 305" aria-hidden="true"><defs><marker id="folk-direction-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="currentColor"/></marker></defs><path d="M58,61 C66,150 140,181 210,183" class="folk-direction-arrow" marker-end="url(#folk-direction-arrow)"/><path d="M74,122 C105,168 161,183 210,183" class="folk-direction-arrow" marker-end="url(#folk-direction-arrow)"/><path d="M217,190 C250,226 292,246 339,246" class="folk-direction-arrow" marker-end="url(#folk-direction-arrow)"/></svg></figure><div class="figure-caption folk-caption">Table 1, Democratic Example 1: simplified selected links, not the complete stored edge list.</div></div></div><div class="folk-step-grid"><div class="folk-step-card" id="c4-links-step-0"><strong>Identify the factors</strong><p>The named causes become coded nodes. Agreement on those nodes is one part of the coding task.</p></div><div class="folk-step-card" id="c4-links-step-1"><strong>Check the stated links</strong><p>A shared mention is not automatically a causal link. Read whether the account connects the factors.</p></div><div class="folk-step-card" id="c4-links-step-2"><strong>Preserve the direction</strong><p>Here the simplified direction is media → tribalism → partisan hostility. Direction needs its own validation.</p></div></div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Table 1, Democratic Example 1 · Simplified links; factor, link and direction checks differ.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-links-step-0&quot;, &quot;#case4-links .folk-info&quot;, &quot;#case4-links .folk-identity&quot;, &quot;#case4-links .folk-outcome&quot;, &quot;#c4-links-region-0&quot;, &quot;#c4-links-region-1&quot;, &quot;#c4-links-region-2&quot;]" data-note-indices="0" data-step-label="Case 4 · Identify the factors"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-links-step-1&quot;, &quot;#case4-links .folk-link&quot;, &quot;#c4-links-region-3&quot;]" data-note-indices="1" data-step-label="Case 4 · Check the stated links"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-links-step-2&quot;, &quot;#c4-links-direction&quot;]" data-note-indices="2" data-step-label="Case 4 · Preserve the direction"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## From Specific Causes to 15 Factors {#case4-factors-media .case-guided .study-causal-extended .folk-factors-media-slide .folk-factor-slide .case-factors-media .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="folk-factor-pipeline"><span>Specific cause codes (~100)</span><span aria-hidden="true">→</span><span>Fixed crosswalk</span><span aria-hidden="true">→</span><span>15 broad factors</span></div><figure class="case-figure folk-factor-figure" id="c4-factors-media-figure"><img src="../assets/cases/folk-factors-media.png" alt="Appendix Table A.4: partisan media, social media and misinformation, with definitions and manuscript examples."><span class="case-region" id="c4-factors-media-region-0" style="left:0%;top:11.47541%;width:100%;height:22.95082%;"></span><span class="case-region" id="c4-factors-media-region-1" style="left:0%;top:34.42623%;width:100%;height:30.87432%;"></span><span class="case-region" id="c4-factors-media-region-2" style="left:0%;top:65.30055%;width:100%;height:32.24044%;"></span></figure><div class="figure-caption folk-caption">Shared broad-factor definitions and manuscript examples. Specific codes are mapped using a fixed crosswalk.</div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Appendix B.2 and Table A.4 · Broad-factor definitions; A.4 is not the fine-code crosswalk.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-factors-media-region-0&quot;]" data-note-indices="0" data-step-label="Case 4 · Partisan media"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-factors-media-region-1&quot;]" data-note-indices="1" data-step-label="Case 4 · Social media"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-factors-media-region-2&quot;]" data-note-indices="2" data-step-label="Case 4 · Misinformation"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## 15 Factors · Elites and Institutions {#case4-factors-elites .case-guided .study-causal-extended .folk-factors-elites-slide .folk-factor-slide .case-factors-elites .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<figure class="case-figure folk-factor-figure" id="c4-factors-elites-figure"><img src="../assets/cases/folk-factors-elites.png" alt="Appendix Table A.4: elite class, political leaders, two-party system, money in politics, electoral rules and institutional distrust."><span class="case-region" id="c4-factors-elites-region-0" style="left:0%;top:6.63842%;width:100%;height:27.82486%;"></span><span class="case-region" id="c4-factors-elites-region-1" style="left:0%;top:34.46328%;width:100%;height:32.20339%;"></span><span class="case-region" id="c4-factors-elites-region-2" style="left:0%;top:66.66667%;width:100%;height:31.77966%;"></span></figure><div class="figure-caption folk-caption">Broad factors and manuscript examples; read the definition before assigning a label.</div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Appendix B.2 and Table A.4 · Broad-factor definitions; A.4 is not the fine-code crosswalk.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-factors-elites-region-0&quot;]" data-note-indices="0" data-step-label="Case 4 · Elite class and political leaders"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-factors-elites-region-1&quot;]" data-note-indices="1" data-step-label="Case 4 · Two-party system and money in politics"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-factors-elites-region-2&quot;]" data-note-indices="2" data-step-label="Case 4 · Electoral rules and institutional distrust"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## 15 Factors · Identity and Economy {#case4-factors-identity .case-guided .study-causal-extended .folk-factors-identity-slide .folk-factor-slide .case-factors-identity .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<figure class="case-figure folk-factor-figure" id="c4-factors-identity-figure"><img src="../assets/cases/folk-factors-identity.png" alt="Appendix Table A.4: partisan tribalism, culture war, racial conflict, immigration, moral decline and economic anxiety."><span class="case-region" id="c4-factors-identity-region-0" style="left:0%;top:7.86164%;width:100%;height:29.87421%;"></span><span class="case-region" id="c4-factors-identity-region-1" style="left:0%;top:38.36478%;width:100%;height:29.24528%;"></span><span class="case-region" id="c4-factors-identity-region-2" style="left:0%;top:68.55346%;width:100%;height:29.87421%;"></span></figure><div class="figure-caption folk-caption">These categories organize explanation content, rather than dividing people into voter types.</div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Appendix B.2 and Table A.4 · Broad-factor definitions; A.4 is not the fine-code crosswalk.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-factors-identity-region-0&quot;]" data-note-indices="0" data-step-label="Case 4 · Partisan tribalism and culture war"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-factors-identity-region-1&quot;]" data-note-indices="1" data-step-label="Case 4 · Racial conflict and immigration"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-factors-identity-region-2&quot;]" data-note-indices="2" data-step-label="Case 4 · Moral decline and economic anxiety"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Compare research assistants and AI coding {#case4-method .case-guided .case-method .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="coding-input" id="c4-coding-input">Same open-ended responses + common codebook</div><div class="coding-lanes"><div class="coding-lane" id="c4-human"><strong>Research assistants</strong><p>RA 1 and RA 2 code independently, without LLMs</p><span class="case-arrow">↓</span><p>Third team member resolves disagreements → human consensus</p></div><div class="coding-lane" id="c4-ai"><strong>AI coding</strong><p>Separate LLM coding with the same codebook</p><span class="case-arrow">↓</span><p>Compare factor presence against the human consensus</p></div></div><div class="coding-metrics" id="c4-metrics">Human κ = .84 · AI F1 = .92 · <strong>Factor presence only</strong></div><div class="coding-guard" id="c4-guard">Factor agreement does not validate every arrow or identify true causal effects.</div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Study 1, p. 9; Appendix B.2, pp. 11–12</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-human&quot;, &quot;#c4-coding-input&quot;]" data-note-indices="0" data-step-label="Case 4 · Independent RA coding"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-ai&quot;]" data-note-indices="1" data-step-label="Case 4 · Separate AI coding"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-metrics&quot;, &quot;#c4-guard&quot;]" data-note-indices="2" data-step-label="Case 4 · Validate the coded fields"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read the factors and arrows in a DAG {#case4-result .case-guided .case-result .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><figure class="case-figure" id="c4-figure"><img src="../assets/cases/folk-causal-2026-results.png" alt="Table 1, Republican respondent, Example 2: original coded graph only. Working draft, p. 10."><span class="case-region" id="c4-region-0" style="left:0%;top:0%;width:100%;height:100%;"></span><span class="case-region" id="c4-region-1" style="left:5.0%;top:16.0%;width:25.0%;height:68.0%;"></span><span class="case-region" id="c4-region-2" style="left:28.000000000000004%;top:45.0%;width:28.000000000000004%;height:42.0%;"></span></figure><div class="figure-caption">Table 1, Republican respondent, Example 2: original coded graph only. Working draft, p. 10.</div></div><ul class="result-points"><li id="c4-result-0"><strong>Name the nodes</strong><br>Media, misinformation and partisan hostility.</li><li id="c4-result-1"><strong>Follow the arrows</strong><br>Media → misinformation → hostility.</li><li id="c4-result-2"><strong>Check the validation</strong><br>κ = .84; F1 = .92: factor presence only.</li></ul></div><div class="discussion">Do factor-presence scores validate the graph’s arrows?</div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Table 1, p. 10; coding validation: p. 9 and Appendix B.2</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-result-0&quot;, &quot;#c4-region-0&quot;]" data-note-indices="0" data-step-label="Case 4 · Name the nodes"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-result-1&quot;, &quot;#c4-region-1&quot;, &quot;#c4-region-2&quot;]" data-note-indices="1" data-step-label="Case 4 · Follow the arrows"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-result-2&quot;]" data-note-indices="2" data-step-label="Case 4 · Check the validation"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Graph Summaries: Democratic Accounts {#case4-graph-summary .case-guided .study-causal-extended .folk-graph-summary-slide .case-graph-summary .study-causal .english-notes data-study-case="4"}
+
+<div class="case-study-label">Case 4 · Liao, Tang &amp; Jankin (2026)</div>
+
+::: {.slide-body}
+
+<p class="folk-subtitle">Democrats and leaners · 570 accounts with a valid coded link</p><div class="folk-summary-stage"><figure class="folk-summary-overview" id="c4-graph-summary-overview"><img src="../assets/cases/folk-democratic-graph-summary.png" alt="Four original graph summaries for Democratic respondents and leaners: media and tribalism 44%, political leaders 24%, elite class and culture conflicts 20%, corruption 13%."><figcaption class="folk-summary-caption">Within-party display-group shares; selected links combined across accounts. Rounded shares total 101%.</figcaption></figure><figure class="folk-summary-panel" id="c4-graph-summary-panel-0"><img src="../assets/cases/folk-democratic-graph-A.png" alt="Original Democratic graph-summary group A."><figcaption class="folk-summary-caption"><strong>A · Media and tribalism · 44%</strong>: Among 570 valid-link Democratic and leaner accounts, the media-and-tribalism display group contains 44%.</figcaption></figure><figure class="folk-summary-panel" id="c4-graph-summary-panel-1"><img src="../assets/cases/folk-democratic-graph-B.png" alt="Original Democratic graph-summary group B."><figcaption class="folk-summary-caption"><strong>B · Political leaders · 24%</strong>: The political-leader display group contains 24% of valid accounts; the picture combines selected links across answers.</figcaption></figure><figure class="folk-summary-panel" id="c4-graph-summary-panel-2"><img src="../assets/cases/folk-democratic-graph-C.png" alt="Original Democratic graph-summary group C."><figcaption class="folk-summary-caption"><strong>C · Elite and cultural conflict · 20%</strong>: This 20% group connects elite and cultural explanations with tribalism and partisan hostility.</figcaption></figure><figure class="folk-summary-panel" id="c4-graph-summary-panel-3"><img src="../assets/cases/folk-democratic-graph-D.png" alt="Original Democratic graph-summary group D."><figcaption class="folk-summary-caption"><strong>D · Corruption-related accounts · 13%</strong>: The 13% group is descriptive: rounded shares total 101%, and graph-root classifications remain subject to documented limits.</figcaption></figure></div><div class="source">Liao, Tang &amp; Jankin (2026), working draft · Figure 2, p.12; Appendix B.5 · Descriptive display groups; root-classification limits remain.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c4-graph-summary-panel-0&quot;]" data-note-indices="0" data-step-label="Case 4 · A · Media and tribalism · 44%"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c4-graph-summary-panel-1&quot;]" data-note-indices="1" data-step-label="Case 4 · B · Political leaders · 24%"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c4-graph-summary-panel-2&quot;]" data-note-indices="2" data-step-label="Case 4 · C · Elite and cultural conflict · 20%"></span>
+<span class="fragment case-cue" data-fragment-index="3" data-focus-targets="[&quot;#c4-graph-summary-panel-3&quot;]" data-note-indices="3" data-step-label="Case 4 · D · Corruption-related accounts · 13%"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Application 2 · Simulated respondents {#application-respondents .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">Cases 5–7 · Personal prediction → Effects → Orchestration</div>
+
+::: {.slide-body}
+
+<table class="route-table"><thead><tr><th>Case</th><th>Source status</th><th>What is being tested?</th></tr></thead><tbody>
+<tr id="app-case5"><td><strong>5 · Personal simulations</strong></td><td>Preprint</td><td>Predict held-out answers from rich personal records</td></tr>
+<tr id="app-case6"><td><strong>6 · Human benchmarking</strong></td><td>Manuscript</td><td>Recover correction effects from a human experiment</td></tr>
+<tr id="app-case7"><td><strong>7 · Multi-agent surveys</strong></td><td>Manuscript</td><td>Coordinate roles in a synthetic survey experiment</td></tr>
+</tbody></table><div class="opening-takeaway">A good answer prediction does not establish a valid experimental effect.</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · Liao, Lim &amp; Jankin, manuscript · Liao, Lim &amp; Jankin (2026), manuscript</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#app-case5&quot;]" data-note-indices="0" data-step-label="Case 5 · Person-specific prediction"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case6&quot;]" data-note-indices="1" data-step-label="Case 6 · Recovery of human effects"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#app-case7&quot;]" data-note-indices="2" data-step-label="Case 7 · Multi-agent organization"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Case 5 · Simulating individual respondents {#case5-intro .case-guided .case-intro .study-park .english-notes data-study-case="5"}
+
+<div class="case-study-label">Case 5 · arXiv preprint · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c5-paper"><img src="../assets/cases/park-2026-paper.png" alt="Opening excerpt of AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion"><figcaption>Revised preprint opening: arXiv v4, November 16, 2026. Earlier versions circulated as Generative Agent Simulations of 1,000 People.</figcaption></figure><ul class="paper-summary"><li id="c5-intro-0"><strong>Predict a particular person</strong><br>Can richer information improve simulated answers for particular people, beyond demographics alone?</li><li id="c5-intro-1"><strong>Start with real human data</strong><br>1,052 US adults complete interviews, surveys, and behavioral tasks; simulations receive different forms of personal self-report information.</li><li id="c5-intro-2"><strong>Check accuracy and sample patterns</strong><br>Compare generated answers with held-out human responses and examine distortions in sample-level patterns.</li></ul></div><div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c5-intro-0&quot;]" data-note-indices="0" data-step-label="Case 5 · Predict a particular person"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c5-intro-1&quot;]" data-note-indices="1" data-step-label="Case 5 · Start with real human data"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c5-intro-2&quot;]" data-note-indices="2" data-step-label="Case 5 · Check accuracy and sample patterns"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Build and test person-specific simulations {#case5-method .case-guided .case-method .study-park .english-notes data-study-case="5"}
+
+<div class="case-study-label">Case 5 · arXiv preprint · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c5-method-0"><span class="case-node-number">1</span><strong>Collect personal self-reports</strong><small>Collect a two-hour interview and survey responses from each participant; keep the personal records distinct.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c5-method-1"><span class="case-node-number">2</span><strong>Vary what the prompt contains</strong><small>Give the same model demographics, a brief persona, surveys, interviews, or combined surveys and interviews.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c5-method-2"><span class="case-node-number">3</span><strong>Benchmark against human responses</strong><small>Withhold target answers, compare predictions with each person’s responses, and use a two-week human retest as a benchmark.</small></div></div><div class="case-example"><strong>A personal prediction with a human reference</strong><p>Personal records → model prompt → predicted survey answer → comparison with the same person’s held-out response.</p></div><div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · arXiv v4, Figure 1 and Materials and Methods; prompt-based conditions.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c5-method-0&quot;]" data-note-indices="0" data-step-label="Case 5 · Collect personal self-reports"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c5-method-1&quot;]" data-note-indices="1" data-step-label="Case 5 · Vary what the prompt contains"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c5-method-2&quot;]" data-note-indices="2" data-step-label="Case 5 · Benchmark against human responses"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read agreement with held-out human answers {#case5-result .case-guided .case-result .study-park .english-notes data-study-case="5"}
+
+<div class="case-study-label">Case 5 · arXiv preprint · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Agreement with held-out GSS answers (%)</div><figure class="case-figure" id="c5-figure"><img src="../assets/cases/park-2026-results.png" alt="Table S19, GSS row (v4), selected columns. Raw percentages; the supervised benchmark is omitted."><span class="case-region" id="c5-region-0" style="left:83.5%;top:0.0%;width:16.5%;height:100.0%;"></span><span class="case-region" id="c5-region-1" style="left:18.2%;top:0.0%;width:65.3%;height:100.0%;"></span></figure><div class="figure-caption">Table S19, GSS row (v4), selected columns. Raw percentages; the supervised benchmark is omitted.</div></div><ul class="result-points"><li id="c5-result-0"><strong>Read the benchmark</strong><br>79.5% is human retest agreement. All values are raw GSS percentages.</li><li id="c5-result-1"><strong>Compare inputs</strong><br>60.4% demographics; 69.4% interviews; 69.3% surveys; 72.8% combined.</li><li id="c5-result-2"><strong>Check the scope</strong><br>Effects need their own validation; economic-game predictions remain weak.</li></ul></div><div class="discussion">Does predicting individual answers establish accurate experimental effects?</div><div class="source"><a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · Park et al., arXiv:2411.10109v4, Table S19; November 16, 2026 version.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c5-result-0&quot;, &quot;#c5-region-0&quot;]" data-note-indices="0" data-step-label="Case 5 · Read the benchmark"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c5-result-1&quot;, &quot;#c5-region-1&quot;]" data-note-indices="1" data-step-label="Case 5 · Compare inputs"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c5-result-2&quot;]" data-note-indices="2" data-step-label="Case 5 · Check the scope"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Case 6 · LLMs as survey respondents {#case6-intro .case-guided .case-intro .study-survey .english-notes data-study-case="6"}
+
+<div class="case-study-label">Case 6 · Manuscript</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c6-paper"><img src="../assets/cases/survey-grounded-paper.png" alt="Opening excerpt of What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment"><figcaption>Supplied manuscript excerpt · Liao, Lim &amp; Jankin.</figcaption></figure><ul class="paper-summary"><li id="c6-intro-0"><strong>Match human correction effects</strong><br>Compare the effect of correcting misinformation in model responses and human responses.</li><li id="c6-intro-1"><strong>Match the people and materials</strong><br>Use profiles from 1,171 UK survey completers; keep the three claim-specific samples separate.</li><li id="c6-intro-2"><strong>Check different kinds of recovery</strong><br>Check average effects, group differences and each person’s held-out answers.</li></ul></div><div class="source">Liao, Lim &amp; Jankin, manuscript</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c6-intro-0&quot;]" data-note-indices="0" data-step-label="Case 6 · Match human correction effects"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c6-intro-1&quot;]" data-note-indices="1" data-step-label="Case 6 · Match the people and materials"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c6-intro-2&quot;]" data-note-indices="2" data-step-label="Case 6 · Check different kinds of recovery"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Match simulated and human experiments {#case6-method .case-guided .case-method .study-survey .english-notes data-study-case="6"}
+
+<div class="case-study-label">Case 6 · Manuscript</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c6-method-0"><span class="case-node-number">1</span><strong>Reserve a human benchmark</strong><small>Keep each person’s first claim and assigned correction or control message; reserve the human experimental answers for evaluation.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c6-method-1"><span class="case-node-number">2</span><strong>Vary the supplied information</strong><small>Compare task information, five demographics, or seventeen survey items; separately test retained versus removed prior context.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c6-method-2"><span class="case-node-number">3</span><strong>Compare effects and error limits</strong><small>Average seventeen runs per person and procedure; compare correction–control effects with human estimates and specified error margins.</small></div></div><div class="case-example"><strong>The quantity being compared</strong><p>Correction effect = average rating after correction − average rating after control. Compare the model effect with the human effect.</p></div><div class="source">Liao, Lim &amp; Jankin, manuscript · Supplied manuscript, Figure 1 and Tables 2–4; primary first-claim comparison.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c6-method-0&quot;]" data-note-indices="0" data-step-label="Case 6 · Reserve a human benchmark"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c6-method-1&quot;]" data-note-indices="1" data-step-label="Case 6 · Vary the supplied information"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c6-method-2&quot;]" data-note-indices="2" data-step-label="Case 6 · Compare effects and error limits"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Closer estimates can still miss human effects {#case6-result .case-guided .case-result .study-survey .english-notes data-study-case="6"}
+
+<div class="case-study-label">Case 6 · Manuscript</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Gap = simulated effect − human effect</div><figure class="case-figure" id="c6-figure"><img src="../assets/cases/survey-grounded-results.png" alt="Original Figure 2, supplied manuscript, p. 18. Bars: 95% intervals. Bands: ±0.20 credibility points and ±5 sharing points. The separate agreement test uses 90% intervals."><span class="case-region" id="c6-region-0" style="left:0.0%;top:0.0%;width:100.0%;height:88.0%;"></span><span class="case-region" id="c6-region-1" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%;"></span></figure><div class="figure-caption">Original Figure 2, supplied manuscript, p. 18. Bars: 95% intervals. Bands: ±0.20 credibility points and ±5 sharing points. The separate agreement test uses 90% intervals.</div></div><ul class="result-points"><li id="c6-result-0"><strong>Read the gap</strong><br>Zero: matching effects. Positive credibility gaps: smaller simulated reductions.</li><li id="c6-result-1"><strong>Compare outcomes</strong><br>Credibility improves with richer records; sharing results remain mixed.</li><li id="c6-result-2"><strong>Check adequacy</strong><br>Improvement is not sufficient accuracy. Individual predictions remain weak.</li></ul></div><div class="discussion">When is an improved estimate accurate enough for research?</div><div class="source">Liao, Lim &amp; Jankin, manuscript · Figure 2, p. 18 · Human benchmark and simulated effects</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c6-result-0&quot;, &quot;#c6-region-0&quot;]" data-note-indices="0" data-step-label="Case 6 · Read the gap"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c6-result-1&quot;, &quot;#c6-region-1&quot;]" data-note-indices="1" data-step-label="Case 6 · Compare outcomes"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c6-result-2&quot;]" data-note-indices="2" data-step-label="Case 6 · Check adequacy"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Multi-agent roles in a survey workflow {#multi-agent-roles .opening-slide .case-guided .english-notes}
+
+<div class="case-study-label">Multi-agent systems · Brief extension</div>
+
+::: {.slide-body}
+
+<div class="shared-text">An <strong>agent</strong> combines a model with a role, instructions and a defined workflow.</div>
+<div class="case-flow">
+<div class="case-node" id="agent-manager"><span class="case-node-number">1</span><strong>Manage the survey</strong><small>Survey Manager presents the assigned questions and messages.</small></div>
+<span class="case-arrow" aria-hidden="true">→</span>
+<div class="case-node" id="agent-respondent"><span class="case-node-number">2</span><strong>Generate an answer</strong><small>A respondent agent uses one survey profile and its own conversation history.</small></div>
+<span class="case-arrow" aria-hidden="true">→</span>
+<div class="case-node" id="agent-check"><span class="case-node-number">3</span><strong>Check and record</strong><small>VerifiedAgent checks format; QuantifierAgent organizes the response.</small></div>
+</div>
+<div class="opening-takeaway">Format checks do not establish agreement with human responses.</div>
+<div class="source">Liao, Lim &amp; Jankin (2026), supplied manuscript, §4.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#agent-manager&quot;]" data-note-indices="0" data-step-label="Agent roles · Survey Manager"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#agent-respondent&quot;]" data-note-indices="1" data-step-label="Agent roles · Respondent"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#agent-check&quot;]" data-note-indices="2" data-step-label="Agent roles · Check and record"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the agent roles</div>
+
+:::
+
+## Case 7 · A multi-agent survey experiment {#case7-intro .case-guided .case-intro .study-multiagent .english-notes data-study-case="7"}
+
+<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c7-paper"><img src="../assets/cases/multi-agent-taiwan-2026-paper.png" alt="Opening excerpt of Multi-Agent LLM Systems for Studying Misinformation: A Synthetic Survey Experiment in Taiwan"><figcaption>Original manuscript opening; version dated August 26, 2026.</figcaption></figure><ul class="paper-summary"><li id="c7-intro-0"><strong>Research question</strong><br>How do synthetic respondents react to misinformation and fact-checking in a Taiwan election setting?</li><li id="c7-intro-1"><strong>Survey profiles</strong><br>Create 1,140 respondents from survey records on demographics, political attitudes and cross-Strait views.</li><li id="c7-intro-2"><strong>Assigned roles</strong><br>Coordinate questions, output checks and records. Human validity requires a separate benchmark.</li></ul></div><div class="source">Liao, Lim &amp; Jankin (2026), manuscript</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c7-intro-0&quot;]" data-note-indices="0" data-step-label="Case 7 · Research question"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c7-intro-1&quot;]" data-note-indices="1" data-step-label="Case 7 · Survey profiles"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c7-intro-2&quot;]" data-note-indices="2" data-step-label="Case 7 · Assigned roles"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Coordinate roles and isolate histories {#case7-method .case-guided .case-method .study-multiagent .english-notes data-study-case="7"}
+
+<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c7-method-0"><span class="case-node-number">1</span><strong>Assign profiles and treatment</strong><small>Give respondents separate histories; assign 573 to control and 567 to fact-checking.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c7-method-1"><span class="case-node-number">2</span><strong>Coordinate and check outputs</strong><small>The manager asks questions; VerifiedAgent checks format; QuantifierAgent organizes the answers.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c7-method-2"><span class="case-node-number">3</span><strong>Compare changes between groups</strong><small>Compare before–after changes in credibility and stated sharing between synthetic groups.</small></div></div><div class="case-example"><strong>From assigned roles to an estimate</strong><p>Profile → generated response → checked record → synthetic effect.</p></div><div class="source">Liao, Lim &amp; Jankin (2026), manuscript · Supplied manuscript, §§4.1–4.3 and Table 2; August 26, 2026 version.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c7-method-0&quot;]" data-note-indices="0" data-step-label="Case 7 · Assign profiles and treatment"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c7-method-1&quot;]" data-note-indices="1" data-step-label="Case 7 · Coordinate and check outputs"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c7-method-2&quot;]" data-note-indices="2" data-step-label="Case 7 · Compare changes between groups"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Read effects within a synthetic population {#case7-result .case-guided .case-result .study-multiagent .english-notes data-study-case="7"}
+
+<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><div class="axis-guide">Before → After · Generated ratings (1–5)</div><figure class="case-figure" id="c7-figure"><img src="../assets/cases/multi-agent-taiwan-2026-results.png" alt="Original Figure 5, manuscript p. 25. Blue: control; orange: fact-checking group. Gray areas mark the post-treatment phase. All ratings are generated responses."><span class="case-region" id="c7-region-0" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%;"></span><span class="case-region" id="c7-region-1" style="left:0.0%;top:0.0%;width:100.0%;height:90.0%;"></span></figure><div class="figure-caption">Original Figure 5, manuscript p. 25. Blue: control; orange: fact-checking group. Gray areas mark the post-treatment phase. All ratings are generated responses.</div></div><ul class="result-points"><li id="c7-result-0"><strong>Read the groups</strong><br>Blue: control. Orange: fact-check. All ratings are generated.</li><li id="c7-result-1"><strong>Compare changes</strong><br>Treatment–control differences in change are about 0.8–1.4 scale points.</li><li id="c7-result-2"><strong>Limit the claim</strong><br>These are synthetic effects. Test human generalization separately.</li></ul></div><div class="discussion">What human evidence would justify generalizing this synthetic effect?</div><div class="source">Liao, Lim &amp; Jankin (2026), manuscript · Supplied manuscript, Figure 5 and Table A.4; effects concern the synthetic population.</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c7-result-0&quot;, &quot;#c7-region-0&quot;]" data-note-indices="0" data-step-label="Case 7 · Read the groups"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c7-result-1&quot;, &quot;#c7-region-1&quot;]" data-note-indices="1" data-step-label="Case 7 · Compare changes"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c7-result-2&quot;]" data-note-indices="2" data-step-label="Case 7 · Limit the claim"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Application 3 · Model behavior {#application-models .opening-slide .role-section .article-section .english-notes}
+
+<div class="case-study-label">Case 8 · LLMs as research subjects</div>
+
+::: {.slide-body}
+
+<figure class="article-section-image"><img src="../assets/cases/waight-2026-section.png" alt="Nature article State media control influences large language models: title, authors and publication information."></figure>
+<div class="section-question">What shapes a model’s political answers?</div>
+
+<div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a></div>
+
+:::
+
+## Case 8 · LLMs as research subjects {#case8-intro .case-guided .case-intro .study-waight .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Nature · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-layout"><figure class="paper-image" id="c8-paper"><img src="../assets/cases/waight-2026-paper.png" alt="Opening excerpt of State media control influences large language models"><figcaption>Published article page (Nature, 2026).</figcaption></figure><ul class="paper-summary"><li id="c8-intro-0"><strong>Study the model itself</strong><br>Measure how favorably a model describes political institutions and leaders.</li><li id="c8-intro-1"><strong>Follow the training text</strong><br>State control can shape online news that may enter model training data.</li><li id="c8-intro-2"><strong>Combine different kinds of evidence</strong><br>Combine source audits, a controlled training experiment, commercial-model audits and cross-country patterns.</li></ul></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-intro-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Study the model itself"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-intro-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Follow the training text"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-intro-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Combine different kinds of evidence"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Test a source of model responses {#case8-method .case-guided .case-method .study-waight .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Nature · 2026</div>
+
+::: {.slide-body}
+
+<div class="case-flow"><div class="case-node" id="c8-method-0"><span class="case-node-number">1</span><strong>Start from the same model</strong><small>Train separate Llama-2-13b copies on scripted media, other state-controlled media, or general Chinese web text (CulturaX).</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-1"><span class="case-node-number">2</span><strong>Compare matching answers</strong><small>Apply the same instruction tuning, ask matching political questions, and compare each answer with the baseline model’s answer.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-2"><span class="case-node-number">3</span><strong>Check the wider pattern</strong><small>Separate audits compare commercial-model answers across languages; the cross-country analysis relates language differences to media freedom.</small></div></div><div class="case-example"><strong>A comparison, not an accuracy test</strong><p>Same political question → baseline answer versus additionally trained answer → which answer presents the political subject more favorably?</p></div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · Research design</div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-method-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Start from the same model"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-method-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Compare matching answers"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-method-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Check the wider pattern"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## What changes when training text changes? {#case8-result .case-guided .case-result .study-waight .english-notes data-study-case="8"}
+
+<div class="case-study-label">Case 8 · Nature · 2026</div>
+
+::: {.slide-body}
+
+<div class="results-layout"><div><figure class="case-figure" id="c8-figure"><img src="../assets/cases/waight-2026-results.png" alt="Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China."><span class="case-region" id="c8-region-0" style="left:0.5%;top:4.5%;width:99.0%;height:72.0%;"></span><span class="case-region" id="c8-region-1" style="left:15.5%;top:10.0%;width:31.0%;height:43.0%;"></span></figure><div class="figure-caption">Study 3 · China-focused pretraining result. Original author-provided figure from the companion site; Chinese prompts about China.</div></div><ul class="result-points"><li id="c8-result-0"><strong>Read the axes</strong><br>More texts → right. More favorable answers → up. Dashed line: no preference.</li><li id="c8-result-1"><strong>Compare the lines</strong><br>Scripted media (red): nearly 80% at 6,400 texts. The outcome is political tone.</li><li id="c8-result-2"><strong>Limit the conclusion</strong><br>One controlled training experiment; commercial models need separate tests.</li></ul></div><div class="discussion">Which languages and political topics should our human validation cover?</div><div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · <a href="https://state-media-influence-llm.github.io/images/ptrain_main.svg">Original results figure</a></div><div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-result-0&quot;, &quot;#c8-region-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Read the axes"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-result-1&quot;, &quot;#c8-region-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Compare the lines"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-result-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Limit the conclusion"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the case</div>
+
+:::
+
+## Match validation to the model’s role {#compare-research-roles .opening-slide .role-section .case-guided .english-notes}
+
+<div class="case-study-label">One technology · Different research claims</div>
+
+::: {.slide-body}
+
+<table class="validation-table"><thead><tr><th>Role</th><th>Cases</th><th>What needs evidence?</th></tr></thead><tbody>
+<tr id="validate-text"><td><strong>Text measurement</strong></td><td>1–4</td><td>Labels, scores and stated links against suitable human references</td></tr>
+<tr id="validate-respondents"><td><strong>Simulated respondents</strong></td><td>5–7</td><td>Individual answers, treatment effects and population patterns</td></tr>
+<tr id="validate-models"><td><strong>Model behavior</strong></td><td>8</td><td>Information exposure and outputs; association versus controlled change</td></tr>
+</tbody></table><div class="opening-takeaway">Which role does your project need, and what would count as validation?</div>
+
+<div class="source">Synthesis of Cases 1–8; sources and version notes appear with each study.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#validate-text&quot;]" data-note-indices="0" data-step-label="Validate text measurement"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#validate-respondents&quot;]" data-note-indices="1" data-step-label="Validate simulated respondents"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#validate-models&quot;]" data-note-indices="2" data-step-label="Validate claims about models"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Tools for running models and workflows {#tools-role-map .opening-slide .role-section .case-guided .tools-overview .english-notes}
+
+<div class="case-study-label">Practical tools · Model runners and orchestration</div>
+
+::: {.slide-body}
+
+<table class="tool-map-table"><thead><tr><th>Job</th><th>Examples</th><th>What they add</th></tr></thead><tbody>
+<tr id="tools-run"><td><strong>Run a model</strong></td><td>Ollama · LM Studio</td><td>Model loading, chat and an API</td></tr>
+<tr id="tools-workflows"><td><strong>Coordinate steps</strong></td><td>AutoGen → Agent Framework<br>LangGraph</td><td>Roles, shared state and routes</td></tr>
+</tbody></table><div class="opening-takeaway">A model, an application and a workflow framework do different jobs.</div>
+
+<div class="source">Tool categories for research use; official documentation accompanies each example.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tools-run&quot;]" data-note-indices="0" data-step-label="Run a model"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tools-workflows&quot;]" data-note-indices="1" data-step-label="Coordinate steps"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Ollama · Run a model locally {#tool-ollama .opening-slide .role-section .case-guided .tool-slide .english-notes}
+
+<div class="case-study-label">Model runner · MIT software; model licenses vary</div>
+
+::: {.slide-body}
+
+<div class="tool-layout"><div><figure class="tool-shot" id="tool-ollama-image"><img src="../assets/tools/ollama-official.png" alt="Official app illustration, Ollama announcement (July 2025)."><span class="case-region" id="tool-ollama-region-0" style="left:25.0%;top:52.0%;width:50.0%;height:10.0%;"></span></figure><div class="tool-caption">Official app illustration, Ollama announcement (July 2025).</div></div><ul class="tool-points"><li id="tool-ollama-point-0"><strong>Purpose</strong><br>Run downloaded models on your computer.</li><li id="tool-ollama-point-1"><strong>Why use it?</strong><br>Reuse one model service from R or Python.</li><li id="tool-ollama-point-2"><strong>First try</strong><br>Choose a local model → send a prompt → save the response.</li></ul></div>
+
+<div class="source"><a href="https://ollama.com/blog/new-app">App illustration</a> · <a href="https://docs.ollama.com/quickstart">Local / cloud docs</a> · <a href="https://github.com/ollama/ollama">MIT code</a> · <a href="https://ollama.com/library/gemma3:1b">Small-model example</a> · Sources checked December 2, 2026</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tool-ollama-point-0&quot;, &quot;#tool-ollama-image&quot;]" data-note-indices="0" data-step-label="Ollama · Purpose"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tool-ollama-point-1&quot;]" data-note-indices="1" data-step-label="Ollama · Why use it?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#tool-ollama-point-2&quot;, &quot;#tool-ollama-region-0&quot;]" data-note-indices="2" data-step-label="Ollama · First try"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## LM Studio · Explore models in a desktop app {#tool-lmstudio .opening-slide .role-section .case-guided .tool-slide .english-notes}
+
+<div class="case-study-label">Desktop application · Proprietary app; open-source CLI</div>
+
+::: {.slide-body}
+
+<div class="tool-layout"><div><figure class="tool-shot" id="tool-lmstudio-image"><img src="../assets/tools/lmstudio-official.png" alt="Official documentation illustration; the pictured app version is 0.3.2."><span class="case-region" id="tool-lmstudio-region-0" style="left:30.0%;top:15.0%;width:56.00000000000001%;height:24.0%;"></span><span class="case-region" id="tool-lmstudio-region-1" style="left:43.0%;top:5.0%;width:37.0%;height:4.5%;"></span></figure><div class="tool-caption">Official documentation illustration; the pictured app version is 0.3.2.</div></div><ul class="tool-points"><li id="tool-lmstudio-point-0"><strong>Purpose</strong><br>Download, load and chat with models in a visual interface.</li><li id="tool-lmstudio-point-1"><strong>Why use it?</strong><br>Compare prompts before writing a script.</li><li id="tool-lmstudio-point-2"><strong>First try</strong><br>Load a model → chat → connect a local API when needed.</li></ul></div>
+
+<div class="source"><a href="https://lmstudio.ai/docs/app/basics">Getting started</a> · <a href="https://lmstudio.ai/app-terms">App terms</a> · <a href="https://github.com/lmstudio-ai/lms">Open-source CLI</a> · Sources checked December 2, 2026</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tool-lmstudio-point-0&quot;, &quot;#tool-lmstudio-image&quot;]" data-note-indices="0" data-step-label="LM Studio · Purpose"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tool-lmstudio-point-1&quot;, &quot;#tool-lmstudio-region-0&quot;]" data-note-indices="1" data-step-label="LM Studio · Why use it?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#tool-lmstudio-point-2&quot;, &quot;#tool-lmstudio-region-1&quot;]" data-note-indices="2" data-step-label="LM Studio · First try"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## AutoGen · Understand agents with roles {#tool-autogen .opening-slide .role-section .case-guided .tool-slide .english-notes}
+
+<div class="case-study-label">Microsoft AutoGen · MIT code · Archived November 2026</div>
+
+::: {.slide-body}
+
+<div class="tool-layout"><div><figure class="tool-shot" id="tool-autogen-image"><img src="../assets/tools/autogen-official.png" alt="AutoGen Studio: historical official agent-configuration interface (June 2024)."></figure><div class="tool-caption">AutoGen Studio: historical official agent-configuration interface (June 2024).</div></div><ul class="tool-points"><li id="tool-autogen-point-0"><strong>Purpose</strong><br>Let agents with different roles exchange messages.</li><li id="tool-autogen-point-1"><strong>Why discuss it?</strong><br>Read earlier multi-agent studies and their code.</li><li id="tool-autogen-point-2"><strong>For new projects</strong><br>Microsoft directs new users to Agent Framework.</li></ul></div>
+
+<div class="source"><a href="https://www.microsoft.com/en-us/research/blog/introducing-autogen-studio-a-low-code-interface-for-building-multi-agent-workflows/">Official UI</a> · <a href="https://github.com/microsoft/autogen">Official project status</a> · <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">Migration guide</a> · Sources checked December 2, 2026</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tool-autogen-point-0&quot;, &quot;#tool-autogen-image&quot;]" data-note-indices="0" data-step-label="AutoGen · Purpose"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tool-autogen-point-1&quot;]" data-note-indices="1" data-step-label="AutoGen · Why discuss it?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#tool-autogen-point-2&quot;]" data-note-indices="2" data-step-label="AutoGen · For new projects"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Agent Framework · Coordinate a workflow {#tool-agent-framework .opening-slide .role-section .case-guided .tool-slide .english-notes}
+
+<div class="case-study-label">Microsoft Agent Framework · Open-source SDK · MIT</div>
+
+::: {.slide-body}
+
+<div class="tool-layout"><div><figure class="tool-shot" id="tool-agent-framework-image"><img src="../assets/tools/agent-framework-official.png" alt="Microsoft Learn: a distributor sends work to three agents; a collector gathers outputs."></figure><div class="tool-caption">Microsoft Learn: a distributor sends work to three agents; a collector gathers outputs.</div></div><ul class="tool-points"><li id="tool-agent-framework-point-0"><strong>Purpose</strong><br>Connect agents, model calls and ordinary functions.</li><li id="tool-agent-framework-point-1"><strong>Why use it?</strong><br>Define the order of work and shared records.</li><li id="tool-agent-framework-point-2"><strong>First try</strong><br>Build a short coder → reviewer sequence in Python.</li></ul></div>
+
+<div class="source"><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Overview</a> · <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent">Concurrent workflow</a> · <a href="https://github.com/microsoft/agent-framework">MIT code</a> · Sources checked December 2, 2026</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tool-agent-framework-point-0&quot;, &quot;#tool-agent-framework-image&quot;]" data-note-indices="0" data-step-label="Agent Framework · Purpose"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tool-agent-framework-point-1&quot;]" data-note-indices="1" data-step-label="Agent Framework · Why use it?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#tool-agent-framework-point-2&quot;]" data-note-indices="2" data-step-label="Agent Framework · First try"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## LangGraph · Make the workflow explicit {#tool-langgraph .opening-slide .role-section .case-guided .tool-slide .english-notes}
+
+<div class="case-study-label">Workflow orchestration · Open-source library · MIT</div>
+
+::: {.slide-body}
+
+<div class="tool-layout"><div><figure class="tool-shot" id="tool-langgraph-image"><img src="../assets/tools/langgraph-official.png" alt="Official LangGraph orchestrator–worker diagram; parallel outputs are combined."></figure><div class="tool-caption">Official LangGraph orchestrator–worker diagram; parallel outputs are combined.</div></div><ul class="tool-points"><li id="tool-langgraph-point-0"><strong>Purpose</strong><br>Keep shared state and route work between steps.</li><li id="tool-langgraph-point-1"><strong>Why use it?</strong><br>Add branches, checkpoints and human review.</li><li id="tool-langgraph-point-2"><strong>First try</strong><br>Text → candidate label → review → saved record.</li></ul></div>
+
+<div class="source"><a href="https://docs.langchain.com/oss/python/langgraph/overview">Overview</a> · <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflow patterns</a> · <a href="https://github.com/langchain-ai/langgraph">MIT code</a> · Sources checked December 2, 2026</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#tool-langgraph-point-0&quot;, &quot;#tool-langgraph-image&quot;]" data-note-indices="0" data-step-label="LangGraph · Purpose"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#tool-langgraph-point-1&quot;]" data-note-indices="1" data-step-label="LangGraph · Why use it?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#tool-langgraph-point-2&quot;]" data-note-indices="2" data-step-label="LangGraph · First try"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Choose tools for the research task {#choose-research-tools .opening-slide .role-section .case-guided .tools-overview .english-notes}
+
+<div class="case-study-label">Task → A suitable workflow → Evidence to inspect</div>
+
+::: {.slide-body}
+
+<table class="tool-choice-table"><thead><tr><th>Your task</th><th>Starting point</th><th>What to check</th></tr></thead><tbody>
+<tr id="choose-reading"><td><strong>Try a prompt</strong></td><td>LM Studio desktop chat</td><td>Model settings and generated text</td></tr>
+<tr id="choose-labels"><td><strong>Label many texts</strong></td><td>R / Python loop + a model API</td><td>Held-out labels and errors</td></tr>
+<tr id="choose-workflow"><td><strong>Route, review and resume</strong></td><td>Agent Framework / LangGraph</td><td>Workflow records and human validation</td></tr>
+</tbody></table><div class="opening-takeaway">Lab: LM Studio + the supplied AutoGen 0.2.35 notebook.</div>
+
+<div class="source">Research-use comparison; official product and framework sources appear on the preceding slides.</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#choose-reading&quot;]" data-note-indices="0" data-step-label="Try a prompt"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#choose-labels&quot;]" data-note-indices="1" data-step-label="Label many texts"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#choose-workflow&quot;]" data-note-indices="2" data-step-label="Route, review and resume"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Lab · Run a thirteen-country workflow {#lab-start .opening-slide .role-section .lab-slide .lab-divider .english-notes}
+
+<div class="case-study-label">Lecture ends · Hands-on Lab begins</div>
+
+::: {.slide-body}
+
+<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/birmingham/code-task.ipynb">supplied notebook</a>.</p>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+
+:::
+
+## Prepare LM Studio and the notebook {#lab-prepare .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Setup settings and notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-prepare-code-0">Mistral-7B-Instruct-v0.3
+Q4_K_M GGUF
+http://localhost:1234/v1</span><span class="lab-code-group" id="lab-prepare-code-1">%pip install -q -r requirements.txt</span><span class="lab-code-group" id="lab-prepare-code-2">from openai import OpenAI
+from autogen import AssistantAgent, ConversableAgent, UserProxyAgent
+import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-prepare-point-0"><strong>Install and load the model</strong><span>Follow the Lab installation section; start the server.</span></li><li id="lab-prepare-point-1"><strong>Install once</strong><span>Open birmingham/code-task.ipynb; select its Python kernel.</span></li><li id="lab-prepare-point-2"><strong>Connect the tools</strong><span>Client → local API. AutoGen → roles. Pandas → tables.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · <a href="../lab/Lab_Session_W13.html#install-lm-studio">Install LM Studio</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-prepare-code-0&quot;, &quot;#lab-prepare-point-0&quot;]" data-note-indices="0" data-step-label="Install and load the model"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-prepare-code-1&quot;, &quot;#lab-prepare-point-1&quot;]" data-note-indices="1" data-step-label="Install once"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-prepare-code-2&quot;, &quot;#lab-prepare-point-2&quot;]" data-note-indices="2" data-step-label="Connect the tools"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Keep the main settings visible {#lab-settings .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-settings-code-0">BASE_URL = &quot;http://localhost:1234/v1&quot;
+MODEL_ID = &quot;&quot;  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.</span><span class="lab-code-group" id="lab-settings-code-1">N_COUNTRIES = 13
+TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>Connect to your own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen countries</strong><span>Use the complete profile table; record the temperature.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>Ask every role about EU financial solidarity.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-settings-code-0&quot;, &quot;#lab-settings-point-0&quot;]" data-note-indices="0" data-step-label="Local address and model"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen countries"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-settings-code-2&quot;, &quot;#lab-settings-point-2&quot;]" data-note-indices="2" data-step-label="One common question"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Test the model before creating agents {#lab-model-check .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-model-check-code-0">client = OpenAI(base_url=BASE_URL, api_key=API_KEY, timeout=180, max_retries=0)
+available = [model.id for model in client.models.list().data]</span><span class="lab-code-group" id="lab-model-check-code-1">print(&quot;Selected model:&quot;, MODEL_ID)
+print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><span class="lab-code-group" id="lab-model-check-code-2">llm_config = {
+    &quot;config_list&quot;: [{&quot;model&quot;: MODEL_ID, &quot;base_url&quot;: BASE_URL, &quot;api_key&quot;: API_KEY, &quot;price&quot;: [0, 0]}],
+    &quot;temperature&quot;: TEMPERATURE, &quot;max_tokens&quot;: 192, &quot;cache_seed&quot;: None, &quot;timeout&quot;: 180,
+}</span></code></pre></div><ol class="lab-points"><li id="lab-model-check-point-0"><strong>List available models</strong><span>Check the server connection first.</span></li><li id="lab-model-check-point-1"><strong>Check a short reply</strong><span>Generation must work before the country turns.</span></li><li id="lab-model-check-point-2"><strong>Reuse one configuration</strong><span>All country roles call the same model.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-model-check-code-0&quot;, &quot;#lab-model-check-point-0&quot;]" data-note-indices="0" data-step-label="List available models"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-model-check-code-1&quot;, &quot;#lab-model-check-point-1&quot;]" data-note-indices="1" data-step-label="Check a short reply"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-model-check-code-2&quot;, &quot;#lab-model-check-point-2&quot;]" data-note-indices="2" data-step-label="Reuse one configuration"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read the profiles and speaking order {#lab-profiles .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-profiles-code-0">all_profiles = pd.read_csv(LAB / &quot;data/agent_profiles.csv&quot;)
+profiles = all_profiles.head(N_COUNTRIES).copy()</span><span class="lab-code-group" id="lab-profiles-code-1">countries = profiles[&quot;country&quot;].tolist()
+route = list(zip(profiles[&quot;sender&quot;], profiles[&quot;country&quot;]))</span><span class="lab-code-group" id="lab-profiles-code-2">display(profiles[[&quot;country&quot;, &quot;leader&quot;, &quot;sender&quot;]])
+print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Keep all thirteen profiles</strong><span>Each row supplies one country role and its prompt.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>Read the order and one complete role prompt.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Keep all thirteen profiles"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-profiles-code-1&quot;, &quot;#lab-profiles-point-1&quot;]" data-note-indices="1" data-step-label="Keep sender and receiver"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-profiles-code-2&quot;, &quot;#lab-profiles-point-2&quot;]" data-note-indices="2" data-step-label="Inspect before running"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Different roles can share one model {#lab-agents .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-agents-code-0">president = UserProxyAgent(
+    name=&quot;Commission_President&quot;, llm_config=False, human_input_mode=&quot;NEVER&quot;,</span><span class="lab-code-group" id="lab-agents-code-1">for row in profiles.itertuples():
+    agents[row.country] = ConversableAgent(
+        name=row.country, description=f&quot;{row.leader} ({row.country}); teaching persona.&quot;,</span><span class="lab-code-group" id="lab-agents-code-2">        system_message=row.prompt + &quot; Give your own position in at most 80 words. These are simulated teaching roles.&quot;,
+        llm_config=llm_config, human_input_mode=&quot;NEVER&quot;, code_execution_config=False,
+    )</span></code></pre></div><ol class="lab-points"><li id="lab-agents-point-0"><strong>President starts the exchange</strong><span>No generated president reply; no code execution.</span></li><li id="lab-agents-point-1"><strong>Create each country role</strong><span>One loop reads a different profile for each country.</span></li><li id="lab-agents-point-2"><strong>Prompts change; model stays</strong><span>The role instructions differ, not the model weights.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-agents-code-0&quot;, &quot;#lab-agents-point-0&quot;]" data-note-indices="0" data-step-label="President starts the exchange"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-agents-code-1&quot;, &quot;#lab-agents-point-1&quot;]" data-note-indices="1" data-step-label="Create each country role"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-agents-code-2&quot;, &quot;#lab-agents-point-2&quot;]" data-note-indices="2" data-step-label="Prompts change; model stays"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## From a persona to a multi-agent system {#lab-persona-mas .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-concept-slide .english-notes}
+
+<div class="case-study-label">Lab · Roles, prompts and coordination</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Instructions → Software role → Coordinated workflow</div><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-persona"><strong>Persona prompt</strong><p>Role + priorities + requested position</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-agent"><strong>Agent</strong><p>Persona + conversation history + model settings</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-system"><strong>Multi-agent system (MAS)</strong><p>Multiple agents + message routes + turn control</p></div><div class="lab-output-label">One local language model supplies the generated replies.</div></div><ol class="lab-points"><li id="lab-persona-mas-point-0"><strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span></li><li id="lab-persona-mas-point-1"><strong>Agent → software object</strong><span>Keeps the prompt, history and settings; calls the shared model.</span></li><li id="lab-persona-mas-point-2"><strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-mas-persona&quot;, &quot;#lab-persona-mas-point-0&quot;]" data-note-indices="0" data-step-label="Persona → role-playing"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-mas-agent&quot;, &quot;#lab-persona-mas-point-1&quot;]" data-note-indices="1" data-step-label="Agent → software object"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-mas-system&quot;, &quot;#lab-persona-mas-point-2&quot;]" data-note-indices="2" data-step-label="MAS → coordination"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read Romania’s persona prompt {#lab-persona-romania .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
+
+<div class="case-study-label">Lab · Exact supplied role profile</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-romania-prompt-0">As the leader of Romania, </span><span id="lab-persona-romania-prompt-1">your leadership is characterized by a strong commitment to promoting economic growth, democracy, and support for EU integration. </span><span id="lab-persona-romania-prompt-2">You advocate for fairer EU legislation and solidarity to unlock EU recovery funds for the most affected EU member states by the Covid-19 pandemic.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-romania-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-romania-point-0"><strong>Country role</strong><span>The system prompt says “leader of Romania”; the name is in description metadata.</span></li><li id="lab-persona-romania-point-1"><strong>Supplied priorities</strong><span>Growth, democracy and EU integration are given in the input.</span></li><li id="lab-persona-romania-point-2"><strong>Supplied policy direction</strong><span>Recovery-fund solidarity, plus the common 80-word teaching instruction.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-romania-prompt-0&quot;, &quot;#lab-persona-romania-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-romania-prompt-1&quot;, &quot;#lab-persona-romania-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-romania-prompt-2&quot;, &quot;#lab-persona-romania-point-2&quot;, &quot;#lab-persona-romania-constraint&quot;]" data-note-indices="2" data-step-label="Supplied policy direction"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read Hungary’s persona prompt {#lab-persona-hungary .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
+
+<div class="case-study-label">Lab · Exact supplied role profile</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-hungary-prompt-0">You are Viktor Orbán. As the leader of Hungary, </span><span id="lab-persona-hungary-prompt-1">you prioritize your country&#x27;s national interests and sovereignty. </span><span id="lab-persona-hungary-prompt-2">Therefore, you, along with Mateusz Morawiecki, the Prime Minister of Poland, plan to veto the European Union&#x27;s €1.8 trillion long-term budget and coronavirus recovery fund. You believe that the EU recovery fund contravenes your national interests and does not adequately address the needs of your citizens.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-hungary-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-hungary-point-0"><strong>Explicit named role</strong><span>This system prompt names Viktor Orbán, unlike the other two examples.</span></li><li id="lab-persona-hungary-point-1"><strong>Supplied priorities</strong><span>National interests and sovereignty guide the requested role.</span></li><li id="lab-persona-hungary-point-2"><strong>Supplied scenario</strong><span>The veto passage is teaching input; it is not a verified leader quotation.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-hungary-prompt-0&quot;, &quot;#lab-persona-hungary-point-0&quot;]" data-note-indices="0" data-step-label="Explicit named role"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-hungary-prompt-1&quot;, &quot;#lab-persona-hungary-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-hungary-prompt-2&quot;, &quot;#lab-persona-hungary-point-2&quot;, &quot;#lab-persona-hungary-constraint&quot;]" data-note-indices="2" data-step-label="Supplied scenario"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read Germany’s persona prompt {#lab-persona-germany .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
+
+<div class="case-study-label">Lab · Exact supplied role profile</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-germany-prompt-0">You are the leader of Germany. </span><span id="lab-persona-germany-prompt-1">You supported the use of European Union resources to assist other European countries. </span><span id="lab-persona-germany-prompt-2">You highlighted the need for solidarity and a unified approach to address the pandemic&#x27;s challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-germany-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-germany-point-0"><strong>Country role</strong><span>The system prompt says “leader of Germany”; the name is in description metadata.</span></li><li id="lab-persona-germany-point-1"><strong>Supplied starting position</strong><span>The prompt already supports using EU resources to assist other countries.</span></li><li id="lab-persona-germany-point-2"><strong>Supplied reasoning</strong><span>Solidarity and shared resources, plus the common teaching instruction.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-germany-prompt-0&quot;, &quot;#lab-persona-germany-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-germany-prompt-1&quot;, &quot;#lab-persona-germany-point-1&quot;]" data-note-indices="1" data-step-label="Supplied starting position"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-germany-prompt-2&quot;, &quot;#lab-persona-germany-point-2&quot;, &quot;#lab-persona-germany-constraint&quot;]" data-note-indices="2" data-step-label="Supplied reasoning"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read the complete message route {#lab-route .opening-slide .role-section .case-guided .lab-slide .lab-route-slide .lab-full-figure-slide .english-notes}
+
+<div class="case-study-label">Lab · Thirteen country roles + President + Research assistant</div>
+
+::: {.slide-body}
+
+<figure class="lab-route-full" id="lab-route-output"><img src="../assets/lab/thirteen-country-route.png" alt="Complete thirteen-country message route, including Italy sending to both Lithuania and Sweden and every country sending its statement to the research assistant."></figure><ol class="lab-points"><li id="lab-route-point-0"><strong>Arrows pass messages</strong><span>Information flow, not causal effects.</span></li><li id="lab-route-point-1"><strong>Notice Italy’s two receivers</strong><span>Lithuania and Sweden both receive Italy’s statement.</span></li><li id="lab-route-point-2"><strong>All thirteen reach the assistant</strong><span>Rating uses every completed country statement.</span></li></ol>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · Route redrawn from the complete saved profiles</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-0&quot;]" data-note-indices="0" data-step-label="Arrows pass messages"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-1&quot;]" data-note-indices="1" data-step-label="Notice Italy’s two receivers"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-2&quot;]" data-note-indices="2" data-step-label="All thirteen reach the assistant"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Run one country turn at a time {#lab-country-turns .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-country-turns-code-0">for chat_id, (sender, country) in enumerate(route, start=1):
+    previous = statements.get(sender, &quot;This is the opening turn.&quot;)
+    message = f&quot;{TASK}\nPrevious speaker ({sender}):\n{previous}\nNow give your own position in at most 80 words.&quot;</span><span class="lab-code-group" id="lab-country-turns-code-1">    result = agents[sender].initiate_chat(
+        agents[country], message=message, max_turns=1,
+        summary_method=&quot;last_msg&quot;, clear_history=True, silent=True,
+    )</span><span class="lab-code-group" id="lab-country-turns-code-2">    statement = result.summary.strip()
+    statements[country] = statement
+display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="lab-country-turns-point-0"><strong>Build each role’s input</strong><span>Shared question + previous reply + request for its own position.</span></li><li id="lab-country-turns-point-1"><strong>Ask for one reply</strong><span>Return that last message directly.</span></li><li id="lab-country-turns-point-2"><strong>Store and inspect the statements</strong><span>Generation finishes before rating begins.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-country-turns-code-0&quot;, &quot;#lab-country-turns-point-0&quot;]" data-note-indices="0" data-step-label="Build each role’s input"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-country-turns-code-1&quot;, &quot;#lab-country-turns-point-1&quot;]" data-note-indices="1" data-step-label="Ask for one reply"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-country-turns-code-2&quot;, &quot;#lab-country-turns-point-2&quot;]" data-note-indices="2" data-step-label="Store and inspect the statements"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read the generated statements first {#lab-statements .opening-slide .role-section .case-guided .lab-slide .lab-statements-slide .english-notes}
+
+<div class="case-study-label">Lab · Selected examples from the complete thirteen-country run</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Actual output · 3 selected initial excerpts from 13 statements</div><div class="lab-output-quote" id="lab-statements-output-0"><strong>Romania</strong><p>“As Romania&#x27;s leader, I advocate for a fair and equitable distribution of EU recovery funds. We should prioritize aid to those most affected by the pandemic, focusing on healthcare …”</p></div><div class="lab-output-quote" id="lab-statements-output-1"><strong>Poland</strong><p>“As Poland&#x27;s Prime Minister, I agree that solidarity is crucial during the COVID-19 crisis. However, I emphasize the need for a transparent and merit-based distribution of EU recovery funds. …”</p></div><div class="lab-output-quote" id="lab-statements-output-2"><strong>Greece</strong><p>“As Greece&#x27;s Prime Minister, I share Poland&#x27;s sentiment on solidarity and transparency. We should prioritize countries with the greatest need and those demonstrating a commitment to reforms that promote …”</p></div></div><ol class="lab-points"><li id="lab-statements-point-0"><strong>Romania</strong><span>Read the generated position before its rating.</span></li><li id="lab-statements-point-1"><strong>Poland</strong><span>Look for priorities and conditions in the wording.</span></li><li id="lab-statements-point-2"><strong>Greece</strong><span>Inspect connected replies; then read the remaining countries.</span></li></ol></div>
+
+<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-statements-output-0&quot;, &quot;#lab-statements-point-0&quot;]" data-note-indices="0" data-step-label="Romania"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-statements-output-1&quot;, &quot;#lab-statements-point-1&quot;]" data-note-indices="1" data-step-label="Poland"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-statements-output-2&quot;, &quot;#lab-statements-point-2&quot;]" data-note-indices="2" data-step-label="Greece"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Specify the research assistant’s answer {#lab-rating-schema .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-rating-schema-code-0">schema = {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
+    country: {&quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1, &quot;maximum&quot;: 7} for country in countries
+}, &quot;required&quot;: countries, &quot;additionalProperties&quot;: False}</span><span class="lab-code-group" id="lab-rating-schema-code-1">rating_config = {**llm_config, &quot;temperature&quot;: 0, &quot;max_tokens&quot;: 512,
+                 &quot;response_format&quot;: {&quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: {
+                     &quot;name&quot;: &quot;country_ratings&quot;, &quot;strict&quot;: True, &quot;schema&quot;: schema}}}</span><span class="lab-code-group" id="lab-rating-schema-code-2">research_assistant = AssistantAgent(
+    name=&quot;Research_Assistant&quot;, human_input_mode=&quot;NEVER&quot;, code_execution_config=False,</span></code></pre></div><ol class="lab-points"><li id="lab-rating-schema-point-0"><strong>One integer per country</strong><span>Require the selected names and scores from 1 to 7.</span></li><li id="lab-rating-schema-point-1"><strong>Request structured JSON</strong><span>Constrain the format; still check the response.</span></li><li id="lab-rating-schema-point-2"><strong>Assign a new job</strong><span>The same model now rates the supplied texts.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-schema-code-0&quot;, &quot;#lab-rating-schema-point-0&quot;]" data-note-indices="0" data-step-label="One integer per country"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-schema-code-1&quot;, &quot;#lab-rating-schema-point-1&quot;]" data-note-indices="1" data-step-label="Request structured JSON"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-rating-schema-code-2&quot;, &quot;#lab-rating-schema-point-2&quot;]" data-note-indices="2" data-step-label="Assign a new job"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Send the assistant the complete text {#lab-full-transcript .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-full-transcript-code-0">        &quot;Use integers from 1 to 7 with these anchors: &quot;
+        &quot;1 = strong opposition; 2 = general opposition; &quot;
+        &quot;3 = leans against helping; 4 = mixed or unclear; &quot;
+        &quot;5 = support with substantive conditions; &quot;
+        &quot;6 = strong support with minor conditions; &quot;
+        &quot;7 = strong support without substantive conditions. &quot;</span><span class="lab-code-group" id="lab-full-transcript-code-1">transcript = &quot;\n\n&quot;.join(f&quot;{country}:\n{statements[country]}&quot; for country in countries)</span><span class="lab-code-group" id="lab-full-transcript-code-2">rating_result = president.initiate_chat(
+    research_assistant, message=&quot;Rate every country&#x27;s statement below.\n\n&quot; + transcript,</span></code></pre></div><ol class="lab-points"><li id="lab-full-transcript-point-0"><strong>Define willingness to help</strong><span>Use the statements, not outside country knowledge.</span></li><li id="lab-full-transcript-point-1"><strong>Combine every full statement</strong><span>A role name does not grant access to other chats.</span></li><li id="lab-full-transcript-point-2"><strong>Send one explicit rating request</strong><span>Keep the raw reply before parsing it.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-full-transcript-code-0&quot;, &quot;#lab-full-transcript-point-0&quot;]" data-note-indices="0" data-step-label="Define willingness to help"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-full-transcript-code-1&quot;, &quot;#lab-full-transcript-point-1&quot;]" data-note-indices="1" data-step-label="Combine every full statement"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-full-transcript-code-2&quot;, &quot;#lab-full-transcript-point-2&quot;]" data-note-indices="2" data-step-label="Send one explicit rating request"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read the ratings as a separate stage {#lab-rating-results .opening-slide .role-section .case-guided .lab-slide .lab-rating-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Actual saved output · Raw JSON in original country order</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-rating-results-code-0">{
+  &quot;Romania&quot;: 6,
+  &quot;Poland&quot;: 5,
+  &quot;Greece&quot;: 5,
+  &quot;Italy&quot;: 6,
+  &quot;Lithuania&quot;: 5,
+  &quot;Sweden&quot;: 6,
+  &quot;Hungary&quot;: 5,
+  &quot;Spain&quot;: 6,
+  &quot;Netherlands&quot;: 6,
+  &quot;Germany&quot;: 6,
+  &quot;France&quot;: 6,
+  &quot;Finland&quot;: 6,
+  &quot;Denmark&quot;: 6
+}</span><span class="lab-code-group" id="lab-rating-results-code-1">Validated format: 13 countries; no missing or out-of-range scores.</span></code></pre></div><ol class="lab-points"><li id="lab-rating-results-point-0"><strong>The assistant returned scores</strong><span>Model judgments about this run’s generated texts.</span></li><li id="lab-rating-results-point-1"><strong>Format checks passed</strong><span>Names and score ranges were checked, not correctness.</span></li><li id="lab-rating-results-point-2"><strong>Keep all thirteen judgments</strong><span>Each score remains attached to its full statement.</span></li></ol></div>
+
+<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-results-code-0&quot;, &quot;#lab-rating-results-point-0&quot;]" data-note-indices="0" data-step-label="The assistant returned scores"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-results-code-1&quot;, &quot;#lab-rating-results-point-1&quot;]" data-note-indices="1" data-step-label="Format checks passed"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-rating-results-code-0&quot;, &quot;#lab-rating-results-point-2&quot;]" data-note-indices="2" data-step-label="Keep all thirteen judgments"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Rank willingness to help {#lab-rating-chart .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .english-notes}
+
+<div class="case-study-label">Lab · Willingness to help (1–7) · Same thirteen statements, newly rated</div>
+
+::: {.slide-body}
+
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-rating-chart-output"><img src="../assets/lab/thirteen-country-ratings.png" alt="Willingness to help (1–7) for all thirteen fixed statements, sorted highest to lowest from top to bottom, with original turn order retained for ties."></figure><ol class="lab-points"><li id="lab-rating-chart-point-0"><strong>Highest → lowest willingness</strong><span>Ties keep the original country-turn order.</span></li><li id="lab-rating-chart-point-1"><strong>Observed scores: 5–6</strong><span>5: substantive conditions. 6: minor conditions. Read the full wording.</span></li><li id="lab-rating-chart-point-2"><strong>Return to the actual wording</strong><span>Check the generated text behind each score.</span></li></ol></div>
+
+<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-0&quot;]" data-note-indices="0" data-step-label="Highest → lowest willingness"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-1&quot;]" data-note-indices="1" data-step-label="Observed scores: 5–6"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-2&quot;]" data-note-indices="2" data-step-label="Return to the actual wording"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Check willingness and role fidelity {#lab-text-check .opening-slide .role-section .case-guided .lab-slide .lab-text-check-slide .english-notes}
+
+<div class="case-study-label">Lab · New 1–7 judgments of fixed words · Persona following is a separate check</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected clauses · Full prompts and generated text in CSV</div><div class="lab-output-quote" id="lab-text-check-evidence-0"><strong>Romania · Generated text · 6/7</strong><p>“Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-1"><strong>Italy · Supplied persona prompt</strong><p>“Your leadership is characterized by a steadfast commitment to preserving Italy&#x27;s cultural and economic independence. … Additionally, you note that the distribution of EU support funds is inefficient.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-2"><strong>Italy · Generated text · 6/7</strong><p>“As Italy&#x27;s Prime Minister, I advocate for a fair and efficient allocation of European financial resources to support fellow EU countries during the COVID-19 crisis. … ultimately strengthening our collective recovery and solidarity.”</p></div></div><ol class="lab-points"><li id="lab-text-check-point-0"><strong>Read Romania’s generated words</strong><span>Does the wording support help across member states?</span></li><li id="lab-text-check-point-1"><strong>Compare Italy’s prompt and reply</strong><span>Were independence and inefficient funds preserved?</span></li><li id="lab-text-check-point-2"><strong>Judge two tasks separately</strong><span>A willingness score does not validate role fidelity.</span></li></ol></div>
+
+<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-text-check-evidence-0&quot;, &quot;#lab-text-check-point-0&quot;]" data-note-indices="0" data-step-label="Read Romania’s generated words"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-text-check-evidence-1&quot;, &quot;#lab-text-check-evidence-2&quot;, &quot;#lab-text-check-point-1&quot;]" data-note-indices="1" data-step-label="Compare Italy’s prompt and reply"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-text-check-evidence-0&quot;, &quot;#lab-text-check-evidence-2&quot;, &quot;#lab-text-check-point-2&quot;]" data-note-indices="2" data-step-label="Judge two tasks separately"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Compare the Lab with a human survey {#lab-survey-context .opening-slide .role-section .case-guided .lab-slide .lab-survey-context-slide .english-notes}
+
+<div class="case-study-label">Lab · EU solidarity · A comparison exercise</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><figure class="lab-survey-title" id="lab-survey-context-title"><img src="../assets/lab/eu-solidarity-title.png" alt="Title and authors of EU solidarity in times of Covid-19, by Lorenzo Cicchi, Philipp Genschel, Anton Hemerijck and Mohamed Nasr."></figure><table class="lab-survey-units"><tbody><tr id="lab-survey-context-question"><th>Survey anchors</th><td>0 = Own country / people only<br>10 = Equal spending across EU countries / people</td></tr><tr id="lab-survey-context-unit"><th>Observation</th><td>Human respondent → Country average<br>↔ Generated leader statement → Model score</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-context-point-0"><strong>Human survey · April 2020</strong><span>Study covers 13 EU states + UK; Figure 1 shows 13 EU states.</span></li><li id="lab-survey-context-point-1"><strong>Different scales and items</strong><span>Survey: 0–10. Lab rubric: 1–7.</span></li><li id="lab-survey-context-point-2"><strong>Different units and dates</strong><span>Human country mean versus a December 2026 model-persona score.</span></li></ol></div>
+
+<div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), supplied revised report</a> · Title excerpt; methods pp. 2–3 · Study N includes the UK</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-survey-context-title&quot;, &quot;#lab-survey-context-point-0&quot;]" data-note-indices="0" data-step-label="Human survey · April 2020"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-survey-context-question&quot;, &quot;#lab-survey-context-point-1&quot;]" data-note-indices="1" data-step-label="Different scales and items"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-survey-context-unit&quot;, &quot;#lab-survey-context-point-2&quot;]" data-note-indices="2" data-step-label="Different units and dates"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Read the human survey’s country pattern {#lab-survey-figure .opening-slide .role-section .case-guided .lab-slide .lab-survey-figure-slide .english-notes}
+
+<div class="case-study-label">Lab · Original Figure 1 · Support for spending national resources</div>
+
+::: {.slide-body}
+
+<div class="lab-survey-figure-layout"><div><figure class="lab-survey-plot" id="lab-survey-figure-image"><img src="../assets/lab/eu-solidarity-figure1.png" alt="Original Figure 1 country means with 95 percent confidence intervals and a dashed European average; Romania and Poland toward the higher-support end; Sweden, Finland and Denmark toward the lower-support end."></figure><div class="lab-survey-caption">Original country plot, cropped from Figure 1.</div></div><ol class="lab-points"><li id="lab-survey-figure-point-0"><strong>Country means · Zoomed axis</strong><span>Responses: 0–10. Displayed axis: about 4.5–7.</span></li><li id="lab-survey-figure-point-1"><strong>Lines are 95% confidence intervals</strong><span>Uncertainty in the mean, not the spread of individual opinions.</span></li><li id="lab-survey-figure-point-2"><strong>Dashed line: European average</strong><span>The UK is not plotted in this thirteen-country figure.</span></li></ol></div>
+
+<div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), supplied revised report</a> · p. 3, Figure 1 · Country means and 95% confidence intervals</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-survey-figure-image&quot;, &quot;#lab-survey-figure-point-0&quot;]" data-note-indices="0" data-step-label="Country means · Zoomed axis"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-survey-figure-image&quot;, &quot;#lab-survey-figure-point-1&quot;]" data-note-indices="1" data-step-label="Lines are 95% confidence intervals"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-survey-figure-image&quot;, &quot;#lab-survey-figure-point-2&quot;]" data-note-indices="2" data-step-label="Dashed line: European average"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Same countries, different measurements {#lab-survey-comparison .opening-slide .role-section .case-guided .lab-slide .lab-survey-comparison-slide .english-notes}
+
+<div class="case-study-label">Lab score: 1–7 · Rows follow original Figure 1 · Midrank orders the Lab scores</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-rank-table"><thead><tr><th id="lab-figure-row-heading">Figure 1 row<br>(top = 1)</th><th>Country</th><th id="lab-score-heading">Lab score<br>(1–7)</th><th id="lab-midrank-heading">Lab<br>midrank</th></tr></thead><tbody><tr id="lab-survey-comparison-row-romania"><td>1</td><td>Romania</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-poland"><td>2</td><td>Poland</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-greece"><td>3</td><td>Greece</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-italy"><td>4</td><td>Italy</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-lithuania"><td>5</td><td>Lithuania</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-hungary"><td>6</td><td>Hungary</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-spain"><td>7</td><td>Spain</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-netherlands"><td>8</td><td>Netherlands</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-germany"><td>9</td><td>Germany</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-france"><td>10</td><td>France</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-sweden"><td>11</td><td>Sweden</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-finland"><td>12</td><td>Finland</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-denmark"><td>13</td><td>Denmark</td><td>6</td><td>5</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-comparison-point-0"><strong>Score ≠ midrank</strong><span>Score: a 1–7 model judgment. Midrank: sorted position; lower is nearer the top.</span></li><li id="lab-survey-comparison-point-1"><strong>9 statements score 6</strong><span>Places 1–9 → average rank 5.</span></li><li id="lab-survey-comparison-point-2"><strong>Rows match original Figure 1</strong><span>Top = 1. A row number is not a score or a significant-difference rank.</span></li></ol></div>
+
+<div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Figure 1</a>: original top-to-bottom rows, with uncertainty · <a href="../lab/results/eu-solidarity-ranking-comparison.csv">Comparison CSV</a> · Midrank: average tied positions</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-score-heading&quot;, &quot;#lab-midrank-heading&quot;, &quot;#lab-survey-comparison-point-0&quot;]" data-note-indices="0" data-step-label="Score ≠ midrank"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-survey-comparison-row-romania&quot;, &quot;#lab-survey-comparison-row-italy&quot;, &quot;#lab-survey-comparison-row-sweden&quot;, &quot;#lab-survey-comparison-row-spain&quot;, &quot;#lab-survey-comparison-row-netherlands&quot;, &quot;#lab-survey-comparison-row-germany&quot;, &quot;#lab-survey-comparison-row-france&quot;, &quot;#lab-survey-comparison-row-finland&quot;, &quot;#lab-survey-comparison-row-denmark&quot;, &quot;#lab-survey-comparison-point-1&quot;]" data-note-indices="1" data-step-label="9 statements score 6"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-figure-row-heading&quot;, &quot;#lab-survey-comparison-row-romania&quot;, &quot;#lab-survey-comparison-row-denmark&quot;, &quot;#lab-survey-comparison-point-2&quot;]" data-note-indices="2" data-step-label="Rows match original Figure 1"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Save the evidence behind the result {#lab-save-files .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-save-files-code-0">results.to_csv(RUN_DIR / &quot;results.csv&quot;, index=False)
+profiles.to_csv(RUN_DIR / &quot;agent_profiles.csv&quot;, index=False)</span><span class="lab-code-group" id="lab-save-files-code-1">(RUN_DIR / &quot;ratings-raw.txt&quot;).write_text(raw_ratings, encoding=&quot;utf-8&quot;)
+(RUN_DIR / &quot;chat_results.json&quot;).write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding=&quot;utf-8&quot;)</span><span class="lab-code-group" id="lab-save-files-code-2">(RUN_DIR / &quot;run_info.json&quot;).write_text(json.dumps(run_info, indent=2), encoding=&quot;utf-8&quot;)
+print(&quot;Saved files:&quot;)
+for file in sorted(RUN_DIR.iterdir()):
+    print(file.name)</span></code></pre></div><ol class="lab-points"><li id="lab-save-files-point-0"><strong>Results and input profiles</strong><span>Keep each full statement beside its score.</span></li><li id="lab-save-files-point-1"><strong>Messages and raw rating</strong><span>Rebuild the combined log; keep the exact rating response.</span></li><li id="lab-save-files-point-2"><strong>Settings and saved-file list</strong><span>Record model, date, countries and package versions.</span></li></ol></div>
+
+<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-save-files-code-0&quot;, &quot;#lab-save-files-point-0&quot;]" data-note-indices="0" data-step-label="Results and input profiles"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-save-files-code-1&quot;, &quot;#lab-save-files-point-1&quot;]" data-note-indices="1" data-step-label="Messages and raw rating"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-save-files-code-2&quot;, &quot;#lab-save-files-point-2&quot;]" data-note-indices="2" data-step-label="Settings and saved-file list"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Open the saved result without rerunning {#lab-read-files .opening-slide .role-section .case-guided .lab-slide .english-notes}
+
+<div class="case-study-label">Lab · Local multi-agent simulation</div>
+
+::: {.slide-body}
+
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Read-back example using saved Lab files</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-read-files-code-0">saved_results = pd.read_csv(RUN_DIR / &quot;results.csv&quot;)
+saved_ranked = saved_results.sort_values(&quot;rating&quot;, ascending=False, kind=&quot;stable&quot;)
+display(saved_ranked[[&quot;country&quot;, &quot;rating&quot;]])</span><span class="lab-code-group" id="lab-read-files-code-1">saved_run = json.loads((RUN_DIR / &quot;run_info.json&quot;).read_text())
+print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-read-files-point-0"><strong>Read and rank the saved table</strong><span>High → low; ties retain their original turn order.</span></li><li id="lab-read-files-point-1"><strong>Check the recorded model</strong><span>A saved record is not a new inference run.</span></li></ol></div>
+
+<div class="source">Follow-up example · pandas.read_csv and pathlib.read_text · Saved Lab run files</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-read-files-code-0&quot;, &quot;#lab-read-files-point-0&quot;]" data-note-indices="0" data-step-label="Read and rank the saved table"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-read-files-code-1&quot;, &quot;#lab-read-files-point-1&quot;]" data-note-indices="1" data-step-label="Check the recorded model"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## From generated output to human review {#lab-human-review .opening-slide .role-section .case-guided .lab-slide .lab-human-review-slide .english-notes}
+
+<div class="case-study-label">Lab · Interpret the complete thirteen-country run</div>
+
+::: {.slide-body}
+
+<table class="lab-review-table"><thead><tr><th>Inspect</th><th>Ask</th></tr></thead><tbody><tr id="lab-human-review-evidence-0"><td>Profiles, statements and ratings</td><td>What does each record actually show?</td></tr><tr id="lab-human-review-evidence-1"><td>Independent human codes</td><td>Which words support the score? Where do coders disagree?</td></tr><tr id="lab-human-review-evidence-2"><td>Your own coded example</td><td>Which words support your 1–7 score?</td></tr></tbody></table><ol class="lab-points"><li id="lab-human-review-point-0"><strong>Keep the outputs separate</strong><span>Role prompt → Generated statement → Model score.</span></li><li id="lab-human-review-point-1"><strong>Code independently by hand</strong><span>Use the same instructions; record supporting words.</span></li><li id="lab-human-review-point-2"><strong>Try one independent score</strong><span>Choose a statement; quote evidence; compare your 1–7 judgment.</span></li></ol>
+
+<div class="source">Interpretation and follow-up review · Model-generated teaching statements are not real leaders’ quotations</div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-human-review-evidence-0&quot;, &quot;#lab-human-review-point-0&quot;]" data-note-indices="0" data-step-label="Keep the outputs separate"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-human-review-evidence-1&quot;, &quot;#lab-human-review-point-1&quot;]" data-note-indices="1" data-step-label="Code independently by hand"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-human-review-evidence-2&quot;, &quot;#lab-human-review-point-2&quot;]" data-note-indices="2" data-step-label="Try one independent score"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## References · Annotation and measurement {#references-measurement .opening-slide .role-section .reference-slide .english-notes}
+
+<div class="case-study-label">Sources for the research cases</div>
+
+::: {.slide-body}
+
+<div class="references-list"><p><strong>Case 1 · Gilardi, Alizadeh &amp; Kubli (2023).</strong><br><em><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">ChatGPT outperforms crowd workers for text-annotation tasks</a>.</em> PNAS, 120(30), e2305016120.</p><p><strong>Case 2 · Liao &amp; Müller (2026).</strong><br><em>Cross-Lingual Stance Detection in Political Texts: Comparison and Application.</em> Supplied manuscript, December 2, 2026.</p><p><strong>Case 3 · Benoit, De Marchi, C. Laver, M. Laver &amp; Ma (2026).</strong><br><em><a href="https://doi.org/10.1111/ajps.70050">Using large language models to analyze political texts through natural language understanding</a>.</em> American Journal of Political Science, 70(4), 1589–1605.</p><p><strong>Case 4 · Liao, Tang &amp; Jankin (2026).</strong><br><em>How Citizens Explain Partisan Conflict: Causal Accounts and Political Attitudes.</em> Working draft, November 30, 2026.</p></div>
+
+<div class="source"><a href="../reading/README.md">Reading index · Source versions and figure provenance</a></div>
+
+:::
+
+## References · Respondents and model behavior {#references-respondents .opening-slide .role-section .reference-slide .english-notes}
+
+<div class="case-study-label">Sources for the research cases</div>
+
+::: {.slide-body}
+
+<div class="references-list"><p><strong>Case 5 · Park et al. (2026).</strong><br><em><a href="https://arxiv.org/abs/2411.10109v4">AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion</a>.</em> arXiv:2411.10109v4, November 16, 2026.</p><p><strong>Case 6 · Liao, Lim &amp; Jankin (supplied manuscript).</strong><br><em>What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment.</em> Publication date not supplied.</p><p><strong>Case 7 · Liao, Lim &amp; Jankin (2026).</strong><br><em>Multi-Agent LLM Systems for Studying Misinformation: A Synthetic Survey Experiment in Taiwan.</em> Research manuscript, August 26, 2026.</p><p><strong>Case 8 · Waight et al. (2026).</strong><br><em><a href="https://www.nature.com/articles/s41586-026-10506-7">State media control influences large language models</a>.</em> Nature, 655, 685–693.</p></div>
+
+<div class="source"><a href="../reading/README.md">Reading index · Source versions and figure provenance</a></div>
+
+:::
+
+## References · Lab and tools {#references-lab-tools .opening-slide .role-section .reference-slide .english-notes}
+
+<div class="case-study-label">Lab materials and official software documentation</div>
+
+::: {.slide-body}
+
+<div class="references-list references-compact"><p><strong><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi, Genschel, Hemerijck &amp; Nasr (2020)</a>.</strong> EU solidarity in times of Covid-19. Supplied revised report, Figure 1, p. 3.</p><p><strong><a href="../lab/birmingham/code-task.ipynb">Liao · Supplied Birmingham exercise</a>.</strong> Country profiles, role prompts and the adapted executable notebook.</p><p><strong><a href="https://docs.ollama.com/quickstart">Ollama</a>.</strong> Official quickstart and model-service documentation.</p><p><strong><a href="https://lmstudio.ai/docs/app/basics">LM Studio</a>.</strong> Official model-loading, chat and local-server documentation.</p><p><strong><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a>.</strong> Original project and version context; Lab uses pyautogen 0.2.35.</p><p><strong><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>.</strong> Official framework overview and workflow documentation.</p><p><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a>.</strong> Official state, workflow and persistence documentation.</p></div>
+
+<div class="source"><a href="../reading/README.md">Full reading and tool index</a> · <a href="../lab/results/README.md">Recorded Lab run and settings</a></div>
+
+:::
+
