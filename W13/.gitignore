@@ -19,6 +19,8 @@
 !/assets/lab/thirteen-country-ratings.png
 !/assets/lab/eu-solidarity-title.png
 !/assets/lab/eu-solidarity-figure1.png
+!/assets/lab/lmstudio-discover.png
+!/assets/lab/lmstudio-loader.png
 !/assets/ntu-logo.png
 !/assets/tools/
 /assets/tools/*
@@ -64,6 +66,7 @@
 /download/*
 !/download/README.md
 !/download/week13-student-source.zip
+!/download/week13-lab.zip
 !/lab/
 /lab/*
 !/lab/README.md
@@ -77,22 +80,16 @@
 !/lab/results/thirteen-country-ratings-raw.txt
 !/lab/results/thirteen-country-chat-results.json
 !/lab/results/eu-solidarity-ranking-comparison.csv
-!/lab/birmingham/
-/lab/birmingham/*
-!/lab/birmingham/code-task.ipynb
-!/lab/birmingham/code-task.py
-!/lab/birmingham/requirements.txt
-!/lab/birmingham/LM_Studio_Setup.qmd
-!/lab/birmingham/LM_Studio_Setup.html
-!/lab/birmingham/data/
-/lab/birmingham/data/*
-!/lab/birmingham/data/agent_profiles.csv
-!/lab/birmingham/image/
-/lab/birmingham/image/*
-!/lab/birmingham/image/lm-studio-setup/
-/lab/birmingham/image/lm-studio-setup/*
-!/lab/birmingham/image/lm-studio-setup/discover.png
-!/lab/birmingham/image/lm-studio-setup/loader.png
+!/lab/LM_Studio_Setup.qmd
+!/lab/LM_Studio_Setup.html
+!/lab/notebooks/
+/lab/notebooks/*
+!/lab/notebooks/code-task.ipynb
+!/lab/notebooks/code-task.py
+!/lab/notebooks/requirements.txt
+!/lab/notebooks/data/
+/lab/notebooks/data/*
+!/lab/notebooks/data/agent_profiles.csv
 
 # Teacher decks, build scripts, backups and caches remain local.
 /slide/*presenter*

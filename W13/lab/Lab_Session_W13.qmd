@@ -56,7 +56,7 @@ By the end, you should be able to:
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
 
-Use [code-task.ipynb](birmingham/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
+Use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
 **Prepared records · thirteen fixed statements and a separate rating pass**
 
@@ -82,7 +82,7 @@ Choose **GGUF**, then **Q4_K_M**. The file is `Mistral-7B-Instruct-v0.3-Q4_K_M.g
 
 `Q4_K_M` compresses the model weights. The model's memory use while running is greater than its download size.
 
-![The highlighted telescope icon opens Discover. Search there for the class model's repository.](birmingham/image/lm-studio-setup/discover.png){fig-alt="Official LM Studio documentation excerpt highlighting the Discover telescope icon."}
+![The highlighted telescope icon opens Discover. Search there for the class model's repository.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio documentation excerpt highlighting the Discover telescope icon."}
 
 Screenshot: [LM Studio beginner guide](https://lmstudio.ai/docs/app/basics). This excerpt identifies the icon; interface labels may vary by version. [Model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 
@@ -92,7 +92,7 @@ Go to **Chat**, open the model selector and choose the downloaded Mistral v0.3 m
 
 Context length is the space for instructions, earlier messages and the reply. The research assistant needs room to read all thirteen country statements.
 
-![Open the model selector, choose Mistral v0.3, and load it with an 8192-token context.](birmingham/image/lm-studio-setup/loader.png){fig-alt="Official LM Studio documentation illustration of model selection and loading."}
+![Open the model selector, choose Mistral v0.3, and load it with an 8192-token context.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio documentation illustration of model selection and loading."}
 
 Screenshot: [LM Studio model-loading instructions](https://lmstudio.ai/docs/app/basics#load-a-model-to-memory).
 
@@ -120,13 +120,15 @@ Official instructions: [Start the server](https://lmstudio.ai/docs/developer/cor
 
 ## 3 · Open the notebook and prepare Python
 
-Use **Python 3.10–3.12** and open the notebook with **`birmingham/` as its working directory**. The handout lives one folder above it:
+Use **Python 3.10–3.12** and open the notebook with **`notebooks/` as its working directory**. The handout lives one folder above it:
 
 ```text
 W13/lab/
   Lab_Session_W13.qmd
   Lab_Session_W13.html
-  birmingham/
+  LM_Studio_Setup.qmd
+  LM_Studio_Setup.html
+  notebooks/
     code-task.ipynb
     requirements.txt
     data/
@@ -135,7 +137,7 @@ W13/lab/
       run-.../
 ```
 
-For a fresh environment, open Terminal inside `birmingham/`. On macOS or Linux:
+For a fresh environment, open Terminal inside `notebooks/`. On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
@@ -166,7 +168,7 @@ Restart the kernel after installation, then continue with the settings below.
 | `networkx`, `matplotlib` | Draw the message route and the rating chart. |
 | `ipykernel` | Run the notebook's Python cells. |
 
-[requirements.txt](birmingham/requirements.txt) pins the versions. The input data are the thirteen supplied profiles in [agent_profiles.csv](birmingham/data/agent_profiles.csv). Its columns are `country`, `leader`, `sender` and `prompt`.
+[requirements.txt](notebooks/requirements.txt) pins the versions. The input data are the thirteen supplied profiles in [agent_profiles.csv](notebooks/data/agent_profiles.csv). Its columns are `country`, `leader`, `sender` and `prompt`.
 
 The original profiles mix political figures from different periods. Read them as teaching personas; the generated statements do not establish actual leaders' positions.
 
@@ -203,7 +205,7 @@ TASK = "During COVID-19, how would you allocate European financial resources to 
 
 LAB = Path.cwd()
 if not (LAB / "data/agent_profiles.csv").is_file():
-    raise FileNotFoundError("Open the notebook with birmingham/ as the working directory.")
+    raise FileNotFoundError("Open the notebook with notebooks/ as the working directory.")
 started = datetime.now(timezone.utc)
 RUN_DIR = LAB / "outputs" / started.strftime("run-%Y%m%dT%H%M%S-%fZ")
 RUN_DIR.mkdir(parents=True)
@@ -413,7 +415,7 @@ Roleplaying changes the model's input. It does not update the model's weights or
 
 ### Read three actual persona prompts
 
-The quotations below are the complete `prompt` values in [agent_profiles.csv](birmingham/data/agent_profiles.csv). The code appends the same 80-word limit and reminder that these are simulated teaching roles.
+The quotations below are the complete `prompt` values in [agent_profiles.csv](notebooks/data/agent_profiles.csv). The code appends the same 80-word limit and reminder that these are simulated teaching roles.
 
 <details>
 <summary><strong>Romania · Solidarity and EU integration</strong></summary>
@@ -923,10 +925,10 @@ Keep the full model configuration and profiles when trying a variation. Change o
 
 ## Sources and editable file
 
-- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](birmingham/code-task.ipynb) · [All thirteen role profiles](birmingham/data/agent_profiles.csv).
+- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](notebooks/code-task.ipynb) · [All thirteen role profiles](notebooks/data/agent_profiles.csv).
 - [LM Studio download](https://lmstudio.ai/download) · [System requirements](https://lmstudio.ai/docs/app/system-requirements) · [Beginner guide](https://lmstudio.ai/docs/app/basics).
 - [Selected Mistral v0.3 model](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3) · [GGUF model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 - Cicchi et al. (2020), *EU solidarity in times of Covid-19*. [Supplied revised PDF](../reading/eu-solidarity-in-times-covid-19.pdf) · [Official EUI record](https://hdl.handle.net/1814/67755). Figure 1 is on p. 3; the supplied title and figure images are unchanged.
 - [AutoGen 0.2 conversation patterns](https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/) · [LM Studio structured output](https://lmstudio.ai/docs/developer/openai-compat/structured-output).
 
-To compile this handout, run `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. To run the Python code, open the notebook from `birmingham/`.
+To compile this handout, run `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. To run the Python code, open the notebook from `notebooks/`.

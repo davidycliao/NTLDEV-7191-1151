@@ -2270,7 +2270,7 @@ blockquote { border-left-color: #91b5a6; color: #315858; }
 </header>
 
 
-<p>Set up LM Studio before opening <a href="code-task.ipynb">the multi-agent Lab notebook</a>. It runs the model on your computer; Python will send questions and collect the agents’ replies. You can read this guide in a browser before installing Python.</p>
+<p>Set up LM Studio before opening <a href="notebooks/code-task.ipynb">the multi-agent Lab notebook</a>. It runs the model on your computer; Python will send questions and collect the agents’ replies. You can read this guide in a browser before installing Python.</p>
 <section id="install-the-desktop-app" class="level2">
 <h2 class="anchored" data-anchor-id="install-the-desktop-app">1 · Install the desktop app</h2>
 <p>Open the official <a href="https://lmstudio.ai/download">download page</a> and find <strong>Download LM Studio</strong>. Choose the installer for your computer:</p>
@@ -2324,7 +2324,7 @@ blockquote { border-left-color: #91b5a6; color: #315858; }
 </section>
 <section id="connect-the-lab-notebook" class="level2">
 <h2 class="anchored" data-anchor-id="connect-the-lab-notebook">6 · Connect the Lab notebook</h2>
-<p>Open <a href="code-task.ipynb">code-task.ipynb</a>. Use <strong>Python 3.10–3.12</strong> and run these setup commands from <code>birmingham/</code>.</p>
+<p>Open <a href="notebooks/code-task.ipynb">code-task.ipynb</a>. Use <strong>Python 3.10–3.12</strong> and run these setup commands from <code>notebooks/</code>.</p>
 <p>On macOS or Linux:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2356,7 +2356,7 @@ blockquote { border-left-color: #91b5a6; color: #315858; }
 <pre class="text"><code>Hello! How can I help you today?</code></pre>
 <p><code>lm-studio</code> is a placeholder for a server without authentication. If authentication is enabled, put your local token in <code>LM_STUDIO_API_KEY</code>. You do not need an OpenAI account.</p>
 <p><strong>Ready for the Lab:</strong> the model responds from Python. Continue with the notebook’s role profiles and agent conversations.</p>
-<p>The <a href="code-task.py">terminal script</a> is another way to run the exercise. Use the project’s <code>.venv</code> Python interpreter from <code>birmingham/</code>. It saves <code>message-route.png</code> and <code>ratings.png</code> inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout’s <a href="../Lab_Session_W13.html#rerun-workflow">rerun instructions</a> when changing country prompts or repeating ratings.</p>
+<p>The <a href="notebooks/code-task.py">terminal script</a> is another way to run the exercise. Use the project’s <code>.venv</code> Python interpreter from <code>notebooks/</code>. It saves <code>message-route.png</code> and <code>ratings.png</code> inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout’s <a href="Lab_Session_W13.html#rerun-workflow">rerun instructions</a> when changing country prompts or repeating ratings.</p>
 </section>
 <section id="if-something-does-not-work" class="level2">
 <h2 class="anchored" data-anchor-id="if-something-does-not-work">If something does not work</h2>
@@ -2409,7 +2409,7 @@ blockquote { border-left-color: #91b5a6; color: #315858; }
 </section>
 <section id="editable-source" class="level2">
 <h2 class="anchored" data-anchor-id="editable-source">Editable source</h2>
-<p>This guide’s source is <code>LM_Studio_Setup.qmd</code>. Keep its two screenshots in <code>image/lm-studio-setup/</code>. With Quarto installed, render it from this folder:</p>
+<p>This guide’s source is <code>LM_Studio_Setup.qmd</code>. Keep <code>lmstudio-discover.png</code> and <code>lmstudio-loader.png</code> in <code>../assets/lab/</code>. With Quarto installed, render it from this folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render LM_Studio_Setup.qmd <span class="at">--to</span> html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The HTML includes its screenshots and styles, so you can read it offline. Downloads and documentation links need an Internet connection.</p>
 </section>

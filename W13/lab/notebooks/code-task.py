@@ -36,7 +36,7 @@ def main():
 
     LAB = Path.cwd()
     if not (LAB / "data/agent_profiles.csv").is_file():
-        raise FileNotFoundError("Open the notebook with birmingham/ as the working directory.")
+        raise FileNotFoundError("Open the notebook with notebooks/ as the working directory.")
     started = datetime.now(timezone.utc)
     RUN_DIR = LAB / "outputs" / started.strftime("run-%Y%m%dT%H%M%S-%fZ")
     RUN_DIR.mkdir(parents=True)

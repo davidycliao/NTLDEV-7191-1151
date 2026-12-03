@@ -2291,7 +2291,7 @@ main th, main td { min-width: 0 !important; overflow-wrap: anywhere; }
 <li>Trace which statements reach a country agent and which reach the research assistant.</li>
 <li>Check the scores and save the text, settings and results together.</li>
 </ul>
-<p>Use <a href="birmingham/code-task.ipynb">code-task.ipynb</a> to run the Python cells. This handout follows its code in order and includes the LM Studio setup. <strong>The notebook is the executable version.</strong> Compiling the handout does not install packages or call a model.</p>
+<p>Use <a href="notebooks/code-task.ipynb">code-task.ipynb</a> to run the Python cells. This handout follows its code in order and includes the LM Studio setup. <strong>The notebook is the executable version.</strong> Compiling the handout does not install packages or call a model.</p>
 <p><strong>Prepared records · thirteen fixed statements and a separate rating pass</strong></p>
 <p>The thirteen country statements were generated on <strong>3 December 2026 at 17:12 Taipei time (09:12 UTC)</strong>, using all thirteen profiles. At <strong>18:16 Taipei time</strong> on the same date, the research assistant rated those <strong>unchanged statements</strong> again with a new <strong>1–7 rubric</strong>. This is a separate model inference pass, with no new country statements and no arithmetic rescaling of the earlier scores. <a href="results/thirteen-country-run-info.json">Recorded settings</a> · <a href="results/thirteen-country-results.csv">Complete text-and-score CSV</a>. A new run may produce different wording and judgments.</p>
 <section id="install-lm-studio" class="level2">
@@ -2362,18 +2362,20 @@ main th, main td { min-width: 0 !important; overflow-wrap: anywhere; }
 </section>
 <section id="open-the-notebook-and-prepare-python" class="level2">
 <h2 class="anchored" data-anchor-id="open-the-notebook-and-prepare-python">3 · Open the notebook and prepare Python</h2>
-<p>Use <strong>Python 3.10–3.12</strong> and open the notebook with <strong><code>birmingham/</code> as its working directory</strong>. The handout lives one folder above it:</p>
+<p>Use <strong>Python 3.10–3.12</strong> and open the notebook with <strong><code>notebooks/</code> as its working directory</strong>. The handout lives one folder above it:</p>
 <pre class="text"><code>W13/lab/
   Lab_Session_W13.qmd
   Lab_Session_W13.html
-  birmingham/
+  LM_Studio_Setup.qmd
+  LM_Studio_Setup.html
+  notebooks/
     code-task.ipynb
     requirements.txt
     data/
       agent_profiles.csv
     outputs/
       run-.../</code></pre>
-<p>For a fresh environment, open Terminal inside <code>birmingham/</code>. On macOS or Linux:</p>
+<p>For a fresh environment, open Terminal inside <code>notebooks/</code>. On macOS or Linux:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2417,7 +2419,7 @@ main th, main td { min-width: 0 !important; overflow-wrap: anywhere; }
 </tr>
 </tbody>
 </table>
-<p><a href="birmingham/requirements.txt">requirements.txt</a> pins the versions. The input data are the thirteen supplied profiles in <a href="birmingham/data/agent_profiles.csv">agent_profiles.csv</a>. Its columns are <code>country</code>, <code>leader</code>, <code>sender</code> and <code>prompt</code>.</p>
+<p><a href="notebooks/requirements.txt">requirements.txt</a> pins the versions. The input data are the thirteen supplied profiles in <a href="notebooks/data/agent_profiles.csv">agent_profiles.csv</a>. Its columns are <code>country</code>, <code>leader</code>, <code>sender</code> and <code>prompt</code>.</p>
 <p>The original profiles mix political figures from different periods. Read them as teaching personas; the generated statements do not establish actual leaders’ positions.</p>
 </section>
 <section id="set-up-one-thirteen-country-run" class="level2">
@@ -2450,7 +2452,7 @@ main th, main td { min-width: 0 !important; overflow-wrap: anywhere; }
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>LAB <span class="op">=</span> Path.cwd()</span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> (LAB <span class="op">/</span> <span class="st">&quot;data/agent_profiles.csv&quot;</span>).is_file():</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">&quot;Open the notebook with birmingham/ as the working directory.&quot;</span>)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">&quot;Open the notebook with notebooks/ as the working directory.&quot;</span>)</span>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>started <span class="op">=</span> datetime.now(timezone.utc)</span>
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>RUN_DIR <span class="op">=</span> LAB <span class="op">/</span> <span class="st">&quot;outputs&quot;</span> <span class="op">/</span> started.strftime(<span class="st">&quot;run-%Y%m</span><span class="sc">%d</span><span class="st">T%H%M%S-</span><span class="sc">%f</span><span class="st">Z&quot;</span>)</span>
 <span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>RUN_DIR.mkdir(parents<span class="op">=</span><span class="va">True</span>)</span>
@@ -2685,7 +2687,7 @@ Generation check:  Model training has been successfully completed! The local mod
 </section>
 <section id="read-three-actual-persona-prompts" class="level3">
 <h3 class="anchored" data-anchor-id="read-three-actual-persona-prompts">Read three actual persona prompts</h3>
-<p>The quotations below are the complete <code>prompt</code> values in <a href="birmingham/data/agent_profiles.csv">agent_profiles.csv</a>. The code appends the same 80-word limit and reminder that these are simulated teaching roles.</p>
+<p>The quotations below are the complete <code>prompt</code> values in <a href="notebooks/data/agent_profiles.csv">agent_profiles.csv</a>. The code appends the same 80-word limit and reminder that these are simulated teaching roles.</p>
 <details>
 <summary>
 <strong>Romania · Solidarity and EU integration</strong>
@@ -3405,13 +3407,13 @@ run_info.json</code></pre>
 <section id="sources-and-editable-file" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-editable-file">Sources and editable file</h2>
 <ul>
-<li>Adapted from Yen-Chieh (David) Liao’s supplied Birmingham exercise. <a href="birmingham/code-task.ipynb">Executable notebook</a> · <a href="birmingham/data/agent_profiles.csv">All thirteen role profiles</a>.</li>
+<li>Adapted from Yen-Chieh (David) Liao’s supplied Birmingham exercise. <a href="notebooks/code-task.ipynb">Executable notebook</a> · <a href="notebooks/data/agent_profiles.csv">All thirteen role profiles</a>.</li>
 <li><a href="https://lmstudio.ai/download">LM Studio download</a> · <a href="https://lmstudio.ai/docs/app/system-requirements">System requirements</a> · <a href="https://lmstudio.ai/docs/app/basics">Beginner guide</a>.</li>
 <li><a href="https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3">Selected Mistral v0.3 model</a> · <a href="https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF">GGUF model files</a>.</li>
 <li>Cicchi et al. (2020), <em>EU solidarity in times of Covid-19</em>. <a href="../reading/eu-solidarity-in-times-covid-19.pdf">Supplied revised PDF</a> · <a href="https://hdl.handle.net/1814/67755">Official EUI record</a>. Figure 1 is on p. 3; the supplied title and figure images are unchanged.</li>
 <li><a href="https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/">AutoGen 0.2 conversation patterns</a> · <a href="https://lmstudio.ai/docs/developer/openai-compat/structured-output">LM Studio structured output</a>.</li>
 </ul>
-<p>To compile this handout, run <code>quarto render W13/lab/Lab_Session_W13.qmd --to html</code> from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. To run the Python code, open the notebook from <code>birmingham/</code>.</p>
+<p>To compile this handout, run <code>quarto render W13/lab/Lab_Session_W13.qmd --to html</code> from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. To run the Python code, open the notebook from <code>notebooks/</code>.</p>
 </section>
 
 </main>

@@ -1659,7 +1659,7 @@ Yen-Chieh Liao
 </div>
 </div>
 
-  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:01:27 (Asia/Taipei)</span></p>
+  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:41:27 (Asia/Taipei)</span></p>
 </section>
 <section id="course-connection" class="slide level2 opening-slide role-section case-guided english-notes">
 <h2>LLMs and our earlier research questions</h2>
@@ -3628,10 +3628,10 @@ First generate thirteen country statements. Then rate their wording.
 <strong>Fifteen software roles. One local model.</strong>
 </p>
 <p class="lab-opening-detail">
-Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/birmingham/code-task.ipynb">supplied notebook</a>.
+Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">supplied notebook</a>.
 </p>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 </div>
 </section>
@@ -3657,7 +3657,7 @@ import pandas as pd</span></code></pre>
 <strong>Install and load the model</strong><span>Follow the Lab installation section; start the server.</span>
 </li>
 <li id="lab-prepare-point-1">
-<strong>Install once</strong><span>Open birmingham/code-task.ipynb; select its Python kernel.</span>
+<strong>Install once</strong><span>Open notebooks/code-task.ipynb; select its Python kernel.</span>
 </li>
 <li id="lab-prepare-point-2">
 <strong>Connect the tools</strong><span>Client → local API. AutoGen → roles. Pandas → tables.</span>
@@ -3665,7 +3665,7 @@ import pandas as pd</span></code></pre>
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · <a href="../lab/Lab_Session_W13.html#install-lm-studio">Install LM Studio</a>
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · <a href="../lab/Lab_Session_W13.html#install-lm-studio">Install LM Studio</a>
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-prepare-code-0&quot;, &quot;#lab-prepare-point-0&quot;]" data-note-indices="0" data-step-label="Install and load the model"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-prepare-code-1&quot;, &quot;#lab-prepare-point-1&quot;]" data-note-indices="1" data-step-label="Install once"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-prepare-code-2&quot;, &quot;#lab-prepare-point-2&quot;]" data-note-indices="2" data-step-label="Connect the tools"></span></p>
@@ -3703,7 +3703,7 @@ TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TA
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-settings-code-0&quot;, &quot;#lab-settings-point-0&quot;]" data-note-indices="0" data-step-label="Local address and model"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen countries"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-settings-code-2&quot;, &quot;#lab-settings-point-2&quot;]" data-note-indices="2" data-step-label="One common question"></span></p>
@@ -3744,7 +3744,7 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-model-check-code-0&quot;, &quot;#lab-model-check-point-0&quot;]" data-note-indices="0" data-step-label="List available models"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-model-check-code-1&quot;, &quot;#lab-model-check-point-1&quot;]" data-note-indices="1" data-step-label="Check a short reply"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-model-check-code-2&quot;, &quot;#lab-model-check-point-2&quot;]" data-note-indices="2" data-step-label="Reuse one configuration"></span></p>
@@ -3783,7 +3783,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Keep all thirteen profiles"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-profiles-code-1&quot;, &quot;#lab-profiles-point-1&quot;]" data-note-indices="1" data-step-label="Keep sender and receiver"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-profiles-code-2&quot;, &quot;#lab-profiles-point-2&quot;]" data-note-indices="2" data-step-label="Inspect before running"></span></p>
@@ -3824,7 +3824,7 @@ Notebook code excerpts
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-agents-code-0&quot;, &quot;#lab-agents-point-0&quot;]" data-note-indices="0" data-step-label="President starts the exchange"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-agents-code-1&quot;, &quot;#lab-agents-point-1&quot;]" data-note-indices="1" data-step-label="Create each country role"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-agents-code-2&quot;, &quot;#lab-agents-point-2&quot;]" data-note-indices="2" data-step-label="Prompts change; model stays"></span></p>
@@ -3882,7 +3882,7 @@ One local language model supplies the generated replies.
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
+<a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-mas-persona&quot;, &quot;#lab-persona-mas-point-0&quot;]" data-note-indices="0" data-step-label="Persona → role-playing"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-mas-agent&quot;, &quot;#lab-persona-mas-point-1&quot;]" data-note-indices="1" data-step-label="Agent → software object"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-mas-system&quot;, &quot;#lab-persona-mas-point-2&quot;]" data-note-indices="2" data-step-label="MAS → coordination"></span></p>
@@ -3930,7 +3930,7 @@ Give your own position in at most 80 words. These are simulated teaching roles.
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
+<a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-romania-prompt-0&quot;, &quot;#lab-persona-romania-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-romania-prompt-1&quot;, &quot;#lab-persona-romania-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-romania-prompt-2&quot;, &quot;#lab-persona-romania-point-2&quot;, &quot;#lab-persona-romania-constraint&quot;]" data-note-indices="2" data-step-label="Supplied policy direction"></span></p>
@@ -3978,7 +3978,7 @@ Give your own position in at most 80 words. These are simulated teaching roles.
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
+<a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-hungary-prompt-0&quot;, &quot;#lab-persona-hungary-point-0&quot;]" data-note-indices="0" data-step-label="Explicit named role"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-hungary-prompt-1&quot;, &quot;#lab-persona-hungary-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-hungary-prompt-2&quot;, &quot;#lab-persona-hungary-point-2&quot;, &quot;#lab-persona-hungary-constraint&quot;]" data-note-indices="2" data-step-label="Supplied scenario"></span></p>
@@ -4026,7 +4026,7 @@ Give your own position in at most 80 words. These are simulated teaching roles.
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
+<a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-germany-prompt-0&quot;, &quot;#lab-persona-germany-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-germany-prompt-1&quot;, &quot;#lab-persona-germany-point-1&quot;]" data-note-indices="1" data-step-label="Supplied starting position"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-germany-prompt-2&quot;, &quot;#lab-persona-germany-point-2&quot;, &quot;#lab-persona-germany-constraint&quot;]" data-note-indices="2" data-step-label="Supplied reasoning"></span></p>
@@ -4057,7 +4057,7 @@ Lab · Thirteen country roles + President + Research assistant
 </li>
 </ol>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · Route redrawn from the complete saved profiles
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · Route redrawn from the complete saved profiles
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-0&quot;]" data-note-indices="0" data-step-label="Arrows pass messages"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-1&quot;]" data-note-indices="1" data-step-label="Notice Italy’s two receivers"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-2&quot;]" data-note-indices="2" data-step-label="All thirteen reach the assistant"></span></p>
@@ -4100,7 +4100,7 @@ display(statements_df)</span></code></pre>
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-country-turns-code-0&quot;, &quot;#lab-country-turns-point-0&quot;]" data-note-indices="0" data-step-label="Build each role’s input"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-country-turns-code-1&quot;, &quot;#lab-country-turns-point-1&quot;]" data-note-indices="1" data-step-label="Ask for one reply"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-country-turns-code-2&quot;, &quot;#lab-country-turns-point-2&quot;]" data-note-indices="2" data-step-label="Store and inspect the statements"></span></p>
@@ -4194,7 +4194,7 @@ Notebook code excerpts
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-schema-code-0&quot;, &quot;#lab-rating-schema-point-0&quot;]" data-note-indices="0" data-step-label="One integer per country"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-schema-code-1&quot;, &quot;#lab-rating-schema-point-1&quot;]" data-note-indices="1" data-step-label="Request structured JSON"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-rating-schema-code-2&quot;, &quot;#lab-rating-schema-point-2&quot;]" data-note-indices="2" data-step-label="Assign a new job"></span></p>
@@ -4236,7 +4236,7 @@ Notebook code excerpts
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-full-transcript-code-0&quot;, &quot;#lab-full-transcript-point-0&quot;]" data-note-indices="0" data-step-label="Define willingness to help"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-full-transcript-code-1&quot;, &quot;#lab-full-transcript-point-1&quot;]" data-note-indices="1" data-step-label="Combine every full statement"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-full-transcript-code-2&quot;, &quot;#lab-full-transcript-point-2&quot;]" data-note-indices="2" data-step-label="Send one explicit rating request"></span></p>
@@ -4740,7 +4740,7 @@ for file in sorted(RUN_DIR.iterdir()):
 </ol>
 </div>
 <div class="source">
-<a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
+<a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
 </div>
 <div class="case-cues" aria-hidden="true">
 <p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-save-files-code-0&quot;, &quot;#lab-save-files-point-0&quot;]" data-note-indices="0" data-step-label="Results and input profiles"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-save-files-code-1&quot;, &quot;#lab-save-files-point-1&quot;]" data-note-indices="1" data-step-label="Messages and raw rating"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-save-files-code-2&quot;, &quot;#lab-save-files-point-2&quot;]" data-note-indices="2" data-step-label="Settings and saved-file list"></span></p>
@@ -4913,7 +4913,7 @@ Lab materials and official software documentation
 <strong><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi, Genschel, Hemerijck &amp; Nasr (2020)</a>.</strong> EU solidarity in times of Covid-19. Supplied revised report, Figure 1, p. 3.
 </p>
 <p>
-<strong><a href="../lab/birmingham/code-task.ipynb">Liao · Supplied Birmingham exercise</a>.</strong> Country profiles, role prompts and the adapted executable notebook.
+<strong><a href="../lab/notebooks/code-task.ipynb">Liao · Supplied Birmingham exercise</a>.</strong> Country profiles, role prompts and the adapted executable notebook.
 </p>
 <p>
 <strong><a href="https://docs.ollama.com/quickstart">Ollama</a>.</strong> Official quickstart and model-service documentation.

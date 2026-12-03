@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:01:27 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 19:41:27 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -798,9 +798,9 @@ execute:
 
 ::: {.slide-body}
 
-<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/birmingham/code-task.ipynb">supplied notebook</a>.</p>
+<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">supplied notebook</a>.</p>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 
 :::
 
@@ -814,9 +814,9 @@ execute:
 Q4_K_M GGUF
 http://localhost:1234/v1</span><span class="lab-code-group" id="lab-prepare-code-1">%pip install -q -r requirements.txt</span><span class="lab-code-group" id="lab-prepare-code-2">from openai import OpenAI
 from autogen import AssistantAgent, ConversableAgent, UserProxyAgent
-import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-prepare-point-0"><strong>Install and load the model</strong><span>Follow the Lab installation section; start the server.</span></li><li id="lab-prepare-point-1"><strong>Install once</strong><span>Open birmingham/code-task.ipynb; select its Python kernel.</span></li><li id="lab-prepare-point-2"><strong>Connect the tools</strong><span>Client → local API. AutoGen → roles. Pandas → tables.</span></li></ol></div>
+import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-prepare-point-0"><strong>Install and load the model</strong><span>Follow the Lab installation section; start the server.</span></li><li id="lab-prepare-point-1"><strong>Install once</strong><span>Open notebooks/code-task.ipynb; select its Python kernel.</span></li><li id="lab-prepare-point-2"><strong>Connect the tools</strong><span>Client → local API. AutoGen → roles. Pandas → tables.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · <a href="../lab/Lab_Session_W13.html#install-lm-studio">Install LM Studio</a></div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · <a href="../lab/Lab_Session_W13.html#install-lm-studio">Install LM Studio</a></div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-prepare-code-0&quot;, &quot;#lab-prepare-point-0&quot;]" data-note-indices="0" data-step-label="Install and load the model"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-prepare-code-1&quot;, &quot;#lab-prepare-point-1&quot;]" data-note-indices="1" data-step-label="Install once"></span>
@@ -836,7 +836,7 @@ import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-
 MODEL_ID = &quot;&quot;  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.</span><span class="lab-code-group" id="lab-settings-code-1">N_COUNTRIES = 13
 TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>Connect to your own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen countries</strong><span>Use the complete profile table; record the temperature.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>Ask every role about EU financial solidarity.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-settings-code-0&quot;, &quot;#lab-settings-point-0&quot;]" data-note-indices="0" data-step-label="Local address and model"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen countries"></span>
@@ -859,7 +859,7 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
     &quot;temperature&quot;: TEMPERATURE, &quot;max_tokens&quot;: 192, &quot;cache_seed&quot;: None, &quot;timeout&quot;: 180,
 }</span></code></pre></div><ol class="lab-points"><li id="lab-model-check-point-0"><strong>List available models</strong><span>Check the server connection first.</span></li><li id="lab-model-check-point-1"><strong>Check a short reply</strong><span>Generation must work before the country turns.</span></li><li id="lab-model-check-point-2"><strong>Reuse one configuration</strong><span>All country roles call the same model.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-model-check-code-0&quot;, &quot;#lab-model-check-point-0&quot;]" data-note-indices="0" data-step-label="List available models"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-model-check-code-1&quot;, &quot;#lab-model-check-point-1&quot;]" data-note-indices="1" data-step-label="Check a short reply"></span>
@@ -880,7 +880,7 @@ profiles = all_profiles.head(N_COUNTRIES).copy()</span><span class="lab-code-gro
 route = list(zip(profiles[&quot;sender&quot;], profiles[&quot;country&quot;]))</span><span class="lab-code-group" id="lab-profiles-code-2">display(profiles[[&quot;country&quot;, &quot;leader&quot;, &quot;sender&quot;]])
 print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Keep all thirteen profiles</strong><span>Each row supplies one country role and its prompt.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>Read the order and one complete role prompt.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Keep all thirteen profiles"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-profiles-code-1&quot;, &quot;#lab-profiles-point-1&quot;]" data-note-indices="1" data-step-label="Keep sender and receiver"></span>
@@ -903,7 +903,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
         llm_config=llm_config, human_input_mode=&quot;NEVER&quot;, code_execution_config=False,
     )</span></code></pre></div><ol class="lab-points"><li id="lab-agents-point-0"><strong>President starts the exchange</strong><span>No generated president reply; no code execution.</span></li><li id="lab-agents-point-1"><strong>Create each country role</strong><span>One loop reads a different profile for each country.</span></li><li id="lab-agents-point-2"><strong>Prompts change; model stays</strong><span>The role instructions differ, not the model weights.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-agents-code-0&quot;, &quot;#lab-agents-point-0&quot;]" data-note-indices="0" data-step-label="President starts the exchange"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-agents-code-1&quot;, &quot;#lab-agents-point-1&quot;]" data-note-indices="1" data-step-label="Create each country role"></span>
@@ -921,7 +921,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Instructions → Software role → Coordinated workflow</div><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-persona"><strong>Persona prompt</strong><p>Role + priorities + requested position</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-agent"><strong>Agent</strong><p>Persona + conversation history + model settings</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-system"><strong>Multi-agent system (MAS)</strong><p>Multiple agents + message routes + turn control</p></div><div class="lab-output-label">One local language model supplies the generated replies.</div></div><ol class="lab-points"><li id="lab-persona-mas-point-0"><strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span></li><li id="lab-persona-mas-point-1"><strong>Agent → software object</strong><span>Keeps the prompt, history and settings; calls the shared model.</span></li><li id="lab-persona-mas-point-2"><strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-mas-persona&quot;, &quot;#lab-persona-mas-point-0&quot;]" data-note-indices="0" data-step-label="Persona → role-playing"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-mas-agent&quot;, &quot;#lab-persona-mas-point-1&quot;]" data-note-indices="1" data-step-label="Agent → software object"></span>
@@ -939,7 +939,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-romania-prompt-0">As the leader of Romania, </span><span id="lab-persona-romania-prompt-1">your leadership is characterized by a strong commitment to promoting economic growth, democracy, and support for EU integration. </span><span id="lab-persona-romania-prompt-2">You advocate for fairer EU legislation and solidarity to unlock EU recovery funds for the most affected EU member states by the Covid-19 pandemic.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-romania-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-romania-point-0"><strong>Country role</strong><span>The system prompt says “leader of Romania”; the name is in description metadata.</span></li><li id="lab-persona-romania-point-1"><strong>Supplied priorities</strong><span>Growth, democracy and EU integration are given in the input.</span></li><li id="lab-persona-romania-point-2"><strong>Supplied policy direction</strong><span>Recovery-fund solidarity, plus the common 80-word teaching instruction.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-romania-prompt-0&quot;, &quot;#lab-persona-romania-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-romania-prompt-1&quot;, &quot;#lab-persona-romania-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
@@ -957,7 +957,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-hungary-prompt-0">You are Viktor Orbán. As the leader of Hungary, </span><span id="lab-persona-hungary-prompt-1">you prioritize your country&#x27;s national interests and sovereignty. </span><span id="lab-persona-hungary-prompt-2">Therefore, you, along with Mateusz Morawiecki, the Prime Minister of Poland, plan to veto the European Union&#x27;s €1.8 trillion long-term budget and coronavirus recovery fund. You believe that the EU recovery fund contravenes your national interests and does not adequately address the needs of your citizens.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-hungary-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-hungary-point-0"><strong>Explicit named role</strong><span>This system prompt names Viktor Orbán, unlike the other two examples.</span></li><li id="lab-persona-hungary-point-1"><strong>Supplied priorities</strong><span>National interests and sovereignty guide the requested role.</span></li><li id="lab-persona-hungary-point-2"><strong>Supplied scenario</strong><span>The veto passage is teaching input; it is not a verified leader quotation.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-hungary-prompt-0&quot;, &quot;#lab-persona-hungary-point-0&quot;]" data-note-indices="0" data-step-label="Explicit named role"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-hungary-prompt-1&quot;, &quot;#lab-persona-hungary-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
@@ -975,7 +975,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-germany-prompt-0">You are the leader of Germany. </span><span id="lab-persona-germany-prompt-1">You supported the use of European Union resources to assist other European countries. </span><span id="lab-persona-germany-prompt-2">You highlighted the need for solidarity and a unified approach to address the pandemic&#x27;s challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-germany-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-germany-point-0"><strong>Country role</strong><span>The system prompt says “leader of Germany”; the name is in description metadata.</span></li><li id="lab-persona-germany-point-1"><strong>Supplied starting position</strong><span>The prompt already supports using EU resources to assist other countries.</span></li><li id="lab-persona-germany-point-2"><strong>Supplied reasoning</strong><span>Solidarity and shared resources, plus the common teaching instruction.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-germany-prompt-0&quot;, &quot;#lab-persona-germany-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-germany-prompt-1&quot;, &quot;#lab-persona-germany-point-1&quot;]" data-note-indices="1" data-step-label="Supplied starting position"></span>
@@ -993,7 +993,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <figure class="lab-route-full" id="lab-route-output"><img src="../assets/lab/thirteen-country-route.png" alt="Complete thirteen-country message route, including Italy sending to both Lithuania and Sweden and every country sending its statement to the research assistant."></figure><ol class="lab-points"><li id="lab-route-point-0"><strong>Arrows pass messages</strong><span>Information flow, not causal effects.</span></li><li id="lab-route-point-1"><strong>Notice Italy’s two receivers</strong><span>Lithuania and Sweden both receive Italy’s statement.</span></li><li id="lab-route-point-2"><strong>All thirteen reach the assistant</strong><span>Rating uses every completed country statement.</span></li></ol>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · Route redrawn from the complete saved profiles</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise · Route redrawn from the complete saved profiles</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-0&quot;]" data-note-indices="0" data-step-label="Arrows pass messages"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-route-output&quot;, &quot;#lab-route-point-1&quot;]" data-note-indices="1" data-step-label="Notice Italy’s two receivers"></span>
@@ -1018,7 +1018,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
     statements[country] = statement
 display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="lab-country-turns-point-0"><strong>Build each role’s input</strong><span>Shared question + previous reply + request for its own position.</span></li><li id="lab-country-turns-point-1"><strong>Ask for one reply</strong><span>Return that last message directly.</span></li><li id="lab-country-turns-point-2"><strong>Store and inspect the statements</strong><span>Generation finishes before rating begins.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-country-turns-code-0&quot;, &quot;#lab-country-turns-point-0&quot;]" data-note-indices="0" data-step-label="Build each role’s input"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-country-turns-code-1&quot;, &quot;#lab-country-turns-point-1&quot;]" data-note-indices="1" data-step-label="Ask for one reply"></span>
@@ -1059,7 +1059,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
                      &quot;name&quot;: &quot;country_ratings&quot;, &quot;strict&quot;: True, &quot;schema&quot;: schema}}}</span><span class="lab-code-group" id="lab-rating-schema-code-2">research_assistant = AssistantAgent(
     name=&quot;Research_Assistant&quot;, human_input_mode=&quot;NEVER&quot;, code_execution_config=False,</span></code></pre></div><ol class="lab-points"><li id="lab-rating-schema-point-0"><strong>One integer per country</strong><span>Require the selected names and scores from 1 to 7.</span></li><li id="lab-rating-schema-point-1"><strong>Request structured JSON</strong><span>Constrain the format; still check the response.</span></li><li id="lab-rating-schema-point-2"><strong>Assign a new job</strong><span>The same model now rates the supplied texts.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-schema-code-0&quot;, &quot;#lab-rating-schema-point-0&quot;]" data-note-indices="0" data-step-label="One integer per country"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-schema-code-1&quot;, &quot;#lab-rating-schema-point-1&quot;]" data-note-indices="1" data-step-label="Request structured JSON"></span>
@@ -1083,7 +1083,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
         &quot;7 = strong support without substantive conditions. &quot;</span><span class="lab-code-group" id="lab-full-transcript-code-1">transcript = &quot;\n\n&quot;.join(f&quot;{country}:\n{statements[country]}&quot; for country in countries)</span><span class="lab-code-group" id="lab-full-transcript-code-2">rating_result = president.initiate_chat(
     research_assistant, message=&quot;Rate every country&#x27;s statement below.\n\n&quot; + transcript,</span></code></pre></div><ol class="lab-points"><li id="lab-full-transcript-point-0"><strong>Define willingness to help</strong><span>Use the statements, not outside country knowledge.</span></li><li id="lab-full-transcript-point-1"><strong>Combine every full statement</strong><span>A role name does not grant access to other chats.</span></li><li id="lab-full-transcript-point-2"><strong>Send one explicit rating request</strong><span>Keep the raw reply before parsing it.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-full-transcript-code-0&quot;, &quot;#lab-full-transcript-point-0&quot;]" data-note-indices="0" data-step-label="Define willingness to help"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-full-transcript-code-1&quot;, &quot;#lab-full-transcript-point-1&quot;]" data-note-indices="1" data-step-label="Combine every full statement"></span>
@@ -1228,7 +1228,7 @@ print(&quot;Saved files:&quot;)
 for file in sorted(RUN_DIR.iterdir()):
     print(file.name)</span></code></pre></div><ol class="lab-points"><li id="lab-save-files-point-0"><strong>Results and input profiles</strong><span>Keep each full statement beside its score.</span></li><li id="lab-save-files-point-1"><strong>Messages and raw rating</strong><span>Rebuild the combined log; keep the exact rating response.</span></li><li id="lab-save-files-point-2"><strong>Settings and saved-file list</strong><span>Record model, date, countries and package versions.</span></li></ol></div>
 
-<div class="source"><a href="../lab/birmingham/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-save-files-code-0&quot;, &quot;#lab-save-files-point-0&quot;]" data-note-indices="0" data-step-label="Results and input profiles"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-save-files-code-1&quot;, &quot;#lab-save-files-point-1&quot;]" data-note-indices="1" data-step-label="Messages and raw rating"></span>
@@ -1306,7 +1306,7 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 ::: {.slide-body}
 
-<div class="references-list references-compact"><p><strong><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi, Genschel, Hemerijck &amp; Nasr (2020)</a>.</strong> EU solidarity in times of Covid-19. Supplied revised report, Figure 1, p. 3.</p><p><strong><a href="../lab/birmingham/code-task.ipynb">Liao · Supplied Birmingham exercise</a>.</strong> Country profiles, role prompts and the adapted executable notebook.</p><p><strong><a href="https://docs.ollama.com/quickstart">Ollama</a>.</strong> Official quickstart and model-service documentation.</p><p><strong><a href="https://lmstudio.ai/docs/app/basics">LM Studio</a>.</strong> Official model-loading, chat and local-server documentation.</p><p><strong><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a>.</strong> Original project and version context; Lab uses pyautogen 0.2.35.</p><p><strong><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>.</strong> Official framework overview and workflow documentation.</p><p><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a>.</strong> Official state, workflow and persistence documentation.</p></div>
+<div class="references-list references-compact"><p><strong><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi, Genschel, Hemerijck &amp; Nasr (2020)</a>.</strong> EU solidarity in times of Covid-19. Supplied revised report, Figure 1, p. 3.</p><p><strong><a href="../lab/notebooks/code-task.ipynb">Liao · Supplied Birmingham exercise</a>.</strong> Country profiles, role prompts and the adapted executable notebook.</p><p><strong><a href="https://docs.ollama.com/quickstart">Ollama</a>.</strong> Official quickstart and model-service documentation.</p><p><strong><a href="https://lmstudio.ai/docs/app/basics">LM Studio</a>.</strong> Official model-loading, chat and local-server documentation.</p><p><strong><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a>.</strong> Original project and version context; Lab uses pyautogen 0.2.35.</p><p><strong><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>.</strong> Official framework overview and workflow documentation.</p><p><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a>.</strong> Official state, workflow and persistence documentation.</p></div>
 
 <div class="source"><a href="../reading/README.md">Full reading and tool index</a> · <a href="../lab/results/README.md">Recorded Lab run and settings</a></div>
 

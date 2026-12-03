@@ -37,7 +37,7 @@ execute:
   eval: false
 ---
 
-Set up LM Studio before opening [the multi-agent Lab notebook](code-task.ipynb).
+Set up LM Studio before opening [the multi-agent Lab notebook](notebooks/code-task.ipynb).
 It runs the model on your computer; Python will send questions and collect the agents' replies.
 You can read this guide in a browser before installing Python.
 
@@ -67,7 +67,7 @@ Choose **GGUF**, then **Q4_K_M**: `Mistral-7B-Instruct-v0.3-Q4_K_M.gguf`, approx
 This is a compressed version of the model weights; running it needs more memory than the file size alone suggests.
 Wait for the download to finish and leave the file in LM Studio's model library.
 
-![Open Discover using the telescope icon highlighted here, then paste the class model's repository name into the search field.](image/lm-studio-setup/discover.png){fig-alt="Official LM Studio screenshot highlighting the Discover telescope icon with a red box and arrow."}
+![Open Discover using the telescope icon highlighted here, then paste the class model's repository name into the search field.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio screenshot highlighting the Discover telescope icon with a red box and arrow."}
 
 Screenshot source: [LM Studio beginner guide](https://lmstudio.ai/docs/app/basics). Interface labels may vary by version.
 Model file: [LM Studio Community repository](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
@@ -81,7 +81,7 @@ Use its Mistral Instruct prompt template; the model's preset normally supplies t
 The context length is the space for instructions, earlier messages and the reply.
 The research assistant needs enough space to read all country statements.
 
-![Open the model selector and choose a downloaded model. Select Mistral v0.3 and use a context length of 8192 for this Lab.](image/lm-studio-setup/loader.png){fig-alt="Official LM Studio model loader showing the model-selection and loading interface."}
+![Open the model selector and choose a downloaded model. Select Mistral v0.3 and use a context length of 8192 for this Lab.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio model loader showing the model-selection and loading interface."}
 
 Screenshot source: [LM Studio model-loading instructions](https://lmstudio.ai/docs/app/basics#load-a-model-to-memory).
 
@@ -116,7 +116,7 @@ Official instructions: [Start the server](https://lmstudio.ai/docs/developer/cor
 
 ## 6 · Connect the Lab notebook
 
-Open [code-task.ipynb](code-task.ipynb). Use **Python 3.10–3.12** and run these setup commands from `birmingham/`.
+Open [code-task.ipynb](notebooks/code-task.ipynb). Use **Python 3.10–3.12** and run these setup commands from `notebooks/`.
 
 On macOS or Linux:
 
@@ -174,7 +174,7 @@ You do not need an OpenAI account.
 
 **Ready for the Lab:** the model responds from Python. Continue with the notebook's role profiles and agent conversations.
 
-The [terminal script](code-task.py) is another way to run the exercise. Use the project's `.venv` Python interpreter from `birmingham/`. It saves `message-route.png` and `ratings.png` inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout's [rerun instructions](../Lab_Session_W13.html#rerun-workflow) when changing country prompts or repeating ratings.
+The [terminal script](notebooks/code-task.py) is another way to run the exercise. Use the project's `.venv` Python interpreter from `notebooks/`. It saves `message-route.png` and `ratings.png` inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout's [rerun instructions](Lab_Session_W13.html#rerun-workflow) when changing country prompts or repeating ratings.
 
 ## If something does not work
 
@@ -191,7 +191,7 @@ The [terminal script](code-task.py) is another way to run the exercise. Use the 
 
 ## Editable source
 
-This guide's source is `LM_Studio_Setup.qmd`. Keep its two screenshots in `image/lm-studio-setup/`.
+This guide's source is `LM_Studio_Setup.qmd`. Keep `lmstudio-discover.png` and `lmstudio-loader.png` in `../assets/lab/`.
 With Quarto installed, render it from this folder:
 
 ```bash
