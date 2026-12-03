@@ -81,6 +81,19 @@ positions <- data.frame(
   interval_low = fit$theta - 1.96 * fit$se.theta,
   interval_high = fit$theta + 1.96 * fit$se.theta
 )
+# Display-only affine rescaling; the fitted theta, SE and sign are untouched.
+# We keep uncertainty intervals untrimmed, even outside the plotted 0–7 range.
+if (PROFILE_SET == "policy") {
+  theta_min <- min(positions$theta)
+  theta_range <- diff(range(positions$theta))
+  stopifnot(is.finite(theta_range), theta_range > 0)
+  display_factor <- 7 / theta_range
+  positions$wordfish_0_7 <- 7 * (positions$theta - theta_min) / theta_range
+  positions$se_wordfish_0_7 <- display_factor * positions$se_theta
+  positions$interval_low_0_7 <- positions$wordfish_0_7 - 1.96 * positions$se_wordfish_0_7
+  positions$interval_high_0_7 <- positions$wordfish_0_7 + 1.96 * positions$se_wordfish_0_7
+}
+
 terms <- data.frame(
   feature = fit$features, beta = fit$beta, psi = fit$psi,
   total_count = as.integer(colSums(counts)),
@@ -94,7 +107,10 @@ rownames(terms) <- NULL
 
 # We compare with the saved RA judgments only after fitting the text counts.
 # Both ranks put the highest observed value first; Wordfish's sign remains arbitrary.
-comparison <- merge(recorded[c("country", "rating")], positions[c("country", "theta", "se_theta")],
+position_columns <- c("country", "theta", "se_theta",
+                      if (PROFILE_SET == "policy") c("wordfish_0_7", "se_wordfish_0_7",
+                                                    "interval_low_0_7", "interval_high_0_7"))
+comparison <- merge(recorded[c("country", "rating")], positions[position_columns],
                     by = "country", sort = FALSE)
 names(comparison)[names(comparison) == "rating"] <- "ra_rating_1_7"
 comparison$ra_midrank <- rank(-comparison$ra_rating_1_7, ties.method = "average")
@@ -133,6 +149,17 @@ diagnostics <- data.frame(
             spearman_ra_theta,
             "Descriptive association of two readings of the same texts; not accuracy or independent validation. Reversing theta reverses rho.")
 )
+if (PROFILE_SET == "policy") {
+  diagnostics <- rbind(diagnostics, data.frame(
+    item = c("display_rescaling", "display_theta_min", "display_theta_max", "display_factor",
+             "display_uncertainty", "display_interpretation", "comparison_figure"),
+    value = c("7 * (theta - min(theta)) / (max(theta) - min(theta)); automatic within this 13-text fit",
+              theta_min, max(positions$theta), display_factor,
+              "SE multiplied by 7/range(theta); CIs transformed without clipping, including values outside 0–7",
+              "Relative positions among these thirteen texts; not willingness scores; values change with the fitted text set",
+              "Point estimates only on a common 0–7 display range; RA remains a 1–7 rubric; uncertainty is retained in CSVs")
+  ))
+}
 write.csv(positions, file.path(results_dir, paste0(output_prefix, "-positions.csv")), row.names = FALSE)
 write.csv(terms, file.path(results_dir, paste0(output_prefix, "-terms.csv")), row.names = FALSE)
 write.csv(preparation, file.path(results_dir, paste0(output_prefix, "-preparation.csv")), row.names = FALSE)
@@ -144,31 +171,27 @@ if (PROFILE_SET == "policy") {
   ra <- data.frame(country = comparison$country, value = comparison$ra_rating_1_7,
                    lower = comparison$ra_rating_1_7, upper = comparison$ra_rating_1_7,
                    measure = "RA willingness rating (1–7)")
-  wf <- data.frame(country = comparison$country, value = comparison$theta,
-                   lower = comparison$theta - 1.96 * comparison$se_theta,
-                   upper = comparison$theta + 1.96 * comparison$se_theta,
-                   measure = "Wordfish lexical position (theta)")
+  wf <- data.frame(country = comparison$country, value = comparison$wordfish_0_7,
+                   lower = comparison$interval_low_0_7, upper = comparison$interval_high_0_7,
+                   measure = "Wordfish position (rescaled 0–7)")
   paired <- rbind(ra, wf)
-  panel_order <- c("RA willingness rating (1–7)", "Wordfish lexical position (theta)")
+  panel_order <- c("RA willingness rating (1–7)", "Wordfish position (rescaled 0–7)")
   paired$country <- factor(paired$country, levels = rev(figure1_order))
   paired$measure <- factor(paired$measure, levels = panel_order)
   bounds <- data.frame(country = factor(rep(figure1_order[1], 2), levels = rev(figure1_order)),
-                       value = c(1, 7),
+                       value = c(0, 7),
                        measure = factor(rep(panel_order[1], 2), levels = panel_order))
   comparison_plot <- ggplot(paired, aes(x = value, y = country)) +
     geom_blank(data = bounds) +
-    geom_errorbar(data = subset(paired, measure == panel_order[2]),
-                  aes(xmin = lower, xmax = upper), orientation = "y",
-                  width = 0.18, linewidth = 0.65, colour = "#6B8E8A") +
     geom_point(aes(colour = measure), size = 3.1) +
-    facet_grid(. ~ measure, scales = "free_x") +
+    facet_grid(. ~ measure) +
     scale_colour_manual(values = c("#247BAF", "#315858"), guide = "none") +
-    scale_x_continuous(breaks = function(x) pretty(x, n = 7)) +
+    scale_x_continuous(limits = c(0, 7), breaks = 0:7) +
     scale_y_discrete(limits = rev(figure1_order)) +
     labs(title = "Same MAS texts: RA ratings and Wordfish",
-         subtitle = paste("13 statements |", nfeat(counts), "retained terms | separate horizontal scales"),
+         subtitle = paste("13 statements |", nfeat(counts), "terms | common 0–7 display range; different meanings"),
          x = NULL, y = NULL,
-         caption = "Wordfish bars: theta ± 1.96 model SE; arbitrary sign (Romania < Denmark).\nSame 13 texts; different measurements. No public-opinion validation.") +
+         caption = "RA rubric: 1–7 (0 is unused). Wordfish: relative positions among these 13 texts, not willingness scores.\nPoint estimates only; raw and rescaled uncertainty remain in the Lab CSVs.") +
     theme_minimal(base_size = 15) +
     theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
           strip.text = element_text(face = "bold", size = 16), panel.spacing = grid::unit(1.2, "lines"),

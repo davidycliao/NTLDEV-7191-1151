@@ -1010,9 +1010,9 @@ We now analyze the **same thirteen policy-role statements from our December 4 MA
 | Reading | Input | Output | How we read it |
 |---|---|---|---|
 | Research-assistant rating | The complete statement and our coding rule. | An integer from 1 to 7. | Higher means greater willingness under that rule; we check the judgment against the text. |
-| Wordfish | Word counts from those same thirteen statements. | A fitted coordinate, theta, and a conditional model SE. | Position on a lexical dimension. Its sign and substantive meaning need interpretation. |
+| Wordfish | Word counts from those same thirteen statements. | Raw theta and a position automatically rescaled to 0–7. | A relative lexical position among these thirteen texts, not a willingness rating. |
 
-The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. We do not subtract theta from a 1–7 score: the units differ.
+The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. For easier reading, both panels now display 0–7. The RA still uses its **1–7 willingness rubric**; Wordfish uses an automatically rescaled **relative text position**. The shared display range does not make the units or meanings equivalent, so we do not subtract them as prediction errors.
 
 ### Run the comparison in RStudio
 
@@ -1025,7 +1025,7 @@ install.packages(c("quanteda", "quanteda.textmodels", "ggplot2"))
 # The script defaults to PROFILE_SET <- "policy".
 source("wordfish_generated_statements.R")
 comparison <- read.csv("../results/wordfish-policy-statements-comparison.csv")
-comparison[c("country", "ra_rating_1_7", "theta", "se_theta")]
+comparison[c("country", "ra_rating_1_7", "wordfish_0_7", "theta", "se_theta")]
 ```
 
 The script loads `mas-policy-results.csv` and selects only `country` and `statement` for text preparation. It removes punctuation, symbols, number-only tokens, English function words and country/title boilerplate. It retains negation and contrast words from the stopword list, uses raw integer counts without stemming or TF-IDF, and keeps terms appearing in at least two documents. The full removal list is in the R script.
@@ -1044,33 +1044,42 @@ fit <- textmodel_wordfish(
 
 We keep the earlier, arbitrary sign convention: Romania's theta is below Denmark's. This supplies no willingness score or survey target. We do not choose the sign or preprocessing to maximize agreement with the RA.
 
-### Read both results beside the same text
+### Read the shared display range
 
-![RA willingness ratings and Wordfish positions for the same thirteen December 4 policy-role statements. Countries share one row order, while the panels use separate horizontal scales.](../assets/lab/wordfish-policy-comparison.png){fig-alt="Left: actual model-assigned willingness scores from 1 to 7. Right: Wordfish theta and plus or minus 1.96 model standard errors for the same thirteen policy-role texts. Theta has an arbitrary sign and is not a willingness scale."}
+The R script performs the rescaling automatically; we do not need to calculate each country by hand. Inside the script, the display position follows this rule:
 
-| Country statement | RA willingness (1–7) | Wordfish theta | Model SE |
-|---|---:|---:|---:|
-| Romania | 5 | -1.285 | 0.203 |
-| Poland | 6 | -1.289 | 0.240 |
-| Greece | 5 | -1.660 | 0.185 |
-| Italy | 6 | -0.583 | 0.174 |
-| Lithuania | 6 | -0.367 | 0.176 |
-| Hungary | 3 | 0.617 | 0.206 |
-| Spain | 7 | 0.772 | 0.186 |
-| Netherlands | 4 | 0.360 | 0.257 |
-| Germany | 5 | 0.844 | 0.205 |
-| France | 7 | 1.115 | 0.162 |
-| Sweden | 7 | -0.302 | 0.201 |
-| Finland | 4 | 1.491 | 0.169 |
-| Denmark | 3 | 0.289 | 0.207 |
+```r
+theta <- comparison$theta
+wordfish_0_7 <- 7 * (theta - min(theta)) / (max(theta) - min(theta))
+```
 
-We start at a country name and read across both panels. The left dot is one RA judgment, with no estimated interval. The right dot is a Wordfish position; its bars show **theta ± 1.96 × model SE**, conditional on the Poisson model. Those bars are not uncertainty intervals for national public opinion.
+**0** is the lowest fitted theta in these thirteen statements; **7** is the highest. Here Greece becomes 0 and Finland becomes 7. These are relative endpoints of this dataset, not “no willingness” and “complete willingness.” Adding or changing texts can change those endpoints. The ordering and its association with RA scores stay the same.
 
-**The two orderings are not closely aligned in this run.** The descriptive Spearman association between the RA score and theta is **−0.081**. Reversing theta would reverse this sign, while leaving its small magnitude unchanged. This is a comparison of two readings of thirteen texts, not classification accuracy or independent validation. RA ties receive average ranks; both stored rank columns put the highest observed value first.
+![RA willingness ratings and automatically rescaled Wordfish positions for the same thirteen policy-role statements. Both panels display 0–7, but their meanings differ.](../assets/lab/wordfish-policy-comparison.png){fig-alt="Left: actual RA willingness ratings under the 1–7 rubric, shown on a 0–7 axis. Right: Wordfish text positions linearly rescaled to 0–7. Point estimates only; Wordfish endpoints are relative positions among these thirteen texts, not willingness categories."}
+
+| Country statement | RA willingness (1–7) | Wordfish position (rescaled 0–7) | Raw theta | Raw model SE |
+|---|---:|---:|---:|---:|
+| Romania | 5 | 0.83 | -1.285 | 0.203 |
+| Poland | 6 | 0.83 | -1.289 | 0.240 |
+| Greece | 5 | 0.00 | -1.660 | 0.185 |
+| Italy | 6 | 2.39 | -0.583 | 0.174 |
+| Lithuania | 6 | 2.87 | -0.367 | 0.176 |
+| Hungary | 3 | 5.06 | 0.617 | 0.206 |
+| Spain | 7 | 5.40 | 0.772 | 0.186 |
+| Netherlands | 4 | 4.49 | 0.360 | 0.257 |
+| Germany | 5 | 5.56 | 0.844 | 0.205 |
+| France | 7 | 6.16 | 1.115 | 0.162 |
+| Sweden | 7 | 3.02 | -0.302 | 0.201 |
+| Finland | 4 | 7.00 | 1.491 | 0.169 |
+| Denmark | 3 | 4.33 | 0.289 | 0.207 |
+
+We read each country across both panels. The chart shows **point estimates only**. The CSV preserves raw theta, its model SE and the rescaled SE and interval endpoints. Interval endpoints can extend below 0 or above 7 because the display transformation uses the fitted point extremes; we keep them uncut in the data. The point-only chart avoids presenting a clipped interval as a bounded confidence statement. These model intervals are not uncertainty intervals for national public opinion.
+
+**The two orderings are not closely aligned in this run.** The descriptive Spearman association is still **−0.081** after rescaling. Reversing the original theta sign would reverse this sign, while leaving its small magnitude unchanged. This is a comparison of two readings of thirteen texts, not classification accuracy or independent validation. RA ties receive average ranks; both stored rank columns put the highest observed value first.
 
 ### Why can France and Finland be close in Wordfish?
 
-France receives **7/7** from the RA and theta **1.115**. Finland receives **4/7** and theta **1.491**. They lie toward the same end of the lexical axis despite different willingness judgments.
+France receives **7/7** from the RA and a rescaled Wordfish position of **6.16** (raw theta **1.115**). Finland receives **4/7** and a Wordfish position of **7.00** (raw theta **1.491**). They lie toward the same end of the lexical axis despite different willingness judgments. Wordfish’s 7 marks the highest text position here, not maximum willingness.
 
 > **France:** “emphasizing common borrowing and broad grants for health, jobs, and strategic investment.”
 >
@@ -1089,13 +1098,13 @@ The strongest positive-beta terms include `broad`, `facility` and `response`, ea
 | `facility` | 2.936 | France; Finland |
 | `response` | 2.936 | France; Finland |
 
-Sweden also receives **7/7**, but its theta is **−0.302**. A high RA score therefore does not consistently identify the same Wordfish end in these texts. We do not treat disagreement as proof that either measure is correct: the methods answer different questions, and neither has a human gold standard here.
+Sweden also receives **7/7**, but its rescaled Wordfish position is **3.02** (raw theta **−0.302**). A high RA score therefore does not consistently identify the same Wordfish end in these texts. We do not treat disagreement as proof that either measure is correct: the methods answer different questions, and neither has a human gold standard here.
 
 **We discuss:** Which words explain the Wordfish positions? Which complete phrases support or oppose a transfer? What would human coders need to check before we could call either output a valid measure of willingness?
 
 ### Keep the result and its limits
 
-The fit returned finite estimates and no Wordfish warnings. This installed package does not expose a formal convergence flag or iteration count, so we report that status as unavailable. Thirteen short, routed model replies give us an exploratory lexical dimension; one such fit does not validate a population attitude scale.
+The fit returned finite estimates and no Wordfish warnings. This installed package does not expose a formal convergence flag or iteration count, so we report that status as unavailable. Thirteen short, routed model replies give us an exploratory lexical dimension; one such fit does not validate a population attitude scale. Rescaling changes the display coordinates, not the fitted text relationships or their substantive validity.
 
 [Paired comparison CSV](results/wordfish-policy-statements-comparison.csv) · [Positions and model SEs](results/wordfish-policy-statements-positions.csv) · [All 125 feature coefficients and document locations](results/wordfish-policy-statements-terms.csv) · [Preparation](results/wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](results/wordfish-policy-statements-diagnostics.csv) · [Complete R script](notebooks/wordfish_generated_statements.R).
 

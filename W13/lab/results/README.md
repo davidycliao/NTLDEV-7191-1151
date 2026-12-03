@@ -28,7 +28,7 @@ We read every score beside the generated wording and check whether the role reta
 
 ## Current comparison · Wordfish and assistant ratings
 
-We fit Wordfish to the **same thirteen policy-profile statements** in [mas-policy-results.csv](mas-policy-results.csv), using word counts rather than assistant ratings as input. We then join the fitted text positions to the existing **1–7 willingness scores**. The plot uses separate axes: Wordfish coordinates and rubric scores have different units. Similar ordering alone would not validate Wordfish as a measure of willingness.
+We fit Wordfish to the **same thirteen policy-profile statements** in [mas-policy-results.csv](mas-policy-results.csv), using word counts rather than assistant ratings as input. We then join the fitted text positions to the existing **1–7 willingness scores**. The plot uses a shared **0–7 display range**. Wordfish positions are rescaled from their observed minimum and maximum; the assistant keeps its **1–7 rubric**. Wordfish's 0 and 7 mark relative extremes among these thirteen texts, not willingness anchors. A shared display range does not make the two measurements equivalent.
 
 - [Comparison plot](../../assets/lab/wordfish-policy-comparison.png) · [Joined comparison data](wordfish-policy-statements-comparison.csv)
 - [Positions and model standard errors](wordfish-policy-statements-positions.csv)
@@ -36,7 +36,7 @@ We fit Wordfish to the **same thirteen policy-profile statements** in [mas-polic
 - [Preparation counts](wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](wordfish-policy-statements-diagnostics.csv)
 - [R script](../notebooks/wordfish_generated_statements.R) · [Lab Section 14](../Lab_Session_W13.html#wordfish-generated-statements) · [Slide 80](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W13/slide/week13.html#/lab-wordfish-results)
 
-We inspect the words and complete statements to understand any agreement or disagreement. The Wordfish sign is arbitrary, and its uncertainty belongs to the fitted text model rather than a sample of citizens. The R script defaults to the policy-profile texts; its original-profile option retains the archived analysis below.
+We inspect the words and complete statements to understand any agreement or disagreement. The plot shows point estimates. Raw positions and raw/rescaled standard errors and intervals remain in the CSV outputs and Lab. The Wordfish sign is arbitrary, and its uncertainty belongs to the fitted text model rather than a sample of citizens. The R script defaults to the policy-profile texts; its original-profile option retains the archived analysis below.
 
 ## Archived baseline · Supplied historical profiles
 
