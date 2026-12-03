@@ -79,9 +79,10 @@ def main():
     if not 1 <= N_COUNTRIES <= len(all_profiles):
         raise ValueError("N_COUNTRIES must be between 1 and 13.")
     profiles = all_profiles.head(N_COUNTRIES).copy()
+    profiles.loc[profiles.index[0], "sender"] = "Moderator"
     countries = profiles["country"].tolist()
     route = list(zip(profiles["sender"], profiles["country"]))
-    seen = {"Commission_President"}
+    seen = {"Moderator"}
     for sender, country in route:
         if sender not in seen:
             raise ValueError(f"Sender {sender} must speak before {country}.")
@@ -89,11 +90,11 @@ def main():
     display(profiles[["country", "leader", "sender"]])
     print("First role prompt:\n", profiles.iloc[0]["prompt"])
 
-    president = UserProxyAgent(
-        name="Commission_President", llm_config=False, human_input_mode="NEVER",
+    moderator = UserProxyAgent(
+        name="Moderator", llm_config=False, human_input_mode="NEVER",
         code_execution_config=False, max_consecutive_auto_reply=0,
     )
-    agents = {"Commission_President": president}
+    agents = {"Moderator": moderator}
     for row in profiles.itertuples():
         agents[row.country] = ConversableAgent(
             name=row.country, description=f"{row.leader} ({row.country}); teaching persona.",
@@ -102,7 +103,7 @@ def main():
         )
 
     graph = nx.DiGraph(route + [(country, "Research_Assistant") for country in countries])
-    positions = nx.shell_layout(graph, nlist=[["Research_Assistant"], ["Commission_President"] + countries])
+    positions = nx.shell_layout(graph, nlist=[["Research_Assistant"], ["Moderator"] + countries])
     labels = {node: node.replace("_", "\n") for node in graph}
     plt.figure(figsize=(12, 7))
     nx.draw_networkx(graph, pos=positions, labels=labels, node_color="#d9eaf2",
@@ -159,7 +160,7 @@ def main():
         ),
     )
     transcript = "\n\n".join(f"{country}:\n{statements[country]}" for country in countries)
-    rating_result = president.initiate_chat(
+    rating_result = moderator.initiate_chat(
         research_assistant, message="Rate every country's statement below.\n\n" + transcript,
         max_turns=1, summary_method="last_msg", clear_history=True, silent=True,
     )
@@ -191,7 +192,7 @@ def main():
 
     results.to_csv(RUN_DIR / "results.csv", index=False)
     profiles.to_csv(RUN_DIR / "agent_profiles.csv", index=False)
-    all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Commission_President",
+    all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Moderator",
                                 "country": "Research_Assistant", "chat_history": rating_result.chat_history,
                                 "summary": raw_ratings}]
     (RUN_DIR / "chat_results.json").write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding="utf-8")

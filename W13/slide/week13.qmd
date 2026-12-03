@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:24:51 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:33:15 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -995,16 +995,16 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-agents-code-0">president = UserProxyAgent(
-    name=&quot;Commission_President&quot;, llm_config=False, human_input_mode=&quot;NEVER&quot;,</span><span class="lab-code-group" id="lab-agents-code-1">for row in profiles.itertuples():
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-agents-code-0">moderator = UserProxyAgent(
+    name=&quot;Moderator&quot;, llm_config=False, human_input_mode=&quot;NEVER&quot;,</span><span class="lab-code-group" id="lab-agents-code-1">for row in profiles.itertuples():
     agents[row.country] = ConversableAgent(
         name=row.country, description=f&quot;{row.leader} ({row.country}); teaching persona.&quot;,</span><span class="lab-code-group" id="lab-agents-code-2">        system_message=row.prompt + &quot; Give your own position in at most 80 words. These are simulated teaching roles.&quot;,
         llm_config=llm_config, human_input_mode=&quot;NEVER&quot;, code_execution_config=False,
-    )</span></code></pre></div><ol class="lab-points"><li id="lab-agents-point-0"><strong>President starts the exchange</strong><span>No generated president reply; no code execution.</span></li><li id="lab-agents-point-1"><strong>Create each country role</strong><span>One loop reads a different profile for each country.</span></li><li id="lab-agents-point-2"><strong>Prompts change; model stays</strong><span>The role instructions differ, not the model weights.</span></li></ol></div>
+    )</span></code></pre></div><ol class="lab-points"><li id="lab-agents-point-0"><strong>Moderator starts the exchange</strong><span>No generated moderator reply; no code execution.</span></li><li id="lab-agents-point-1"><strong>Create each country role</strong><span>One loop reads a different profile for each country.</span></li><li id="lab-agents-point-2"><strong>Prompts change; model stays</strong><span>The role instructions differ, not the model weights.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-agents-code-0&quot;, &quot;#lab-agents-point-0&quot;]" data-note-indices="0" data-step-label="President starts the exchange"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-agents-code-0&quot;, &quot;#lab-agents-point-0&quot;]" data-note-indices="0" data-step-label="Moderator starts the exchange"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-agents-code-1&quot;, &quot;#lab-agents-point-1&quot;]" data-note-indices="1" data-step-label="Create each country role"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-agents-code-2&quot;, &quot;#lab-agents-point-2&quot;]" data-note-indices="2" data-step-label="Prompts change; model stays"></span>
 </div>
@@ -1086,7 +1086,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ## Read the complete message route {#lab-route .opening-slide .role-section .case-guided .lab-slide .lab-route-slide .lab-full-figure-slide .english-notes}
 
-<div class="case-study-label">Lab · Thirteen country roles + President + Research assistant</div>
+<div class="case-study-label">Lab · Thirteen country roles + Moderator + Research assistant</div>
 
 ::: {.slide-body}
 
@@ -1179,7 +1179,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
         &quot;3 = leans against helping; 4 = mixed or unclear; &quot;
         &quot;5 = support with substantive conditions; &quot;
         &quot;6 = strong support with minor conditions; &quot;
-        &quot;7 = strong support without substantive conditions. &quot;</span><span class="lab-code-group" id="lab-full-transcript-code-1">transcript = &quot;\n\n&quot;.join(f&quot;{country}:\n{statements[country]}&quot; for country in countries)</span><span class="lab-code-group" id="lab-full-transcript-code-2">rating_result = president.initiate_chat(
+        &quot;7 = strong support without substantive conditions. &quot;</span><span class="lab-code-group" id="lab-full-transcript-code-1">transcript = &quot;\n\n&quot;.join(f&quot;{country}:\n{statements[country]}&quot; for country in countries)</span><span class="lab-code-group" id="lab-full-transcript-code-2">rating_result = moderator.initiate_chat(
     research_assistant, message=&quot;Rate every country&#x27;s statement below.\n\n&quot; + transcript,</span></code></pre></div><ol class="lab-points"><li id="lab-full-transcript-point-0"><strong>Define willingness to help</strong><span>We score the statements without adding outside country knowledge.</span></li><li id="lab-full-transcript-point-1"><strong>Combine every full statement</strong><span>A role name does not grant access to other chats.</span></li><li id="lab-full-transcript-point-2"><strong>Send one explicit rating request</strong><span>We keep the raw reply before parsing it.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>

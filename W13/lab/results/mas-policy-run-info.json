@@ -69,5 +69,19 @@
     "corrected_run_rated_utc": "2026-12-03T23:09:08.400826+00:00",
     "first_run_id": "run-20261203T230400-120903Z",
     "raw_records": "The first complete attempt is retained locally; the published statements and ratings are the fresh complete rerun after the identity-prefix correction."
+  },
+  "profile_at_inference": {
+    "source_commit": "2a1eac18fdebac68e13bd7806722e65f0fea3806",
+    "repository_path": "W13/lab/notebooks/data/mas_policy_personas.csv",
+    "source_url": "https://github.com/davidycliao/NTLDEV-7191-1151/blob/2a1eac18fdebac68e13bd7806722e65f0fea3806/W13/lab/notebooks/data/mas_policy_personas.csv",
+    "sha256": "16e423fca248163db78d1f8482e9f7633d6fad07349cb362cede6c257b881544"
+  },
+  "coordinator_label_update": {
+    "current_runtime_and_display_name": "Moderator",
+    "recorded_id": "Commission_President",
+    "scope": "Functional opening-message coordinator label; no political office is assigned.",
+    "record_integrity": "Country statements, RA ratings and raw Dec4 conversation records are unchanged. Notebook tables and route plots display the current role name.",
+    "new_inference_run": false,
+    "current_policy_profile_sha256": "138f200d5911a0668a9754450c49cbe56da62ae9e4e4223e1b09b692a8a01748"
   }
 }

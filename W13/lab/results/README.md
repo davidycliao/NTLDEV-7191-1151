@@ -2,6 +2,8 @@
 
 ## Current run · Fictional policy profiles
 
+We display the opening software coordinator as **Moderator**. The raw December 4 logs retain their legacy opening ID for audit. This display change makes no new model calls and leaves all generated statements and ratings unchanged.
+
 The main notebook defaults to `PROFILE_SET = "policy"`, loading [mas_policy_personas.csv](../notebooks/data/mas_policy_personas.csv). Each fictional role has a policy priority, acceptable compromises and a reason to withhold agreement. We keep the common task, **temperature 0.2**, message route and **1–7 willingness rubric** unchanged. No profile supplies a target score or a target survey rank.
 
 - [All thirteen statements and ratings](mas-policy-results.csv)

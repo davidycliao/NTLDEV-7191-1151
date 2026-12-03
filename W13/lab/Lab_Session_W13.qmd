@@ -303,9 +303,10 @@ all_profiles = pd.read_csv(PROFILE_FILE)
 if not 1 <= N_COUNTRIES <= len(all_profiles):
     raise ValueError("N_COUNTRIES must be between 1 and 13.")
 profiles = all_profiles.head(N_COUNTRIES).copy()
+profiles.loc[profiles.index[0], "sender"] = "Moderator"
 countries = profiles["country"].tolist()
 route = list(zip(profiles["sender"], profiles["country"]))
-seen = {"Commission_President"}
+seen = {"Moderator"}
 for sender, country in route:
     if sender not in seen:
         raise ValueError(f"Sender {sender} must speak before {country}.")
@@ -318,7 +319,7 @@ print("First role prompt:\n", profiles.iloc[0]["prompt"])
 
 ::: {.lab-explain}
 
-We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country role, the fictional profile label, the designated sender and the concrete policy instructions.
+We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country role, the fictional profile label, the designated sender and the concrete policy instructions. Both profile presets use **Moderator** as the opening sender in the selected table.
 
 We use the `seen` check to verify that a role's sender appears earlier in the route.
 
@@ -332,11 +333,11 @@ We read the full first prompt printed in the notebook. Its wording is an input t
 
 **Input table · thirteen fictional policy roles**
 
-`leader` labels the profile; `sender` supplies the incoming message. In the first row, `Commission_President` is an unnamed software role that sends the opening question to Romania. It is not an office held by the country role.
+`leader` labels the profile; `sender` supplies the incoming message. In the first row, `Moderator` is the software coordinator that sends the opening question to Romania.
 
 | Country role | Main policy boundary supplied in the prompt | Message received from |
 |---|---|---|
-| Romania | Need-based grants; accepts a domestic opportunity cost | Commission_President |
+| Romania | Need-based grants; accepts a domestic opportunity cost | Moderator |
 | Poland | Targeted grants only with national project control | Romania |
 | Greece | Emergency health and household grants; temporary | Poland |
 | Italy | Mostly grants; refuses a loans-only package | Greece |
@@ -359,11 +360,11 @@ We compare the fictional instructions with the generated words. Country labels o
 ::: {.lab-code}
 
 ```python
-president = UserProxyAgent(
-    name="Commission_President", llm_config=False, human_input_mode="NEVER",
+moderator = UserProxyAgent(
+    name="Moderator", llm_config=False, human_input_mode="NEVER",
     code_execution_config=False, max_consecutive_auto_reply=0,
 )
-agents = {"Commission_President": president}
+agents = {"Moderator": moderator}
 for row in profiles.itertuples():
     agents[row.country] = ConversableAgent(
         name=row.country, description=f"{row.leader} ({row.country}); teaching persona.",
@@ -372,7 +373,7 @@ for row in profiles.itertuples():
     )
 
 graph = nx.DiGraph(route + [(country, "Research_Assistant") for country in countries])
-positions = nx.shell_layout(graph, nlist=[["Research_Assistant"], ["Commission_President"] + countries])
+positions = nx.shell_layout(graph, nlist=[["Research_Assistant"], ["Moderator"] + countries])
 labels = {node: node.replace("_", "\n") for node in graph}
 plt.figure(figsize=(12, 7))
 nx.draw_networkx(graph, pos=positions, labels=labels, node_color="#d9eaf2",
@@ -390,7 +391,7 @@ plt.show()
 
 A **role** combines instructions with a conversation record. The **model** supplies the text-generation ability. Changing `system_message` changes the role's input; it does not fine-tune the model. The generation instructions come from `row.prompt`; the `leader` field appears in `description`. We read the actual prompt before assuming which identity details reached the model.
 
-The president sends the opening question with `llm_config=False`. Thirteen country agents generate statements, and the research assistant later assigns ratings.
+The moderator sends the opening question with `llm_config=False`. Thirteen country agents generate statements, and the research assistant later assigns ratings.
 
 We use **fifteen software roles and one generative model**. The country and rating stages request fourteen substantive model replies; the connection test is an additional call.
 
@@ -443,7 +444,7 @@ We check the generated reply against these actual instructions. A country name i
 
 **Figure · the full thirteen-country message route**
 
-![All thirteen country roles and the research assistant. Arrows show designated sender-to-country handoffs and every country statement reaching the assistant. Redrawn from the saved route for readable labels.](../assets/lab/thirteen-country-route.png){fig-alt="The complete message route for thirteen countries, a Commission-president sender and the research assistant."}
+![All thirteen country roles and the research assistant. Arrows show designated sender-to-country handoffs and every country statement reaching the assistant. Redrawn from the saved route for readable labels.](../assets/lab/thirteen-country-route.png){fig-alt="The complete message route for thirteen countries, a moderator opening sender and the research assistant."}
 
 An arrow means that a statement is passed to a role. The CSV defines the route: for example, both Lithuania and Sweden receive Italy's statement. Each country also has an arrow to the research assistant, which will read all thirteen completed statements.
 
@@ -546,7 +547,7 @@ research_assistant = AssistantAgent(
     ),
 )
 transcript = "\n\n".join(f"{country}:\n{statements[country]}" for country in countries)
-rating_result = president.initiate_chat(
+rating_result = moderator.initiate_chat(
     research_assistant, message="Rate every country's statement below.\n\n" + transcript,
     max_turns=1, summary_method="last_msg", clear_history=True, silent=True,
 )
@@ -788,7 +789,7 @@ plt.show()
 
 results.to_csv(RUN_DIR / "results.csv", index=False)
 profiles.to_csv(RUN_DIR / "agent_profiles.csv", index=False)
-all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Commission_President",
+all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Moderator",
                             "country": "Research_Assistant", "chat_history": rating_result.chat_history,
                             "summary": raw_ratings}]
 (RUN_DIR / "chat_results.json").write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding="utf-8")
