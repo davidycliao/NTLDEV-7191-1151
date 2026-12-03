@@ -4,37 +4,39 @@
 - [LM Studio installation in the Lab](Lab_Session_W13.html#install-lm-studio) · [Separate setup guide](LM_Studio_Setup.html) · [Setup QMD](LM_Studio_Setup.qmd)
 - [Run the notebook](notebooks/code-task.ipynb) · [Python script](notebooks/code-task.py)
 - [Persona-adjustment notebook](notebooks/persona-calibration.ipynb)
-- [Packages](notebooks/requirements.txt) · [Role profiles](notebooks/data/agent_profiles.csv)
+- [Packages](notebooks/requirements.txt) · [Current policy profiles](notebooks/data/mas_policy_personas.csv) · [Original profiles](notebooks/data/agent_profiles.csv)
 - [Shared stylesheet](lab.css)
-- [Recorded thirteen-country run](results/README.md)
+- [Recorded MAS runs and comparisons](results/README.md)
 
-## 1 · Our original multi-agent workflow
+## 1 · Our multi-agent workflow
 
-We run all thirteen countries in one notebook session. Each country uses the same local Mistral v0.3 model with a different role prompt. The research assistant reads all completed statements, assigns **1–7 willingness-to-help scores**, and returns them together for review. Scores describe the generated wording; following the assigned persona requires a separate check against the prompt.
+We run all thirteen countries in one notebook session. Each country role uses the same local Mistral v0.3 model with a different prompt. The notebook defaults to `PROFILE_SET = "policy"`, which loads [fictional policy profiles](notebooks/data/mas_policy_personas.csv). Each supplies a concrete priority, acceptable terms for cooperation and a reason to disagree. The country labels organize teaching roles; they do not describe actual governments or representative citizens.
+
+The research assistant reads all completed statements, assigns **1–7 willingness-to-help scores**, and returns them together for review. These scores describe the generated wording. We separately check whether each role kept its assigned conditions instead of drifting toward a general call for solidarity. The profiles contain no target scores.
 
 The handout includes LM Studio installation, model download/loading and server setup before the Python workflow. We open the notebook from `notebooks/` and select its `.venv` Python kernel. Its default is `N_COUNTRIES = 13`. New runs create a timestamped folder under `notebooks/outputs/`.
 
-For a new country prompt, common question or set of statements, we restart the kernel and run from the settings through every following cell. Existing country replies are not overwritten. When we repeat only the rating stage on completed statements, we rerun validation before exporting. Repeating an export of the same validated run is safe and does not duplicate conversations. We follow the [rerun instructions](Lab_Session_W13.html#rerun-workflow).
+The revised run keeps the original common task, **temperature 0.2**, message route and **1–7 rating rubric**. The recorded December 4 run spans **3–7, with five distinct scores**. We inspect its [statements, scores and comparison](results/README.md) beside the December 3 baseline, where nine statements scored 6 and four scored 5. We read the text before deciding whether any score difference reflects a meaningful policy trade-off. For a deliberate return to the supplied historical profiles, we set `PROFILE_SET = "original"` before starting a separate run.
+
+For a new profile set, country prompt, common question or set of statements, we restart the kernel and run from the settings through every following cell. Existing country replies are not overwritten. When we repeat only the rating stage on completed statements, we rerun validation before exporting. Repeating an export of the same validated run is safe and does not duplicate conversations. We follow the [rerun instructions](Lab_Session_W13.html#rerun-workflow).
 
 For the terminal script, we work inside `notebooks/` and run `.venv/bin/python code-task.py` on macOS/Linux or `.\.venv\Scripts\python.exe code-task.py` on Windows. It saves `message-route.png` and `ratings.png` in the new output folder printed at the start, without opening figure windows. We use the notebook for inline figures.
 
-The recorded statements were generated on **3 December 2026 at 17:12 Taipei time**. Later that day, the assistant rerated those unchanged texts with the new 1–7 rubric. This is a new rating inference, not a new set of country statements or an arithmetic rescaling. The profiles are supplied teaching personas drawn from different periods; the statements are not quotations from the named political figures.
+We compare our statements with [Figure 1 in Cicchi et al. (2020)](../reading/eu-solidarity-in-times-covid-19.pdf). The table follows the original top-to-bottom country order; the MAS score chart is sorted by willingness. The human-survey item runs from **0 to 10**, while Figure 1 zooms to **4.5–7.0**. The MAS assistant rates text on **1–7**. Midrank records position among thirteen statements, not another rating scale or a national public-opinion estimate.
 
-We compare these results with [Figure 1 in Cicchi et al. (2020)](../reading/eu-solidarity-in-times-covid-19.pdf). Its table follows the original top-to-bottom country order; our score chart stays sorted by willingness. The human-survey item runs from **0 to 10**, while Figure 1 zooms to **4.5–7.0**. Those means differ from the original exercise's **1–7 ratings**. Lab midrank records position among thirteen statements, not another rating scale.
+## 2 · Our archived comparisons
 
-## 2 · Our persona-adjustment experiment
+The original statements were generated on **3 December 2026 at 17:12 Taipei time**. Later that day, the assistant rerated those unchanged texts with the 1–7 rubric. That separate inference pass changed the ratings without regenerating the country statements or arithmetically rescaling earlier scores. We keep these records as the MAS baseline.
 
-In [persona-calibration.ipynb](notebooks/persona-calibration.ipynb), we give original profiles and adjusted teaching prototypes the same **0–10 survey question**, using fresh conversations without the multi-agent message chain. We keep the original workflow and its recorded outputs separate.
+A separate [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) compares original profiles with adjusted teaching prototypes on the **0–10 survey question**, using fresh conversations without the MAS message chain. Its December 4 comparison contains **ten draws per country and condition: 260 model calls**. The mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**. Reference values are approximate figure readings at 0.05-point increments. Because the survey pattern informed those profiles, this demonstrates calibration rather than independent validation or a representative human sample. It does not substitute for changing and checking the main MAS roles.
 
-The December 4, 2026 comparison contains **ten draws for each of thirteen countries in each condition: 260 model calls**. We inspect the response means and the trade-offs written into each persona. The mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**; adjusted-profile means span **5.0–7.7**. Reference values are approximate figure readings at 0.05-point increments. Because the survey pattern informed our persona adjustment, this is a calibration demonstration, not independent validation or a representative human sample.
-
-[Recorded means](results/persona-calibration-summary.csv) · [All 260 responses](results/persona-calibration-responses.csv) · [Model settings and provenance](results/persona-calibration-run-info.json).
+[Recorded survey-item means](results/persona-calibration-summary.csv) · [All 260 responses](results/persona-calibration-responses.csv) · [Model settings and provenance](results/persona-calibration-run-info.json).
 
 ## 3 · Our Wordfish analysis in R
 
 We apply [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) to the **thirteen original full generated statements** in [the saved CSV](results/thirteen-country-results.csv). We open the script in RStudio with `notebooks/` as our working directory; it uses `quanteda`, `quanteda.textmodels` and `ggplot2`. This step needs no new model calls. We read the fitted text positions alongside their source words; the coordinate has no preset willingness-to-help label.
 
-The handout contains the R code and supporting files. The lecture's Wordfish page shows the result, with no R code on that slide.
+This archived analysis does not refit the revised policy-profile statements. The handout contains the R code and supporting files. The lecture's Wordfish page shows the result, with no R code on that slide.
 
 [Estimated positions](results/wordfish-generated-statements-positions.csv) · [Term estimates](results/wordfish-generated-statements-terms.csv) · [Preparation counts](results/wordfish-generated-statements-preparation.csv) · [Diagnostics](results/wordfish-generated-statements-diagnostics.csv) · [Result plot](../assets/lab/wordfish-generated-statements.png).
 

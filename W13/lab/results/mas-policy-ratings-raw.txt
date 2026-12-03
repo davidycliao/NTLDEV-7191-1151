@@ -1,0 +1,15 @@
+{
+  "Romania": 5,
+  "Poland": 6,
+  "Greece": 5,
+  "Italy": 6,
+  "Lithuania": 6,
+  "Sweden": 7,
+  "Hungary": 3,
+  "Spain": 7,
+  "Netherlands": 4,
+  "Germany": 5,
+  "France": 7,
+  "Finland": 4,
+  "Denmark": 3
+}

@@ -21,6 +21,8 @@
 !/assets/lab/eu-solidarity-figure1.png
 !/assets/lab/lmstudio-discover.png
 !/assets/lab/lmstudio-loader.png
+!/assets/lab/mas-policy-ratings.png
+!/assets/lab/mas-policy-before-after.png
 !/assets/lab/persona-calibration-comparison.png
 !/assets/lab/wordfish-generated-statements.png
 !/assets/ntu-logo.png
@@ -82,6 +84,11 @@
 !/lab/results/
 /lab/results/*
 !/lab/results/README.md
+!/lab/results/mas-policy-results.csv
+!/lab/results/mas-policy-run-info.json
+!/lab/results/mas-policy-ratings-raw.txt
+!/lab/results/mas-policy-chat-results.json
+!/lab/results/mas-policy-ranking-comparison.csv
 !/lab/results/thirteen-country-results.csv
 !/lab/results/thirteen-country-run-info.json
 !/lab/results/thirteen-country-ratings-raw.txt
@@ -108,6 +115,7 @@
 !/lab/notebooks/data/
 /lab/notebooks/data/*
 !/lab/notebooks/data/agent_profiles.csv
+!/lab/notebooks/data/mas_policy_personas.csv
 !/lab/notebooks/data/survey_calibrated_personas.csv
 !/lab/notebooks/data/survey_figure1_reference_approx.csv
 !/lab/notebooks/data/survey_figure1_reference_approx.metadata.json

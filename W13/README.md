@@ -14,7 +14,7 @@ Text as Data · National Taiwan University · Fall 2026 (115-1)
 2. **LLMs in behavioral simulations:** Case 5 predicts answers from rich self-reports, Case 6 compares simulations with a human experiment, Case 7 coordinates a multi-agent survey in Taiwan, and Case 8 gives agents formal bargaining choices.
 3. **LLMs as research subjects:** Case 9 examines state media and model responses; Case 10 compares the reliability and governance choices of open-weight models.
 4. **Practical tools:** Ollama, LM Studio, Microsoft AutoGen, Microsoft Agent Framework and LangGraph distinguish running a model from coordinating a workflow.
-5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we follow the original thirteen-country workflow and its 1–7 ratings, compare independent 0–10 answers before and after persona adjustment, then use Wordfish to examine lexical differences in the saved statements.
+5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we run a thirteen-country multi-agent workflow with explicit fictional policy priorities, inspect its 1–7 ratings beside the archived baseline, then review a separate 0–10 survey-item calibration and Wordfish analysis.
 
 The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides and four reference slides. We use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
 
@@ -31,7 +31,7 @@ The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides 
 | Lab · Ratings and checks against the generated text | 66–70 |
 | Lab · Compare with the survey article | 71–73 |
 | Lab · Saved files and human review | 74–76 |
-| Lab · Persona adjustment and repeated survey answers | 77–79 |
+| Lab · Separate survey-item calibration | 77–79 |
 | Lab · Wordfish results for the generated statements | 80 |
 | References | 81–84 |
 
@@ -39,13 +39,15 @@ The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides 
 
 We download the [Lab ZIP](download/week13-lab.zip), extract it, and open the [Lab instructions](lab/README.md). The handout includes LM Studio installation, model download/loading and local-server setup. The executable notebook, terminal script, packages and input profiles are in `lab/notebooks/`. We open `notebooks/` as the Python working directory.
 
-All thirteen country roles use one local **Mistral 7B Instruct v0.3, Q4_K_M** model. Romania, Hungary and Germany illustrate how persona instructions shape replies; the route determines which messages each role receives. A research-assistant role rates all completed statements. We check willingness against the wording and role fidelity against the supplied prompt.
+All thirteen country roles use one local **Mistral 7B Instruct v0.3, Q4_K_M** model. The notebook defaults to `PROFILE_SET = "policy"`, loading [fictional policy profiles](lab/notebooks/data/mas_policy_personas.csv) with different priorities, acceptable compromises and reasons to withhold agreement. The message route determines which earlier statement each role receives. A research-assistant role rates the completed statements; we check willingness against their wording and role fidelity against the assigned prompt.
 
-The recorded statements were generated at **17:12 Taipei on December 3, 2026**, then rerated at **18:16** without regenerating them. The comparison table follows the original Figure 1 row order. Its human-survey item remains **0–10**, distinct from the Lab's **1–7** judgments. Lab midrank records ordering among thirteen statements, not another rating scale. [Output records](lab/results/README.md).
+The revised MAS run keeps the common task, temperature **0.2**, message route and **1–7 willingness rubric**. The **December 4 recorded run spans 3–7, with five distinct scores**. We compare its statements and ratings with the archived December 3 baseline, where nine statements scored 6 and four scored 5. The profiles contain no target scores and do not describe real governments or nationally representative citizens. `PROFILE_SET = "original"` loads the supplied historical profiles for a separate run. [Saved runs and comparison](lab/results/README.md).
 
-In [persona-calibration.ipynb](lab/notebooks/persona-calibration.ipynb), we instead ask the original 0–10 survey question in fresh conversations. Original and adjusted profiles each receive ten draws for thirteen countries: **260 recorded calls on December 4, 2026**. The mean absolute gap from approximate figure readings falls from approximately **2.235 to 0.535**; adjusted-profile means range from **5.0 to 7.7**. Reference values are approximate figure readings at 0.05-point increments, and the personas use the survey pattern as calibration input. This is a calibration demonstration, not independent validation or a representative human sample.
+The human-survey comparison follows Figure 1's country order. Its item remains **0–10**, distinct from the MAS assistant's **1–7 text judgments**. Midrank records ordering among thirteen statements, not another response scale. We use the article to discuss differences in measurement rather than treating the MAS scores as estimates of national public opinion.
 
-We also apply **Wordfish** to the thirteen saved full statements. Its fitted coordinate describes lexical differences, with no preset willingness-to-help meaning. The lecture shows the result; the R code and supporting files stay in the Lab.
+The archived [persona-calibration.ipynb](lab/notebooks/persona-calibration.ipynb) asks that original 0–10 survey question in fresh, independent conversations. Original and adjusted profiles each receive ten draws for thirteen countries: **260 recorded calls on December 4, 2026**. Their mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**. Because the survey pattern informed those profiles, this demonstrates calibration, not independent validation. This separate exercise does not replace the MAS comparison.
+
+The **Wordfish** analysis also remains an archive: it reads the thirteen original full statements. Its fitted coordinate describes lexical differences, with no preset willingness-to-help meaning. The lecture shows that saved result; the R code and supporting files stay in the Lab.
 
 ## Edit and render
 

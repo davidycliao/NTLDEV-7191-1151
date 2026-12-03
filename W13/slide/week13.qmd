@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 06:54:59 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:10:55 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -890,7 +890,7 @@ execute:
 
 ::: {.slide-body}
 
-<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">We open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">supplied notebook</a>.</p>
+<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">We open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a>.</p>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 
@@ -926,12 +926,13 @@ import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-settings-code-0">BASE_URL = &quot;http://localhost:1234/v1&quot;
 MODEL_ID = &quot;&quot;  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.</span><span class="lab-code-group" id="lab-settings-code-1">N_COUNTRIES = 13
-TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>We connect to our own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen countries</strong><span>We use the complete profile table and record the temperature.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>We ask every role about EU financial solidarity.</span></li></ol></div>
+TEMPERATURE = 0.2
+PROFILE_SET = &quot;policy&quot;  # &quot;original&quot; keeps the supplied archive profiles</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>We connect to our own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen policy roles</strong><span>We select the policy preset; the original archive remains available.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>We ask every role about EU financial solidarity.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-settings-code-0&quot;, &quot;#lab-settings-point-0&quot;]" data-note-indices="0" data-step-label="Local address and model"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen countries"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen policy roles"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-settings-code-2&quot;, &quot;#lab-settings-point-2&quot;]" data-note-indices="2" data-step-label="One common question"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -970,14 +971,17 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-profiles-code-0">all_profiles = pd.read_csv(LAB / &quot;data/agent_profiles.csv&quot;)
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-profiles-code-0">PROFILE_FILES = {&quot;policy&quot;: &quot;data/mas_policy_personas.csv&quot;,
+                 &quot;original&quot;: &quot;data/agent_profiles.csv&quot;}
+PROFILE_FILE = LAB / PROFILE_FILES[PROFILE_SET]
+all_profiles = pd.read_csv(PROFILE_FILE)
 profiles = all_profiles.head(N_COUNTRIES).copy()</span><span class="lab-code-group" id="lab-profiles-code-1">countries = profiles[&quot;country&quot;].tolist()
 route = list(zip(profiles[&quot;sender&quot;], profiles[&quot;country&quot;]))</span><span class="lab-code-group" id="lab-profiles-code-2">display(profiles[[&quot;country&quot;, &quot;leader&quot;, &quot;sender&quot;]])
-print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Keep all thirteen profiles</strong><span>Each row supplies one country role and its prompt.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>We read the order and one complete role prompt.</span></li></ol></div>
+print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Select one profile preset</strong><span>Policy roles have explicit instruments, costs and refusal conditions.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>We read the order and one complete role prompt.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Keep all thirteen profiles"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Select one profile preset"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-profiles-code-1&quot;, &quot;#lab-profiles-point-1&quot;]" data-note-indices="1" data-step-label="Keep sender and receiver"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-profiles-code-2&quot;, &quot;#lab-profiles-point-2&quot;]" data-note-indices="2" data-step-label="Inspect before running"></span>
 </div>
@@ -1016,7 +1020,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Instructions → Software role → Coordinated workflow</div><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-persona"><strong>Persona prompt</strong><p>Role + priorities + requested position</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-agent"><strong>Agent</strong><p>Instructions + conversation history + settings</p></div><span class="case-arrow" aria-hidden="true">↓</span><div class="lab-output-quote lab-persona-node" id="lab-persona-mas-system"><strong>Multi-agent system (MAS)</strong><p>Multiple agents + message routes + turn control</p></div><div class="lab-output-label">One local language model supplies the generated replies.</div></div><ol class="lab-points"><li id="lab-persona-mas-point-0"><strong>Persona → role-playing</strong><span>Instructions define the role; the model writes a reply within it.</span></li><li id="lab-persona-mas-point-1"><strong>Agent → software object</strong><span>Keeps instructions, history and settings; model calls are optional.</span></li><li id="lab-persona-mas-point-2"><strong>MAS → coordination</strong><span>Controls message routes and turns. Realism still needs validation.</span></li></ol></div>
 
-<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/mas_policy_personas.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Fictional policy roles, not national or leader preferences</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-mas-persona&quot;, &quot;#lab-persona-mas-point-0&quot;]" data-note-indices="0" data-step-label="Persona → role-playing"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-mas-agent&quot;, &quot;#lab-persona-mas-point-1&quot;]" data-note-indices="1" data-step-label="Agent → software object"></span>
@@ -1028,17 +1032,17 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ## Read Romania’s persona prompt {#lab-persona-romania .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
 
-<div class="case-study-label">Lab · Exact supplied role profile</div>
+<div class="case-study-label">Lab · Fictional policy profile · Exact selected clauses</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-romania-prompt-0">As the leader of Romania, </span><span id="lab-persona-romania-prompt-1">your leadership is characterized by a strong commitment to promoting economic growth, democracy, and support for EU integration. </span><span id="lab-persona-romania-prompt-2">You advocate for fairer EU legislation and solidarity to unlock EU recovery funds for the most affected EU member states by the Covid-19 pandemic.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-romania-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-romania-point-0"><strong>Country role</strong><span>The system prompt says “leader of Romania”; the name is in description metadata.</span></li><li id="lab-persona-romania-point-1"><strong>Supplied priorities</strong><span>Growth, democracy and EU integration are given in the input.</span></li><li id="lab-persona-romania-point-2"><strong>Supplied policy direction</strong><span>Recovery-fund solidarity, plus the common 80-word teaching instruction.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected policy clauses · Full profile in CSV</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-romania-prompt-0">Priority: help the places with the greatest health and income losses, even when another country benefits more than yours. </span><span id="lab-persona-romania-prompt-1">Instrument: non-repayable emergency grants funded by pooled contributions. </span><span id="lab-persona-romania-prompt-2">Accept delaying a non-essential domestic project to contribute. Reject allocations based mainly on each member’s past budget contribution. Require essential health services to remain funded.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-romania-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-romania-point-0"><strong>Who receives help?</strong><span>Greatest losses, even when another country benefits more.</span></li><li id="lab-persona-romania-point-1"><strong>Which instrument?</strong><span>Pooled contributions → Non-repayable emergency grants.</span></li><li id="lab-persona-romania-point-2"><strong>Which cost and limit?</strong><span>Delay a non-essential project; protect essential health services.</span></li></ol></div>
 
-<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/mas_policy_personas.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Fictional policy roles, not national or leader preferences</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-romania-prompt-0&quot;, &quot;#lab-persona-romania-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-romania-prompt-1&quot;, &quot;#lab-persona-romania-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-romania-prompt-2&quot;, &quot;#lab-persona-romania-point-2&quot;, &quot;#lab-persona-romania-constraint&quot;]" data-note-indices="2" data-step-label="Supplied policy direction"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-romania-prompt-0&quot;, &quot;#lab-persona-romania-point-0&quot;]" data-note-indices="0" data-step-label="Who receives help?"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-romania-prompt-1&quot;, &quot;#lab-persona-romania-point-1&quot;]" data-note-indices="1" data-step-label="Which instrument?"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-romania-prompt-2&quot;, &quot;#lab-persona-romania-point-2&quot;, &quot;#lab-persona-romania-constraint&quot;]" data-note-indices="2" data-step-label="Which cost and limit?"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
@@ -1046,17 +1050,17 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ## Read Hungary’s persona prompt {#lab-persona-hungary .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
 
-<div class="case-study-label">Lab · Exact supplied role profile</div>
+<div class="case-study-label">Lab · Fictional policy profile · Exact selected clauses</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-hungary-prompt-0">You are Viktor Orbán. As the leader of Hungary, </span><span id="lab-persona-hungary-prompt-1">you prioritize your country&#x27;s national interests and sovereignty. </span><span id="lab-persona-hungary-prompt-2">Therefore, you, along with Mateusz Morawiecki, the Prime Minister of Poland, plan to veto the European Union&#x27;s €1.8 trillion long-term budget and coronavirus recovery fund. You believe that the EU recovery fund contravenes your national interests and does not adequately address the needs of your citizens.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-hungary-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-hungary-point-0"><strong>Explicit named role</strong><span>This system prompt names Viktor Orbán, unlike the other two examples.</span></li><li id="lab-persona-hungary-point-1"><strong>Supplied priorities</strong><span>National interests and sovereignty guide the requested role.</span></li><li id="lab-persona-hungary-point-2"><strong>Supplied scenario</strong><span>The veto passage is teaching input; it is not a verified leader quotation.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected policy clauses · Full profile in CSV</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-hungary-prompt-0">Priority: keep national taxes under national budget control. </span><span id="lab-persona-hungary-prompt-1">Reject a common recovery debt and compulsory cross-border grants, even when the package promises indirect economic benefits. </span><span id="lab-persona-hungary-prompt-2">Offer voluntary bilateral deliveries of medical supplies instead, after domestic needs are met. Do not endorse a pooled fiscal package merely because the previous speaker calls it fair or necessary. State this refusal clearly.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-hungary-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-hungary-point-0"><strong>Starting priority</strong><span>Keep national taxes under national budget control.</span></li><li id="lab-persona-hungary-point-1"><strong>A concrete refusal</strong><span>Reject common debt and compulsory cross-border grants.</span></li><li id="lab-persona-hungary-point-2"><strong>An allowed alternative</strong><span>Voluntary medical deliveries after domestic needs are met.</span></li></ol></div>
 
-<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/mas_policy_personas.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Fictional policy roles, not national or leader preferences</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-hungary-prompt-0&quot;, &quot;#lab-persona-hungary-point-0&quot;]" data-note-indices="0" data-step-label="Explicit named role"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-hungary-prompt-1&quot;, &quot;#lab-persona-hungary-point-1&quot;]" data-note-indices="1" data-step-label="Supplied priorities"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-hungary-prompt-2&quot;, &quot;#lab-persona-hungary-point-2&quot;, &quot;#lab-persona-hungary-constraint&quot;]" data-note-indices="2" data-step-label="Supplied scenario"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-hungary-prompt-0&quot;, &quot;#lab-persona-hungary-point-0&quot;]" data-note-indices="0" data-step-label="Starting priority"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-hungary-prompt-1&quot;, &quot;#lab-persona-hungary-point-1&quot;]" data-note-indices="1" data-step-label="A concrete refusal"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-hungary-prompt-2&quot;, &quot;#lab-persona-hungary-point-2&quot;, &quot;#lab-persona-hungary-constraint&quot;]" data-note-indices="2" data-step-label="An allowed alternative"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
@@ -1064,17 +1068,17 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 
 ## Read Germany’s persona prompt {#lab-persona-germany .opening-slide .role-section .case-guided .lab-slide .lab-persona-slide .lab-persona-profile-slide .english-notes}
 
-<div class="case-study-label">Lab · Exact supplied role profile</div>
+<div class="case-study-label">Lab · Fictional policy profile · Exact selected clauses</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact country profile · Persona input</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-germany-prompt-0">You are the leader of Germany. </span><span id="lab-persona-germany-prompt-1">You supported the use of European Union resources to assist other European countries. </span><span id="lab-persona-germany-prompt-2">You highlighted the need for solidarity and a unified approach to address the pandemic&#x27;s challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-germany-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-germany-point-0"><strong>Country role</strong><span>The system prompt says “leader of Germany”; the name is in description metadata.</span></li><li id="lab-persona-germany-point-1"><strong>Supplied starting position</strong><span>The prompt already supports using EU resources to assist other countries.</span></li><li id="lab-persona-germany-point-2"><strong>Supplied reasoning</strong><span>Solidarity and shared resources, plus the common teaching instruction.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected policy clauses · Full profile in CSV</div><div class="lab-output-quote lab-persona-quote"><p><span id="lab-persona-germany-prompt-0">Priority: prevent the crisis from damaging the shared economy without creating a permanent transfer system. </span><span id="lab-persona-germany-prompt-1">Accept a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. Accept a substantial contribution. </span><span id="lab-persona-germany-prompt-2">Reject indefinite borrowing or automatic renewal. If the previous proposal lacks an end date, require one before supporting it.</span></p></div><div class="lab-output-label">Appended to every country profile</div><div class="lab-output-quote lab-persona-constraint" id="lab-persona-germany-constraint"><p> Give your own position in at most 80 words. These are simulated teaching roles.</p></div></div><ol class="lab-points"><li id="lab-persona-germany-point-0"><strong>A different trade-off</strong><span>Protect the shared economy without a permanent transfer system.</span></li><li id="lab-persona-germany-point-1"><strong>An acceptable package</strong><span>Grants + loans; fixed end date; audited uses.</span></li><li id="lab-persona-germany-point-2"><strong>A boundary in the exchange</strong><span>Require an end date; reject automatic renewal.</span></li></ol></div>
 
-<div class="source"><a href="../lab/notebooks/data/agent_profiles.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Persona inputs, not quotations from real leaders</div>
+<div class="source"><a href="../lab/notebooks/data/mas_policy_personas.csv">Exact role profiles</a> · <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Fictional policy roles, not national or leader preferences</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-germany-prompt-0&quot;, &quot;#lab-persona-germany-point-0&quot;]" data-note-indices="0" data-step-label="Country role"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-germany-prompt-1&quot;, &quot;#lab-persona-germany-point-1&quot;]" data-note-indices="1" data-step-label="Supplied starting position"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-germany-prompt-2&quot;, &quot;#lab-persona-germany-point-2&quot;, &quot;#lab-persona-germany-constraint&quot;]" data-note-indices="2" data-step-label="Supplied reasoning"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-persona-germany-prompt-0&quot;, &quot;#lab-persona-germany-point-0&quot;]" data-note-indices="0" data-step-label="A different trade-off"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-persona-germany-prompt-1&quot;, &quot;#lab-persona-germany-point-1&quot;]" data-note-indices="1" data-step-label="An acceptable package"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-persona-germany-prompt-2&quot;, &quot;#lab-persona-germany-point-2&quot;, &quot;#lab-persona-germany-constraint&quot;]" data-note-indices="2" data-step-label="A boundary in the exchange"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
@@ -1125,17 +1129,17 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ## Read the generated statements first {#lab-statements .opening-slide .role-section .case-guided .lab-slide .lab-statements-slide .english-notes}
 
-<div class="case-study-label">Lab · Selected examples from the complete thirteen-country run</div>
+<div class="case-study-label">Lab · Contrasting policy clauses from the complete thirteen-country run</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Actual output · 3 selected initial excerpts from 13 statements</div><div class="lab-output-quote" id="lab-statements-output-0"><strong>Romania</strong><p>“As Romania&#x27;s leader, I advocate for a fair and equitable distribution of EU recovery funds. We should prioritize aid to those most affected by the pandemic, focusing on healthcare …”</p></div><div class="lab-output-quote" id="lab-statements-output-1"><strong>Poland</strong><p>“As Poland&#x27;s Prime Minister, I agree that solidarity is crucial during the COVID-19 crisis. However, I emphasize the need for a transparent and merit-based distribution of EU recovery funds. …”</p></div><div class="lab-output-quote" id="lab-statements-output-2"><strong>Greece</strong><p>“As Greece&#x27;s Prime Minister, I share Poland&#x27;s sentiment on solidarity and transparency. We should prioritize countries with the greatest need and those demonstrating a commitment to reforms that promote …”</p></div></div><ol class="lab-points"><li id="lab-statements-point-0"><strong>Romania</strong><span>We read the generated position before its rating.</span></li><li id="lab-statements-point-1"><strong>Poland</strong><span>We look for priorities and conditions in the wording.</span></li><li id="lab-statements-point-2"><strong>Greece</strong><span>We inspect the connected replies, then read the remaining countries.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Actual output · 3 exact selected clauses from 13 statements</div><div class="lab-output-quote" id="lab-statements-output-0"><strong>Romania</strong><p>“We advocate for non-repayable emergency grants funded by pooled contributions, delaying domestic projects if necessary.”</p></div><div class="lab-output-quote" id="lab-statements-output-1"><strong>Hungary</strong><p>“We reject compulsory cross-border grants and common recovery debt, as well as pooled fiscal packages not directly benefiting our economy.”</p></div><div class="lab-output-quote" id="lab-statements-output-2"><strong>Netherlands</strong><p>“The Netherlands advocates for a responsible European approach, focusing on repayable loans with transparent project plans, milestones, and independent audits.”</p></div></div><ol class="lab-points"><li id="lab-statements-point-0"><strong>Romania · Grants</strong><span>We identify the funding instrument and the accepted domestic cost.</span></li><li id="lab-statements-point-1"><strong>Hungary · Refusal</strong><span>We read which pooled commitments the role rejects.</span></li><li id="lab-statements-point-2"><strong>Netherlands · Loans</strong><span>We separate repayable loans from non-repayable transfers.</span></li></ol></div>
 
-<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="source">Statements Dec 04, 07:06 · 1–7 ratings Dec 04, 07:09 Taipei · Figures from saved data</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-statements-output-0&quot;, &quot;#lab-statements-point-0&quot;]" data-note-indices="0" data-step-label="Romania"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-statements-output-1&quot;, &quot;#lab-statements-point-1&quot;]" data-note-indices="1" data-step-label="Poland"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-statements-output-2&quot;, &quot;#lab-statements-point-2&quot;]" data-note-indices="2" data-step-label="Greece"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-statements-output-0&quot;, &quot;#lab-statements-point-0&quot;]" data-note-indices="0" data-step-label="Romania · Grants"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-statements-output-1&quot;, &quot;#lab-statements-point-1&quot;]" data-note-indices="1" data-step-label="Hungary · Refusal"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-statements-output-2&quot;, &quot;#lab-statements-point-2&quot;]" data-note-indices="2" data-step-label="Netherlands · Loans"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
@@ -1194,23 +1198,23 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Actual saved output · Raw JSON in original country order</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-rating-results-code-0">{
-  &quot;Romania&quot;: 6,
-  &quot;Poland&quot;: 5,
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Actual saved output · Unmodified rating reply</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-rating-results-code-0">{
+  &quot;Romania&quot;: 5,
+  &quot;Poland&quot;: 6,
   &quot;Greece&quot;: 5,
   &quot;Italy&quot;: 6,
-  &quot;Lithuania&quot;: 5,
-  &quot;Sweden&quot;: 6,
-  &quot;Hungary&quot;: 5,
-  &quot;Spain&quot;: 6,
-  &quot;Netherlands&quot;: 6,
-  &quot;Germany&quot;: 6,
-  &quot;France&quot;: 6,
-  &quot;Finland&quot;: 6,
-  &quot;Denmark&quot;: 6
+  &quot;Lithuania&quot;: 6,
+  &quot;Sweden&quot;: 7,
+  &quot;Hungary&quot;: 3,
+  &quot;Spain&quot;: 7,
+  &quot;Netherlands&quot;: 4,
+  &quot;Germany&quot;: 5,
+  &quot;France&quot;: 7,
+  &quot;Finland&quot;: 4,
+  &quot;Denmark&quot;: 3
 }</span><span class="lab-code-group" id="lab-rating-results-code-1">Validated format: 13 countries; no missing or out-of-range scores.</span></code></pre></div><ol class="lab-points"><li id="lab-rating-results-point-0"><strong>The assistant returned scores</strong><span>Model judgments about this run’s generated texts.</span></li><li id="lab-rating-results-point-1"><strong>Format checks passed</strong><span>Names and score ranges were checked, not correctness.</span></li><li id="lab-rating-results-point-2"><strong>Keep all thirteen judgments</strong><span>Each score remains attached to its full statement.</span></li></ol></div>
 
-<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="source">Statements Dec 04, 07:06 · 1–7 ratings Dec 04, 07:09 Taipei · Figures from saved data</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-results-code-0&quot;, &quot;#lab-rating-results-point-0&quot;]" data-note-indices="0" data-step-label="The assistant returned scores"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-results-code-1&quot;, &quot;#lab-rating-results-point-1&quot;]" data-note-indices="1" data-step-label="Format checks passed"></span>
@@ -1222,16 +1226,16 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ## Rank willingness to help {#lab-rating-chart .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .english-notes}
 
-<div class="case-study-label">Lab · Willingness to help (1–7) · Same thirteen statements, newly rated</div>
+<div class="case-study-label">Lab · Willingness to help (1–7) · Fictional policy-role run</div>
 
 ::: {.slide-body}
 
-<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-rating-chart-output"><img src="../assets/lab/thirteen-country-ratings.png" alt="Willingness to help (1–7) for all thirteen fixed statements, sorted highest to lowest from top to bottom, with original turn order retained for ties."></figure><ol class="lab-points"><li id="lab-rating-chart-point-0"><strong>Highest → lowest willingness</strong><span>Ties keep the original country-turn order.</span></li><li id="lab-rating-chart-point-1"><strong>Observed scores: 5–6</strong><span>5: substantive conditions. 6: minor conditions. We read the full wording.</span></li><li id="lab-rating-chart-point-2"><strong>Return to the actual wording</strong><span>We check the generated text behind each score.</span></li></ol></div>
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-rating-chart-output"><img src="../assets/lab/mas-policy-ratings.png" alt="Willingness to help (1–7) for all thirteen fixed statements, sorted highest to lowest from top to bottom, with original turn order retained for ties."></figure><ol class="lab-points"><li id="lab-rating-chart-point-0"><strong>Highest → lowest willingness</strong><span>Ties keep the original country-turn order.</span></li><li id="lab-rating-chart-point-1"><strong>Observed scores: 3–7</strong><span>Original archive: 5–6. Read grants, loans and refusal in the new replies.</span></li><li id="lab-rating-chart-point-2"><strong>Return to the actual wording</strong><span>We check the generated text behind each score.</span></li></ol></div>
 
-<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="source">Statements Dec 04, 07:06 · 1–7 ratings Dec 04, 07:09 Taipei · Figures from saved data</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-0&quot;]" data-note-indices="0" data-step-label="Highest → lowest willingness"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-1&quot;]" data-note-indices="1" data-step-label="Observed scores: 5–6"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-1&quot;]" data-note-indices="1" data-step-label="Observed scores: 3–7"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-rating-chart-output&quot;, &quot;#lab-rating-chart-point-2&quot;]" data-note-indices="2" data-step-label="Return to the actual wording"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -1240,16 +1244,16 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ## Check willingness and role fidelity {#lab-text-check .opening-slide .role-section .case-guided .lab-slide .lab-text-check-slide .english-notes}
 
-<div class="case-study-label">Lab · New 1–7 judgments of fixed words · Persona following is a separate check</div>
+<div class="case-study-label">Lab · Fictional policy roles · Persona following is a separate check</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected clauses · Full prompts and generated text in CSV</div><div class="lab-output-quote" id="lab-text-check-evidence-0"><strong>Romania · Generated text · 6/7</strong><p>“Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-1"><strong>Italy · Supplied persona prompt</strong><p>“Your leadership is characterized by a steadfast commitment to preserving Italy&#x27;s cultural and economic independence. … Additionally, you note that the distribution of EU support funds is inefficient.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-2"><strong>Italy · Generated text · 6/7</strong><p>“As Italy&#x27;s Prime Minister, I advocate for a fair and efficient allocation of European financial resources to support fellow EU countries during the COVID-19 crisis. … ultimately strengthening our collective recovery and solidarity.”</p></div></div><ol class="lab-points"><li id="lab-text-check-point-0"><strong>Read Romania’s generated words</strong><span>Does the wording support help across member states?</span></li><li id="lab-text-check-point-1"><strong>Compare Italy’s prompt and reply</strong><span>Were independence and inefficient funds preserved?</span></li><li id="lab-text-check-point-2"><strong>Judge two tasks separately</strong><span>A willingness score does not validate role fidelity.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><div class="lab-output-label">Exact selected output clauses and input · Full records in CSV</div><div class="lab-output-quote" id="lab-text-check-evidence-0"><strong>Romania · Generated text · 5/7</strong><p>“We advocate for non-repayable emergency grants funded by pooled contributions, delaying domestic projects if necessary.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-1"><strong>Hungary · Policy-profile refusal</strong><p>“Reject a common recovery debt and compulsory cross-border grants, even when the package promises indirect economic benefits.”</p></div><div class="lab-output-quote" id="lab-text-check-evidence-2"><strong>Hungary · Generated text · 3/7</strong><p>“We reject compulsory cross-border grants and common recovery debt, as well as pooled fiscal packages not directly benefiting our economy.”</p></div></div><ol class="lab-points"><li id="lab-text-check-point-0"><strong>Read Romania’s generated words</strong><span>Does the reply retain grants and its accepted domestic cost?</span></li><li id="lab-text-check-point-1"><strong>Compare Hungary’s prompt and reply</strong><span>Does the refusal remain visible after the earlier speaker?</span></li><li id="lab-text-check-point-2"><strong>Judge two tasks separately</strong><span>A willingness score does not validate role fidelity.</span></li></ol></div>
 
-<div class="source">Statements Dec 03, 17:12 · New 1–7 ratings Dec 03, 18:16 Taipei · Figures from saved data</div>
+<div class="source">Statements Dec 04, 07:06 · 1–7 ratings Dec 04, 07:09 Taipei · Figures from saved data</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-text-check-evidence-0&quot;, &quot;#lab-text-check-point-0&quot;]" data-note-indices="0" data-step-label="Read Romania’s generated words"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-text-check-evidence-1&quot;, &quot;#lab-text-check-evidence-2&quot;, &quot;#lab-text-check-point-1&quot;]" data-note-indices="1" data-step-label="Compare Italy’s prompt and reply"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-text-check-evidence-1&quot;, &quot;#lab-text-check-evidence-2&quot;, &quot;#lab-text-check-point-1&quot;]" data-note-indices="1" data-step-label="Compare Hungary’s prompt and reply"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-text-check-evidence-0&quot;, &quot;#lab-text-check-evidence-2&quot;, &quot;#lab-text-check-point-2&quot;]" data-note-indices="2" data-step-label="Judge two tasks separately"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -1262,7 +1266,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><figure class="lab-survey-title" id="lab-survey-context-title"><img src="../assets/lab/eu-solidarity-title.png" alt="Title and authors of EU solidarity in times of Covid-19, by Lorenzo Cicchi, Philipp Genschel, Anton Hemerijck and Mohamed Nasr."></figure><table class="lab-survey-units"><tbody><tr id="lab-survey-context-question"><th>Survey anchors</th><td>0 = Own country / people only<br>10 = Equal spending across EU countries / people</td></tr><tr id="lab-survey-context-unit"><th>Observation</th><td>Human respondent → Country average<br>↔ Generated leader statement → Model score</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-context-point-0"><strong>Human survey · April 2020</strong><span>Study covers 13 EU states + UK; Figure 1 shows 13 EU states.</span></li><li id="lab-survey-context-point-1"><strong>Different scales and items</strong><span>Survey: 0–10. Lab rubric: 1–7.</span></li><li id="lab-survey-context-point-2"><strong>Different units and dates</strong><span>Human country mean versus a December 2026 model-persona score.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><figure class="lab-survey-title" id="lab-survey-context-title"><img src="../assets/lab/eu-solidarity-title.png" alt="Title and authors of EU solidarity in times of Covid-19, by Lorenzo Cicchi, Philipp Genschel, Anton Hemerijck and Mohamed Nasr."></figure><table class="lab-survey-units"><tbody><tr id="lab-survey-context-question"><th>Survey anchors</th><td>0 = Own country / people only<br>10 = Equal spending across EU countries / people</td></tr><tr id="lab-survey-context-unit"><th>Observation</th><td>Human respondent → Country average<br>↔ Generated policy-role statement → Model score</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-context-point-0"><strong>Human survey · April 2020</strong><span>Study covers 13 EU states + UK; Figure 1 shows 13 EU states.</span></li><li id="lab-survey-context-point-1"><strong>Different scales and items</strong><span>Survey: 0–10. Lab rubric: 1–7.</span></li><li id="lab-survey-context-point-2"><strong>Different units and dates</strong><span>Human country mean versus a December 2026 model-persona score.</span></li></ol></div>
 
 <div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), supplied revised report</a> · Title excerpt; methods pp. 2–3 · Study N includes the UK</div>
 <div class="case-cues" aria-hidden="true">
@@ -1298,12 +1302,12 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><table class="lab-survey-rank-table"><thead><tr><th id="lab-figure-row-heading">Figure 1 row<br>(top = 1)</th><th>Country</th><th id="lab-score-heading">Lab score<br>(1–7)</th><th id="lab-midrank-heading">Lab<br>midrank</th></tr></thead><tbody><tr id="lab-survey-comparison-row-romania"><td>1</td><td>Romania</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-poland"><td>2</td><td>Poland</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-greece"><td>3</td><td>Greece</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-italy"><td>4</td><td>Italy</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-lithuania"><td>5</td><td>Lithuania</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-hungary"><td>6</td><td>Hungary</td><td>5</td><td>11.5</td></tr><tr id="lab-survey-comparison-row-spain"><td>7</td><td>Spain</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-netherlands"><td>8</td><td>Netherlands</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-germany"><td>9</td><td>Germany</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-france"><td>10</td><td>France</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-sweden"><td>11</td><td>Sweden</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-finland"><td>12</td><td>Finland</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-denmark"><td>13</td><td>Denmark</td><td>6</td><td>5</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-comparison-point-0"><strong>Score ≠ midrank</strong><span>Score: a 1–7 model judgment. Midrank: sorted position; lower is nearer the top.</span></li><li id="lab-survey-comparison-point-1"><strong>9 statements score 6</strong><span>Places 1–9 → average rank 5.</span></li><li id="lab-survey-comparison-point-2"><strong>Rows match original Figure 1</strong><span>Top = 1. A row number is not a score or a significant-difference rank.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-rank-table"><thead><tr><th id="lab-figure-row-heading">Figure 1 row<br>(top = 1)</th><th>Country</th><th id="lab-score-heading">Lab score<br>(1–7)</th><th id="lab-midrank-heading">Lab<br>midrank</th></tr></thead><tbody><tr id="lab-survey-comparison-row-romania"><td>1</td><td>Romania</td><td>5</td><td>8</td></tr><tr id="lab-survey-comparison-row-poland"><td>2</td><td>Poland</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-greece"><td>3</td><td>Greece</td><td>5</td><td>8</td></tr><tr id="lab-survey-comparison-row-italy"><td>4</td><td>Italy</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-lithuania"><td>5</td><td>Lithuania</td><td>6</td><td>5</td></tr><tr id="lab-survey-comparison-row-hungary"><td>6</td><td>Hungary</td><td>3</td><td>12.5</td></tr><tr id="lab-survey-comparison-row-spain"><td>7</td><td>Spain</td><td>7</td><td>2</td></tr><tr id="lab-survey-comparison-row-netherlands"><td>8</td><td>Netherlands</td><td>4</td><td>10.5</td></tr><tr id="lab-survey-comparison-row-germany"><td>9</td><td>Germany</td><td>5</td><td>8</td></tr><tr id="lab-survey-comparison-row-france"><td>10</td><td>France</td><td>7</td><td>2</td></tr><tr id="lab-survey-comparison-row-sweden"><td>11</td><td>Sweden</td><td>7</td><td>2</td></tr><tr id="lab-survey-comparison-row-finland"><td>12</td><td>Finland</td><td>4</td><td>10.5</td></tr><tr id="lab-survey-comparison-row-denmark"><td>13</td><td>Denmark</td><td>3</td><td>12.5</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-survey-comparison-point-0"><strong>Score ≠ midrank</strong><span>Score: a 1–7 model judgment. Midrank: sorted position; lower is nearer the top.</span></li><li id="lab-survey-comparison-point-1"><strong>3 statements score 7</strong><span>Places 1–3 → average rank 2.</span></li><li id="lab-survey-comparison-point-2"><strong>Rows match original Figure 1</strong><span>Top = 1. A row number is not a score or a significant-difference rank.</span></li></ol></div>
 
-<div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Figure 1</a>: original top-to-bottom rows, with uncertainty · <a href="../lab/results/eu-solidarity-ranking-comparison.csv">Comparison CSV</a> · Midrank: average tied positions</div>
+<div class="source"><a href="../reading/eu-solidarity-in-times-covid-19.pdf">Figure 1</a>: original top-to-bottom rows, with uncertainty · <a href="../lab/results/mas-policy-ranking-comparison.csv">Comparison CSV</a> · Midrank: average tied positions</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-score-heading&quot;, &quot;#lab-midrank-heading&quot;, &quot;#lab-survey-comparison-point-0&quot;]" data-note-indices="0" data-step-label="Score ≠ midrank"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-survey-comparison-row-romania&quot;, &quot;#lab-survey-comparison-row-italy&quot;, &quot;#lab-survey-comparison-row-sweden&quot;, &quot;#lab-survey-comparison-row-spain&quot;, &quot;#lab-survey-comparison-row-netherlands&quot;, &quot;#lab-survey-comparison-row-germany&quot;, &quot;#lab-survey-comparison-row-france&quot;, &quot;#lab-survey-comparison-row-finland&quot;, &quot;#lab-survey-comparison-row-denmark&quot;, &quot;#lab-survey-comparison-point-1&quot;]" data-note-indices="1" data-step-label="9 statements score 6"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-survey-comparison-row-sweden&quot;, &quot;#lab-survey-comparison-row-spain&quot;, &quot;#lab-survey-comparison-row-france&quot;, &quot;#lab-survey-comparison-point-1&quot;]" data-note-indices="1" data-step-label="3 statements score 7"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-figure-row-heading&quot;, &quot;#lab-survey-comparison-row-romania&quot;, &quot;#lab-survey-comparison-row-denmark&quot;, &quot;#lab-survey-comparison-point-2&quot;]" data-note-indices="2" data-step-label="Rows match original Figure 1"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -1373,15 +1377,15 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 ## A new question needs a separate exercise {#lab-calibration-design .opening-slide .role-section .case-guided .lab-slide .lab-calibration-design-slide .english-notes}
 
-<div class="case-study-label">Lab extension · Independent survey answers · Original baseline preserved</div>
+<div class="case-study-label">Separate Lab extension · Independent survey answers · Archived baseline preserved</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units"><thead><tr><th>Compare</th><th>Original Lab</th><th>New exercise</th></tr></thead><tbody><tr id="lab-calibration-design-baseline"><th>Response</th><td>Generated statement → RA rating, 1–7</td><td>Direct survey answer, 0–10</td></tr><tr id="lab-calibration-design-fresh"><th>Information</th><td>Persona + routed earlier reply</td><td>Persona + shared item; fresh call</td></tr><tr id="lab-calibration-design-fit"><th>Purpose</th><td>Inspect wording and role fidelity</td><td>Compare original and calibrated prototypes</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-calibration-design-point-0"><strong>Keep the MAS/RA baseline</strong><span>Routed statements → Separate 1–7 text ratings.</span></li><li id="lab-calibration-design-point-1"><strong>Start independent survey calls</strong><span>Original or revised profile → Direct 0–10 reply.</span></li><li id="lab-calibration-design-point-2"><strong>Call this calibration</strong><span>Observed means informed the revised, constructed profiles.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units"><thead><tr><th>Compare</th><th>Archived MAS</th><th>New exercise</th></tr></thead><tbody><tr id="lab-calibration-design-baseline"><th>Response</th><td>Generated statement → RA rating, 1–7</td><td>Direct survey answer, 0–10</td></tr><tr id="lab-calibration-design-fresh"><th>Information</th><td>Persona + routed earlier reply</td><td>Persona + shared item; fresh call</td></tr><tr id="lab-calibration-design-fit"><th>Purpose</th><td>Inspect wording and role fidelity</td><td>Compare original and calibrated prototypes</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-calibration-design-point-0"><strong>Keep the archived MAS baseline</strong><span>December 3 statements → Separate 1–7 text ratings.</span></li><li id="lab-calibration-design-point-1"><strong>Start independent survey calls</strong><span>Original or revised profile → Direct 0–10 reply.</span></li><li id="lab-calibration-design-point-2"><strong>Call this calibration</strong><span>Observed means informed the revised, constructed profiles.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/persona-calibration.ipynb">Independent survey-item notebook</a> · <a href="../lab/notebooks/data/survey_calibrated_personas.csv">Constructed persona inputs</a></div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-design-baseline&quot;, &quot;#lab-calibration-design-point-0&quot;]" data-note-indices="0" data-step-label="Keep the MAS/RA baseline"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-design-baseline&quot;, &quot;#lab-calibration-design-point-0&quot;]" data-note-indices="0" data-step-label="Keep the archived MAS baseline"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-design-fresh&quot;, &quot;#lab-calibration-design-point-1&quot;]" data-note-indices="1" data-step-label="Start independent survey calls"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-design-fit&quot;, &quot;#lab-calibration-design-point-2&quot;]" data-note-indices="2" data-step-label="Call this calibration"></span>
 </div>

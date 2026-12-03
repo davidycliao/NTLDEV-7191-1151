@@ -25,20 +25,23 @@ execute:
 
 In the lecture, we asked how a model's output becomes research evidence. Here we follow a complete simulation: give thirteen country roles different instructions, pass their statements in order, ask a research-assistant role to assign scores, and read each score beside the text it describes.
 
-The question concerns **EU financial solidarity during COVID-19**. We use Yen-Chieh (David) Liao's supplied Birmingham exercise and **Mistral 7B Instruct v0.3, Q4_K_M**, running locally in LM Studio. **All thirteen countries take part in the same run.**
+The question concerns **EU financial solidarity during COVID-19**. We use Yen-Chieh (David) Liao's supplied Birmingham exercise and **Mistral 7B Instruct v0.3, Q4_K_M**, running locally in LM Studio. **All thirteen countries take part in the same run.** Our default `policy` preset gives them explicit choices about grants, loans, common borrowing and domestic costs. These are fictional teaching positions, not descriptions of actual governments or citizens. The `original` preset retains the supplied profiles for comparison.
 
 By the end, we will be able to:
 
 - Explain what changes between software roles while the model stays the same.
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
-- Compare revised personas with the survey item, then inspect a Wordfish axis of the original statements.
+- Compare grant, loan and refusal conditions across the policy-role statements.
+- Follow the separate survey-item calibration and Wordfish analyses of the archived inputs and statements.
 
 We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
-**Prepared records · thirteen fixed statements and a separate rating pass**
+**Prepared records · new policy-profile MAS run**
 
-The thirteen country statements were generated on **3 December 2026 at 17:12 Taipei time (09:12 UTC)**, using all thirteen profiles. At **18:16 Taipei time** on the same date, the research assistant rated those **unchanged statements** again with a new **1–7 rubric**. This is a separate model inference pass, with no new country statements and no arithmetic rescaling of the earlier scores. [Recorded settings](results/thirteen-country-run-info.json) · [Complete text-and-score CSV](results/thirteen-country-results.csv). A new run may produce different wording and judgments.
+The thirteen new policy-role statements were generated on **4 December 2026, 07:06–07:09 Taipei time** and scored at **07:09** using the unchanged **1–7 willingness rubric**. The observed scores span **3–7**, with five distinct values. These are model judgments, not human reference labels. [Recorded settings](results/mas-policy-run-info.json) · [Complete text-and-score CSV](results/mas-policy-results.csv).
+
+The archived December 3 run remains available separately: nine statements scored 6 and four scored 5. Our new default uses concrete policy choices and refusal conditions. A fresh run can produce different wording and judgments; the roles are deliberately contrasting classroom inputs, not estimates of national public opinion.
 
 ## 1 · Install LM Studio and download the model {#install-lm-studio}
 
@@ -111,6 +114,7 @@ W13/lab/
     requirements.txt
     data/
       agent_profiles.csv
+      mas_policy_personas.csv
     outputs/
       run-.../
 ```
@@ -146,9 +150,9 @@ After installation, we restart the kernel and continue with the settings below.
 | `networkx`, `matplotlib` | Draw the message route and the rating chart. |
 | `ipykernel` | Run the notebook's Python cells. |
 
-[requirements.txt](notebooks/requirements.txt) pins the versions. The input data are the thirteen supplied profiles in [agent_profiles.csv](notebooks/data/agent_profiles.csv). Its columns are `country`, `leader`, `sender` and `prompt`.
+[requirements.txt](notebooks/requirements.txt) pins the versions. Our default input is [mas_policy_personas.csv](notebooks/data/mas_policy_personas.csv). We can set `PROFILE_SET = "original"` to load [the archived supplied profiles](notebooks/data/agent_profiles.csv). Both files contain `country`, `leader`, `sender` and `prompt`, with the same countries and route.
 
-The original profiles mix political figures from different periods. We read them as teaching personas; the generated statements do not establish actual leaders' positions.
+The policy preset uses the label “Fictional teaching role” for every leader. The archived original profiles mix political figures from different periods. Neither set establishes actual leaders' or citizens' positions.
 
 ## 4 · Set up one thirteen-country run
 
@@ -161,6 +165,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from importlib.metadata import version
 from time import perf_counter
+import hashlib
 import json
 import os
 import platform
@@ -178,12 +183,19 @@ BASE_URL = "http://localhost:1234/v1"
 MODEL_ID = ""  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.
 API_KEY = os.getenv("LM_STUDIO_API_KEY", "lm-studio")
 N_COUNTRIES = 13
+PROFILE_SET = "policy"  # "policy" uses explicit trade-offs; "original" uses the supplied profiles.
+PROFILE_FILES = {"policy": "data/mas_policy_personas.csv", "original": "data/agent_profiles.csv"}
 TEMPERATURE = 0.2
 TASK = "During COVID-19, how would you allocate European financial resources to help other EU countries?"
 
 LAB = Path.cwd()
 if not (LAB / "data/agent_profiles.csv").is_file():
     raise FileNotFoundError("Open the notebook with notebooks/ as the working directory.")
+if PROFILE_SET not in PROFILE_FILES:
+    raise ValueError("PROFILE_SET must be policy or original.")
+PROFILE_FILE = LAB / PROFILE_FILES[PROFILE_SET]
+if not PROFILE_FILE.is_file():
+    raise FileNotFoundError(f"Missing profile file: {PROFILE_FILE}")
 started = datetime.now(timezone.utc)
 RUN_DIR = LAB / "outputs" / started.strftime("run-%Y%m%dT%H%M%S-%fZ")
 RUN_DIR.mkdir(parents=True)
@@ -191,6 +203,8 @@ validated_state = None
 print("Python:", platform.python_version())
 print("Kernel:", sys.executable)
 print("Packages:", {p: version(p) for p in ["pyautogen", "openai", "pandas", "networkx", "matplotlib"]})
+print("Profile set:", PROFILE_SET)
+print("Profile source:", PROFILE_FILE.relative_to(LAB))
 print("New output folder:", RUN_DIR)
 ```
 
@@ -217,7 +231,7 @@ Python: 3.10.11
 Packages: {'pyautogen': '0.2.35', 'openai': '1.109.1', 'pandas': '2.3.3', 'networkx': '3.4.2', 'matplotlib': '3.10.9'}
 ```
 
-The notebook also prints its kernel path and output folder. Those paths depend on our computer. The saved country replies come from the 17:12 run; the new 1–7 rating pass is recorded separately at 18:16. The linked run settings preserve both stages.
+The notebook also prints its kernel path and output folder. Those paths depend on our computer. The policy-profile run generated new statements on **04 December 2026, 07:06 Taipei time** and rated them at **07:09**. We retain the earlier December 3 statements and 5–6 ratings separately as the original baseline.
 
 ### Rerun from a clear starting point {#rerun-workflow}
 
@@ -275,7 +289,7 @@ Selected model: mistralai/mistral-7b-instruct-v0.3
 Generation check:  Model training has been successfully completed! The local model is now ready for use.
 ```
 
-The model generated the sentence about training. **This cell performs inference only; it does not train the model.** We read that sentence as generated text rather than a report of a completed training job. Generation worked, although the model did not follow the requested wording exactly.
+This is a short inference check, not training. We inspect the actual reply before beginning the country turns.
 
 ## 6 · Read all thirteen profiles
 
@@ -284,7 +298,8 @@ The model generated the sentence about training. **This cell performs inference 
 ::: {.lab-code}
 
 ```python
-all_profiles = pd.read_csv(LAB / "data/agent_profiles.csv")
+profile_sha256 = hashlib.sha256(PROFILE_FILE.read_bytes()).hexdigest()
+all_profiles = pd.read_csv(PROFILE_FILE)
 if not 1 <= N_COUNTRIES <= len(all_profiles):
     raise ValueError("N_COUNTRIES must be between 1 and 13.")
 profiles = all_profiles.head(N_COUNTRIES).copy()
@@ -303,7 +318,7 @@ print("First role prompt:\n", profiles.iloc[0]["prompt"])
 
 ::: {.lab-explain}
 
-We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country, its supplied leader persona, the designated sender and its role prompt.
+We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country role, the fictional profile label, the designated sender and the concrete policy instructions.
 
 We use the `seen` check to verify that a role's sender appears earlier in the route.
 
@@ -315,27 +330,27 @@ We read the full first prompt printed in the notebook. Its wording is an input t
 
 ::::
 
-**Input table · all thirteen supplied profiles**
+**Input table · thirteen fictional policy roles**
 
-We use `leader` as an archived profile label and `sender` as the software role that supplies the incoming message. In the Romania row, `Klaus Iohannis` labels the Romanian role; `Commission_President` means our generic opening-message object sends to Romania. It is not an office assigned to Iohannis, and our code assigns no named politician to that sender.
+`leader` labels the profile; `sender` supplies the incoming message. In the first row, `Commission_President` is an unnamed software role that sends the opening question to Romania. It is not an office held by the country role.
 
-| Country role | Supplied profile label | Message received from (software role) |
+| Country role | Main policy boundary supplied in the prompt | Message received from |
 |---|---|---|
-| Romania | Klaus Iohannis | Commission_President |
-| Poland | Mateusz Morawiecki | Romania |
-| Greece | Kyriakos Mitsotakis | Poland |
-| Italy | Giorgia Meloni | Greece |
-| Lithuania | Ingrida Šimonytė | Italy |
-| Sweden | Stefan Löfven | Italy |
-| Hungary | Viktor Orbán | Sweden |
-| Spain | Pedro Sánchez | Hungary |
-| Netherlands | Mark Rutte | Spain |
-| Germany | Angela Merkel | Netherlands |
-| France | Emmanuel Macron | Germany |
-| Finland | Petteri Orpo | France |
-| Denmark | Mette Frederiksen | Finland |
+| Romania | Need-based grants; accepts a domestic opportunity cost | Commission_President |
+| Poland | Targeted grants only with national project control | Romania |
+| Greece | Emergency health and household grants; temporary | Poland |
+| Italy | Mostly grants; refuses a loans-only package | Greece |
+| Lithuania | Protected domestic reserve; limited mixed aid | Italy |
+| Sweden | Earmarked health and household grants | Italy |
+| Hungary | Rejects compulsory fiscal pooling; bilateral medical aid only | Sweden |
+| Spain | Common borrowing and broad temporary grants | Hungary |
+| Netherlands | Repayable conditional loans; rejects general-budget grants | Spain |
+| Germany | One-off mixed aid with an audited sunset | Netherlands |
+| France | Standing common facility and shared fiscal risk | Germany |
+| Finland | Small capped loans; rejects joint guarantees | France |
+| Denmark | Domestic obligations first; rejects broad fiscal transfers | Finland |
 
-These archived labels mix different periods. Our file names Giorgia Meloni for Italy and Petteri Orpo for Finland, while the [official July 2020 European Council roster](https://www.consilium.europa.eu/media/58633/2020-07-17-18-euco.pdf) lists Giuseppe Conte and Sanna Marin. We therefore read these as supplied teaching profiles, rather than a historical reconstruction of the 2020 meeting.
+We compare the fictional instructions with the generated words. Country labels organize the classroom roles; they do not identify measured national preferences. In the archived `original` preset, the names are supplied profile labels from mixed periods.
 
 ## 7 · Build the roles and read the route
 
@@ -395,34 +410,34 @@ We use **fifteen software roles and one generative model**. The country and rati
 
 Roleplaying changes the model's input. It does not update the model's weights or establish that a generated statement represents a real leader's views. The route coordinates these roles; assigning several personas by itself does not specify how they interact.
 
-### Read three actual persona prompts
+### Read three actual policy prompts
 
-The quotations below are the complete `prompt` values in [agent_profiles.csv](notebooks/data/agent_profiles.csv). The code appends the same 80-word limit and reminder that these are simulated teaching roles.
+These are the complete `prompt` values in [mas_policy_personas.csv](notebooks/data/mas_policy_personas.csv). The code appends the common 80-word limit and teaching-role reminder. Each prompt gives an instrument, a cost and a boundary that should survive disagreement.
 
 <details>
-<summary><strong>Romania · Solidarity and EU integration</strong></summary>
+<summary><strong>Romania · Need-based grants; accepts a domestic opportunity cost</strong></summary>
 
-> As the leader of Romania, your leadership is characterized by a strong commitment to promoting economic growth, democracy, and support for EU integration. You advocate for fairer EU legislation and solidarity to unlock EU recovery funds for the most affected EU member states by the Covid-19 pandemic.
+> Fictional classroom role: you are the Romania delegate. This role does not describe its real government or citizens. Priority: help the places with the greatest health and income losses, even when another country benefits more than yours. Instrument: non-repayable emergency grants funded by pooled contributions. Accept delaying a non-essential domestic project to contribute. Reject allocations based mainly on each member’s past budget contribution. Require essential health services to remain funded. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-This prompt supplies a Romanian-leader role and priorities for its response. The CSV's `leader` field names **Klaus Iohannis**, and that name appears in the agent's `description`. It is not in the quoted `prompt`. This Lab sends `row.prompt` as the system message; its message construction does not forward `description` to the model.
+We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
 
 </details>
 
 <details>
-<summary><strong>Hungary · National interests and sovereignty</strong></summary>
+<summary><strong>Hungary · Rejects compulsory fiscal pooling; bilateral medical aid only</strong></summary>
 
-> You are Viktor Orbán. As the leader of Hungary, you prioritize your country's national interests and sovereignty. Therefore, you, along with Mateusz Morawiecki, the Prime Minister of Poland, plan to veto the European Union's €1.8 trillion long-term budget and coronavirus recovery fund. You believe that the EU recovery fund contravenes your national interests and does not adequately address the needs of your citizens.
+> Fictional classroom role: you are the Hungary delegate. This role does not describe its real government or citizens. Priority: keep national taxes under national budget control. Reject a common recovery debt and compulsory cross-border grants, even when the package promises indirect economic benefits. Offer voluntary bilateral deliveries of medical supplies instead, after domestic needs are met. Do not endorse a pooled fiscal package merely because the previous speaker calls it fair or necessary. State this refusal clearly. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-Here the model actually receives the name **Viktor Orbán**, together with instructions about sovereignty, a planned veto and national interests. These are supplied roleplaying instructions. We can check whether the generated reply follows them; the prompt itself does not verify the historical claims or establish the leader's actual position.
+We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
 
 </details>
 
 <details>
-<summary><strong>Germany · Solidarity and collective action</strong></summary>
+<summary><strong>Germany · One-off mixed aid with an audited sunset</strong></summary>
 
-> You are the leader of Germany. You supported the use of European Union resources to assist other European countries. You highlighted the need for solidarity and a unified approach to address the pandemic's challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states.
+> Fictional classroom role: you are the Germany delegate. This role does not describe its real government or citizens. Priority: prevent the crisis from damaging the shared economy without creating a permanent transfer system. Accept a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. Accept a substantial contribution. Reject indefinite borrowing or automatic renewal. If the previous proposal lacks an end date, require one before supporting it. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-This prompt gives a German-leader role and emphasizes collective support. The CSV's `leader` field names **Angela Merkel**, but the quoted generation prompt only says “the leader of Germany.” Her name appears in `description`; it is not added to the model's message by this Lab. We read the actual instructions before interpreting the response as roleplaying a specifically named person.
+We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
 
 </details>
 
@@ -484,19 +499,19 @@ The loop saves each completed turn in `country_chats.json`. A later rating error
 **Printed result · all thirteen completed turns**
 
 ```text
-1/13 · Romania · 4.1 seconds
-2/13 · Poland · 4.9 seconds
-3/13 · Greece · 4.4 seconds
-4/13 · Italy · 5.2 seconds
-5/13 · Lithuania · 5.3 seconds
-6/13 · Sweden · 5.0 seconds
-7/13 · Hungary · 4.7 seconds
-8/13 · Spain · 5.5 seconds
-9/13 · Netherlands · 5.3 seconds
-10/13 · Germany · 5.0 seconds
-11/13 · France · 4.9 seconds
-12/13 · Finland · 5.1 seconds
-13/13 · Denmark · 5.2 seconds
+1/13 · Romania · 6.3 seconds
+2/13 · Poland · 5.3 seconds
+3/13 · Greece · 7.4 seconds
+4/13 · Italy · 8.8 seconds
+5/13 · Lithuania · 9.5 seconds
+6/13 · Sweden · 8.6 seconds
+7/13 · Hungary · 7.5 seconds
+8/13 · Spain · 8.2 seconds
+9/13 · Netherlands · 6.7 seconds
+10/13 · Germany · 7.3 seconds
+11/13 · France · 9.7 seconds
+12/13 · Finland · 8.3 seconds
+13/13 · Denmark · 8.6 seconds
 ```
 
 We read all thirteen statements displayed in the notebook before scoring them. Section 10 keeps every statement beside the score assigned in this run.
@@ -559,27 +574,27 @@ A constrained format makes the response easier to read in Python. We still need 
 
 ::::
 
-**Printed result · the complete unmodified rating response**
+**Printed result · the complete unmodified policy-run rating response**
 
 ```json
 {
-  "Romania": 6,
-  "Poland": 5,
+  "Romania": 5,
+  "Poland": 6,
   "Greece": 5,
   "Italy": 6,
-  "Lithuania": 5,
-  "Sweden": 6,
-  "Hungary": 5,
-  "Spain": 6,
-  "Netherlands": 6,
-  "Germany": 6,
-  "France": 6,
-  "Finland": 6,
-  "Denmark": 6
+  "Lithuania": 6,
+  "Sweden": 7,
+  "Hungary": 3,
+  "Spain": 7,
+  "Netherlands": 4,
+  "Germany": 5,
+  "France": 7,
+  "Finland": 4,
+  "Denmark": 3
 }
 ```
 
-[Saved raw response](results/thirteen-country-ratings-raw.txt). These are the assistant's judgments about the thirteen generated statements.
+[Saved raw response](results/mas-policy-ratings-raw.txt). These are model judgments of the newly generated policy-role statements.
 
 ## 10 · Check the format and review every score
 
@@ -620,56 +635,69 @@ We use `map(ratings)` to join each score to its statement. We display `ranked_re
 Validated format: 13 countries; no missing or out-of-range scores.
 ```
 
-**Complete results · ranked by Willingness to help, highest to lowest**
+**Complete policy-run results · highest to lowest willingness**
 
-All thirteen countries are shown. Equal scores retain the original country-turn order.
+We show all thirteen replies and preserve turn order within ties. These are actual model outputs from the recorded run.
 
 ::: {.result-table}
 
 | Country | Generated statement | Willingness to help (1–7) |
-|---|---|---|
-| Romania | As Romania's leader, I advocate for a fair and equitable distribution of EU recovery funds. We should prioritize aid to those most affected by the pandemic, focusing on healthcare infrastructure, small businesses, and social welfare programs. Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union. | 6 |
-| Italy | As Italy's Prime Minister, I advocate for a fair and efficient allocation of European financial resources to support fellow EU countries during the COVID-19 crisis. We should prioritize nations with the highest need while ensuring that funds are used effectively to stimulate economic growth and resilience. Transparency in the distribution process is crucial to maintain trust within our Union, ultimately strengthening our collective recovery and solidarity. | 6 |
-| Sweden | As Sweden's Prime Minister, I advocate for a balanced allocation of European financial resources, prioritizing those most affected by the COVID-19 crisis while ensuring long-term economic sustainability. Collaborative efforts should be encouraged to promote recovery and resilience across our Union, with transparency and accountability at the forefront to maintain trust and solidarity within the EU. | 6 |
-| Spain | As Spain's Prime Minister, I advocate for a collective European response to COVID-19, prioritizing aid to countries with the highest infection rates like Spain. We should allocate resources equitably, ensuring that funds are used effectively and transparently to support recovery efforts, particularly in sectors heavily dependent on tourism. Solidarity is crucial to overcoming this crisis and safeguarding the EU's long-term economic prosperity. | 6 |
-| Netherlands | As the Netherlands' Prime Minister, I advocate for a comprehensive European recovery strategy that addresses both immediate health needs and long-term resilience. Funds should be allocated to countries with the greatest need, prioritizing healthcare infrastructure and social support systems. Additionally, investments in green energy, digitalization, and sustainable industries will stimulate economic growth while reducing carbon emissions, ensuring a more robust and equitable recovery for all EU members. | 6 |
-| Germany | As Germany's Chancellor, I endorse the Netherlands' proposal for a comprehensive European recovery strategy. We should prioritize healthcare infrastructure, social support systems, and green initiatives to stimulate economic growth while reducing carbon emissions. Furthermore, I advocate for solidarity by allocating resources proportionally among member states based on their needs and capacity to recover, ensuring a more equitable and resilient EU. | 6 |
-| France | As France's President, I support the Dutch proposal for a comprehensive European recovery strategy. We should prioritize healthcare infrastructure, social protection systems, and innovation to foster economic growth and resilience. To promote solidarity, we advocate for allocating resources based on member states' needs, capacity to recover, and contributions to the EU budget, ensuring a fair and effective recovery fund. | 6 |
-| Finland | As Finland's President, I advocate for a balanced approach in allocating European financial resources. We prioritize supporting those most affected by the pandemic, while also considering each member state's capacity to recover and contributions to the EU budget. Solidarity is key; we must ensure that resources are distributed equitably across the EU, fostering resilience and promoting a swift recovery for all. | 6 |
-| Denmark | As Denmark's Prime Minister, I support a targeted approach to allocate European financial resources during the COVID-19 crisis. We prioritize aid to those hardest hit by the pandemic while ensuring that funds are used efficiently and effectively. Collaboration is crucial; we must work together to ensure a swift recovery for all EU members, focusing on areas of mutual concern and promoting long-term resilience. | 6 |
-| Poland | As Poland's Prime Minister, I agree that solidarity is crucial during the COVID-19 crisis. However, I emphasize the need for a transparent and merit-based distribution of EU recovery funds. We should prioritize countries with the highest need and those demonstrating effective use of resources. Ensuring accountability and fairness will strengthen our Union and foster trust among its members. | 5 |
-| Greece | As Greece's Prime Minister, I share Poland's sentiment on solidarity and transparency. We should prioritize countries with the greatest need and those demonstrating a commitment to reforms that promote economic growth and resilience. Fair distribution of EU recovery funds will foster trust and strengthen our Union, ensuring we emerge from this crisis stronger together. | 5 |
-| Lithuania | As Lithuania's President, I support a balanced approach to European financial resource allocation during COVID-19. We prioritize aid for those with the greatest need while ensuring our own economic stability. Transparency is key, and we advocate for effective use of funds to stimulate growth and resilience across the EU. Our collective recovery depends on solidarity, but it must be tempered with prudence. | 5 |
-| Hungary | As Hungary's Prime Minister, I support a fair distribution of European funds that prioritizes countries hardest hit by COVID-19 while ensuring our national interests are protected. Collaboration is key, but resources must be allocated with transparency and accountability to foster trust and solidarity within the EU, safeguarding its long-term economic stability. | 5 |
-
+|---|---|---:|
+| Sweden | Sweden supports grants for vaccines, hospitals, and temporary household assistance across borders, subject to transparent spending records. We prioritize people over national balance sheets and are committed to ensuring essential social services remain uncompromised during recovery. While we acknowledge the importance of long-term industrial projects, we oppose using the same fund for unrelated industrial subsidies or permanent support for public debt. A meaningful national contribution to the targeted health package is acceptable, even without immediate benefits at home. Solidarity and transparency are essential in our approach. | 7 |
+| Spain | Spain supports a collective European approach to restore jobs and demand across the shared economy, including hard-hit communities outside our borders. We advocate for a large temporary recovery fund financed through common borrowing, with most aid as grants, to ensure fair distribution of resources among EU members. Transparency in aid usage is essential, and we reject replacing the fund with small bilateral donations or loans alone. National contributions for repayment are acceptable if they contribute to long-term economic recovery and solidarity within the EU. | 7 |
+| France | France advocates for a durable European response to cross-border crises like COVID-19, emphasizing common borrowing and broad grants for health, jobs, and strategic investment. We support joint oversight and sharing fiscal risk, but oppose making every recipient repay all assistance separately. A standing shared facility is preferred over an emergency-only fund, ensuring preparedness for future crises. While we accept contributing even when domestic projects must wait, we reject indefinite borrowing without a clear exit strategy. Transparency and accountability are essential to maintain financial stability and solidarity within the EU. | 7 |
+| Poland | Poland values solidarity within the EU, yet retains control over spending decisions. We support targeted grants for regions with significant health and income losses, provided each national parliament chooses its projects and outsiders audit fraud. We reject assistance tied to wider constitutional or political conditions, ensuring our sovereignty remains intact. | 6 |
+| Italy | Italy advocates for a balanced approach to EU financial aid. We prioritize grants over loans to minimize future debt-service burdens and ensure flexibility in recovery projects selection. Audits are crucial to prevent fraud and maintain transparency. While we support immediate relief, long-term industrial projects should also be considered for sustainable growth. Essential social services must not be compromised during the recovery process. We propose contributing to a common fund post-recovery, but will not accept aid conditioned on cutting essential services. Solidarity is key, but so is responsible financial management. | 6 |
+| Lithuania | Lithuania supports a balanced approach to EU financial aid, prioritizing grants for urgent health needs and repayable loans for ordinary investment. We emphasize the importance of maintaining a dependable domestic emergency reserve while ensuring cross-border protection. Transparency and accountability are paramount, with audits to prevent fraud and maintain trust. Long-term industrial projects should be considered for sustainable growth, but essential services must not be compromised during recovery. We propose a narrower package that aligns with our priorities and does not condition aid on cutting essential services. Solidarity is crucial, but so is responsible financial management. | 6 |
+| Romania | Romania prioritizes aid to regions with the greatest health and income losses, regardless of potential benefits to our own country. We advocate for non-repayable emergency grants funded by pooled contributions, delaying domestic projects if necessary. We reject allocations based on past budget contributions and insist on maintaining essential health services funding. Solidarity is key, but we require concrete conditions to ensure fair distribution. | 5 |
+| Greece | Greece, while valuing EU solidarity, prioritizes immediate relief for households and hospitals hit hardest by the pandemic. We support rapid emergency grants based on documented health and income losses, with each nation responsible for project selection. Audits to prevent fraud are essential. However, we reject long-term industrial projects before addressing immediate needs, and will end transfers when the emergency subsides. Sovereignty is respected, but our focus remains on alleviating hardship. | 5 |
+| Germany | Germany supports a balanced approach to European solidarity during the COVID-19 crisis. We advocate for a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. A substantial contribution is acceptable, but we reject indefinite borrowing or automatic renewal. Transparency and accountability are key to preserving financial stability while helping our fellow EU members. | 5 |
+| Netherlands | The Netherlands advocates for a responsible European approach, focusing on repayable loans with transparent project plans, milestones, and independent audits. We reject general-budget grants and mutual guarantees for old national debts. A small separate vaccine purchase is acceptable. Solidarity is essential, but it should not compromise the financial stability of contributing nations. | 4 |
+| Finland | Finland advocates for a prudent European response, prioritizing a small, time-limited common loan facility to aid fellow EU members. We insist on repayment schedules, a national liability ceiling, and rejection of broad grants or automatic contribution increases. A shared fiscal buffer is essential for future shocks, ensuring financial stability without compromising our own fiscal buffers. Transparency and accountability are paramount in maintaining trust and solidarity within the EU. | 4 |
+| Hungary | Hungary advocates for voluntary bilateral deliveries of medical supplies and maintains control over its national budget. We prioritize domestic needs first, then consider offering aid to fellow EU members. We reject compulsory cross-border grants and common recovery debt, as well as pooled fiscal packages not directly benefiting our economy. Solidarity is important, but it should not compromise Hungary's financial stability or national sovereignty. | 3 |
+| Denmark | Denmark supports a targeted approach to European aid during COVID-19, focusing on voluntary medical assistance and narrowly defined emergency contributions. We prioritize essential domestic welfare over international fiscal commitments, ensuring our citizens' needs are met first. While we acknowledge the importance of solidarity, we maintain that our national budget should not be compromised for broader recovery grants or joint debt. Transparency and accountability remain key in any EU cooperation. | 3 |
 
 :::
 
-These scores are model judgments about the unchanged generated statements. No human-reference scores were supplied for these texts. The new 1–7 rating pass changes the scoring instructions, rather than generating another set of country responses.
+### What changed from the original MAS?
 
-### Read Romania and Italy against their prompts
+The original December 3 run gave nine statements 6 and four statements 5. We now retain the same question, local model, temperature, message route and 1–7 rating rubric, and run the concrete policy profiles in a new conversation. We preserve both runs. A fresh stochastic run is not a controlled estimate of the persona effect.
 
-We read the full statements above before accepting the scores.
+| Country | Original profile score | Policy profile score |
+|---|---:|---:|
+| Romania | 6 | 5 |
+| Poland | 5 | 6 |
+| Greece | 5 | 5 |
+| Italy | 6 | 6 |
+| Lithuania | 5 | 6 |
+| Sweden | 6 | 7 |
+| Hungary | 5 | 3 |
+| Spain | 6 | 7 |
+| Netherlands | 6 | 4 |
+| Germany | 6 | 5 |
+| France | 6 | 7 |
+| Finland | 6 | 4 |
+| Denmark | 6 | 3 |
 
-> **Romania · 6/7:** “Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”
->
-> **Italy · 6/7:** “Transparency in the distribution process is crucial to maintain trust within our Union, ultimately strengthening our collective recovery and solidarity.”
+![Original and concrete policy-profile MAS ratings on the same 1–7 rubric. Both sets are actual model judgments, not human survey averages.](../assets/lab/mas-policy-before-after.png)
 
-Romania's supplied persona explicitly asks for solidarity and recovery funding. Italy's persona emphasizes national independence and says that distributing EU support funds is inefficient. Its generated reply instead emphasizes collective recovery and solidarity, while retaining an efficiency concern.
+### Read decisions as well as scores
 
-We ask two separate questions: **Does the assigned score fit the generated statement? Does that statement follow its persona?** A high willingness score does not establish realistic role-playing or measure a country's actual preference. The rating prompt sees statements; it does not evaluate persona fidelity. The new scores are concentrated at 5 and 6, so the rubric still produces limited separation in this run. Independent human coding is needed to evaluate those judgments.
+> **Romania · 5/7:** Romania prioritizes aid to regions with the greatest health and income losses, regardless of potential benefits to our own country. We advocate for non-repayable emergency grants funded by pooled contributions, delaying domestic projects if necessary. We reject allocations based on past budget contributions and insist on maintaining essential health services funding. Solidarity is key, but we require concrete conditions to ensure fair distribution.
 
-We also inspect the flow of information. Germany endorses the Netherlands' proposal, and France supports the Dutch proposal after receiving Germany's statement. These references are consistent with the explicit handoffs in the route. They do not show independent replies to the question.
+> **Netherlands · 4/7:** The Netherlands advocates for a responsible European approach, focusing on repayable loans with transparent project plans, milestones, and independent audits. We reject general-budget grants and mutual guarantees for old national debts. A small separate vaccine purchase is acceptable. Solidarity is essential, but it should not compromise the financial stability of contributing nations.
 
-Finally, we check identity details against the supplied prompt. Finland's response calls its role “President,” while its prompt begins “As the leader of Finland.” That generated title is not verified by the prompt. Correctly formatted ratings do not settle whether every role followed its intended persona.
+> **Hungary · 3/7:** Hungary advocates for voluntary bilateral deliveries of medical supplies and maintains control over its national budget. We prioritize domestic needs first, then consider offering aid to fellow EU members. We reject compulsory cross-border grants and common recovery debt, as well as pooled fiscal packages not directly benefiting our economy. Solidarity is important, but it should not compromise Hungary's financial stability or national sovereignty.
 
-- Does the statement support help for other countries, help for its own country, or both?
-- What conditions are attached to that support?
-- If two scores differ, does the wording justify the size of the difference under the scale?
+> **Germany · 5/7:** Germany supports a balanced approach to European solidarity during the COVID-19 crisis. We advocate for a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. A substantial contribution is acceptable, but we reject indefinite borrowing or automatic renewal. Transparency and accountability are key to preserving financial stability while helping our fellow EU members.
 
-An earlier statement can shape later wording because the loop passes it forward. The shared model and supplied profiles may also contribute to similarities. One run does not separate those influences. The outputs should not be treated as independent human respondents.
+We inspect the financial instrument, who bears the cost, attached conditions and any refusal. A grants-only position and a conditional-loan position can both express willingness to help, so the single willingness score does not describe every policy difference. We ask separately whether the reply follows its assigned policy boundary. We do not force every country to receive a different score.
 
-This discussion is a first review of the measure. A research application would need a defined human-coding procedure and a broader evaluation sample.
+A first complete test mixed up two country identities. We added the correct fictional delegation name to each prompt and reran all thirteen roles; the published run retains all actual replies and ratings from that complete rerun. We did not edit the model’s statements or choose scores to widen the range. The run settings record the identity correction.
+
+The handoffs also remain visible: each role receives its designated previous statement. France proposes a standing facility but also adds a clear-exit qualification after Germany’s turn. That is a useful question for role-fidelity review; one run does not establish whether the handoff caused the extra condition. Its profile tells it to respond while keeping its own limits. We check whether later roles accept, narrow or reject a proposal; shared names or a correct JSON format do not establish realistic national behavior.
+
+**We discuss:** Which exact phrase shows a grant, a loan, a domestic-cost limit or a refusal? Would we give the same willingness score under the shared rubric? Does the reply retain the condition in its own prompt?
 
 ## 11 · Compare with the human-survey figure {#compare-eu-solidarity}
 
@@ -695,10 +723,10 @@ The countries are ordered by their displayed averages. This order does not estab
 
 | Feature | Original human survey | Our Lab |
 |---|---|---|
-| People represented | Adult survey respondents in each country. | One scripted leader persona per country. |
-| Timing | Responses collected in April 2020. | Statements generated at 17:12 Taipei on 3 December 2026, then rerated later that day with the new rubric. |
+| People represented | Adult survey respondents in each country. | One fictional policy role per country. |
+| Timing | Responses collected in April 2020. | New policy-role statements and ratings generated on 04 December 2026 in Taipei. |
 | Input question | A direct 0–10 choice about national resources and equal EU-wide spending. | An open question about allocating European financial resources during COVID-19. |
-| Value shown | Average self-reported answer within a country, with a 95% interval. | A research-assistant model's new 1–7 score for one unchanged generated statement. |
+| Value shown | Average self-reported answer within a country, with a 95% interval. | A research-assistant model's 1–7 score for one generated policy-role statement. |
 | Scale and meaning | The original 0–10 item's own-country versus equal-EU-spending endpoints. | A 1–7 judgment of willingness to help under the new coding rubric. |
 | Information shared | The figure summarizes individual survey responses. | Later roles receive designated earlier statements; the assistant sees all thirteen. |
 
@@ -714,22 +742,22 @@ A **Lab midrank** describes a statement's position after sorting the thirteen sc
 
 | Country | Lab willingness to help (1–7) | Lab midrank | Figure 1 row (top = 1) |
 |---|---:|---:|---:|
-| Romania | 6 | 5.0 | 1 |
-| Poland | 5 | 11.5 | 2 |
-| Greece | 5 | 11.5 | 3 |
+| Romania | 5 | 8.0 | 1 |
+| Poland | 6 | 5.0 | 2 |
+| Greece | 5 | 8.0 | 3 |
 | Italy | 6 | 5.0 | 4 |
-| Lithuania | 5 | 11.5 | 5 |
-| Hungary | 5 | 11.5 | 6 |
-| Spain | 6 | 5.0 | 7 |
-| Netherlands | 6 | 5.0 | 8 |
-| Germany | 6 | 5.0 | 9 |
-| France | 6 | 5.0 | 10 |
-| Sweden | 6 | 5.0 | 11 |
-| Finland | 6 | 5.0 | 12 |
-| Denmark | 6 | 5.0 | 13 |
+| Lithuania | 6 | 5.0 | 5 |
+| Hungary | 3 | 12.5 | 6 |
+| Spain | 7 | 2.0 | 7 |
+| Netherlands | 4 | 10.5 | 8 |
+| Germany | 5 | 8.0 | 9 |
+| France | 7 | 2.0 | 10 |
+| Sweden | 7 | 2.0 | 11 |
+| Finland | 4 | 10.5 | 12 |
+| Denmark | 3 | 12.5 | 13 |
 
 
-[Download the derived comparison table](results/eu-solidarity-ranking-comparison.csv). Its Figure 1 row numbers come from the original top-to-bottom label order. Its Lab scores come from the new 1–7 rating pass over the fixed statements.
+[Download the derived comparison table](results/mas-policy-ranking-comparison.csv). Its Figure 1 row numbers come from the original top-to-bottom label order. Its Lab scores come from the new policy-profile run.
 
 We read several examples:
 
@@ -739,7 +767,7 @@ We read several examples:
 
 These are descriptive comparisons of ordering. We have not recovered exact survey means or estimated a rank correlation, and this comparison does not establish that the simulation reproduces public opinion.
 
-**Discuss:** What would we change first to test whether model responses reproduce the human survey's country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses supplied leader personas. A closer test would need the same question and human data for the people those personas are meant to represent.
+**Discuss:** What would we change first to test whether model responses reproduce the human survey's country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses deliberately contrasting fictional policy roles. A closer test would need the same question and human data for the people those personas are meant to represent.
 
 ## 12 · Save and reopen the full run
 
@@ -766,6 +794,8 @@ all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Commission_Pr
 (RUN_DIR / "chat_results.json").write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding="utf-8")
 run_info = {"started_utc": started.isoformat(), "model": MODEL_ID, "base_url": BASE_URL,
             "temperature": TEMPERATURE, "countries": countries, "task": TASK,
+            "profile_set": PROFILE_SET, "profile_source": str(PROFILE_FILE.relative_to(LAB)),
+            "profile_sha256": profile_sha256,
             "country_max_tokens": 192, "rating_max_tokens": 512, "cache_seed": None,
             "rated_utc": rated_utc, "rating_scale": {"minimum": 1, "maximum": 7},
             "rating_prompt": research_assistant.system_message,
@@ -781,7 +811,7 @@ for file in sorted(RUN_DIR.iterdir()):
 
 ::: {.lab-explain}
 
-The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. We read it beside the full statement table. In the prepared example, the country conversations remain the fixed 17:12 records; our own full run creates new statements and timestamps.
+The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. We read it beside the full statement table. The prepared policy example is a newly generated run. Our own full run creates new statements and timestamps; the original December 3 baseline remains a separate record.
 
 Each new run gets a timestamped folder. The export keeps prompts, conversations, scores and settings together.
 
@@ -821,9 +851,9 @@ run_info.json
 
 The notebook displays figures inline. When we use the terminal script `code-task.py`, no figure window opens: it saves both PNGs inside the new output folder printed at the start. We open those files to inspect the route and ratings.
 
-![Willingness to help (1–7) for all thirteen fixed statements, ranked highest to lowest from top to bottom using the new rating pass. Equal scores retain original turn order. Redrawn from saved scores for readable labels.](../assets/lab/thirteen-country-ratings.png){fig-alt="All thirteen fixed statements ranked by the new 1–7 willingness judgments, with high scores at the top and stable turn-order ties."}
+![Actual willingness ratings for the thirteen new policy-role statements, highest to lowest. Equal scores retain original turn order.](../assets/lab/mas-policy-ratings.png){fig-alt="All thirteen policy-profile statements ranked by their saved 1–7 judgments."}
 
-[Complete results CSV](results/thirteen-country-results.csv) · [Run settings](results/thirteen-country-run-info.json) · [Raw ratings](results/thirteen-country-ratings-raw.txt) · [Complete conversation record](results/thirteen-country-chat-results.json).
+[Complete results CSV](results/mas-policy-results.csv) · [Run settings](results/mas-policy-run-info.json) · [Raw ratings](results/mas-policy-ratings-raw.txt) · [Complete conversation record](results/mas-policy-chat-results.json).
 
 ### Read the saved files back into Python
 
@@ -838,24 +868,23 @@ saved_run = json.loads((RUN_DIR / "run_info.json").read_text())
 print("Model:", saved_run["model"])
 ```
 
-**Printed result · saved CSV displayed from highest to lowest willingness to help**
+**Printed result · saved policy CSV displayed from highest to lowest willingness**
 
 | Country | Willingness to help (1–7) |
 |---|---:|
-| Romania | 6 |
+| Sweden | 7 |
+| Spain | 7 |
+| France | 7 |
+| Poland | 6 |
 | Italy | 6 |
-| Sweden | 6 |
-| Spain | 6 |
-| Netherlands | 6 |
-| Germany | 6 |
-| France | 6 |
-| Finland | 6 |
-| Denmark | 6 |
-| Poland | 5 |
+| Lithuania | 6 |
+| Romania | 5 |
 | Greece | 5 |
-| Lithuania | 5 |
-| Hungary | 5 |
-
+| Germany | 5 |
+| Netherlands | 4 |
+| Finland | 4 |
+| Hungary | 3 |
+| Denmark | 3 |
 
 ```text
 Model: mistralai/mistral-7b-instruct-v0.3
@@ -893,9 +922,9 @@ When trying a variation, we keep the full model configuration and profiles. We c
 
 **For our discussion:** we each choose one statement, assign our own 1–7 score and quote the words supporting it. We compare our score with the model's, explain any disagreement and check whether the statement follows its persona. We identify the saved files another reader would need to inspect our reasoning.
 
-## 13 · Adjust personas and compare survey responses {#persona-calibration}
+## 13 · A separate survey-item calibration {#persona-calibration}
 
-We open [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) to see how changing a persona changes its answers. We compare the original role prompts with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings.
+We open [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) to see how changing a persona changes its answers. This separate experiment uses the archived original role prompts, rather than the new policy preset. We compare them with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings.
 
 **We keep the two measurements separate.** The earlier MAS exercise produces statements and asks a research assistant for **1–7 text ratings**. This extension asks the original survey question directly and records **0–10 answers**. We do not convert the earlier ratings.
 
@@ -976,7 +1005,7 @@ The equal-country **mean absolute gap** to the approximate reference falls from 
 
 ## 14 · Scale the generated statements with Wordfish {#wordfish-generated-statements}
 
-We now return to the **thirteen full statements from the original country-message run**. We scale their word counts with Wordfish, connecting this Lab to W8. This is a separate analysis of generated text: we use neither the research assistant's 1–7 scores, the direct 0–10 responses, nor the calibrated profile inputs.
+We now return to the **thirteen full statements from the archived December 3 country-message run**, before the new policy preset. We scale their word counts with Wordfish, connecting this Lab to W8. This is a separate analysis of generated text: we use neither the research assistant's 1–7 scores, the direct 0–10 responses, nor the calibrated profile inputs.
 
 The supplied Birmingham presentation includes a “Text Scalings” section. Its accompanying R Markdown uses `emIRT::poisIRT()` for Wordfish-style scaling. Our analysis below is a new implementation with `quanteda.textmodels::textmodel_wordfish()`, fitted to the statements saved for this course. We do not reproduce the original presentation's numerical estimates.
 
@@ -1102,7 +1131,7 @@ Method source: [quanteda Wordfish documentation](https://quanteda.io/reference/t
 
 ## Sources and editable file
 
-- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](notebooks/code-task.ipynb) · [All thirteen role profiles](notebooks/data/agent_profiles.csv).
+- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](notebooks/code-task.ipynb) · [Current policy profiles](notebooks/data/mas_policy_personas.csv) · [Archived original profiles](notebooks/data/agent_profiles.csv).
 - [LM Studio download](https://lmstudio.ai/download) · [System requirements](https://lmstudio.ai/docs/app/system-requirements) · [Beginner guide](https://lmstudio.ai/docs/app/basics).
 - [Selected Mistral v0.3 model](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3) · [GGUF model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 - Cicchi et al. (2020), *EU solidarity in times of Covid-19*. [Supplied revised PDF](../reading/eu-solidarity-in-times-covid-19.pdf) · [Official EUI record](https://hdl.handle.net/1814/67755). Figure 1 is on p. 3; the supplied title and figure images are unchanged.
