@@ -35,9 +35,9 @@ The **73-slide deck** includes eight studies, five tools, twenty-four Lab slides
 
 ## Notebook Lab
 
-Download the [Lab ZIP](download/week13-lab.zip), extract it, and open the [Lab instructions](lab/README.md). The handout includes LM Studio installation, model download/loading and local-server setup. The executable notebook, terminal script, packages and input profiles are in `lab/notebooks/`. Open `notebooks/` as the Python working directory.
+We download the [Lab ZIP](download/week13-lab.zip), extract it, and open the [Lab instructions](lab/README.md). The handout includes LM Studio installation, model download/loading and local-server setup. The executable notebook, terminal script, packages and input profiles are in `lab/notebooks/`. We open `notebooks/` as the Python working directory.
 
-All thirteen country roles use one local **Mistral 7B Instruct v0.3, Q4_K_M** model. Romania, Hungary and Germany illustrate how persona instructions shape replies; the route determines which messages each role receives. A research-assistant role rates all completed statements. Check willingness against the wording and role fidelity against the supplied prompt.
+All thirteen country roles use one local **Mistral 7B Instruct v0.3, Q4_K_M** model. Romania, Hungary and Germany illustrate how persona instructions shape replies; the route determines which messages each role receives. A research-assistant role rates all completed statements. We check willingness against the wording and role fidelity against the supplied prompt.
 
 The recorded statements were generated at **17:12 Taipei on December 3, 2026**, then rerated at **18:16** without regenerating them. The comparison table follows the original Figure 1 row order. Its human-survey item remains **0–10**, distinct from the Lab's **1–7** judgments. Lab midrank records ordering among thirteen statements, not another rating scale. [Output records](lab/results/README.md).
 

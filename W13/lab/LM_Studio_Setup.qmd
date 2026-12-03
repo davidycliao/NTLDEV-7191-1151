@@ -23,51 +23,51 @@ execute:
   echo: true
 ---
 
-Set up LM Studio before opening [the multi-agent Lab notebook](notebooks/code-task.ipynb).
-It runs the model on your computer; Python will send questions and collect the agents' replies.
-You can read this guide in a browser before installing Python.
+We set up LM Studio before opening [the multi-agent Lab notebook](notebooks/code-task.ipynb).
+It runs the model on our computer; Python will send questions and collect the agents' replies.
+We can read this guide in a browser before installing Python.
 
 ## 1 · Install the desktop app
 
-Open the official [download page](https://lmstudio.ai/download) and find **Download LM Studio**.
-Choose the installer for your computer:
+We open the official [download page](https://lmstudio.ai/download) and find **Download LM Studio**.
+We choose the installer for our computer:
 
-- **Mac:** Apple Silicon, macOS 14 or newer; Intel Macs are unsupported. Open the `.dmg`, drag LM Studio to **Applications**, then open it.
-- **Windows:** choose x64 for a processor with AVX2 support, or ARM64 for a supported ARM device. Run the installer and launch the app.
-- **Linux:** choose x64 or ARM64. For an AppImage, allow execution in the file's properties, then open it. Check the official distribution requirements.
+- **Mac:** Apple Silicon, macOS 14 or newer; Intel Macs are unsupported. We open the `.dmg`, drag LM Studio to **Applications**, then open the app.
+- **Windows:** we choose x64 for a processor with AVX2 support, or ARM64 for a supported ARM device. We run the installer and launch the app.
+- **Linux:** we choose x64 or ARM64 and check the official distribution requirements. For an AppImage, we allow execution in the file's properties, then open it.
 
-See the current [system requirements](https://lmstudio.ai/docs/app/system-requirements).
-For this Lab, aim for **16 GB or more RAM** and roughly **10 GB of free disk space** for the app, model and working files.
+We check the current [system requirements](https://lmstudio.ai/docs/app/system-requirements).
+For this Lab, we aim for **16 GB or more RAM** and roughly **10 GB of free disk space** for the app, model and working files.
 The disk allowance is classroom guidance.
 
 ## 2 · Download the class model
 
-Open [Mistral 7B Instruct v0.3](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3), choose **Use Model in LM Studio**, and allow the browser to open the app.
-Alternatively, open **Discover** and search for:
+We open [Mistral 7B Instruct v0.3](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3), choose **Use Model in LM Studio**, and allow the browser to open the app.
+Alternatively, we open **Discover** and search for:
 
 ```text
 lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF
 ```
 
-Choose **GGUF**, then **Q4_K_M**: `Mistral-7B-Instruct-v0.3-Q4_K_M.gguf`, approximately **4.37 GB**.
+We choose **GGUF**, then **Q4_K_M**: `Mistral-7B-Instruct-v0.3-Q4_K_M.gguf`, approximately **4.37 GB**.
 This is a compressed version of the model weights; running it needs more memory than the file size alone suggests.
-Wait for the download to finish and leave the file in LM Studio's model library.
+We wait for the download to finish and leave the file in LM Studio's model library.
 
-![Open Discover using the telescope icon highlighted here, then paste the class model's repository name into the search field.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio screenshot highlighting the Discover telescope icon with a red box and arrow."}
+![We open Discover using the highlighted telescope icon, then paste the class model's repository name into the search field.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio screenshot highlighting the Discover telescope icon with a red box and arrow."}
 
 Screenshot source: [LM Studio beginner guide](https://lmstudio.ai/docs/app/basics). Interface labels may vary by version.
 Model file: [LM Studio Community repository](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 
 ## 3 · Load the model into memory
 
-Go to **Chat**, open the model selector and choose the downloaded Mistral v0.3 model.
-Open its load settings, set **Context Length** to **8192** tokens, and load the model.
-Use its Mistral Instruct prompt template; the model's preset normally supplies this.
+In **Chat**, we open the model selector and choose the downloaded Mistral v0.3 model.
+We open its load settings, set **Context Length** to **8192** tokens, and load the model.
+We use its Mistral Instruct prompt template; the model's preset normally supplies this.
 
 The context length is the space for instructions, earlier messages and the reply.
 The research assistant needs enough space to read all country statements.
 
-![Open the model selector and choose a downloaded model. Select Mistral v0.3 and use a context length of 8192 for this Lab.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio model loader showing the model-selection and loading interface."}
+![We select the downloaded Mistral v0.3 model and set its context length to 8192 for this Lab.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio model loader showing the model-selection and loading interface."}
 
 Screenshot source: [LM Studio model-loading instructions](https://lmstudio.ai/docs/app/basics#load-a-model-to-memory).
 
@@ -76,33 +76,33 @@ Starting the server, in Step 5, lets Python communicate with it.
 
 ## 4 · Try one message in Chat
 
-Start a new chat and send:
+We start a new chat and send:
 
 ```text
 Say hello in one short sentence.
 ```
 
-Wait for a reply; the wording may vary.
-Use a **chat model** for this exercise. An embedding model produces numerical vectors rather than conversation replies.
+We wait for a reply; the wording may vary.
+We use a **chat model** for this exercise. An embedding model produces numerical vectors rather than conversation replies.
 
 ## 5 · Start the local API server
 
-Open **Developer** and turn on **Start server**. If this area is hidden, select the Developer interface mode.
-Use port **1234** and wait for the server to start. Python will connect to `http://localhost:1234/v1`.
+We open **Developer** and turn on **Start server**. If this area is hidden, we select the Developer interface mode.
+We use port **1234** and wait for the server to start. Python will connect to `http://localhost:1234/v1`.
 
-Open [the model list](http://localhost:1234/v1/models) in a new tab and find Mistral v0.3.
-Copy its exact model ID for the Python check below; identifiers can differ between installations.
-Use this identifier in the notebook's `MODEL_ID` setting if automatic selection fails.
+We open [the model list](http://localhost:1234/v1/models) in a new tab and find Mistral v0.3.
+We copy its exact model ID for the Python check below; identifiers can differ between installations.
+We use this identifier in the notebook's `MODEL_ID` setting if automatic selection fails.
 The list may include downloaded models that are not loaded yet, so it does not replace the generation test.
 
-> **Use the same computer.** `localhost` means the computer running your Python process.
-> Open the Lab in your local Python environment and keep LM Studio running there.
+> **We use the same computer.** `localhost` means the computer running our Python process.
+> We open the Lab in our local Python environment and keep LM Studio running there.
 
 Official instructions: [Start the server](https://lmstudio.ai/docs/developer/core/server) · [List models](https://lmstudio.ai/docs/developer/openai-compat/models).
 
 ## 6 · Connect the Lab notebook
 
-Open [code-task.ipynb](notebooks/code-task.ipynb). Use **Python 3.10–3.12** and run these setup commands from `notebooks/`.
+We open [code-task.ipynb](notebooks/code-task.ipynb), use **Python 3.10–3.12**, and run these setup commands from `notebooks/`.
 
 On macOS or Linux:
 
@@ -111,14 +111,14 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, this example uses Python 3.11; substitute 3.10 or 3.12 if that is your installed version:
+On Windows PowerShell, this example uses Python 3.11; we substitute 3.10 or 3.12 if that is our installed version:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Select this project's `.venv` as the notebook's Python kernel.
+We select this project's `.venv` as the notebook's Python kernel.
 The notebook runs **all 13 countries**. Their statements are collected before the research assistant assigns ratings:
 
 ```python
@@ -127,7 +127,7 @@ MODEL_ID = ""  # The Lab finds Mistral v0.3 automatically when there is one matc
 N_COUNTRIES = 13  # Include all supplied country profiles.
 ```
 
-Run this connection check in a Python cell. Replace `MODEL_ID` with the identifier you copied if it differs:
+We run this connection check in a Python cell, replacing `MODEL_ID` with the identifier from our server if it differs:
 
 ```python
 import os
@@ -155,34 +155,34 @@ Hello! How can I help you today?
 ```
 
 `lm-studio` is a placeholder for a server without authentication.
-If authentication is enabled, put your local token in `LM_STUDIO_API_KEY`.
-You do not need an OpenAI account.
+If authentication is enabled, we put our local token in `LM_STUDIO_API_KEY`.
+We do not need an OpenAI account.
 
-**Ready for the Lab:** the model responds from Python. Return to [code-task.ipynb](notebooks/code-task.ipynb) and run its cells from the settings cell in order.
+**Ready for the Lab:** the model responds from Python. We return to [code-task.ipynb](notebooks/code-task.ipynb) and run its cells from the settings cell in order.
 
-The [terminal script](notebooks/code-task.py) is another way to run the exercise. Use the project's `.venv` Python interpreter from `notebooks/`. It saves `message-route.png` and `ratings.png` inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. Follow the handout's [rerun instructions](Lab_Session_W13.html#rerun-workflow) when changing country prompts or repeating ratings.
+We can also run the [terminal script](notebooks/code-task.py) using the project's `.venv` Python interpreter from `notebooks/`. It saves `message-route.png` and `ratings.png` inside the new output folder printed at the start, without opening figure windows; the notebook displays figures inline. When changing country prompts or repeating ratings, we follow the handout's [rerun instructions](Lab_Session_W13.html#rerun-workflow).
 
 ## If something does not work
 
-| What you see | What to check |
+| What we see | What we check |
 |---|---|
-| The app will not install | Confirm the OS and processor requirements, then choose the matching installer. |
-| The model is still downloading | Wait for the complete file before selecting it in the loader. |
-| The model will not load | Close other memory-heavy applications and check the available RAM. Ask the instructor if the selected model does not fit. |
-| Chat works, but Python cannot connect | Start the server, check port 1234, and run Python on the same computer. |
-| Model not found | Copy the exact identifier from the server's model list into `MODEL_ID`. |
-| Unauthorized / 401 | If server authentication is enabled, supply the corresponding local token. |
-| `openai` cannot be imported | Install the Lab's `requirements.txt` in the selected Python environment. |
-| A later country turn or the rating request fails | Confirm the 8192-token context setting and keep the Lab's short response limits. |
+| The app will not install | We confirm the OS and processor requirements, then choose the matching installer. |
+| The model is still downloading | We wait for the complete file before selecting it in the loader. |
+| The model will not load | We close other memory-heavy applications and check the available RAM. If the selected model still does not fit, we ask the instructor. |
+| Chat works, but Python cannot connect | We start the server, check port 1234, and run Python on the same computer. |
+| Model not found | We copy the exact identifier from the server's model list into `MODEL_ID`. |
+| Unauthorized / 401 | If server authentication is enabled, we supply the corresponding local token. |
+| `openai` cannot be imported | We install the Lab's `requirements.txt` in the selected Python environment. |
+| A later country turn or the rating request fails | We confirm the 8192-token context setting and keep the Lab's short response limits. |
 
 ## Editable source
 
-This guide's source is `LM_Studio_Setup.qmd`. Keep `lab.css` beside this QMD, and keep `lmstudio-discover.png` and `lmstudio-loader.png` in `../assets/lab/`.
-With Quarto installed, render it from this folder:
+This guide's source is `LM_Studio_Setup.qmd`. We keep `lab.css` beside this QMD, and keep `lmstudio-discover.png` and `lmstudio-loader.png` in `../assets/lab/`.
+With Quarto installed, we render it from this folder:
 
 ```bash
 quarto render LM_Studio_Setup.qmd --to html
 ```
 
-The HTML includes its screenshots and styles, so you can read it offline.
+The HTML includes its screenshots and styles, so we can read it offline.
 Downloads and documentation links need an Internet connection.

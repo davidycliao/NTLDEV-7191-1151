@@ -1659,7 +1659,7 @@ Yen-Chieh Liao
 </div>
 </div>
 
-  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 20:02:42 (Asia/Taipei)</span></p>
+  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-03 20:11:38 (Asia/Taipei)</span></p>
 </section>
 <section id="course-connection" class="slide level2 opening-slide role-section case-guided english-notes">
 <h2>LLMs and our earlier research questions</h2>
@@ -3628,7 +3628,7 @@ First generate thirteen country statements. Then rate their wording.
 <strong>Fifteen software roles. One local model.</strong>
 </p>
 <p class="lab-opening-detail">
-Open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">supplied notebook</a>.
+We open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">supplied notebook</a>.
 </p>
 <div class="source">
 <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise
@@ -3654,10 +3654,10 @@ import pandas as pd</span></code></pre>
 </div>
 <ol class="lab-points">
 <li id="lab-prepare-point-0">
-<strong>Install and load the model</strong><span>Follow the Lab installation section; start the server.</span>
+<strong>Install and load the model</strong><span>We follow the Lab installation section and start the server.</span>
 </li>
 <li id="lab-prepare-point-1">
-<strong>Install once</strong><span>Open notebooks/code-task.ipynb; select its Python kernel.</span>
+<strong>Install once</strong><span>We open notebooks/code-task.ipynb and select its Python kernel.</span>
 </li>
 <li id="lab-prepare-point-2">
 <strong>Connect the tools</strong><span>Client → local API. AutoGen → roles. Pandas → tables.</span>
@@ -3692,13 +3692,13 @@ TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TA
 </div>
 <ol class="lab-points">
 <li id="lab-settings-point-0">
-<strong>Local address and model</strong><span>Connect to your own running server.</span>
+<strong>Local address and model</strong><span>We connect to our own running server.</span>
 </li>
 <li id="lab-settings-point-1">
-<strong>All thirteen countries</strong><span>Use the complete profile table; record the temperature.</span>
+<strong>All thirteen countries</strong><span>We use the complete profile table and record the temperature.</span>
 </li>
 <li id="lab-settings-point-2">
-<strong>One common question</strong><span>Ask every role about EU financial solidarity.</span>
+<strong>One common question</strong><span>We ask every role about EU financial solidarity.</span>
 </li>
 </ol>
 </div>
@@ -3736,7 +3736,7 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
 </div>
 <ol class="lab-points">
 <li id="lab-model-check-point-0">
-<strong>List available models</strong><span>Check the server connection first.</span>
+<strong>List available models</strong><span>We check the server connection first.</span>
 </li>
 <li id="lab-model-check-point-1">
 <strong>Check a short reply</strong><span>One inference request; no training occurs.</span>
@@ -3781,7 +3781,7 @@ print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</s
 <strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span>
 </li>
 <li id="lab-profiles-point-2">
-<strong>Inspect before running</strong><span>Read the order and one complete role prompt.</span>
+<strong>Inspect before running</strong><span>We read the order and one complete role prompt.</span>
 </li>
 </ol>
 </div>
@@ -4095,7 +4095,7 @@ display(statements_df)</span></code></pre>
 <strong>Build each role’s input</strong><span>Shared question + previous reply + request for its own position.</span>
 </li>
 <li id="lab-country-turns-point-1">
-<strong>Ask for one reply</strong><span>Return that last message directly.</span>
+<strong>Ask for one reply</strong><span>We use the last message directly.</span>
 </li>
 <li id="lab-country-turns-point-2">
 <strong>Store and inspect the statements</strong><span>Generation finishes before rating begins.</span>
@@ -4145,13 +4145,13 @@ Actual output · 3 selected initial excerpts from 13 statements
 </div>
 <ol class="lab-points">
 <li id="lab-statements-point-0">
-<strong>Romania</strong><span>Read the generated position before its rating.</span>
+<strong>Romania</strong><span>We read the generated position before its rating.</span>
 </li>
 <li id="lab-statements-point-1">
-<strong>Poland</strong><span>Look for priorities and conditions in the wording.</span>
+<strong>Poland</strong><span>We look for priorities and conditions in the wording.</span>
 </li>
 <li id="lab-statements-point-2">
-<strong>Greece</strong><span>Inspect connected replies; then read the remaining countries.</span>
+<strong>Greece</strong><span>We inspect the connected replies, then read the remaining countries.</span>
 </li>
 </ol>
 </div>
@@ -4186,10 +4186,10 @@ Notebook code excerpts
 </div>
 <ol class="lab-points">
 <li id="lab-rating-schema-point-0">
-<strong>One integer per country</strong><span>Require the selected names and scores from 1 to 7.</span>
+<strong>One integer per country</strong><span>We require the selected names and scores from 1 to 7.</span>
 </li>
 <li id="lab-rating-schema-point-1">
-<strong>Request structured JSON</strong><span>Constrain the format; still check the response.</span>
+<strong>Request structured JSON</strong><span>We constrain the format and still check the response.</span>
 </li>
 <li id="lab-rating-schema-point-2">
 <strong>Assign a new job</strong><span>The same model now rates the supplied texts.</span>
@@ -4228,13 +4228,13 @@ Notebook code excerpts
 </div>
 <ol class="lab-points">
 <li id="lab-full-transcript-point-0">
-<strong>Define willingness to help</strong><span>Use the statements, not outside country knowledge.</span>
+<strong>Define willingness to help</strong><span>We score the statements without adding outside country knowledge.</span>
 </li>
 <li id="lab-full-transcript-point-1">
 <strong>Combine every full statement</strong><span>A role name does not grant access to other chats.</span>
 </li>
 <li id="lab-full-transcript-point-2">
-<strong>Send one explicit rating request</strong><span>Keep the raw reply before parsing it.</span>
+<strong>Send one explicit rating request</strong><span>We keep the raw reply before parsing it.</span>
 </li>
 </ol>
 </div>
@@ -4314,10 +4314,10 @@ Lab · Willingness to help (1–7) · Same thirteen statements, newly rated
 <strong>Highest → lowest willingness</strong><span>Ties keep the original country-turn order.</span>
 </li>
 <li id="lab-rating-chart-point-1">
-<strong>Observed scores: 5–6</strong><span>5: substantive conditions. 6: minor conditions. Read the full wording.</span>
+<strong>Observed scores: 5–6</strong><span>5: substantive conditions. 6: minor conditions. We read the full wording.</span>
 </li>
 <li id="lab-rating-chart-point-2">
-<strong>Return to the actual wording</strong><span>Check the generated text behind each score.</span>
+<strong>Return to the actual wording</strong><span>We check the generated text behind each score.</span>
 </li>
 </ol>
 </div>
@@ -4732,13 +4732,13 @@ for file in sorted(RUN_DIR.iterdir()):
 </div>
 <ol class="lab-points">
 <li id="lab-save-files-point-0">
-<strong>Results and input profiles</strong><span>Keep each full statement beside its score.</span>
+<strong>Results and input profiles</strong><span>We keep each full statement beside its score.</span>
 </li>
 <li id="lab-save-files-point-1">
-<strong>Messages and raw rating</strong><span>Rebuild the combined log; keep the exact rating response.</span>
+<strong>Messages and raw rating</strong><span>We rebuild the combined log and keep the exact rating response.</span>
 </li>
 <li id="lab-save-files-point-2">
-<strong>Settings and saved-file list</strong><span>Record model, date, countries and package versions.</span>
+<strong>Settings and saved-file list</strong><span>We record the model, date, countries and package versions.</span>
 </li>
 </ol>
 </div>
@@ -4838,10 +4838,10 @@ Which words support your 1–7 score?
 <strong>Keep the outputs separate</strong><span>Role prompt → Generated statement → Model score.</span>
 </li>
 <li id="lab-human-review-point-1">
-<strong>Code independently by hand</strong><span>Use the same instructions; record supporting words.</span>
+<strong>Code independently by hand</strong><span>We use the same instructions and record supporting words.</span>
 </li>
 <li id="lab-human-review-point-2">
-<strong>Try one independent score</strong><span>Choose a statement; quote evidence; compare your 1–7 judgment.</span>
+<strong>Try one independent score</strong><span>We choose a statement, quote evidence and compare our 1–7 judgment.</span>
 </li>
 </ol>
 <div class="source">

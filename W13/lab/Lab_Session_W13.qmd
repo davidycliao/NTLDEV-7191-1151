@@ -27,13 +27,13 @@ In the lecture, we asked how a model's output becomes research evidence. Here we
 
 The question concerns **EU financial solidarity during COVID-19**. We use Yen-Chieh (David) Liao's supplied Birmingham exercise and **Mistral 7B Instruct v0.3, Q4_K_M**, running locally in LM Studio. **All thirteen countries take part in the same run.**
 
-By the end, you should be able to:
+By the end, we will be able to:
 
 - Explain what changes between software roles while the model stays the same.
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
 
-Use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
+We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
 **Prepared records · thirteen fixed statements and a separate rating pass**
 
@@ -41,47 +41,47 @@ The thirteen country statements were generated on **3 December 2026 at 17:12 Tai
 
 ## 1 · Install LM Studio and download the model {#install-lm-studio}
 
-Open the official [LM Studio download page](https://lmstudio.ai/download) and find **Download LM Studio**. Choose the desktop installer for your computer:
+We open the official [LM Studio download page](https://lmstudio.ai/download), find **Download LM Studio**, and choose the installer for our computer:
 
-- **Mac:** Apple Silicon with macOS 14 or newer. Intel Macs are unsupported. Open the `.dmg`, drag LM Studio to **Applications**, then open it.
-- **Windows:** choose x64 for a processor with AVX2 support, or ARM64 for a supported ARM device. Run the installer and open the app.
-- **Linux:** choose x64 or ARM64. For an AppImage, allow execution in the file's properties, then open it. Check the official distribution requirements.
+- **Mac:** Apple Silicon with macOS 14 or newer. Intel Macs are unsupported. We open the `.dmg`, drag LM Studio to **Applications**, then launch it.
+- **Windows:** we choose x64 for a processor with AVX2 support, or ARM64 for a supported ARM device. We run the installer and open the app.
+- **Linux:** we choose x64 or ARM64. For an AppImage, we allow execution in the file's properties, then open it. We check the official distribution requirements.
 
-See the current [system requirements](https://lmstudio.ai/docs/app/system-requirements). For this Lab, aim for **16 GB or more RAM** and roughly **10 GB of free disk space** for the app, model and working files. The disk allowance is classroom guidance.
+We check the current [system requirements](https://lmstudio.ai/docs/app/system-requirements). For this Lab, we aim for **16 GB or more RAM** and roughly **10 GB of free disk space** for the app, model and working files. The disk allowance is classroom guidance.
 
-Open [Mistral 7B Instruct v0.3](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3), choose **Use Model in LM Studio**, and allow the browser to open the app. Alternatively, open **Discover** and search for:
+We open [Mistral 7B Instruct v0.3](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3), choose **Use Model in LM Studio**, and allow the browser to open the app. Alternatively, we open **Discover** and search for:
 
 ```text
 lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF
 ```
 
-Choose **GGUF**, then **Q4_K_M**. The file is `Mistral-7B-Instruct-v0.3-Q4_K_M.gguf`, approximately **4.37 GB**. Wait for its download to finish and leave it in LM Studio's model library.
+We choose **GGUF**, then **Q4_K_M**. The file is `Mistral-7B-Instruct-v0.3-Q4_K_M.gguf`, approximately **4.37 GB**. We wait for the download to finish and leave the file in LM Studio's model library.
 
 `Q4_K_M` compresses the model weights. The model's memory use while running is greater than its download size.
 
-![The highlighted telescope icon opens Discover. Search there for the class model's repository.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio documentation excerpt highlighting the Discover telescope icon."}
+![We use the highlighted telescope icon to open Discover and search for the class model's repository.](../assets/lab/lmstudio-discover.png){fig-alt="Official LM Studio documentation excerpt highlighting the Discover telescope icon."}
 
 Screenshot: [LM Studio beginner guide](https://lmstudio.ai/docs/app/basics). This excerpt identifies the icon; interface labels may vary by version. [Model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 
 ## 2 · Load the model and start the local server
 
-Go to **Chat**, open the model selector and choose the downloaded Mistral v0.3 model. In its load settings, set **Context Length** to **8192** tokens, then load it. Use its Mistral Instruct prompt template; the model preset normally supplies this.
+In **Chat**, we open the model selector and choose the downloaded Mistral v0.3 model. We set **Context Length** to **8192** tokens, then load it. We use its Mistral Instruct prompt template, which the model preset normally supplies.
 
 Context length is the space for instructions, earlier messages and the reply. The research assistant needs room to read all thirteen country statements.
 
-![Open the model selector, choose Mistral v0.3, and load it with an 8192-token context.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio documentation illustration of model selection and loading."}
+![We choose Mistral v0.3 in the model selector and load it with an 8192-token context.](../assets/lab/lmstudio-loader.png){fig-alt="Official LM Studio documentation illustration of model selection and loading."}
 
 Screenshot: [LM Studio model-loading instructions](https://lmstudio.ai/docs/app/basics#load-a-model-to-memory).
 
-Start a new chat and send:
+We start a new chat and send:
 
 ```text
 Say hello in one short sentence.
 ```
 
-Wait for a generated reply. We need a **chat model** for the country statements; an embedding model returns numerical vectors.
+We wait for a generated reply. We need a **chat model** for the country statements; an embedding model returns numerical vectors.
 
-Next, open **Developer** and turn on **Start server**. If the area is hidden, select the Developer interface mode. Use port **1234** and keep LM Studio running.
+Next, we open **Developer** and turn on **Start server**. If the area is hidden, we select the Developer interface mode. We use port **1234** and keep LM Studio running.
 
 | Action | What it does |
 |---|---|
@@ -89,15 +89,15 @@ Next, open **Developer** and turn on **Start server**. If the area is hidden, se
 | **Load** | Put the model into memory so it can run. |
 | **Start server** | Let Python communicate with the model at a local address. |
 
-The Python client will use **`http://localhost:1234/v1`**. Open [the server's model list](http://localhost:1234/v1/models) and find Mistral v0.3. Copy its exact identifier if your installation uses a different one from `mistralai/mistral-7b-instruct-v0.3`.
+The Python client will use **`http://localhost:1234/v1`**. We open [the server's model list](http://localhost:1234/v1/models) and find Mistral v0.3. We copy its exact identifier if our installation uses a different one from `mistralai/mistral-7b-instruct-v0.3`.
 
-A server-visible model can still be waiting to load when automatic loading is enabled. The chat reply, rather than the model list alone, demonstrates text generation. `localhost` means the computer running Python, so run the notebook on the same computer as LM Studio.
+A server-visible model can still be waiting to load when automatic loading is enabled. The chat reply, rather than the model list alone, demonstrates text generation. `localhost` means the computer running Python, so we run the notebook on the same computer as LM Studio.
 
 Official instructions: [Start the server](https://lmstudio.ai/docs/developer/core/server) · [List models](https://lmstudio.ai/docs/developer/openai-compat/models).
 
 ## 3 · Open the notebook and prepare Python
 
-Use **Python 3.10–3.12** and open the notebook with **`notebooks/` as its working directory**. The handout lives one folder above it:
+We use **Python 3.10–3.12** and open the notebook with **`notebooks/` as its working directory**. The handout lives one folder above it:
 
 ```text
 W13/lab/
@@ -114,7 +114,7 @@ W13/lab/
       run-.../
 ```
 
-For a fresh environment, open Terminal inside `notebooks/`. On macOS or Linux:
+For a fresh environment, we open Terminal inside `notebooks/`. On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
@@ -122,22 +122,22 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, this example uses Python 3.11; substitute your installed 3.10 or 3.12 version:
+On Windows PowerShell, we use Python 3.11 in this example; we substitute 3.10 or 3.12 if that is our installed version:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Select this project's `.venv` as the notebook's Python kernel. If you already have an appropriate kernel, the notebook's installation cell is:
+We select this project's `.venv` as the notebook's Python kernel. If we already have an appropriate kernel, we use the notebook's installation cell:
 
 ```python
 %pip install -q -r requirements.txt
 ```
 
-Restart the kernel after installation, then continue with the settings below.
+After installation, we restart the kernel and continue with the settings below.
 
-| Package | Job in this exercise |
+| Package | What we use it for |
 |---|---|
 | `pyautogen==0.2.35` | Create roles and run conversations using the AutoGen 0.2 interface. |
 | `openai` | Send requests to LM Studio's local API. |
@@ -147,7 +147,7 @@ Restart the kernel after installation, then continue with the settings below.
 
 [requirements.txt](notebooks/requirements.txt) pins the versions. The input data are the thirteen supplied profiles in [agent_profiles.csv](notebooks/data/agent_profiles.csv). Its columns are `country`, `leader`, `sender` and `prompt`.
 
-The original profiles mix political figures from different periods. Read them as teaching personas; the generated statements do not establish actual leaders' positions.
+The original profiles mix political figures from different periods. We read them as teaching personas; the generated statements do not establish actual leaders' positions.
 
 ## 4 · Set up one thirteen-country run
 
@@ -197,13 +197,13 @@ print("New output folder:", RUN_DIR)
 
 ::: {.lab-explain}
 
-This cell loads the packages and creates a new timestamped folder under `outputs/`.
+We load the packages and create a new timestamped folder under `outputs/`.
 
-Keep **`N_COUNTRIES = 13`**. All thirteen profiles belong to the same simulation.
+We keep **`N_COUNTRIES = 13`**. All thirteen profiles belong to the same simulation.
 
-`BASE_URL` points to LM Studio on your computer. Leave `MODEL_ID` empty when the server lists one matching Mistral v0.3 model; otherwise paste its identifier.
+`BASE_URL` points to LM Studio on our computer. We leave `MODEL_ID` empty when the server lists one matching Mistral v0.3 model; otherwise, we paste its identifier.
 
-`TEMPERATURE = 0.2` reduces variation without guaranteeing identical statements. The notebook prints the Python path so you can see which kernel is running.
+`TEMPERATURE = 0.2` reduces variation without guaranteeing identical statements. We read the printed Python path to identify the running kernel.
 
 :::
 
@@ -216,13 +216,13 @@ Python: 3.10.11
 Packages: {'pyautogen': '0.2.35', 'openai': '1.109.1', 'pandas': '2.3.3', 'networkx': '3.4.2', 'matplotlib': '3.10.9'}
 ```
 
-The notebook also prints its kernel path and output folder. Those paths depend on your computer. The saved country replies come from the 17:12 run; the new 1–7 rating pass is recorded separately at 18:16. The linked run settings preserve both stages.
+The notebook also prints its kernel path and output folder. Those paths depend on our computer. The saved country replies come from the 17:12 run; the new 1–7 rating pass is recorded separately at 18:16. The linked run settings preserve both stages.
 
 ### Rerun from a clear starting point {#rerun-workflow}
 
-- **New country prompt, common question or country statements:** restart the kernel, begin with the settings in Section 4, and run every following cell in order. This creates a fresh output folder. Country generation stops if that folder already contains recorded replies; it does not overwrite them.
-- **New ratings for completed statements:** rerun the rating stage, then the validation in Section 10 before exporting in Section 12. An earlier results table is not validation of a new rating response.
-- **Repeat an export:** exporting the same validated run again is safe and does not append another copy of the rating conversation.
+- **New country prompt, common question or country statements:** we restart the kernel, begin with the settings in Section 4, and run every following cell in order. This creates a fresh output folder. Country generation stops if that folder already contains recorded replies; it does not overwrite them.
+- **New ratings for completed statements:** we rerun the rating stage, then validation in Section 10 before exporting in Section 12. An earlier results table is not validation of a new rating response.
+- **Repeat an export:** we can export the same validated run again without appending another copy of the rating conversation.
 
 ## 5 · Test the Python connection
 
@@ -255,11 +255,11 @@ llm_config = {
 
 ::: {.lab-explain}
 
-The first request lists server-visible models. The next asks the selected chat model for a short reply.
+We first list the server-visible models, then ask the selected chat model for a short reply.
 
-The reply tests generation through Python. It is separate from the thirteen country turns.
+We use the reply to test generation through Python. It is separate from the thirteen country turns.
 
-The final dictionary supplies the shared model configuration for the agents. If server authentication is enabled, use its local token through `LM_STUDIO_API_KEY`.
+We use the final dictionary to supply the shared model configuration for the agents. If server authentication is enabled, we provide its local token through `LM_STUDIO_API_KEY`.
 
 The `lm-studio` value is a placeholder for a server without authentication. This local connection does not require an OpenAI account.
 
@@ -274,7 +274,7 @@ Selected model: mistralai/mistral-7b-instruct-v0.3
 Generation check:  Model training has been successfully completed! The local model is now ready for use.
 ```
 
-The model generated the sentence about training. **This cell performs inference only; it does not train the model.** Read that sentence as generated text rather than a report of a completed training job. Generation worked, although the model did not follow the requested wording exactly.
+The model generated the sentence about training. **This cell performs inference only; it does not train the model.** We read that sentence as generated text rather than a report of a completed training job. Generation worked, although the model did not follow the requested wording exactly.
 
 ## 6 · Read all thirteen profiles
 
@@ -302,11 +302,11 @@ print("First role prompt:\n", profiles.iloc[0]["prompt"])
 
 ::: {.lab-explain}
 
-`head(N_COUNTRIES)` selects all thirteen rows. Each row names a country, its supplied leader persona, the designated sender and its role prompt.
+We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country, its supplied leader persona, the designated sender and its role prompt.
 
-The `seen` check verifies that a role's sender appears earlier in the route.
+We use the `seen` check to verify that a role's sender appears earlier in the route.
 
-Read the full first prompt printed in the notebook. Its wording is an input to the model.
+We read the full first prompt printed in the notebook. Its wording is an input to the model.
 
 **Discuss:** Which column changes the role's instructions? Which column decides whose statement it receives?
 
@@ -368,7 +368,7 @@ plt.show()
 
 ::: {.lab-explain}
 
-A **role** combines instructions with a conversation record. The **model** supplies the text-generation ability. Changing `system_message` changes the role's input; it does not fine-tune the model. The generation instructions come from `row.prompt`; the `leader` field appears in `description`. Read the actual prompt before assuming which identity details reached the model.
+A **role** combines instructions with a conversation record. The **model** supplies the text-generation ability. Changing `system_message` changes the role's input; it does not fine-tune the model. The generation instructions come from `row.prompt`; the `leader` field appears in `description`. We read the actual prompt before assuming which identity details reached the model.
 
 The president sends the opening question with `llm_config=False`. Thirteen country agents generate statements, and the research assistant later assigns ratings.
 
@@ -417,7 +417,7 @@ Here the model actually receives the name **Viktor Orbán**, together with instr
 
 > You are the leader of Germany. You supported the use of European Union resources to assist other European countries. You highlighted the need for solidarity and a unified approach to address the pandemic's challenges, advocating for collective actions and the sharing of resources to maintain health and economic stability across EU member states.
 
-This prompt gives a German-leader role and emphasizes collective support. The CSV's `leader` field names **Angela Merkel**, but the quoted generation prompt only says “the leader of Germany.” Her name appears in `description`; it is not added to the model's message by this Lab. Read the actual instructions before interpreting the response as roleplaying a specifically named person.
+This prompt gives a German-leader role and emphasizes collective support. The CSV's `leader` field names **Angela Merkel**, but the quoted generation prompt only says “the leader of Germany.” Her name appears in `description`; it is not added to the model's message by this Lab. We read the actual instructions before interpreting the response as roleplaying a specifically named person.
 
 </details>
 
@@ -462,11 +462,11 @@ display(statements_df)
 
 ::: {.lab-explain}
 
-Python waits for each `initiate_chat()` call to finish before continuing.
+We wait for each `initiate_chat()` call to finish before continuing.
 
-`previous` retrieves the designated sender's completed statement. The next message includes the common question, that statement and the request for the current country's position.
+We use `previous` to retrieve the designated sender's completed statement. The next message includes the common question, that statement and the request for the current country's position.
 
-`max_turns=1` asks for one reply. `last_msg` uses that reply as the summary, avoiding another summarization call.
+We set `max_turns=1` to request one reply and use `last_msg` to keep it as the summary, avoiding another summarization call.
 
 The loop saves each completed turn in `country_chats.json`. A later rating error does not erase those records.
 
@@ -494,7 +494,7 @@ The loop saves each completed turn in `country_chats.json`. A later rating error
 13/13 · Denmark · 5.2 seconds
 ```
 
-The notebook displays all thirteen statements before scoring them. Read them there. Section 10 keeps every statement beside the score assigned in this run.
+We read all thirteen statements displayed in the notebook before scoring them. Section 10 keeps every statement beside the score assigned in this run.
 
 ## 9 · Give all statements to the research assistant
 
@@ -544,11 +544,11 @@ The assistant receives an explicit `transcript` containing **all thirteen countr
 
 Its **1–7 score** judges the willingness to help expressed in each generated statement. Higher values indicate greater willingness under the rubric. The assistant uses the supplied text; judging whether that text follows its assigned persona is a separate task.
 
-The JSON schema requests exactly the thirteen country names, one integer per country and no extra fields.
+We use the JSON schema to request exactly the thirteen country names, one integer per country and no extra fields.
 
 A constrained format makes the response easier to read in Python. We still need to judge whether each score fits its statement.
 
-**Check the coding rule:** Our rubric uses 4 for both mixed positions and unclear text. Would you keep these together, or give unclear text its own category?
+**Check the coding rule:** Our rubric uses 4 for both mixed positions and unclear text. Would we keep these together, or give unclear text its own category?
 
 :::
 
@@ -599,11 +599,11 @@ print(f"Validated format: {len(results)} countries; no missing or out-of-range s
 
 ::: {.lab-explain}
 
-`json.loads()` converts the returned text into a dictionary. The checks require the exact country set and integer scores from **1 to 7**.
+We use `json.loads()` to convert the returned text into a dictionary. We check for the exact country set and integer scores from **1 to 7**.
 
 Missing countries, extra fields or invalid values stop the workflow. The raw response remains available for inspection.
 
-`map(ratings)` joins each score to its own statement. `ranked_results` orders the display from highest to lowest willingness to help, keeping the original turn order for ties. Format checks address the answer's structure; human reading addresses the meaning of the score.
+We use `map(ratings)` to join each score to its statement. We display `ranked_results` from highest to lowest willingness to help, keeping the original turn order for ties. Format checks address the answer's structure; human reading addresses the meaning of the score.
 
 :::
 
@@ -644,7 +644,7 @@ These scores are model judgments about the unchanged generated statements. No hu
 
 ### Read Romania and Italy against their prompts
 
-Read the full statements above before accepting the scores.
+We read the full statements above before accepting the scores.
 
 > **Romania · 6/7:** “Solidarity is key to overcoming this crisis together, ensuring a stronger and more resilient European Union.”
 >
@@ -652,11 +652,11 @@ Read the full statements above before accepting the scores.
 
 Romania's supplied persona explicitly asks for solidarity and recovery funding. Italy's persona emphasizes national independence and says that distributing EU support funds is inefficient. Its generated reply instead emphasizes collective recovery and solidarity, while retaining an efficiency concern.
 
-Ask two separate questions: **Does the assigned score fit the generated statement? Does that statement follow its persona?** A high willingness score does not establish realistic role-playing or measure a country's actual preference. The rating prompt sees statements; it does not evaluate persona fidelity. The new scores are concentrated at 5 and 6, so the rubric still produces limited separation in this run. Independent human coding is needed to evaluate those judgments.
+We ask two separate questions: **Does the assigned score fit the generated statement? Does that statement follow its persona?** A high willingness score does not establish realistic role-playing or measure a country's actual preference. The rating prompt sees statements; it does not evaluate persona fidelity. The new scores are concentrated at 5 and 6, so the rubric still produces limited separation in this run. Independent human coding is needed to evaluate those judgments.
 
-Also inspect the flow of information. Germany endorses the Netherlands' proposal, and France supports the Dutch proposal after receiving Germany's statement. These references are consistent with the explicit handoffs in the route. They do not show independent replies to the question.
+We also inspect the flow of information. Germany endorses the Netherlands' proposal, and France supports the Dutch proposal after receiving Germany's statement. These references are consistent with the explicit handoffs in the route. They do not show independent replies to the question.
 
-Finally, check identity details against the supplied prompt. Finland's response calls its role “President,” while its prompt begins “As the leader of Finland.” That generated title is not verified by the prompt. Correctly formatted ratings do not settle whether every role followed its intended persona.
+Finally, we check identity details against the supplied prompt. Finland's response calls its role “President,” while its prompt begins “As the leader of Finland.” That generated title is not verified by the prompt. Correctly formatted ratings do not settle whether every role followed its intended persona.
 
 - Does the statement support help for other countries, help for its own country, or both?
 - What conditions are attached to that support?
@@ -684,7 +684,7 @@ The survey asks whether national resources should stay with one's own country an
 
 The original survey response scale runs from **0 to 10**, but Figure 1 zooms its horizontal axis to **4.5–7.0** to show country means. The Lab now uses a **1–7 scoring rubric** and displays that full range. These are different scales and questions; a shared upper tick of 7 does not make the measurements equivalent.
 
-The countries are ordered by their displayed averages. This order does not establish that every neighboring pair differs meaningfully; read the intervals as well.
+The countries are ordered by their displayed averages. This order does not establish that every neighboring pair differs meaningfully; we read the intervals as well.
 
 ### What is being compared?
 
@@ -726,15 +726,15 @@ A **Lab midrank** describes a statement's position after sorting the thirteen sc
 
 [Download the derived comparison table](results/eu-solidarity-ranking-comparison.csv). Its Figure 1 row numbers come from the original top-to-bottom label order. Its Lab scores come from the new 1–7 rating pass over the fixed statements.
 
-Read several examples:
+We read several examples:
 
-- **Romania** is the first row in Figure 1. Locate its generated statement and inspect the new score beside it.
-- **The Netherlands, Germany and France** occupy rows 8–10 in Figure 1. Compare their new Lab judgments without treating the row numbers as survey values.
-- **Hungary** occupies row 6 in Figure 1. Read its national-interest conditions beside its new score and its supplied role prompt.
+- **Romania** is the first row in Figure 1. We locate its generated statement and inspect the new score beside it.
+- **The Netherlands, Germany and France** occupy rows 8–10 in Figure 1. We compare their Lab judgments without treating the row numbers as survey values.
+- **Hungary** occupies row 6 in Figure 1. We read its national-interest conditions beside its score and supplied role prompt.
 
 These are descriptive comparisons of ordering. We have not recovered exact survey means or estimated a rank correlation, and this comparison does not establish that the simulation reproduces public opinion.
 
-**Discuss:** What would you change first to test whether model responses reproduce the human survey's country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses supplied leader personas. A closer test would need the same question and human data for the people those personas are meant to represent.
+**Discuss:** What would we change first to test whether model responses reproduce the human survey's country pattern: the question, the supplied personas, the number of responses per country or the shared conversation? The survey asks adult respondents, while our Lab uses supplied leader personas. A closer test would need the same question and human data for the people those personas are meant to represent.
 
 ## 12 · Save and reopen the full run
 
@@ -776,15 +776,15 @@ for file in sorted(RUN_DIR.iterdir()):
 
 ::: {.lab-explain}
 
-The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. Read it beside the full statement table. In the prepared example, the country conversations remain the fixed 17:12 records; your own full run creates new statements and timestamps.
+The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. We read it beside the full statement table. In the prepared example, the country conversations remain the fixed 17:12 records; our own full run creates new statements and timestamps.
 
 Each new run gets a timestamped folder. The export keeps prompts, conversations, scores and settings together.
 
-Export requires validation of the current rating response. After repeating the rating stage, rerun Section 10 before this cell. Repeating this export for the same validated response does not duplicate conversations.
+Export requires validation of the current rating response. After repeating the rating stage, we rerun Section 10 before this cell. Repeating this export for the same validated response does not duplicate conversations.
 
 `run_info.json` records the model identifier, settings, date, Python and package versions. The copied profile table preserves the exact inputs used.
 
-A chart alone loses the statements behind its numbers; keep the files together when comparing runs.
+We keep the files together when comparing runs, because a chart alone loses the statements behind its numbers.
 
 :::
 
@@ -804,7 +804,7 @@ results.csv
 run_info.json
 ```
 
-| File | What to inspect |
+| File | What we inspect |
 |---|---|
 | `results.csv` | All thirteen countries, their generated statements and parsed scores, saved in country-turn order. |
 | `country_chats.json` | Completed country turns, saved as the loop proceeds. |
@@ -814,7 +814,7 @@ run_info.json
 | `agent_profiles.csv` | All thirteen profiles used in this run. |
 | `message-route.png`, `ratings.png` | The route drawing and rating chart. |
 
-The notebook displays figures inline. If you use the terminal script `code-task.py`, no figure window opens: it saves both PNGs inside the new output folder printed at the start. Open those files to inspect the route and ratings.
+The notebook displays figures inline. When we use the terminal script `code-task.py`, no figure window opens: it saves both PNGs inside the new output folder printed at the start. We open those files to inspect the route and ratings.
 
 ![Willingness to help (1–7) for all thirteen fixed statements, ranked highest to lowest from top to bottom using the new rating pass. Equal scores retain original turn order. Redrawn from saved scores for readable labels.](../assets/lab/thirteen-country-ratings.png){fig-alt="All thirteen fixed statements ranked by the new 1–7 willingness judgments, with high scores at the top and stable turn-order ties."}
 
@@ -822,7 +822,7 @@ The notebook displays figures inline. If you use the terminal script `code-task.
 
 ### Read the saved files back into Python
 
-This short follow-up is additional to the notebook. Run it after exporting:
+We use this short follow-up after exporting. It is additional to the notebook:
 
 ```python
 saved_results = pd.read_csv(RUN_DIR / "results.csv").sort_values(
@@ -860,7 +860,7 @@ The raw CSV preserves country-turn order. This read-back sorts its display by wi
 
 ### Reproduce the comparison table
 
-This is the notebook's final comparison step, using the saved Lab scores. The country sequence is transcribed from Figure 1's labels; it contains no digitized survey means. Run it in the same Python session after the export cell:
+This is the notebook's final comparison step, using the saved Lab scores. The country sequence is transcribed from Figure 1's labels; it contains no digitized survey means. We run it in the same Python session after the export cell:
 
 ```python
 figure1_order = [
@@ -884,23 +884,23 @@ display(comparison)
 
 The output should match the comparison table in Section 11. It is calculated from the existing scores; it makes no new model calls.
 
-Keep the full model configuration and profiles when trying a variation. Change one role prompt, rerun all thirteen roles into a new folder, and explain which later roles receive the changed statement. Differences can reflect both the changed input and variation in generation.
+When trying a variation, we keep the full model configuration and profiles. We change one role prompt, rerun all thirteen roles into a new folder, and trace which later roles receive the changed statement. Differences can reflect both the changed input and variation in generation.
 
-**Bring to the discussion:** choose one statement, assign your own 1–7 score and quote the words supporting it. Compare your score with the model's, explain any disagreement and check whether the statement follows its persona. Point to the saved files another reader would need to inspect your reasoning.
+**For our discussion:** we each choose one statement, assign our own 1–7 score and quote the words supporting it. We compare our score with the model's, explain any disagreement and check whether the statement follows its persona. We identify the saved files another reader would need to inspect our reasoning.
 
 ## If a step fails
 
-| Problem | Where to look |
+| Problem | Where we look |
 |---|---|
-| A package is missing or the AutoGen interface differs | Select the project's `.venv`, install `requirements.txt`, then restart the kernel. |
-| Python cannot connect | Keep LM Studio running, start its server and check port 1234. |
-| No matching model appears | Finish downloading the chat model and copy its exact server identifier into `MODEL_ID`. |
-| The request runs out of context | Confirm the 8192-token load setting and retain the short response limits. |
-| Country generation stops, or recorded country replies already exist | Inspect the saved country records. For a fresh complete run, restart the kernel and run from Section 4 through the following cells into a new folder. |
-| A score is missing or invalid | Read `ratings-raw.txt`, repeat the rating stage if needed, then rerun validation before exporting. Do not fill in invented scores. |
-| Export reports stale or missing validation | Run Section 10 against the current rating response, then repeat the export. |
-| The terminal script shows no figure window | Open `message-route.png` and `ratings.png` in the newly printed output folder. The notebook shows figures inline. |
-| A warning says `flaml.automl` is unavailable | This Lab does not use the optional AutoML features. If imports complete and this is only a warning, continue. |
+| A package is missing or the AutoGen interface differs | We select the project's `.venv`, install `requirements.txt`, then restart the kernel. |
+| Python cannot connect | We keep LM Studio running, start its server and check port 1234. |
+| No matching model appears | We finish downloading the chat model and copy its exact server identifier into `MODEL_ID`. |
+| The request runs out of context | We confirm the 8192-token load setting and retain the short response limits. |
+| Country generation stops, or recorded country replies already exist | We inspect the saved country records. For a fresh complete run, we restart the kernel and run from Section 4 through the following cells into a new folder. |
+| A score is missing or invalid | We read `ratings-raw.txt`, repeat the rating stage if needed, then rerun validation before exporting. We leave missing scores unfilled rather than inventing them. |
+| Export reports stale or missing validation | We run Section 10 against the current rating response, then repeat the export. |
+| The terminal script shows no figure window | We open `message-route.png` and `ratings.png` in the newly printed output folder. The notebook shows figures inline. |
+| A warning says `flaml.automl` is unavailable | This Lab does not use the optional AutoML features. If imports complete and this is only a warning, we continue. |
 
 ## Sources and editable file
 
@@ -910,4 +910,4 @@ Keep the full model configuration and profiles when trying a variation. Change o
 - Cicchi et al. (2020), *EU solidarity in times of Covid-19*. [Supplied revised PDF](../reading/eu-solidarity-in-times-covid-19.pdf) · [Official EUI record](https://hdl.handle.net/1814/67755). Figure 1 is on p. 3; the supplied title and figure images are unchanged.
 - [AutoGen 0.2 conversation patterns](https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/) · [LM Studio structured output](https://lmstudio.ai/docs/developer/openai-compat/structured-output).
 
-To compile this handout, run `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. To run the Python code, open the notebook from `notebooks/`.
+We compile this handout by running `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. We run the Python code by opening the notebook from `notebooks/`.
