@@ -14,7 +14,7 @@ Text as Data · National Taiwan University · Fall 2026 (115-1)
 2. **LLMs in behavioral simulations:** Case 5 predicts answers from rich self-reports, Case 6 compares simulations with a human experiment, Case 7 coordinates a multi-agent survey in Taiwan, and Case 8 gives agents formal bargaining choices.
 3. **LLMs as research subjects:** Case 9 examines state media and model responses; Case 10 compares the reliability and governance choices of open-weight models.
 4. **Practical tools:** Ollama, LM Studio, Microsoft AutoGen, Microsoft Agent Framework and LangGraph distinguish running a model from coordinating a workflow.
-5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we run a thirteen-country multi-agent workflow with explicit fictional policy priorities, inspect its 1–7 ratings beside the archived baseline, then review a separate 0–10 survey-item calibration and Wordfish analysis.
+5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we run a thirteen-country multi-agent workflow with explicit fictional policy priorities, inspect its 1–7 ratings beside the archived baseline, then review a separate 0–10 survey-item calibration and compare Wordfish positions with the MAS ratings.
 
 The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides and four reference slides. We use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
 
@@ -32,7 +32,7 @@ The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides 
 | Lab · Compare with the survey article | 71–73 |
 | Lab · Saved files and human review | 74–76 |
 | Lab · Separate survey-item calibration | 77–79 |
-| Lab · Wordfish results for the generated statements | 80 |
+| Lab · Wordfish positions beside MAS ratings | 80 |
 | References | 81–84 |
 
 ## Notebook Lab
@@ -47,7 +47,7 @@ The human-survey comparison follows Figure 1's country order. Its item remains *
 
 The archived [persona-calibration.ipynb](lab/notebooks/persona-calibration.ipynb) asks that original 0–10 survey question in fresh, independent conversations. Original and adjusted profiles each receive ten draws for thirteen countries: **260 recorded calls on December 4, 2026**. Their mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**. Because the survey pattern informed those profiles, this demonstrates calibration, not independent validation. This separate exercise does not replace the MAS comparison.
 
-The **Wordfish** analysis also remains an archive: it reads the thirteen original full statements. Its fitted coordinate describes lexical differences, with no preset willingness-to-help meaning. The lecture shows that saved result; the R code and supporting files stay in the Lab.
+The current **Wordfish comparison** uses the same thirteen policy-profile statements as the research assistant. Wordfish estimates a position from word counts; the assistant applies the **1–7 willingness rubric**. We compare them on separate axes and inspect the words behind any agreement or disagreement. Wordfish has no preset willingness meaning. [Slide 80](slide/week13.html#/lab-wordfish-results) shows the comparison; [Lab Section 14](lab/Lab_Session_W13.html#wordfish-generated-statements) contains the R code and outputs. The original-statement Wordfish fit remains archived.
 
 ## Edit and render
 

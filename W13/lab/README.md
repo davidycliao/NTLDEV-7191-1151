@@ -32,13 +32,15 @@ A separate [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) comp
 
 [Recorded survey-item means](results/persona-calibration-summary.csv) · [All 260 responses](results/persona-calibration-responses.csv) · [Model settings and provenance](results/persona-calibration-run-info.json).
 
-## 3 · Our Wordfish analysis in R
+## 3 · Our Wordfish comparison in R
 
-We apply [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) to the **thirteen original full generated statements** in [the saved CSV](results/thirteen-country-results.csv). We open the script in RStudio with `notebooks/` as our working directory; it uses `quanteda`, `quanteda.textmodels` and `ggplot2`. This step needs no new model calls. We read the fitted text positions alongside their source words; the coordinate has no preset willingness-to-help label.
+We open [Lab Section 14](Lab_Session_W13.html#wordfish-generated-statements) and [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) in RStudio, with `notebooks/` as our working directory. The script defaults to the **thirteen current policy-profile statements** in [mas-policy-results.csv](results/mas-policy-results.csv). It uses `quanteda`, `quanteda.textmodels` and `ggplot2`; this step needs no new model calls.
 
-This archived analysis does not refit the revised policy-profile statements. The handout contains the R code and supporting files. The lecture's Wordfish page shows the result, with no R code on that slide.
+Wordfish fits text positions from word counts without reading the assistant's scores. We then join those positions to the **1–7 willingness ratings of the same thirteen statements**. The comparison uses separate axes because the two methods have different units. We inspect the vocabulary and the rating rubric before interpreting agreement or disagreement; a Wordfish position is not automatically a willingness score.
 
-[Estimated positions](results/wordfish-generated-statements-positions.csv) · [Term estimates](results/wordfish-generated-statements-terms.csv) · [Preparation counts](results/wordfish-generated-statements-preparation.csv) · [Diagnostics](results/wordfish-generated-statements-diagnostics.csv) · [Result plot](../assets/lab/wordfish-generated-statements.png).
+[Slide 80](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W13/slide/week13.html#/lab-wordfish-results) shows the comparison without R code. [Comparison CSV](results/wordfish-policy-statements-comparison.csv) · [Estimated positions](results/wordfish-policy-statements-positions.csv) · [Term estimates](results/wordfish-policy-statements-terms.csv) · [Preparation counts](results/wordfish-policy-statements-preparation.csv) · [Diagnostics](results/wordfish-policy-statements-diagnostics.csv) · [Comparison plot](../assets/lab/wordfish-policy-comparison.png).
+
+The original-statement fit remains in [our results archive](results/README.md#archive--wordfish-of-the-original-generated-statements). The script's original-profile option uses those earlier texts; we keep their saved outputs separate from the current comparison.
 
 ## Rendering our handout
 

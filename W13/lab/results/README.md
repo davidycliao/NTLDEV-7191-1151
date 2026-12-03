@@ -26,6 +26,18 @@ Our first complete attempt exposed an identity error: Finland called itself Germ
 
 We read every score beside the generated wording and check whether the role retained its conditions. A score describes that statement, rather than the preferences of an actual government or its citizens. The revised inputs are classroom policy roles, not nationally representative personas. Any before-and-after difference comes from a model run under the recorded setup; we do not treat one run as a stable causal estimate.
 
+## Current comparison · Wordfish and assistant ratings
+
+We fit Wordfish to the **same thirteen policy-profile statements** in [mas-policy-results.csv](mas-policy-results.csv), using word counts rather than assistant ratings as input. We then join the fitted text positions to the existing **1–7 willingness scores**. The plot uses separate axes: Wordfish coordinates and rubric scores have different units. Similar ordering alone would not validate Wordfish as a measure of willingness.
+
+- [Comparison plot](../../assets/lab/wordfish-policy-comparison.png) · [Joined comparison data](wordfish-policy-statements-comparison.csv)
+- [Positions and model standard errors](wordfish-policy-statements-positions.csv)
+- [Feature coefficients and document locations](wordfish-policy-statements-terms.csv)
+- [Preparation counts](wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](wordfish-policy-statements-diagnostics.csv)
+- [R script](../notebooks/wordfish_generated_statements.R) · [Lab Section 14](../Lab_Session_W13.html#wordfish-generated-statements) · [Slide 80](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W13/slide/week13.html#/lab-wordfish-results)
+
+We inspect the words and complete statements to understand any agreement or disagreement. The Wordfish sign is arbitrary, and its uncertainty belongs to the fitted text model rather than a sample of citizens. The R script defaults to the policy-profile texts; its original-profile option retains the archived analysis below.
+
 ## Archived baseline · Supplied historical profiles
 
 The thirteen original country statements were generated on **3 December 2026, 17:12 Asia/Taipei**. A separate inference pass at **18:16 Asia/Taipei** on the same date rated those fixed statements with the new **1–7 willingness-to-help rubric**. The country replies are unchanged; the ratings are newly generated judgments, not an arithmetic rescaling. Nine statements received 6 and four received 5. We retain these files as the comparison baseline; `PROFILE_SET = "original"` loads the associated profiles for a new run.

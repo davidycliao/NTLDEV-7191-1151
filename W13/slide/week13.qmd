@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:10:55 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:19:20 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -1429,19 +1429,19 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 :::
 
-## What separates the generated statements? {#lab-wordfish-results .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .lab-wordfish-slide .english-notes}
+## Compare ratings and Wordfish positions {#lab-wordfish-results .opening-slide .role-section .case-guided .lab-slide .lab-full-figure-slide .lab-wordfish-slide .english-notes}
 
-<div class="case-study-label">Lab · Wordfish results · New fit of the original 13 generated statements</div>
+<div class="case-study-label">Lab · Same December 4 policy-role texts · Two different measurements</div>
 
 ::: {.slide-body}
 
-<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-wordfish-results-output"><img src="../assets/lab/wordfish-generated-statements.png" alt="Actual Wordfish positions of thirteen generated statements; sign is arbitrary and bars show conditional model uncertainty."></figure><ol class="lab-points"><li id="lab-wordfish-results-point-0"><strong>Return to the original texts</strong><span>13 generated statements · 92 retained word features.</span></li><li id="lab-wordfish-results-point-1"><strong>Read an exploratory text position</strong><span>Arbitrary sign; bars = theta ± 1.96 model SE.</span></li><li id="lab-wordfish-results-point-2"><strong>Read words before naming the axis</strong><span>Proposal / comprehensive ↔ allocate / safeguarding. Not a validated willingness scale.</span></li></ol></div>
+<figure class="lab-route-full" id="lab-wordfish-results-output" style="position:relative;width:865.45px;max-width:100%;margin:0 auto"><img src="../assets/lab/wordfish-policy-comparison.png" style="width:100%;height:auto;max-height:none" alt="The same thirteen December 4 policy-role statements, with RA willingness ratings on the left and Wordfish lexical positions on a separate horizontal scale on the right."><span class="case-region" id="lab-wordfish-results-left" style="left:11.200000000000001%;top:15.299999999999999%;width:43.3%;height:74.5%"></span><span class="case-region" id="lab-wordfish-results-right" style="left:55.800000000000004%;top:15.299999999999999%;width:43.1%;height:74.5%"></span><span class="case-region" id="lab-wordfish-results-france" style="left:0.8%;top:65.4%;width:98.5%;height:4.3%"></span><span class="case-region" id="lab-wordfish-results-finland" style="left:0.8%;top:75.0%;width:98.5%;height:4.3%"></span></figure><ol class="lab-points"><li id="lab-wordfish-results-point-0"><strong>Same 13 statements</strong><span>Read each country row across both panels.</span></li><li id="lab-wordfish-results-point-1"><strong>Different horizontal scales</strong><span>RA: 1–7 rubric. Wordfish: word counts; arbitrary sign.</span></li><li id="lab-wordfish-results-point-2"><strong>Read France and Finland</strong><span>RA: 7 versus 4. Both use “broad grants”; read the sentences.</span></li></ol>
 
-<div class="source"><a href="../lab/Lab_Session_W13.html#wordfish-generated-statements">Lab §14 · R code and interpretation</a> · <a href="../lab/results/wordfish-generated-statements-positions.csv">Recorded positions</a> · New quanteda fit; not a reproduction of the Birmingham estimates</div>
+<div class="source"><a href="../lab/Lab_Session_W13.html#wordfish-generated-statements">Lab §14 · R code and interpretation</a> · <a href="../lab/results/wordfish-policy-statements-comparison.csv">Same-text comparison CSV</a> · <a href="../lab/results/wordfish-policy-statements-terms.csv">Word coefficients</a> · Wordfish sign is arbitrary</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-0&quot;]" data-note-indices="0" data-step-label="Return to the original texts"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-1&quot;]" data-note-indices="1" data-step-label="Read an exploratory text position"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-2&quot;]" data-note-indices="2" data-step-label="Read words before naming the axis"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-0&quot;]" data-note-indices="0" data-step-label="Same 13 statements"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-wordfish-results-left&quot;, &quot;#lab-wordfish-results-right&quot;, &quot;#lab-wordfish-results-point-1&quot;]" data-note-indices="1" data-step-label="Different horizontal scales"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-wordfish-results-france&quot;, &quot;#lab-wordfish-results-finland&quot;, &quot;#lab-wordfish-results-point-2&quot;]" data-note-indices="2" data-step-label="Read France and Finland"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 

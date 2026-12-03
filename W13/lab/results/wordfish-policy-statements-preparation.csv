@@ -1,0 +1,14 @@
+"country","tokens_after_tokenization","tokens_after_label_and_stopword_removal","tokens_retained","features_retained"
+"Romania",63,43,30,28
+"Poland",50,36,21,21
+"Greece",70,48,32,30
+"Italy",89,62,54,46
+"Lithuania",95,64,55,49
+"Sweden",86,58,42,39
+"Hungary",63,44,33,31
+"Spain",84,55,38,34
+"Netherlands",52,35,23,23
+"Germany",63,41,30,30
+"France",89,65,43,42
+"Finland",68,47,35,33
+"Denmark",69,46,37,37

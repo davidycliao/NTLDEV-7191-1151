@@ -127,3 +127,11 @@
 /.quarto/
 **/__pycache__/
 .DS_Store
+
+# Same-text comparison of the policy MAS ratings and Wordfish.
+!/lab/results/wordfish-policy-statements-positions.csv
+!/lab/results/wordfish-policy-statements-terms.csv
+!/lab/results/wordfish-policy-statements-preparation.csv
+!/lab/results/wordfish-policy-statements-diagnostics.csv
+!/lab/results/wordfish-policy-statements-comparison.csv
+!/assets/lab/wordfish-policy-comparison.png

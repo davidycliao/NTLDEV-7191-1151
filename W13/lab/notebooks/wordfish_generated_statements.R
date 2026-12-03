@@ -9,18 +9,23 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
-# 1. We locate the unchanged full statements.
+# 1. We choose the saved statements. Ratings are excluded from the fitted count matrix.
+PROFILE_SET <- "policy"  # "policy" is the current MAS run; "original" is the archived baseline.
+input_files <- c(policy = "mas-policy-results.csv", original = "thirteen-country-results.csv")
+output_prefixes <- c(policy = "wordfish-policy-statements", original = "wordfish-generated-statements")
+if (!PROFILE_SET %in% names(input_files)) stop("PROFILE_SET must be policy or original.")
+output_prefix <- unname(output_prefixes[PROFILE_SET])
 script_arg <- grep("^--file=", commandArgs(), value = TRUE)
 lab_dir <- if (length(script_arg)) {
   normalizePath(file.path(dirname(sub("^--file=", "", script_arg[1])), ".."))
 } else {
   normalizePath("..")  # We source this file with notebooks/ as our working directory.
 }
-input_path <- file.path(lab_dir, "results", "thirteen-country-results.csv")
+input_path <- file.path(lab_dir, "results", unname(input_files[PROFILE_SET]))
 if (!file.exists(input_path)) stop("We run from notebooks/ or use Rscript with this file's full path.")
 input_md5 <- unname(tools::md5sum(input_path))
-texts <- read.csv(input_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
-texts <- texts[c("country", "statement")]
+recorded <- read.csv(input_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+texts <- recorded[c("country", "statement")]
 stopifnot(nrow(texts) == 13, !anyNA(texts), !anyDuplicated(texts$country))
 results_dir <- file.path(lab_dir, "results")
 # The flat Lab ZIP keeps assets inside its root; the repository keeps them one level above lab/.
@@ -87,17 +92,33 @@ terms <- data.frame(
 terms <- terms[order(terms$beta, terms$feature), ]
 rownames(terms) <- NULL
 
+# We compare with the saved RA judgments only after fitting the text counts.
+# Both ranks put the highest observed value first; Wordfish's sign remains arbitrary.
+comparison <- merge(recorded[c("country", "rating")], positions[c("country", "theta", "se_theta")],
+                    by = "country", sort = FALSE)
+names(comparison)[names(comparison) == "rating"] <- "ra_rating_1_7"
+comparison$ra_midrank <- rank(-comparison$ra_rating_1_7, ties.method = "average")
+comparison$wordfish_rank <- rank(-comparison$theta, ties.method = "average")
+figure1_order <- c("Romania", "Poland", "Greece", "Italy", "Lithuania", "Hungary", "Spain",
+                   "Netherlands", "Germany", "France", "Sweden", "Finland", "Denmark")
+comparison <- comparison[match(figure1_order, comparison$country), ]
+rownames(comparison) <- NULL
+stopifnot(nrow(comparison) == 13, !anyNA(comparison),
+          all(comparison$ra_rating_1_7 %in% 1:7))
+spearman_ra_theta <- cor(comparison$ra_rating_1_7, comparison$theta, method = "spearman")
+
 # This installed package exposes no convergence flag or iteration count.
 # Finite estimates and absent warnings are useful checks, not proof of convergence.
 convergence_status <- paste0("Not exposed by quanteda.textmodels ", packageVersion("quanteda.textmodels"),
                              "; formal convergence is not certified")
 diagnostics <- data.frame(
-  item = c("input_file", "input_md5", "run_utc", "R", "quanteda", "quanteda.textmodels", "ggplot2",
+  item = c("input_file", "input_md5", "profile_set", "run_utc", "R", "quanteda", "quanteda.textmodels", "ggplot2",
            "documents", "features_before_rare_term_removal", "features_retained", "tokens_retained",
            "min_document_frequency", "matrix", "stemming", "sign_anchors", "dispersion", "priors",
            "tolerances", "absolute_error_convergence", "finite_estimates", "fit_warning_count", "fit_warnings",
-           "convergence_status", "uncertainty", "interpretation"),
-  value = c("results/thirteen-country-results.csv", input_md5,
+           "convergence_status", "uncertainty", "interpretation",
+           "ra_midrank_order", "wordfish_rank_order", "spearman_ra_theta", "comparison_interpretation"),
+  value = c(file.path("results", unname(input_files[PROFILE_SET])), input_md5, PROFILE_SET,
             format(Sys.time(), tz = "UTC", usetz = TRUE), R.version.string,
             as.character(packageVersion("quanteda")), as.character(packageVersion("quanteda.textmodels")),
             as.character(packageVersion("ggplot2")), ndoc(counts), nfeat(clean_counts), nfeat(counts),
@@ -106,14 +127,59 @@ diagnostics <- data.frame(
             "1e-6, 1e-8", "TRUE", finite_estimates, length(fit_warnings),
             if (length(fit_warnings)) paste(fit_warnings, collapse = " | ") else "None reported",
             convergence_status, "theta +/- 1.96 * model SE; conditional on this Poisson model, not population intervals",
-            "Exploratory lexical axis among thirteen short model-generated texts; not EU willingness or a validated population measure")
+            "Exploratory lexical axis among thirteen short model-generated texts; not EU willingness or a validated population measure",
+            "Descending RA rating; highest = 1; average tied ranks",
+            "Descending theta; highest = 1; arbitrary sign",
+            spearman_ra_theta,
+            "Descriptive association of two readings of the same texts; not accuracy or independent validation. Reversing theta reverses rho.")
 )
-write.csv(positions, file.path(results_dir, "wordfish-generated-statements-positions.csv"), row.names = FALSE)
-write.csv(terms, file.path(results_dir, "wordfish-generated-statements-terms.csv"), row.names = FALSE)
-write.csv(preparation, file.path(results_dir, "wordfish-generated-statements-preparation.csv"), row.names = FALSE)
-write.csv(diagnostics, file.path(results_dir, "wordfish-generated-statements-diagnostics.csv"), row.names = FALSE)
+write.csv(positions, file.path(results_dir, paste0(output_prefix, "-positions.csv")), row.names = FALSE)
+write.csv(terms, file.path(results_dir, paste0(output_prefix, "-terms.csv")), row.names = FALSE)
+write.csv(preparation, file.path(results_dir, paste0(output_prefix, "-preparation.csv")), row.names = FALSE)
+write.csv(diagnostics, file.path(results_dir, paste0(output_prefix, "-diagnostics.csv")), row.names = FALSE)
 
-# 4. We plot lexical positions with conditional model uncertainty.
+# 4. We display the two readings on separate scales.
+if (PROFILE_SET == "policy") {
+  write.csv(comparison, file.path(results_dir, paste0(output_prefix, "-comparison.csv")), row.names = FALSE)
+  ra <- data.frame(country = comparison$country, value = comparison$ra_rating_1_7,
+                   lower = comparison$ra_rating_1_7, upper = comparison$ra_rating_1_7,
+                   measure = "RA willingness rating (1–7)")
+  wf <- data.frame(country = comparison$country, value = comparison$theta,
+                   lower = comparison$theta - 1.96 * comparison$se_theta,
+                   upper = comparison$theta + 1.96 * comparison$se_theta,
+                   measure = "Wordfish lexical position (theta)")
+  paired <- rbind(ra, wf)
+  panel_order <- c("RA willingness rating (1–7)", "Wordfish lexical position (theta)")
+  paired$country <- factor(paired$country, levels = rev(figure1_order))
+  paired$measure <- factor(paired$measure, levels = panel_order)
+  bounds <- data.frame(country = factor(rep(figure1_order[1], 2), levels = rev(figure1_order)),
+                       value = c(1, 7),
+                       measure = factor(rep(panel_order[1], 2), levels = panel_order))
+  comparison_plot <- ggplot(paired, aes(x = value, y = country)) +
+    geom_blank(data = bounds) +
+    geom_errorbar(data = subset(paired, measure == panel_order[2]),
+                  aes(xmin = lower, xmax = upper), orientation = "y",
+                  width = 0.18, linewidth = 0.65, colour = "#6B8E8A") +
+    geom_point(aes(colour = measure), size = 3.1) +
+    facet_grid(. ~ measure, scales = "free_x") +
+    scale_colour_manual(values = c("#247BAF", "#315858"), guide = "none") +
+    scale_x_continuous(breaks = function(x) pretty(x, n = 7)) +
+    scale_y_discrete(limits = rev(figure1_order)) +
+    labs(title = "Same MAS texts: RA ratings and Wordfish",
+         subtitle = paste("13 statements |", nfeat(counts), "retained terms | separate horizontal scales"),
+         x = NULL, y = NULL,
+         caption = "Wordfish bars: theta ± 1.96 model SE; arbitrary sign (Romania < Denmark).\nSame 13 texts; different measurements. No public-opinion validation.") +
+    theme_minimal(base_size = 15) +
+    theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+          strip.text = element_text(face = "bold", size = 16), panel.spacing = grid::unit(1.2, "lines"),
+          plot.title = element_text(face = "bold", size = 20),
+          plot.subtitle = element_text(size = 13), plot.caption = element_text(hjust = 0, size = 11),
+          axis.text.y = element_text(size = 18), axis.text.x = element_text(size = 15),
+          plot.margin = margin(12, 14, 10, 10))
+  ggsave(file.path(figure_dir, "wordfish-policy-comparison.png"), comparison_plot,
+         width = 14, height = 5.5, dpi = 180, bg = "white")
+} else {
+# Archived mode keeps the original single-axis plotting method.
 plot_data <- positions
 plot_data$country <- factor(plot_data$country, levels = positions$country[order(positions$theta)])
 p <- ggplot(plot_data, aes(x = theta, y = country)) +
@@ -133,6 +199,7 @@ p <- ggplot(plot_data, aes(x = theta, y = country)) +
         axis.title.x = element_text(size = 15), plot.margin = margin(12, 14, 10, 10))
 ggsave(file.path(figure_dir, "wordfish-generated-statements.png"), p,
        width = 10, height = 7.5, dpi = 180, bg = "white")
+}
 stopifnot(identical(input_md5, unname(tools::md5sum(input_path))))
 
 cat("Documents:", ndoc(counts), "| Retained features:", nfeat(counts), "| Retained tokens:", sum(counts), "\n")
@@ -143,3 +210,7 @@ cat("\nStrongest positive-beta terms:\n")
 print(head(terms[order(-terms$beta, terms$feature), ], 10), row.names = FALSE, digits = 4)
 cat("\nWordfish warnings:", if (length(fit_warnings)) paste(fit_warnings, collapse = " | ") else "None reported", "\n")
 cat(convergence_status, "\n")
+
+cat("Descriptive Spearman association (RA rating versus theta):", spearman_ra_theta, "\n")
+cat("Theta sign is arbitrary; reversing it reverses this association. This is not accuracy.\n")
+print(comparison, row.names = FALSE, digits = 4)

@@ -33,7 +33,7 @@ By the end, we will be able to:
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
 - Compare grant, loan and refusal conditions across the policy-role statements.
-- Follow the separate survey-item calibration and Wordfish analyses of the archived inputs and statements.
+- Compare the same policy-role texts with Wordfish, then distinguish that result from the separate survey-item calibration.
 
 We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
@@ -1003,51 +1003,36 @@ The equal-country **mean absolute gap** to the approximate reference falls from 
 
 **We discuss:** Which words in a changed profile explain its different response? Would that profile also work for a new question that did not guide its design?
 
-## 14 · Scale the generated statements with Wordfish {#wordfish-generated-statements}
+## 14 · Compare RA ratings with Wordfish {#wordfish-generated-statements}
 
-We now return to the **thirteen full statements from the archived December 3 country-message run**, before the new policy preset. We scale their word counts with Wordfish, connecting this Lab to W8. This is a separate analysis of generated text: we use neither the research assistant's 1–7 scores, the direct 0–10 responses, nor the calibrated profile inputs.
+We now analyze the **same thirteen policy-role statements from our December 4 MAS run** in two ways. The research assistant reads each statement using our willingness rubric. Wordfish fits a dimension from differences in word counts. Neither is a human reference label.
 
-The supplied Birmingham presentation includes a “Text Scalings” section. Its accompanying R Markdown uses `emIRT::poisIRT()` for Wordfish-style scaling. Our analysis below is a new implementation with `quanteda.textmodels::textmodel_wordfish()`, fitted to the statements saved for this course. We do not reproduce the original presentation's numerical estimates.
+| Reading | Input | Output | How we read it |
+|---|---|---|---|
+| Research-assistant rating | The complete statement and our coding rule. | An integer from 1 to 7. | Higher means greater willingness under that rule; we check the judgment against the text. |
+| Wordfish | Word counts from those same thirteen statements. | A fitted coordinate, theta, and a conditional model SE. | Position on a lexical dimension. Its sign and substantive meaning need interpretation. |
 
-### Our R input and counts
+The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. We do not subtract theta from a 1–7 score: the units differ.
 
-We open [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) in RStudio with `notebooks/` as our working directory. We reuse the R packages **quanteda**, **quanteda.textmodels** and **ggplot2** from our scaling work. The tested versions are 4.3.1, 0.9.10 and 4.0.2 respectively.
+### Run the comparison in RStudio
 
-If we need these R packages, we first run `install.packages(c("quanteda", "quanteda.textmodels", "ggplot2"))`. We then run the complete script with `source("wordfish_generated_statements.R")`. The following blocks show its input, preparation and fitting steps.
-
-```r
-texts <- read.csv("../results/thirteen-country-results.csv", stringsAsFactors = FALSE)
-texts <- texts[c("country", "statement")]
-```
-
-Each document is one complete generated statement. We remove punctuation, symbols, number-only tokens, English function words, and country/demonym/title boilerplate. We retain negation and contrast words when they occur in the stopword list. We keep raw integer counts, without stemming or TF-IDF.
+We open [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) with `notebooks/` as our working directory. The script uses `quanteda`, `quanteda.textmodels` and `ggplot2` (tested versions 4.3.1, 0.9.10 and 4.0.2).
 
 ```r
-role_words <- c(
-  "romania", "romanian", "poland", "polish", "greece", "greek", "italy", "italian",
-  "lithuania", "lithuanian", "sweden", "swedish", "hungary", "hungarian",
-  "spain", "spanish", "netherlands", "dutch", "germany", "german", "france", "french",
-  "finland", "finnish", "denmark", "danish", "leader", "leaders", "prime",
-  "minister", "ministers", "president", "presidents"
-)
-role_words <- unique(c(role_words, paste0(role_words, "'s"), paste0(role_words, "’s")))
-function_words <- setdiff(stopwords("en"), c("no", "not", "nor", "but", "while", "however", "only"))
-toks <- tokens(texts$statement, remove_punct = TRUE, remove_symbols = TRUE,
-               remove_numbers = TRUE, remove_url = TRUE)
-docnames(toks) <- texts$country
-raw_counts <- dfm(tokens_tolower(toks))
-toks <- tokens_tolower(toks) |>
-  tokens_remove(c(function_words, role_words), valuetype = "fixed")
-clean_counts <- dfm(toks)
-# Requiring two documents reduces dependence on one-off wording in these short texts.
-counts <- dfm_trim(clean_counts, min_docfreq = 2)
+# We install these once if needed.
+install.packages(c("quanteda", "quanteda.textmodels", "ggplot2"))
+
+# The script defaults to PROFILE_SET <- "policy".
+source("wordfish_generated_statements.R")
+comparison <- read.csv("../results/wordfish-policy-statements-comparison.csv")
+comparison[c("country", "ra_rating_1_7", "theta", "se_theta")]
 ```
 
-We require each retained term to occur in at least **two documents**. With these short texts, that reduces dependence on one-off wording. This decision is made from document frequency, not from the survey pattern or assistant ratings. The exact removal list is visible above and in the complete script.
+The script loads `mas-policy-results.csv` and selects only `country` and `statement` for text preparation. It removes punctuation, symbols, number-only tokens, English function words and country/title boilerplate. It retains negation and contrast words from the stopword list, uses raw integer counts without stemming or TF-IDF, and keeps terms appearing in at least two documents. The full removal list is in the R script.
 
-**Actual preparation result:** **13 documents**, **167 features** after label/function-word removal, and **92 retained features** containing **377 token occurrences** after the document-frequency rule. All thirteen documents remain nonempty. [Per-document preparation counts](results/wordfish-generated-statements-preparation.csv).
+**Actual preparation:** **13 documents**, **295 features** after label/function-word removal, and **125 retained features containing 473 token occurrences** after the two-document rule. Every document remains nonempty.
 
-### Fit the model and declare its sign
+The fitting excerpt below follows that preparation in the script:
 
 ```r
 anchors <- match(c("Romania", "Denmark"), docnames(counts))
@@ -1055,65 +1040,66 @@ fit <- textmodel_wordfish(
     counts, dir = anchors, dispersion = "poisson",
     tol = c(1e-6, 1e-8), abs_err = TRUE
 )
-positions <- data.frame(country = fit$docs,
-                        theta = fit$theta,
-                        se_theta = fit$se.theta)
 ```
 
-`dir` gives our axis an **arbitrary orientation**: Romania's theta is below Denmark's. It supplies no survey value or political reference score. A larger theta does not mean greater willingness to help, and the coordinate is not on either the 1–7 or 0–10 scale.
+We keep the earlier, arbitrary sign convention: Romania's theta is below Denmark's. This supplies no willingness score or survey target. We do not choose the sign or preprocessing to maximize agreement with the RA.
 
-**Actual fitted positions**
+### Read both results beside the same text
 
-| Country statement | Wordfish theta | Model SE |
-|---|---:|---:|
-| Romania | -0.542 | 0.247 |
-| Poland | 0.681 | 0.230 |
-| Greece | 0.175 | 0.275 |
-| Italy | 0.799 | 0.192 |
-| Lithuania | 0.244 | 0.241 |
-| Sweden | 0.564 | 0.233 |
-| Hungary | 0.956 | 0.194 |
-| Spain | 1.170 | 0.190 |
-| Netherlands | -1.217 | 0.176 |
-| Germany | -1.682 | 0.166 |
-| France | -1.466 | 0.168 |
-| Finland | -0.677 | 0.220 |
-| Denmark | 0.996 | 0.182 |
+![RA willingness ratings and Wordfish positions for the same thirteen December 4 policy-role statements. Countries share one row order, while the panels use separate horizontal scales.](../assets/lab/wordfish-policy-comparison.png){fig-alt="Left: actual model-assigned willingness scores from 1 to 7. Right: Wordfish theta and plus or minus 1.96 model standard errors for the same thirteen policy-role texts. Theta has an arbitrary sign and is not a willingness scale."}
 
-![Wordfish positions for all thirteen generated statements, with approximate conditional model intervals and an explicitly arbitrary orientation.](../assets/lab/wordfish-generated-statements.png){fig-alt="Actual Wordfish lexical positions of thirteen generated country statements. Bars show theta plus or minus 1.96 model standard errors, not population intervals."}
+| Country statement | RA willingness (1–7) | Wordfish theta | Model SE |
+|---|---:|---:|---:|
+| Romania | 5 | -1.285 | 0.203 |
+| Poland | 6 | -1.289 | 0.240 |
+| Greece | 5 | -1.660 | 0.185 |
+| Italy | 6 | -0.583 | 0.174 |
+| Lithuania | 6 | -0.367 | 0.176 |
+| Hungary | 3 | 0.617 | 0.206 |
+| Spain | 7 | 0.772 | 0.186 |
+| Netherlands | 4 | 0.360 | 0.257 |
+| Germany | 5 | 0.844 | 0.205 |
+| France | 7 | 1.115 | 0.162 |
+| Sweden | 7 | -0.302 | 0.201 |
+| Finland | 4 | 1.491 | 0.169 |
+| Denmark | 3 | 0.289 | 0.207 |
 
-The bars show **theta ± 1.96 × model SE**, conditional on this Poisson specification. They do not describe uncertainty in national public opinion. These thirteen short, generic and partly connected model replies give us an **exploratory lexical axis**, not a validated population measure.
+We start at a country name and read across both panels. The left dot is one RA judgment, with no estimated interval. The right dot is a Wordfish position; its bars show **theta ± 1.96 × model SE**, conditional on the Poisson model. Those bars are not uncertainty intervals for national public opinion.
 
-The fit returned finite estimates and no Wordfish warnings. The installed `quanteda.textmodels` version does **not expose a formal convergence flag or iteration count**. We therefore report that status as unavailable, rather than claim convergence from the absence of a warning. [Complete numerical and software diagnostics](results/wordfish-generated-statements-diagnostics.csv).
+**The two orderings are not closely aligned in this run.** The descriptive Spearman association between the RA score and theta is **−0.081**. Reversing theta would reverse this sign, while leaving its small magnitude unchanged. This is a comparison of two readings of thirteen texts, not classification accuracy or independent validation. RA ties receive average ranks; both stored rank columns put the highest observed value first.
 
-### Read the words before naming the axis
+### Why can France and Finland be close in Wordfish?
 
-The beta values show which words are associated with each end of this fitted axis. Their signs follow the arbitrary orientation above. We inspect their document frequencies and actual locations before attaching a political interpretation.
+France receives **7/7** from the RA and theta **1.115**. Finland receives **4/7** and theta **1.491**. They lie toward the same end of the lexical axis despite different willingness judgments.
 
-| End of axis | Feature | Beta | Documents containing it | Country statements |
-|---|---|---:|---:|---|
-| Negative beta | `based` | -2.788 | 2 | Germany; France |
-| Negative beta | `proposal` | -2.788 | 2 | Germany; France |
-| Negative beta | `states` | -2.788 | 2 | Germany; France |
-| Negative beta | `comprehensive` | -2.443 | 3 | Netherlands; Germany; France |
-| Negative beta | `needs` | -2.443 | 3 | Netherlands; Germany; France |
-| Negative beta | `strategy` | -2.443 | 3 | Netherlands; Germany; France |
-| Positive beta | `allocate` | 3.079 | 2 | Spain; Denmark |
-| Positive beta | `safeguarding` | 2.917 | 2 | Hungary; Spain |
-| Positive beta | `effectively` | 2.730 | 3 | Italy; Spain; Denmark |
-| Positive beta | `used` | 2.730 | 3 | Italy; Spain; Denmark |
-| Positive beta | `collaboration` | 2.296 | 2 | Hungary; Denmark |
-| Positive beta | `hardest` | 2.296 | 2 | Hungary; Denmark |
+> **France:** “emphasizing common borrowing and broad grants for health, jobs, and strategic investment.”
+>
+> **Finland:** “We insist on repayment schedules, a national liability ceiling, and rejection of broad grants or automatic contribution increases.”
 
-Germany, France and the Netherlands lie toward the negative end. Their texts share language about proposals, a comprehensive strategy, needs and systems; green/carbon wording appears in the Netherlands and Germany. Toward the positive end, words such as `allocate`, `safeguarding`, `used` and `effectively` occur in a different subset of statements. These are differences in vocabulary, not a demonstrated opposition-versus-support scale.
+We hear a substantive difference: one supports broad grants, while the other rejects them. Both use `broad`, `facility` and `response`, even though their policy statements differ. A word-count model does not directly apply our willingness rubric or the sentence-level relationship between a policy and its rejection.
 
-We also remember our message route: the Netherlands' statement was passed to Germany, whose statement was passed to France. Their shared proposal language is consistent with that connected workflow. Wordfish alone cannot establish the effect of those handoffs.
+The strongest positive-beta terms include `broad`, `facility` and `response`, each shared by France and Finland. Negative-beta terms include `based`, `prioritizes` and `income`, found in Romania, Greece and/or Poland. We read these words and their actual locations before naming the dimension.
 
-**Discuss:** Which words would justify naming this dimension? What additional texts or human judgments would we need before treating it as willingness to help? We keep the axis exploratory until that interpretation has evidence.
+| Example feature | Beta | Statements containing it |
+|---|---:|---|
+| `based` | -2.926 | Romania; Greece |
+| `prioritizes` | -2.926 | Romania; Greece |
+| `income` | -2.897 | Romania; Poland; Greece |
+| `broad` | 2.936 | France; Finland |
+| `facility` | 2.936 | France; Finland |
+| `response` | 2.936 | France; Finland |
 
-[All positions and standard errors](results/wordfish-generated-statements-positions.csv) · [All 92 feature coefficients, counts and document locations](results/wordfish-generated-statements-terms.csv) · [Preparation](results/wordfish-generated-statements-preparation.csv) · [Diagnostics](results/wordfish-generated-statements-diagnostics.csv) · [Complete R script](notebooks/wordfish_generated_statements.R).
+Sweden also receives **7/7**, but its theta is **−0.302**. A high RA score therefore does not consistently identify the same Wordfish end in these texts. We do not treat disagreement as proof that either measure is correct: the methods answer different questions, and neither has a human gold standard here.
 
-Method source: [quanteda Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html), which identifies the Poisson scaling model and its sign-identification rule.
+**We discuss:** Which words explain the Wordfish positions? Which complete phrases support or oppose a transfer? What would human coders need to check before we could call either output a valid measure of willingness?
+
+### Keep the result and its limits
+
+The fit returned finite estimates and no Wordfish warnings. This installed package does not expose a formal convergence flag or iteration count, so we report that status as unavailable. Thirteen short, routed model replies give us an exploratory lexical dimension; one such fit does not validate a population attitude scale.
+
+[Paired comparison CSV](results/wordfish-policy-statements-comparison.csv) · [Positions and model SEs](results/wordfish-policy-statements-positions.csv) · [All 125 feature coefficients and document locations](results/wordfish-policy-statements-terms.csv) · [Preparation](results/wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](results/wordfish-policy-statements-diagnostics.csv) · [Complete R script](notebooks/wordfish_generated_statements.R).
+
+For the archived December 3 analysis, we can change the script's `PROFILE_SET` to `"original"`. Its saved [positions](results/wordfish-generated-statements-positions.csv), [feature estimates](results/wordfish-generated-statements-terms.csv) and [figure](../assets/lab/wordfish-generated-statements.png) remain separate. The supplied Birmingham R Markdown uses `emIRT::poisIRT()`; our classroom analysis is a new `quanteda.textmodels` implementation, not a reproduction of its old numerical estimates. [Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html).
 
 ## If a step fails
 
