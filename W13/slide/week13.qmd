@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 13:52:32 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 14:01:24 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -103,27 +103,19 @@ execute:
 
 :::
 
-## Application 1 · Text measurement {#application-text .opening-slide .role-section .case-guided .english-notes}
+## Application 1 · Text measurement {#application-text .opening-slide .role-section .simple-application-intro .english-notes}
 
-<div class="case-study-label">Cases 1–4 · Human texts become research variables</div>
+<div class="case-study-label">Cases 1–4 · Labels, scores and explanations</div>
 
 ::: {.slide-body}
 
-<table class="route-table"><thead><tr><th>Case</th><th>Journal / status</th><th>Model contribution</th></tr></thead><tbody>
-<tr id="app-case1"><td><strong>1 · Text labels</strong></td><td><em>PNAS</em></td><td>Apply a codebook; compare with human annotations</td></tr>
-<tr id="app-case2"><td><strong>2 · Multilingual stance</strong></td><td>Manuscript</td><td>Compare transfer, prompting and retrieved examples</td></tr>
-<tr id="app-case3"><td><strong>3 · Policy positions</strong></td><td><em>AJPS</em></td><td>Summarize documents and estimate issue positions</td></tr>
-<tr id="app-case4"><td><strong>4 · Causal accounts</strong></td><td>Working draft</td><td>Compare RA and AI coding; keep the causal links people describe</td></tr>
-</tbody></table><div class="opening-takeaway">Labels → transfer → scores → structured accounts</div>
+<div class="application-intro-prose">
+<p>Cases 1–4 turn texts written by people into research measures.</p>
+<p>They label texts, identify stance across languages, estimate policy positions, and code citizens’ causal explanations.</p>
+<p>We check the outputs against human judgments and other evidence.</p>
+</div>
 
 <div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Liao &amp; Müller (2026), manuscript · <a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a> · Liao, Tang &amp; Jankin (2026), working draft</div>
-<div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#app-case1&quot;]" data-note-indices="0" data-step-label="Case 1 · Shared coding rules"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case2&quot;]" data-note-indices="1" data-step-label="Case 2 · Transfer across languages"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#app-case3&quot;]" data-note-indices="2" data-step-label="Case 3 · Continuous political measures"></span>
-<span class="fragment case-cue" data-fragment-index="3" data-focus-targets="[&quot;#app-case4&quot;]" data-note-indices="3" data-step-label="Case 4 · Structured causal accounts"></span>
-</div>
-<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
 :::
 
@@ -655,14 +647,18 @@ execute:
 
 :::
 
-## Application 3 · Model behavior {#application-models .opening-slide .role-section .article-section .english-notes}
+## Application 3 · Model behavior {#application-models .opening-slide .role-section .article-section .simple-model-intro .english-notes}
 
 <div class="case-study-label">Cases 9–10 · LLMs as research subjects</div>
 
 ::: {.slide-body}
 
 <figure class="article-section-image"><img src="../assets/cases/waight-2026-section.png" alt="Nature article State media control influences large language models: title, authors and publication information."></figure>
-<div class="section-question">What shapes political tone and governance choices?</div>
+<div class="application-model-prose">
+<p>Case 9 tests how training texts affect a model’s political tone.</p>
+<p>Case 10 compares governance choices across models and developer origins.</p>
+<p>We distinguish a controlled change from an observed association.</p>
+</div>
 
 <div class="source"><a href="https://www.nature.com/articles/s41586-026-10506-7">Waight et al. (2026), Nature</a> · Luo, Liao &amp; Jankin (2026), working draft</div>
 
@@ -930,15 +926,15 @@ execute:
 
 :::
 
-## Lab · Run a thirteen-country workflow {#lab-start .opening-slide .role-section .lab-slide .lab-divider .english-notes}
+## Lab session {#lab-start .opening-slide .role-section .lab-slide .lab-divider-slide .english-notes background-color="#edf5f1"}
 
-<div class="case-study-label">Lecture ends · Hands-on Lab begins</div>
+<div class="case-study-label"></div>
 
 ::: {.slide-body}
 
-<p class="lab-opening">13 countries → Generated statements → Research-assistant ratings</p><p class="lab-opening-detail">First generate thirteen country statements. Then rate their wording.</p><p class="lab-opening-detail"><strong>Fifteen software roles. One local model.</strong></p><p class="lab-opening-detail">We open the <a href="../lab/Lab_Session_W13.html">Lab handout</a> and the <a href="../lab/notebooks/code-task.ipynb">Lab notebook</a>.</p>
+<p class="lab-divider-subtitle">A local multi-agent simulation</p><p class="lab-divider-topics">Personas · Country statements · Text ratings</p><p class="lab-divider-links"><a href="../lab/Lab_Session_W13.html">Lab handout</a><span aria-hidden="true"> · </span><a href="../lab/notebooks/code-task.ipynb">Notebook</a></p>
 
-<div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
+<div class="source"></div>
 
 :::
 
