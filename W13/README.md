@@ -11,29 +11,29 @@ Text as Data · National Taiwan University · Fall 2026 (115-1)
 ## Teaching sequence
 
 1. **LLMs as text measurement tools:** Case 1 compares annotators; Case 2 studies cross-lingual stance; Case 3 estimates policy positions; Case 4, *How Citizens Explain Partisan Conflict: Causal Accounts and Political Attitudes*, follows citizens' words through human and AI coding to graph summaries.
-2. **LLMs in behavioral simulations:** Case 5 predicts answers from rich self-reports, Case 6 compares simulations with a human experiment, Case 7 coordinates a multi-agent survey in Taiwan, and Case 8 gives agents formal bargaining choices.
-3. **LLMs as research subjects:** Case 9 examines state media and model responses; Case 10 compares the reliability and governance choices of open-weight models.
+2. **LLMs in behavioral simulations:** Case 5 predicts answers from rich self-reports, Case 6 compares simulations with a human experiment, Case 7, by Liao, Lim and Jankin, coordinates a multi-agent survey in Taiwan. Case 8, by Zhang and Liao, uses a decision diagram to explain formal bargaining choices.
+3. **LLMs as research subjects:** Case 9 examines state media and model responses; Case 10, by Luo, Liao and Jankin, first shows the model sample, then compares reliability and governance choices.
 4. **Practical tools:** Ollama, LM Studio, Microsoft AutoGen, Microsoft Agent Framework and LangGraph distinguish running a model from coordinating a workflow.
 5. **Lab:** after the [Lab divider](slide/week13.html#/lab-start), we run a thirteen-country multi-agent workflow with explicit fictional policy priorities, inspect its 1–7 ratings beside the archived baseline, then review a separate 0–10 survey-item calibration and compare Wordfish positions with the MAS ratings.
 
-The **84-slide deck** includes ten studies, five tools, twenty-eight Lab slides and four reference slides. We use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
+The **87-slide deck** includes ten studies, five tools, twenty-eight Lab slides and four reference slides. We use **← / →** to follow the focus boxes and reading cues. Slides and Lab instructions are in English.
 
 | Section | Slides |
 |---|---|
 | Course connections and research-role map | 2–4 |
 | Cases 1–3 · Annotation, stance and policy positions | 5–14 |
 | Case 4 · Citizens' causal accounts, coding and DAGs | 15–23 |
-| Cases 5–8 · Simulated behavior, surveys and game choices | 24–37 |
-| Cases 9–10 · Model behavior, followed by the cross-role comparison | 38–45 |
-| Practical tools and workflow choices | 46–52 |
-| Lab · Setup, model connection and role profiles | 53–57 |
-| Lab · Agents, personas, route and country statements | 58–65 |
-| Lab · Ratings and checks against the generated text | 66–70 |
-| Lab · Compare with the survey article | 71–73 |
-| Lab · Saved files and human review | 74–76 |
-| Lab · Separate survey-item calibration | 77–79 |
-| Lab · Wordfish positions beside MAS ratings | 80 |
-| References | 81–84 |
+| Cases 5–8 · Simulated behavior, surveys and game choices | 24–39 |
+| Cases 9–10 · Model behavior, followed by the cross-role comparison | 40–48 |
+| Practical tools and workflow choices | 49–55 |
+| Lab · Setup, model connection and role profiles | 56–60 |
+| Lab · Agents, personas, route and country statements | 61–68 |
+| Lab · Ratings and checks against the generated text | 69–73 |
+| Lab · Compare with the survey article | 74–76 |
+| Lab · Saved files and human review | 77–79 |
+| Lab · Separate survey-item calibration | 80–82 |
+| Lab · Wordfish positions beside MAS ratings | 83 |
+| References | 84–87 |
 
 ## Notebook Lab
 
@@ -47,7 +47,7 @@ The human-survey comparison follows Figure 1's country order. Its item remains *
 
 The archived [persona-calibration.ipynb](lab/notebooks/persona-calibration.ipynb) asks that original 0–10 survey question in fresh, independent conversations. Original and adjusted profiles each receive ten draws for thirteen countries: **260 recorded calls on December 4, 2026**. Their mean absolute gap from approximate Figure 1 readings falls from approximately **2.235 to 0.535**. Because the survey pattern informed those profiles, this demonstrates calibration, not independent validation. This separate exercise does not replace the MAS comparison.
 
-The current **Wordfish comparison** uses the same thirteen policy-profile statements as the research assistant. Wordfish estimates a position from word counts; the assistant applies the **1–7 willingness rubric**. The plot uses a shared **0–7 display range**: Wordfish positions are rescaled from their observed minimum and maximum, while assistant ratings keep their **1–7 rubric**. Wordfish endpoints mark relative extremes among these thirteen texts, not willingness anchors. We inspect the words behind any agreement or disagreement. [Slide 80](slide/week13.html#/lab-wordfish-results) shows the comparison; [Lab Section 14](lab/Lab_Session_W13.html#wordfish-generated-statements) contains the R code and outputs. The original-statement Wordfish fit remains archived.
+The current **Wordfish comparison** uses the same thirteen policy-profile statements as the research assistant. Wordfish estimates a position from word counts; the assistant applies the **1–7 willingness rubric**. The plot uses a shared **0–7 display range**: Wordfish positions are rescaled from their observed minimum and maximum, while assistant ratings keep their **1–7 rubric**. Wordfish endpoints mark relative extremes among these thirteen texts, not willingness anchors. We inspect the words behind any agreement or disagreement. [Slide 83](slide/week13.html#/lab-wordfish-results) shows the comparison; [Lab Section 14](lab/Lab_Session_W13.html#wordfish-generated-statements) contains the R code and outputs. The original-statement Wordfish fit remains archived.
 
 ## Edit and render
 

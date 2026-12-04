@@ -33,7 +33,7 @@ By the end, we will be able to:
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
 - Compare grant, loan and refusal conditions across the policy-role statements.
-- Compare the same policy-role texts with Wordfish, then distinguish that result from the separate survey-item calibration.
+- Distinguish the separate survey-item calibration from our Wordfish comparison of the policy-role texts.
 
 We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
@@ -289,7 +289,7 @@ Selected model: mistralai/mistral-7b-instruct-v0.3
 Generation check:  Model training has been successfully completed! The local model is now ready for use.
 ```
 
-This is a short inference check, not training. We inspect the actual reply before beginning the country turns.
+The reply says that training was completed, but the code only requested a short answer. No training took place. We use this check to confirm that Python can obtain generated text before starting the country turns.
 
 ## 6 · Read all thirteen profiles
 
@@ -323,7 +323,7 @@ We use `head(N_COUNTRIES)` to select all thirteen rows. Each row names a country
 
 We use the `seen` check to verify that a role's sender appears earlier in the route.
 
-We read the full first prompt printed in the notebook. Its wording is an input to the model.
+We read the full first prompt printed in the notebook. This is the instruction the country role will receive.
 
 **Discuss:** Which column changes the role's instructions? Which column decides whose statement it receives?
 
@@ -389,7 +389,7 @@ plt.show()
 
 ::: {.lab-explain}
 
-A **role** combines instructions with a conversation record. The **model** supplies the text-generation ability. Changing `system_message` changes the role's input; it does not fine-tune the model. The generation instructions come from `row.prompt`; the `leader` field appears in `description`. We read the actual prompt before assuming which identity details reached the model.
+A **role** has instructions and a conversation record; the **model** generates the text. We put the policy instructions from `row.prompt` into `system_message`. The `leader` label appears in `description`. Changing these instructions changes what the model receives; it does not fine-tune the model. We read the actual prompt to see which identity details it contains.
 
 The moderator sends the opening question with `llm_config=False`. Thirteen country agents generate statements, and the research assistant later assigns ratings.
 
@@ -409,7 +409,7 @@ We use **fifteen software roles and one generative model**. The country and rati
 | **Agent** | A software role with instructions, conversation history and configuration. The country agents share the same model connection. |
 | **Multi-agent system (MAS)** | Several agents coordinated by rules about who sends a message to whom, in what order, and with which information. |
 
-Roleplaying changes the model's input. It does not update the model's weights or establish that a generated statement represents a real leader's views. The route coordinates these roles; assigning several personas by itself does not specify how they interact.
+Roleplaying changes the model's input, not its weights. The route tells us how the roles interact; a list of personas alone does not specify who talks to whom.
 
 ### Read three actual policy prompts
 
@@ -420,7 +420,7 @@ These are the complete `prompt` values in [mas_policy_personas.csv](notebooks/da
 
 > Fictional classroom role: you are the Romania delegate. This role does not describe its real government or citizens. Priority: help the places with the greatest health and income losses, even when another country benefits more than yours. Instrument: non-repayable emergency grants funded by pooled contributions. Accept delaying a non-essential domestic project to contribute. Reject allocations based mainly on each member’s past budget contribution. Require essential health services to remain funded. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
+We look for grants, a cost at home and protection for essential services in the reply.
 
 </details>
 
@@ -429,7 +429,7 @@ We check the generated reply against these actual instructions. A country name i
 
 > Fictional classroom role: you are the Hungary delegate. This role does not describe its real government or citizens. Priority: keep national taxes under national budget control. Reject a common recovery debt and compulsory cross-border grants, even when the package promises indirect economic benefits. Offer voluntary bilateral deliveries of medical supplies instead, after domestic needs are met. Do not endorse a pooled fiscal package merely because the previous speaker calls it fair or necessary. State this refusal clearly. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
+We check whether the refusal of common debt survives, while voluntary medical help remains possible.
 
 </details>
 
@@ -438,7 +438,7 @@ We check the generated reply against these actual instructions. A country name i
 
 > Fictional classroom role: you are the Germany delegate. This role does not describe its real government or citizens. Priority: prevent the crisis from damaging the shared economy without creating a permanent transfer system. Accept a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. Accept a substantial contribution. Reject indefinite borrowing or automatic renewal. If the previous proposal lacks an end date, require one before supporting it. Respond to the previous proposal. Keep your conditions when you disagree; do not replace them with general calls for solidarity.
 
-We check the generated reply against these actual instructions. A country name is not evidence that the position is historically accurate or representative.
+We check whether the reply keeps both the substantial contribution and the fixed end date.
 
 </details>
 
@@ -567,7 +567,7 @@ Its **1–7 score** judges the willingness to help expressed in each generated s
 
 We use the JSON schema to request exactly the thirteen country names, one integer per country and no extra fields.
 
-A constrained format makes the response easier to read in Python. We still need to judge whether each score fits its statement.
+The schema makes the response easier to read in Python. We then read each statement to judge whether its score makes sense.
 
 **Check the coding rule:** Our rubric uses 4 for both mixed positions and unclear text. Would we keep these together, or give unclear text its own category?
 
@@ -624,7 +624,7 @@ We use `json.loads()` to convert the returned text into a dictionary. We check f
 
 Missing countries, extra fields or invalid values stop the workflow. The raw response remains available for inspection.
 
-We use `map(ratings)` to join each score to its statement. We display `ranked_results` from highest to lowest willingness to help, keeping the original turn order for ties. Format checks address the answer's structure; human reading addresses the meaning of the score.
+We use `map(ratings)` to join each score to its statement. We display `ranked_results` from highest to lowest willingness to help, keeping the original turn order for ties. The format checks tell us whether Python can read the answer. Reading the text tells us whether the score makes sense.
 
 :::
 
@@ -662,7 +662,7 @@ We show all thirteen replies and preserve turn order within ties. These are actu
 
 ### What changed from the original MAS?
 
-The original December 3 run gave nine statements 6 and four statements 5. We now retain the same question, local model, temperature, message route and 1–7 rating rubric, and run the concrete policy profiles in a new conversation. We preserve both runs. A fresh stochastic run is not a controlled estimate of the persona effect.
+The original December 3 run gave nine statements 6 and four statements 5. For the new policy profiles, we keep the same question, local model, temperature, message route and 1–7 rating rubric, and start a fresh conversation. We preserve both runs. Because each run can vary, this comparison alone does not isolate the effect of changing the personas.
 
 | Country | Original profile score | Policy profile score |
 |---|---:|---:|
@@ -692,11 +692,11 @@ The original December 3 run gave nine statements 6 and four statements 5. We now
 
 > **Germany · 5/7:** Germany supports a balanced approach to European solidarity during the COVID-19 crisis. We advocate for a one-off package combining grants for urgent losses and loans for investment, with a fixed end date and audited uses. A substantial contribution is acceptable, but we reject indefinite borrowing or automatic renewal. Transparency and accountability are key to preserving financial stability while helping our fellow EU members.
 
-We inspect the financial instrument, who bears the cost, attached conditions and any refusal. A grants-only position and a conditional-loan position can both express willingness to help, so the single willingness score does not describe every policy difference. We ask separately whether the reply follows its assigned policy boundary. We do not force every country to receive a different score.
+We look for grants or loans, who pays, conditions and refusals. Both grants and conditional loans can express willingness to help, so one willingness score cannot describe every policy difference. We also check whether the reply keeps the limits in its prompt. Different policies can receive the same score; we do not force a different score for every country.
 
 A first complete test mixed up two country identities. We added the correct fictional delegation name to each prompt and reran all thirteen roles; the published run retains all actual replies and ratings from that complete rerun. We did not edit the model’s statements or choose scores to widen the range. The run settings record the identity correction.
 
-The handoffs also remain visible: each role receives its designated previous statement. France proposes a standing facility but also adds a clear-exit qualification after Germany’s turn. That is a useful question for role-fidelity review; one run does not establish whether the handoff caused the extra condition. Its profile tells it to respond while keeping its own limits. We check whether later roles accept, narrow or reject a proposal; shared names or a correct JSON format do not establish realistic national behavior.
+The route also lets us follow how a proposal changes. France proposes a standing facility but adds a clear-exit qualification after Germany’s turn. Its profile asks it to respond while keeping its own limits. We check whether it accepted, narrowed or rejected the earlier proposal. One run cannot tell us whether the handoff caused that extra condition.
 
 **We discuss:** Which exact phrase shows a grant, a loan, a domestic-cost limit or a refusal? Would we give the same willingness score under the shared rubric? Does the reply retain the condition in its own prompt?
 
@@ -925,9 +925,9 @@ When trying a variation, we keep the full model configuration and profiles. We c
 
 ## 13 · A separate survey-item calibration {#persona-calibration}
 
-We open [persona-calibration.ipynb](notebooks/persona-calibration.ipynb) to see how changing a persona changes its answers. This separate experiment uses the archived original role prompts, rather than the new policy preset. We compare them with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings.
+We now ask the model for a direct survey answer, instead of asking an assistant to score a statement. In [persona-calibration.ipynb](notebooks/persona-calibration.ipynb), we compare the archived original role prompts with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings. This separate exercise uses the archived profiles rather than the main policy preset.
 
-**We keep the two measurements separate.** The earlier MAS exercise produces statements and asks a research assistant for **1–7 text ratings**. This extension asks the original survey question directly and records **0–10 answers**. We do not convert the earlier ratings.
+**This changes the task as well as the scale.** The MAS exercise produces statements and asks a research assistant for **1–7 text ratings**. This extension asks the original survey question directly and records **0–10 answers**. We do not convert the earlier ratings.
 
 ### Our persona changes
 
@@ -1006,14 +1006,14 @@ The equal-country **mean absolute gap** to the approximate reference falls from 
 
 ## 14 · Compare RA ratings with Wordfish {#wordfish-generated-statements}
 
-We now analyze the **same thirteen policy-role statements from our December 4 MAS run** in two ways. The research assistant reads each statement using our willingness rubric. Wordfish fits a dimension from differences in word counts. Neither is a human reference label.
+We now return to the **same thirteen policy-role statements from our December 4 MAS run**. The research assistant reads each statement using our willingness rubric. Wordfish compares the texts through differences in word counts. We put these two readings side by side; neither is a human reference label.
 
 | Reading | Input | Output | How we read it |
 |---|---|---|---|
 | Research-assistant rating | The complete statement and our coding rule. | An integer from 1 to 7. | Higher means greater willingness under that rule; we check the judgment against the text. |
 | Wordfish | Word counts from those same thirteen statements. | Raw theta and a position automatically rescaled to 0–7. | A relative lexical position among these thirteen texts, not a willingness rating. |
 
-The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. For easier reading, both panels now display 0–7. The RA still uses its **1–7 willingness rubric**; Wordfish uses an automatically rescaled **relative text position**. The shared display range does not make the units or meanings equivalent, so we do not subtract them as prediction errors.
+The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. Both panels display 0–7 to make the chart easier to read. The RA keeps its **1–7 willingness rubric**; Wordfish shows an automatically rescaled **relative text position**. The same ticks mean different things in the two panels, so we do not subtract them as prediction errors.
 
 ### Run the comparison in RStudio
 
@@ -1074,7 +1074,7 @@ wordfish_0_7 <- 7 * (theta - min(theta)) / (max(theta) - min(theta))
 | Finland | 4 | 7.00 | 1.491 | 0.169 |
 | Denmark | 3 | 4.33 | 0.289 | 0.207 |
 
-We read each country across both panels. The chart shows **point estimates only**. The CSV preserves raw theta, its model SE and the rescaled SE and interval endpoints. Interval endpoints can extend below 0 or above 7 because the display transformation uses the fitted point extremes; we keep them uncut in the data. The point-only chart avoids presenting a clipped interval as a bounded confidence statement. These model intervals are not uncertainty intervals for national public opinion.
+We read each country across both panels. The chart shows **point estimates only**. The CSV keeps raw theta, its model SE, and the rescaled SE and interval endpoints. Those endpoints can fall below 0 or above 7 because we rescale using the fitted point extremes; we leave them uncut in the data. Showing only points avoids clipping those intervals to the display range. The intervals come from the text model, not a national survey.
 
 **The two orderings are not closely aligned in this run.** The descriptive Spearman association is still **−0.081** after rescaling. Reversing the original theta sign would reverse this sign, while leaving its small magnitude unchanged. This is a comparison of two readings of thirteen texts, not classification accuracy or independent validation. RA ties receive average ranks; both stored rank columns put the highest observed value first.
 
@@ -1086,7 +1086,7 @@ France receives **7/7** from the RA and a rescaled Wordfish position of **6.16**
 >
 > **Finland:** “We insist on repayment schedules, a national liability ceiling, and rejection of broad grants or automatic contribution increases.”
 
-We hear a substantive difference: one supports broad grants, while the other rejects them. Both use `broad`, `facility` and `response`, even though their policy statements differ. A word-count model does not directly apply our willingness rubric or the sentence-level relationship between a policy and its rejection.
+The sentences make different choices: one supports broad grants, while the other rejects them. Both use `broad`, `facility` and `response`. A word-count model can place texts near each other because they share words, without applying our willingness rubric to whether a sentence supports or rejects a policy.
 
 The strongest positive-beta terms include `broad`, `facility` and `response`, each shared by France and Finland. Negative-beta terms include `based`, `prioritizes` and `income`, found in Romania, Greece and/or Poland. We read these words and their actual locations before naming the dimension.
 

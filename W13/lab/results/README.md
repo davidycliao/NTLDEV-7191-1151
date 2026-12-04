@@ -36,7 +36,7 @@ We fit Wordfish to the **same thirteen policy-profile statements** in [mas-polic
 - [Positions and model standard errors](wordfish-policy-statements-positions.csv)
 - [Feature coefficients and document locations](wordfish-policy-statements-terms.csv)
 - [Preparation counts](wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](wordfish-policy-statements-diagnostics.csv)
-- [R script](../notebooks/wordfish_generated_statements.R) · [Lab Section 14](../Lab_Session_W13.html#wordfish-generated-statements) · [Slide 80](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W13/slide/week13.html#/lab-wordfish-results)
+- [R script](../notebooks/wordfish_generated_statements.R) · [Lab Section 14](../Lab_Session_W13.html#wordfish-generated-statements) · [Slide 83](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W13/slide/week13.html#/lab-wordfish-results)
 
 We inspect the words and complete statements to understand any agreement or disagreement. The plot shows point estimates. Raw positions and raw/rescaled standard errors and intervals remain in the CSV outputs and Lab. The Wordfish sign is arbitrary, and its uncertainty belongs to the fitted text model rather than a sample of citizens. The R script defaults to the policy-profile texts; its original-profile option retains the archived analysis below.
 

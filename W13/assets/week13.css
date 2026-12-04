@@ -185,3 +185,76 @@ html.print-pdf .reveal .folk-summary-stage .folk-summary-panel { display: none !
 .reveal .study-governance.case-result .case-figure img { max-height: 330px; }
 
 .reveal .study-game.case-result .case-figure img { max-height: 330px; }
+
+/* Enlarge two original Figure 1 excerpts without changing source pixels. */
+.reveal .governance-sample-layout {
+  display: grid; grid-template-columns: 46% minmax(0,1fr); gap: 30px;
+  align-items: start; margin: 12px 0 0;
+}
+.reveal .governance-sample-panel { margin: 0; min-width: 0; }
+.reveal .governance-sample-crop {
+  position: relative; width: 100%; overflow: hidden; background: white;
+}
+.reveal .governance-sample-crop img {
+  position: absolute; display: block; height: auto; max-height: none;
+  max-width: none; margin: 0;
+}
+.reveal .governance-sample-country { aspect-ratio: 790 / 340; }
+.reveal .governance-sample-country img {
+  width: 236.202532%; left: -5.063291%; top: -32.352941%;
+}
+.reveal .governance-sample-organisations { aspect-ratio: 1000 / 282; }
+.reveal .governance-sample-organisations img {
+  width: 186.6%; left: -84.2%; top: -40.070922%;
+}
+.reveal .governance-sample-caption {
+  font-size: 15px !important; line-height: 1.2; text-align: left; color: var(--course-muted);
+  margin-top: 8px;
+}
+.reveal .governance-sample-caption p { font-size: inherit; line-height: inherit; margin: 0; }
+.reveal .governance-sample-relation {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 16px; margin: 28px 0 22px; padding: 9px 12px;
+  font-size: 25px; line-height: 1.2; color: var(--course-slate);
+  border-top: 1.5px solid var(--course-line); border-bottom: 1.5px solid var(--course-line);
+}
+.reveal .governance-sample-points {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px;
+  list-style: none; padding: 0; margin: 0;
+}
+.reveal .governance-sample-points li { font-size: 21px; line-height: 1.2; padding: 5px; margin: 0; }
+.reveal .governance-sample-points strong { display: block; font-size: 22px; }
+.reveal .governance-sample-points span { display: block; margin-top: 8px; }
+.reveal .governance-sample-slide .slide-body { margin-bottom: 84px; }
+
+/* Original Case 8 Figure 2, displayed through reversible CSS zoom views. */
+.reveal .game-decision-slide .slide-body { margin-bottom: 80px; }
+.reveal .game-decision-figure { margin: 0; }
+.reveal .game-decision-crop { position: relative; max-width: 100%; overflow: hidden; margin: 0 auto; }
+.reveal .game-decision-crop img { position: absolute; display: block; height: auto; max-width: none; max-height: none; margin: 0; }
+.reveal .game-decision-region { position: absolute; pointer-events: none; }
+.reveal .game-decision-caption { color: var(--course-muted); font-size: 14px; line-height: 1.15; margin: 7px 0 0; text-align: left; }
+.reveal .game-decision-caption p { font-size: inherit; line-height: inherit; margin: 0; }
+.reveal .game-decision-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 12px 0 0; padding: 0; }
+.reveal .game-decision-points li { font-size: 20px; line-height: 1.17; margin: 0; padding: 4px 5px; }
+.reveal .game-decision-points strong { display: block; color: var(--course-slate); font-size: 21px; margin-bottom: 5px; }
+.reveal .game-decision-points span { display: block; }
+.reveal .game-decision-entry { color: var(--course-slate); font-size: 21px; line-height: 1.2; padding: 5px 7px; margin-bottom: 10px; }
+.reveal .game-decision-entry-arrow { color: var(--course-green); font-size: 25px; padding: 0 13px; }
+.reveal .game-decision-branches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.reveal .game-decision-branch { margin: 0; }
+.reveal .game-decision-branch-title { color: var(--course-green); font-size: 23px; font-weight: 600; line-height: 1.2; margin: 0 0 8px; }
+.reveal .game-decision-paths-slide .game-decision-points { margin-top: 9px; }
+.reveal .game-decision-paths-slide .game-decision-points li { font-size: 19px; }
+.reveal .game-decision-paths-slide .game-decision-points strong { font-size: 20px; }
+
+/* Exclude the next R-branch label from the A-branch excerpt; original pixels stay intact. */
+.reveal .game-decision-accept-crop { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 81%, 0 81%); }
+
+/* Keep original-diagram captions below the main teaching text size. */
+.reveal .game-decision-slide figure > figcaption.game-decision-caption,
+.reveal .game-decision-slide figure > figcaption.game-decision-caption p {
+  font-size: 14px !important; line-height: 1.15 !important;
+}
+/* Exclude the previous A-S endings while retaining the next R-branch decision. */
+.reveal .game-decision-reject-crop { clip-path: polygon(0 0, 50% 0, 50% 16.5%, 100% 16.5%, 100% 100%, 0 100%); }

@@ -135,3 +135,7 @@
 !/lab/results/wordfish-policy-statements-diagnostics.csv
 !/lab/results/wordfish-policy-statements-comparison.csv
 !/assets/lab/wordfish-policy-comparison.png
+
+# Supplied case figures used by the lecture.
+!/assets/cases/governance-2026-sample.png
+!/assets/cases/game-theory-2026-decision-structure.png

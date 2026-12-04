@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 07:33:15 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 08:30:02 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -90,7 +90,7 @@ execute:
 <table class="role-table"><thead><tr><th>Role</th><th>Input → output</th><th>Cases</th></tr></thead><tbody>
 <tr id="role-text"><td><strong>Measure human texts</strong></td><td>Texts → labels, scores and stated links</td><td>1–4</td></tr>
 <tr id="role-respondent"><td><strong>Simulate behavior</strong></td><td>Profiles + tasks → answers / actions</td><td>5–8</td></tr>
-<tr id="role-model"><td><strong>Study model behavior</strong></td><td>Exposure + prompts → output patterns</td><td>9–10</td></tr>
+<tr id="role-model"><td><strong>Study model behavior</strong></td><td>Models + prompts → response patterns</td><td>9–10</td></tr>
 </tbody></table><div class="opening-takeaway">The model’s role determines what needs to be validated.</div>
 
 <div class="source">Teaching route for Cases 1–10; article and version sources accompany each case.</div>
@@ -113,7 +113,7 @@ execute:
 <tr id="app-case1"><td><strong>1 · Text labels</strong></td><td><em>PNAS</em></td><td>Apply a codebook; compare with human annotations</td></tr>
 <tr id="app-case2"><td><strong>2 · Multilingual stance</strong></td><td>Manuscript</td><td>Compare transfer, prompting and retrieved examples</td></tr>
 <tr id="app-case3"><td><strong>3 · Policy positions</strong></td><td><em>AJPS</em></td><td>Summarize documents and estimate issue positions</td></tr>
-<tr id="app-case4"><td><strong>4 · Causal accounts</strong></td><td>Working draft</td><td>Compare RA and AI coding; preserve stated arrows</td></tr>
+<tr id="app-case4"><td><strong>4 · Causal accounts</strong></td><td>Working draft</td><td>Compare RA and AI coding; keep the causal links people describe</td></tr>
 </tbody></table><div class="opening-takeaway">Labels → transfer → scores → structured accounts</div>
 
 <div class="source"><a href="https://www.pnas.org/doi/10.1073/pnas.2305016120">Gilardi et al. (2023), PNAS</a> · Liao &amp; Müller (2026), manuscript · <a href="https://doi.org/10.1111/ajps.70050">Benoit et al. (2026), AJPS</a> · Liao, Tang &amp; Jankin (2026), working draft</div>
@@ -473,10 +473,10 @@ execute:
 
 ::: {.slide-body}
 
-<div class="case-layout"><figure class="paper-image" id="c6-paper"><img src="../assets/cases/survey-grounded-paper.png" alt="Opening excerpt of What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment"><figcaption>Supplied manuscript excerpt · Liao, Lim &amp; Jankin.</figcaption></figure><ul class="paper-summary"><li id="c6-intro-0"><strong>Match human correction effects</strong><br>Compare the effect of correcting misinformation in model responses and human responses.</li><li id="c6-intro-1"><strong>Match the people and materials</strong><br>Use profiles from 1,171 UK survey completers; keep the three claim-specific samples separate.</li><li id="c6-intro-2"><strong>Check different kinds of recovery</strong><br>Check average effects, group differences and each person’s held-out answers.</li></ul></div><div class="source">Liao, Lim &amp; Jankin, manuscript</div><div class="case-cues" aria-hidden="true">
+<div class="case-layout"><figure class="paper-image" id="c6-paper"><img src="../assets/cases/survey-grounded-paper.png" alt="Opening excerpt of What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment"><figcaption>Supplied manuscript excerpt · Liao, Lim &amp; Jankin.</figcaption></figure><ul class="paper-summary"><li id="c6-intro-0"><strong>Match human correction effects</strong><br>Compare the effect of correcting misinformation in model responses and human responses.</li><li id="c6-intro-1"><strong>Match the people and materials</strong><br>Use profiles from 1,171 UK survey completers; keep the three claim-specific samples separate.</li><li id="c6-intro-2"><strong>Check averages, groups and individuals</strong><br>Check average effects, group differences and each person’s held-out answers.</li></ul></div><div class="source">Liao, Lim &amp; Jankin, manuscript</div><div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c6-intro-0&quot;]" data-note-indices="0" data-step-label="Case 6 · Match human correction effects"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c6-intro-1&quot;]" data-note-indices="1" data-step-label="Case 6 · Match the people and materials"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c6-intro-2&quot;]" data-note-indices="2" data-step-label="Case 6 · Check different kinds of recovery"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c6-intro-2&quot;]" data-note-indices="2" data-step-label="Case 6 · Check averages, groups and individuals"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the case</div>
 
@@ -497,7 +497,7 @@ execute:
 
 :::
 
-## Closer estimates can still miss human effects {#case6-result .case-guided .case-result .study-survey .english-notes data-study-case="6"}
+## Do simulated effects match human results? {#case6-result .case-guided .case-result .study-survey .english-notes data-study-case="6"}
 
 <div class="case-study-label">Case 6 · Liao, Lim &amp; Jankin · Manuscript</div>
 
@@ -539,7 +539,7 @@ execute:
 
 ## Case 7 · A multi-agent survey experiment {#case7-intro .case-guided .case-intro .study-multiagent .english-notes data-study-case="7"}
 
-<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+<div class="case-study-label">Case 7 · Liao, Lim and Jankin · Research manuscript · 2026</div>
 
 ::: {.slide-body}
 
@@ -554,7 +554,7 @@ execute:
 
 ## Coordinate roles and isolate histories {#case7-method .case-guided .case-method .study-multiagent .english-notes data-study-case="7"}
 
-<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+<div class="case-study-label">Case 7 · Liao, Lim and Jankin · Research manuscript · 2026</div>
 
 ::: {.slide-body}
 
@@ -569,7 +569,7 @@ execute:
 
 ## Read effects within a synthetic population {#case7-result .case-guided .case-result .study-multiagent .english-notes data-study-case="7"}
 
-<div class="case-study-label">Case 7 · Research manuscript · 2026</div>
+<div class="case-study-label">Case 7 · Liao, Lim and Jankin · Research manuscript · 2026</div>
 
 ::: {.slide-body}
 
@@ -584,7 +584,7 @@ execute:
 
 ## Case 8 · Game-theoretic multi-agent simulation {#case8-intro .case-guided .case-intro .study-game .english-notes data-study-case="8"}
 
-<div class="case-study-label">Case 8 · Early draft · 2026</div>
+<div class="case-study-label">Case 8 · Zhang and Liao · Early draft · 2026</div>
 
 ::: {.slide-body}
 
@@ -597,13 +597,13 @@ execute:
 
 :::
 
-## Turn strategic beliefs into a simulation design {#case8-method .case-guided .case-method .study-game .english-notes data-study-case="8"}
+## Vary priorities and trust across 128 scenarios {#case8-method .case-guided .case-method .study-game .english-notes data-study-case="8"}
 
-<div class="case-study-label">Case 8 · Early draft · 2026</div>
+<div class="case-study-label">Case 8 · Zhang and Liao · Early draft · 2026</div>
 
 ::: {.slide-body}
 
-<div class="case-flow"><div class="case-node" id="c8-method-0"><span class="case-node-number">1</span><strong>Cross the scenario inputs</strong><small>2 trust conditions × 4 orientations for each of 3 leaders = 128 scenarios.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-1"><span class="case-node-number">2</span><strong>Change perceived trust</strong><small>The trust condition changes Zelensky’s and Trump’s assessments; Putin’s own prompt stays fixed across those conditions.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-2"><span class="case-node-number">3</span><strong>Follow the decision path</strong><small>Ukraine: negotiate? → Russia: accept? → Ukraine: implement? → US: sanctions relief? Refusal ends the game.</small></div></div><div class="case-example"><strong>Four assigned foreign-policy orientations</strong><p>CI: Cooperative Internationalism · ISO: Isolationism · MI: Militant Internationalism · GJ: Global Justice</p></div><div class="source">Zhang &amp; Liao (2026), early draft · Design pp. 7–10; Figure 2; Appendix B persona and decision prompts</div><div class="case-cues" aria-hidden="true">
+<div class="case-flow"><div class="case-node" id="c8-method-0"><span class="case-node-number">1</span><strong>Cross the scenario inputs</strong><small>2 trust conditions × 4 orientations for each of 3 leaders = 128 scenarios.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-1"><span class="case-node-number">2</span><strong>Change perceived trust</strong><small>The trust condition changes Zelensky’s and Trump’s assessments; Putin’s own prompt stays fixed across those conditions.</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node" id="c8-method-2"><span class="case-node-number">3</span><strong>Follow the decision path</strong><small>Ukraine: negotiate? → Russia: accept? → Ukraine: implement? → US: relief? Ukraine’s refusal to negotiate ends the game.</small></div></div><div class="case-example"><strong>Four assigned foreign-policy orientations</strong><p>CI: Cooperative Internationalism · ISO: Isolationism · MI: Militant Internationalism · GJ: Global Justice</p></div><div class="source">Zhang &amp; Liao (2026), early draft · Design pp. 7–10; Figure 2; Appendix B persona and decision prompts</div><div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c8-method-0&quot;]" data-note-indices="0" data-step-label="Case 8 · Cross the scenario inputs"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c8-method-1&quot;]" data-note-indices="1" data-step-label="Case 8 · Change perceived trust"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c8-method-2&quot;]" data-note-indices="2" data-step-label="Case 8 · Follow the decision path"></span>
@@ -612,9 +612,45 @@ execute:
 
 :::
 
+## Who acts, and what do they know? {#case8-decision-roles .opening-slide .role-section .case-guided .game-decision-slide .game-decision-roles-slide .english-notes}
+
+<div class="case-study-label">Case 8 · Zhang and Liao · Early draft · 2026</div>
+
+::: {.slide-body}
+
+<figure class="game-decision-figure"><div class="game-decision-crop game-decision-overview-crop" id="case8-decision-roles-overview" style="width:940px;aspect-ratio:1474/538"><img src="../assets/cases/game-theory-2026-decision-structure.png" alt="Upper excerpt of the supplied Figure 2, showing the coordinator, assigned role information, trust condition and four-stage decision order." style="width:104.20624152%;left:-2.17096336%;top:-24.53531599%"><span class="case-region game-decision-region" id="case8-decision-roles-coordinator" style="left:0.88195387%;top:52.60223048%;width:19.13161465%;height:43.68029740%"></span><span class="case-region game-decision-region" id="case8-decision-roles-stages" style="left:21.57394844%;top:85.13011152%;width:77.34056988%;height:12.08178439%"></span><span class="case-region game-decision-region" id="case8-decision-roles-background" style="left:70.82767978%;top:1.85873606%;width:28.29036635%;height:39.21933086%"></span><span class="case-region game-decision-region" id="case8-decision-roles-roles" style="left:21.57394844%;top:52.41635688%;width:77.67978290%;height:33.08550186%"></span><span class="case-region game-decision-region" id="case8-decision-roles-trust" style="left:20.89552239%;top:2.60223048%;width:31.75033921%;height:19.33085502%"></span><span class="case-region game-decision-region" id="case8-decision-roles-ukraine-first" style="left:25.23744912%;top:56.87732342%;width:11.46540027%;height:28.62453532%"></span><span class="case-region game-decision-region" id="case8-decision-roles-ukraine-again" style="left:64.31478969%;top:56.87732342%;width:11.46540027%;height:28.62453532%"></span><span class="case-region game-decision-region" id="case8-decision-roles-us" style="left:83.85345997%;top:56.87732342%;width:11.46540027%;height:28.62453532%"></span></div><figcaption class="game-decision-caption">Figure 2 · Enlarged upper excerpt of the original diagram.</figcaption></figure><ol class="game-decision-points"><li id="case8-decision-roles-point-0"><strong>Follow the four turns</strong><span>Coordinator → Ukraine → Russia → Ukraine → US.</span></li><li id="case8-decision-roles-point-1"><strong>Assign policy priorities</strong><span>Four orientations for each of three leader roles.</span></li><li id="case8-decision-roles-point-2"><strong>Change perceived trust</strong><span>Ukraine and US assess Putin; his own prompt stays fixed.</span></li></ol>
+
+<div class="source">Zhang and Liao, supplied early draft (2026), Figure 2 · <a href="../assets/cases/game-theory-2026-decision-structure.png">Open the complete original diagram</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#case8-decision-roles-coordinator&quot;, &quot;#case8-decision-roles-stages&quot;, &quot;#case8-decision-roles-point-0&quot;]" data-note-indices="0" data-step-label="Follow the four turns"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#case8-decision-roles-background&quot;, &quot;#case8-decision-roles-roles&quot;, &quot;#case8-decision-roles-point-1&quot;]" data-note-indices="1" data-step-label="Assign policy priorities"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#case8-decision-roles-trust&quot;, &quot;#case8-decision-roles-ukraine-first&quot;, &quot;#case8-decision-roles-ukraine-again&quot;, &quot;#case8-decision-roles-us&quot;, &quot;#case8-decision-roles-point-2&quot;]" data-note-indices="2" data-step-label="Change perceived trust"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Follow both negotiation branches {#case8-decision-paths .opening-slide .role-section .case-guided .game-decision-slide .game-decision-paths-slide .english-notes}
+
+<div class="case-study-label">Case 8 · Zhang and Liao · Early draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="game-decision-entry" id="case8-decision-paths-entry"><strong>Ukraine:</strong> N → continue; ¬N → end. <span class="game-decision-entry-arrow">→</span> <strong>Russia:</strong> A or R → continue.</div><div class="game-decision-branches"><figure class="game-decision-branch"><div class="game-decision-branch-title">If Russia accepts (A)</div><div class="game-decision-crop game-decision-accept-crop" id="case8-decision-paths-accept" style="width:410px;aspect-ratio:570/390"><img src="../assets/cases/game-theory-2026-decision-structure.png" alt="Original Figure 2 acceptance-branch excerpt: Ukraine can implement or spoil; the US can grant or withhold relief after either choice." style="width:269.47368421%;left:-163.15789474%;top:-226.92307692%"><span class="case-region game-decision-region" id="case8-decision-paths-accept-ukraine" style="left:7.89473684%;top:1.28205128%;width:38.59649123%;height:79.48717949%"></span><span class="case-region game-decision-region" id="case8-decision-paths-accept-us" style="left:50.00000000%;top:15.89743590%;width:48.24561404%;height:82.56410256%"></span></div></figure><figure class="game-decision-branch"><div class="game-decision-branch-title">If Russia rejects (R)</div><div class="game-decision-crop game-decision-reject-crop" id="case8-decision-paths-reject" style="width:410px;aspect-ratio:570/375"><img src="../assets/cases/game-theory-2026-decision-structure.png" alt="Original Figure 2 rejection-branch excerpt: Ukraine still can implement or spoil; the US then grants or withholds relief." style="width:269.47368421%;left:-163.15789474%;top:-322.66666667%"><span class="case-region game-decision-region" id="case8-decision-paths-reject-ukraine" style="left:7.89473684%;top:1.33333333%;width:38.59649123%;height:82.66666667%"></span><span class="case-region game-decision-region" id="case8-decision-paths-reject-us" style="left:50.00000000%;top:17.06666667%;width:48.24561404%;height:81.06666667%"></span><span class="case-region game-decision-region" id="case8-decision-paths-example-path" style="left:73.68421053%;top:45.06666667%;width:22.10526316%;height:9.60000000%"></span></div></figure></div><div class="game-decision-caption">Figure 2 · Enlarged lower excerpts: eight endings after N, plus the early ¬N exit. Paths, not counts.</div><ol class="game-decision-points"><li id="case8-decision-paths-point-0"><strong>Only ¬N ends early</strong><span>Russia’s A and R both continue.</span></li><li id="case8-decision-paths-point-1"><strong>Ukraine chooses again</strong><span>I: implement · S: undermine.</span></li><li id="case8-decision-paths-point-2"><strong>The US decides relief</strong><span>G: grant · ¬G: withhold.</span></li></ol>
+
+<div class="source">Zhang and Liao, supplied early draft (2026), Figure 2 · <a href="../assets/cases/game-theory-2026-decision-structure.png">Open the complete original diagram</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#case8-decision-paths-entry&quot;, &quot;#case8-decision-paths-point-0&quot;]" data-note-indices="0" data-step-label="Only ¬N ends early"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#case8-decision-paths-accept-ukraine&quot;, &quot;#case8-decision-paths-reject-ukraine&quot;, &quot;#case8-decision-paths-point-1&quot;]" data-note-indices="1" data-step-label="Ukraine chooses again"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#case8-decision-paths-accept-us&quot;, &quot;#case8-decision-paths-reject-us&quot;, &quot;#case8-decision-paths-example-path&quot;, &quot;#case8-decision-paths-point-2&quot;]" data-note-indices="2" data-step-label="The US decides relief"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
 ## Read the paths the simulated actors chose {#case8-result .case-guided .case-result .study-game .english-notes data-study-case="8"}
 
-<div class="case-study-label">Case 8 · Early draft · 2026</div>
+<div class="case-study-label">Case 8 · Zhang and Liao · Early draft · 2026</div>
 
 ::: {.slide-body}
 
@@ -687,7 +723,7 @@ execute:
 
 ## Case 10 · Governance values in open-weight LLMs {#case10-intro .case-guided .case-intro .study-governance .english-notes data-study-case="10"}
 
-<div class="case-study-label">Case 10 · Working draft · 2026</div>
+<div class="case-study-label">Case 10 · Luo, Liao and Jankin · Working draft · 2026</div>
 
 ::: {.slide-body}
 
@@ -700,9 +736,27 @@ execute:
 
 :::
 
-## Ask the same governance choices repeatedly {#case10-method .case-guided .case-method .study-governance .english-notes data-study-case="10"}
+## Which models are in the sample? {#case10-sample .opening-slide .role-section .case-guided .governance-sample-slide .english-notes}
 
-<div class="case-study-label">Case 10 · Working draft · 2026</div>
+<div class="case-study-label">Case 10 · Luo, Liao and Jankin · Working draft · 2026</div>
+
+::: {.slide-body}
+
+<div class="governance-sample-layout"><figure class="governance-sample-panel"><div class="governance-sample-crop governance-sample-country" id="case10-sample-country"><img src="../assets/cases/governance-2026-sample.png" alt="Enlarged original country-panel excerpt: USA 84 and China 38 tested models."></div><figcaption class="governance-sample-caption">Country panel · USA and China excerpt</figcaption></figure><figure class="governance-sample-panel"><div class="governance-sample-crop governance-sample-organisations" id="case10-sample-organisations"><img src="../assets/cases/governance-2026-sample.png" alt="Enlarged original organisation-panel excerpt: Nvidia 21, Allen Institute (Ai2) 17, Alibaba (Qwen) 17 and Microsoft 16 models."></div><figcaption class="governance-sample-caption">Organisation panel · Largest four bars</figcaption></figure></div><div class="governance-sample-relation" id="case10-sample-relation"><span>Model</span><span aria-hidden="true">→</span><span>Releasing organisation</span><span aria-hidden="true">→</span><span>Country of origin</span></div><ol class="governance-sample-points"><li id="case10-sample-point-0"><strong>Read the core sample</strong><span>USA 84 · China 38. Core comparison: 122 of 138 models.</span></li><li id="case10-sample-point-1"><strong>Several models per developer</strong><span>Nvidia 21 · Ai2 17 · Alibaba 17 · Microsoft 16.</span></li><li id="case10-sample-point-2"><strong>Keep the grouping in view</strong><span>Models can share a developer. Origin differences remain associations.</span></li></ol>
+
+<div class="source">Luo, Liao and Jankin (2026), Figure 1 · Two enlarged excerpts; original artwork unchanged · <a href="../assets/cases/governance-2026-sample.png">View the full figure</a></div>
+<div class="case-cues" aria-hidden="true">
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#case10-sample-country&quot;, &quot;#case10-sample-point-0&quot;]" data-note-indices="0" data-step-label="Read the core sample"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#case10-sample-organisations&quot;, &quot;#case10-sample-point-1&quot;]" data-note-indices="1" data-step-label="Several models per developer"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#case10-sample-relation&quot;, &quot;#case10-sample-organisations&quot;, &quot;#case10-sample-point-2&quot;]" data-note-indices="2" data-step-label="Keep the grouping in view"></span>
+</div>
+<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
+
+:::
+
+## Repeat the same governance questions {#case10-method .case-guided .case-method .study-governance .english-notes data-study-case="10"}
+
+<div class="case-study-label">Case 10 · Luo, Liao and Jankin · Working draft · 2026</div>
 
 ::: {.slide-body}
 
@@ -717,11 +771,11 @@ execute:
 
 ## Read model positions and the origin difference {#case10-result .case-guided .case-result .study-governance .english-notes data-study-case="10"}
 
-<div class="case-study-label">Case 10 · Working draft · 2026</div>
+<div class="case-study-label">Case 10 · Luo, Liao and Jankin · Working draft · 2026</div>
 
 ::: {.slide-body}
 
-<div class="results-layout"><div><div class="axis-guide">Horizontal: pooled ideal point, not model quality</div><figure class="case-figure" id="c10-figure"><img src="../assets/cases/governance-2026-results.png" alt="Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error."><span class="case-region" id="c10-region-0" style="left:8.0%;top:28.999999999999996%;width:89.0%;height:55.00000000000001%;"></span><span class="case-region" id="c10-region-1" style="left:13.0%;top:8.0%;width:82.0%;height:23.0%;"></span><span class="case-region" id="c10-region-2" style="left:50.0%;top:8.0%;width:11.0%;height:69.0%;"></span><span class="case-region" id="c10-region-3" style="left:33.0%;top:88.0%;width:44.0%;height:8.0%;"></span></figure><div class="figure-caption">Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error.</div></div><ul class="result-points"><li id="c10-result-0"><strong>Read the plotted sample</strong><br>108 model positions; bars show ±1 bootstrap SE.</li><li id="c10-result-1"><strong>Compare overlapping groups</strong><br>US-origin mean is 0.257 higher. Positive = market provision plus income equality.</li><li id="c10-result-2"><strong>Locate the difference</strong><br>Redistribution drives the contrast; developer-clustered evidence is weaker. Origin is an association.</li></ul></div><div class="discussion">Does country of origin identify a causal effect?</div><div class="source">Luo, Liao &amp; Jankin (2026), working draft · Figure 2, p. 12; domain regressions: Table 3, pp. 13–14; limitations: p. 15</div><div class="case-cues" aria-hidden="true">
+<div class="results-layout"><div><div class="axis-guide">Horizontal: estimated position from policy choices</div><figure class="case-figure" id="c10-figure"><img src="../assets/cases/governance-2026-results.png" alt="Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error."><span class="case-region" id="c10-region-0" style="left:8.0%;top:28.999999999999996%;width:89.0%;height:55.00000000000001%;"></span><span class="case-region" id="c10-region-1" style="left:13.0%;top:8.0%;width:82.0%;height:23.0%;"></span><span class="case-region" id="c10-region-2" style="left:50.0%;top:8.0%;width:11.0%;height:69.0%;"></span><span class="case-region" id="c10-region-3" style="left:33.0%;top:88.0%;width:44.0%;height:8.0%;"></span></figure><div class="figure-caption">Original Figure 2, p. 12, plot only. Its caption reports 108 models: China 34, USA 61, other 13. Point bars: ±1 bootstrap standard error.</div></div><ul class="result-points"><li id="c10-result-0"><strong>Read the plotted sample</strong><br>108 model positions; bars show ±1 bootstrap SE.</li><li id="c10-result-1"><strong>Compare overlapping groups</strong><br>US-origin mean is 0.257 higher. Positive = market provision plus income equality.</li><li id="c10-result-2"><strong>Locate the difference</strong><br>The contrast is strongest on redistribution; grouping by developer weakens the evidence.</li></ul></div><div class="discussion">Does country of origin identify a causal effect?</div><div class="source">Luo, Liao &amp; Jankin (2026), working draft · Figure 2, p. 12; domain regressions: Table 3, pp. 13–14; limitations: p. 15</div><div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#c10-result-0&quot;, &quot;#c10-region-0&quot;]" data-note-indices="0" data-step-label="Case 10 · Read the plotted sample"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#c10-result-1&quot;, &quot;#c10-region-1&quot;, &quot;#c10-region-2&quot;, &quot;#c10-region-3&quot;]" data-note-indices="1" data-step-label="Case 10 · Compare overlapping groups"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#c10-result-2&quot;]" data-note-indices="2" data-step-label="Case 10 · Locate the difference"></span>
@@ -754,13 +808,13 @@ execute:
 
 ## Tools for running models and workflows {#tools-role-map .opening-slide .role-section .case-guided .tools-overview .english-notes}
 
-<div class="case-study-label">Practical tools · Model runners and orchestration</div>
+<div class="case-study-label">Practical tools · Model runners and workflow tools</div>
 
 ::: {.slide-body}
 
 <table class="tool-map-table"><thead><tr><th>Job</th><th>Examples</th><th>What they add</th></tr></thead><tbody>
 <tr id="tools-run"><td><strong>Run a model</strong></td><td>Ollama · LM Studio</td><td>Model loading, chat and an API</td></tr>
-<tr id="tools-workflows"><td><strong>Coordinate steps</strong></td><td>AutoGen → Agent Framework<br>LangGraph</td><td>Roles, shared state and routes</td></tr>
+<tr id="tools-workflows"><td><strong>Coordinate steps</strong></td><td>AutoGen → Agent Framework<br>LangGraph</td><td>Roles, messages and saved records</td></tr>
 </tbody></table><div class="opening-takeaway">A model, an application and a workflow framework do different jobs.</div>
 
 <div class="source">Tool categories for research use; official documentation accompanies each example.</div>

@@ -2,7 +2,7 @@
 
 The ten studies are grouped by the role the LLM plays in the research.
 
-The deck ends with four reference pages on slides 81–84: text measurement, simulated behavior, model behavior, and Lab/tools.
+The deck ends with four reference pages on slides 84–87: text measurement, simulated behavior, model behavior, and Lab/tools.
 
 ## A · LLMs as annotators and measurement tools
 
@@ -20,14 +20,14 @@ The deck ends with four reference pages on slides 81–84: text measurement, sim
 | **5 · Rich self-reports and AI simulations** | Park et al. (2026), *AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion* | arXiv preprint, version 4 | [Current version](https://arxiv.org/abs/2411.10109v4) · [PDF](https://arxiv.org/pdf/2411.10109v4) |
 | **6 · Survey simulations** | Liao, Lim and Jankin, *What Can Survey-Grounded LLM Respondents Recover? Benchmarking Against a Human Experiment* | Manuscript | Supplied manuscript excerpts |
 | **7 · Multi-agent survey** | Liao, Lim and Jankin (2026), *Multi-Agent LLM Systems for Studying Misinformation: A Synthetic Survey Experiment in Taiwan* | Manuscript | Supplied manuscript excerpts, August 26, 2026 |
-| **8 · Formal bargaining choices** | Zhang and Liao (2026), *Game-Theoretic Analysis for International Crisis Negotiations: Multi-Party Agent Simulation with LLMs* | Supplied early draft; CWC/SPSA 2026 | Selected title, design and results excerpts |
+| **8 · Formal bargaining choices** | Zhang and Liao (2026), *Game-Theoretic Analysis for International Crisis Negotiations: Multi-Party Agent Simulation with LLMs* | Supplied early draft; CWC/SPSA 2026 | Selected title, design, Figure 2 decision structure and results excerpts |
 
 ## C · LLMs as research subjects
 
 | Case | Reading | Journal / status | Access |
 |---|---|---|---|
 | **9 · Model responses** | Waight et al. (2026), *State media control influences large language models* | Nature | [Article](https://doi.org/10.1038/s41586-026-10506-7) · [Authors’ companion site](https://state-media-influence-llm.github.io/) |
-| **10 · Governance values** | Luo, Liao and Jankin (2026), *Governance Values in Open-Weight LLMs: Reliability and Cross-National Differences* | Work in progress, December 3, 2026 | Selected title, instrument and Figure 2 excerpts |
+| **10 · Governance values** | Luo, Liao and Jankin (2026), *Governance Values in Open-Weight LLMs: Reliability and Cross-National Differences* | Work in progress, December 3, 2026 | Selected title, instrument, Figure 1 sample and Figure 2 results excerpts |
 
 Case 2’s method slide reads the supplied Figure 1: shared task instructions and outputs, zero-shot, fixed examples, and label-agnostic retrieval of three similar examples. The workflow figure shows prompting conditions, rather than the externally trained encoder baselines.
 
@@ -39,7 +39,9 @@ The Case 1 article excerpt uses the July 2023 author version. Case 3’s display
 
 Cases 2, 4, 6, 7, 8 and 10 use supplied manuscript or working-draft excerpts. The student Source ZIP includes selected article and result excerpts, rather than full unpublished manuscript PDFs. Case 4’s reported coding statistics concern factor presence, not the accuracy of every graph edge or the truth of respondents’ causal claims.
 
-Case 8 compares 128 designed bargaining scenarios; only 21 reach negotiation. Its title page identifies the CWC/SPSA 2026 meeting, not a fixed date for every part of the draft. Case 10 distinguishes the 138-model sample, the 122-model China–US comparison and the 108 models reported in Figure 2. We retain these analysis-specific sample sizes.
+Case 8, by Zhang and Liao, compares 128 designed bargaining scenarios; only 21 reach negotiation. The supplied Figure 2 traces the actors’ decisions before we read the outcome counts. Its title page identifies the CWC/SPSA 2026 meeting, not a fixed date for every part of the draft.
+
+Case 10, by Luo, Liao and Jankin, adds the supplied Figure 1 sample overview: **84 US-origin, 38 China-origin and 16 other models, totaling 138**. That figure lists **20 organizations**, while the working-draft text reports 21; we preserve the supplied figure without inventing a reconciliation. The **122-model China–US comparison** and **108 models reported in Figure 2** are separate analysis samples.
 
 ## Practical tools and official documentation
 
@@ -59,10 +61,10 @@ The screenshots are official product or documentation illustrations, rather than
 
 Cicchi, Lorenzo, Philipp Genschel, Anton Hemerijck and Mohamed Nasr (2020), *EU solidarity in times of Covid-19*. [Supplied revised text (PDF)](eu-solidarity-in-times-covid-19.pdf) · [EUI policy-brief record](https://hdl.handle.net/1814/67755).
 
-The Lab uses Figure 1 on page 3 of the supplied text: thirteen EU-country means and 95% confidence intervals from the April 2020 EUI–YouGov survey. The broader survey also included the UK. The original survey item runs from **0 to 10**, while the plotted axis zooms to **4.5–7.0**. Our original multi-agent exercise uses a different **1–7 rubric** to score generated statements. We keep the participants, questions, dates and units distinct.
+The Lab uses Figure 1 on page 3 of the supplied text: thirteen EU-country means and 95% confidence intervals from the April 2020 EUI–YouGov survey. The broader survey also included the UK. The original survey item runs from **0 to 10**, while the plotted axis zooms to **4.5–7.0**. Our multi-agent exercise uses a different **1–7 rubric** to score generated statements. We keep the participants, questions, dates and units distinct.
 
 The Lab separates persona instructions from multi-agent coordination. Romania, Hungary and Germany illustrate how role prompts shape country replies; the route determines which messages each role receives. All generated replies come from one local model.
 
-The fixed country statements were generated at 17:12 Taipei on December 3, 2026, then rerated later that day under the new rubric. Scoring the generated wording and checking whether it follows the persona are separate tasks. The comparison table follows the original Figure 1 country-label order; **Figure 1 row (top = 1)** is a display reference. Lab midranks describe the ordering of the new scores, not another 1–7 measurement.
+The main policy-profile run generated thirteen new statements on December 4, 2026, with scores spanning 3–7. The December 3 statements and their later 1–7 rerating remain the archived baseline. Scoring the wording and checking whether it follows the persona are separate tasks. The comparison table follows the original Figure 1 country-label order; **Figure 1 row (top = 1)** is a display reference. Lab midranks describe score ordering, not another 1–7 measurement.
 
-The persona-adjustment notebook reuses the original **0–10 question** in fresh conversations, comparing original profiles with survey-informed teaching prototypes. The reference values are approximate figure readings at 0.05-point increments. A closer fit after adjustment is a calibration result: the survey pattern helped construct the personas, so it is not independent validation. Wordfish then provides a separate lexical analysis of the original generated statements, without assigning a willingness meaning to its fitted axis.
+The persona-adjustment notebook reuses the original **0–10 question** in fresh conversations, comparing original profiles with survey-informed teaching prototypes. The reference values are approximate figure readings at 0.05-point increments. A closer fit after adjustment is a calibration result: the survey pattern helped construct the personas, so it is not independent validation. Wordfish compares word counts in the same current policy-role statements that the assistant rates. Its 0–7 display endpoints mark relative text extremes, not willingness anchors.
