@@ -258,3 +258,7 @@ html.print-pdf .reveal .folk-summary-stage .folk-summary-panel { display: none !
 }
 /* Exclude the previous A-S endings while retaining the next R-branch decision. */
 .reveal .game-decision-reject-crop { clip-path: polygon(0 0, 50% 0, 50% 16.5%, 100% 16.5%, 100% 100%, 0 100%); }
+
+/* Plain introduction to simulated behavior. */
+.reveal .simple-application-intro .application-intro-prose { max-width: 925px; margin: 38px 0 95px; }
+.reveal .simple-application-intro .application-intro-prose p { font-size: 30px; line-height: 1.4; margin: 0 0 30px; }

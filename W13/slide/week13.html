@@ -1084,6 +1084,9 @@ font-size: 14px !important; line-height: 1.15 !important;
 }
 
 .reveal .game-decision-reject-crop { clip-path: polygon(0 0, 50% 0, 50% 16.5%, 100% 16.5%, 100% 100%, 0 100%); }
+
+.reveal .simple-application-intro .application-intro-prose { max-width: 925px; margin: 38px 0 95px; }
+.reveal .simple-application-intro .application-intro-prose p { font-size: 30px; line-height: 1.4; margin: 0 0 30px; }
 </style>
   <style type="text/css">
 .reveal .lab-slide .lab-layout {
@@ -1731,7 +1734,7 @@ Yen-Chieh Liao
 </div>
 </div>
 
-  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 10:07:49 (Asia/Taipei)</span></p>
+  <p class="date"><span class="compile-time">Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 13:52:32 (Asia/Taipei)</span></p>
 </section>
 <section id="course-connection" class="slide level2 opening-slide role-section case-guided english-notes">
 <h2>LLMs and our earlier research questions</h2>
@@ -2711,84 +2714,25 @@ Liao, Tang &amp; Jankin (2026), working draft · Figure 2, p.12; Appendix B.5 ·
 </div>
 </div>
 </section>
-<section id="application-respondents" class="slide level2 opening-slide role-section case-guided english-notes">
+<section id="application-respondents" class="slide level2 opening-slide role-section simple-application-intro english-notes">
 <h2>Application 2 · Simulated behavior</h2>
 <div class="case-study-label">
-Cases 5–8 · Prediction → Effects → Surveys → Game choices
+Cases 5–8 · Survey responses and strategic choices
 </div>
 <div class="slide-body">
-<table class="route-table">
-<thead>
-<tr>
-<th>
-Case
-</th>
-<th>
-Source status
-</th>
-<th>
-What is being tested?
-</th>
-</tr>
-</thead>
-<tbody>
-<tr id="app-case5">
-<td>
-<strong>5 · Personal simulations</strong>
-</td>
-<td>
-Preprint
-</td>
-<td>
-Predict held-out answers from rich personal records
-</td>
-</tr>
-<tr id="app-case6">
-<td>
-<strong>6 · Human benchmarking</strong>
-</td>
-<td>
-Manuscript
-</td>
-<td>
-Recover correction effects from a human experiment
-</td>
-</tr>
-<tr id="app-case7">
-<td>
-<strong>7 · Multi-agent surveys</strong>
-</td>
-<td>
-Manuscript
-</td>
-<td>
-Coordinate roles in a synthetic survey experiment
-</td>
-</tr>
-<tr id="app-case8">
-<td>
-<strong>8 · Formal game choices</strong>
-</td>
-<td>
-Early draft
-</td>
-<td>
-Compare bargaining paths with formal expectations
-</td>
-</tr>
-</tbody>
-</table>
-<div class="opening-takeaway">
-Answers, effects and game choices need different benchmarks.
+<div class="application-intro-prose">
+<p>
+LLMs can use a persona to answer survey questions or make decisions.
+</p>
+<p>
+Cases 5–7 examine personal responses, experimental effects and multi-agent surveys; Case 8 focuses on bargaining.
+</p>
+<p>
+We ask what these simulations can tell us and how to check them against human evidence or a theory.
+</p>
 </div>
 <div class="source">
 <a href="https://arxiv.org/abs/2411.10109v4">Park et al. (2026), arXiv v4</a> · Liao, Lim &amp; Jankin, manuscript · Liao, Lim &amp; Jankin (2026), manuscript · Zhang &amp; Liao (2026), early draft
-</div>
-<div class="case-cues" aria-hidden="true">
-<p><span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#app-case5&quot;]" data-note-indices="0" data-step-label="Case 5 · Person-specific prediction"></span> <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#app-case6&quot;]" data-note-indices="1" data-step-label="Case 6 · Match human effects"></span> <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#app-case7&quot;]" data-note-indices="2" data-step-label="Case 7 · Multi-agent organization"></span> <span class="fragment case-cue" data-fragment-index="3" data-focus-targets="[&quot;#app-case8&quot;]" data-note-indices="3" data-step-label="Case 8 · Formal game choices"></span></p>
-</div>
-<div class="case-step-status" aria-live="polite">
-← / → Follow the research role
 </div>
 </div>
 </section>
