@@ -3,7 +3,7 @@ title: "Text as Data"
 subtitle: "W13 · Large Language Models and Multi-Agent Systems<br>for Social Science Research"
 author: "Yen-Chieh Liao"
 date: "2026-12-04"
-date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 08:30:02 (Asia/Taipei)</span>]"
+date-format: "[<span class='compile-time'>Fall 2026 (115-1) · National Taiwan University (GIND)<br>NTLDEV 7191 · Fri. 16:30–18:20 · 國發 204<br>Last compiled: 2026-12-04 10:07:49 (Asia/Taipei)</span>]"
 format:
   revealjs:
     output-file: week13.html
@@ -980,13 +980,12 @@ import pandas as pd</span></code></pre></div><ol class="lab-points"><li id="lab-
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-settings-code-0">BASE_URL = &quot;http://localhost:1234/v1&quot;
 MODEL_ID = &quot;&quot;  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.</span><span class="lab-code-group" id="lab-settings-code-1">N_COUNTRIES = 13
-TEMPERATURE = 0.2
-PROFILE_SET = &quot;policy&quot;  # &quot;original&quot; keeps the supplied archive profiles</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>We connect to our own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen policy roles</strong><span>We select the policy preset; the original archive remains available.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>We ask every role about EU financial solidarity.</span></li></ol></div>
+TEMPERATURE = 0.2</span><span class="lab-code-group" id="lab-settings-code-2">TASK = &quot;During COVID-19, how would you allocate European financial resources to help other EU countries?&quot;</span></code></pre></div><ol class="lab-points"><li id="lab-settings-point-0"><strong>Local address and model</strong><span>We connect to our own running server.</span></li><li id="lab-settings-point-1"><strong>All thirteen personas</strong><span>We use the policy profile file and record the temperature.</span></li><li id="lab-settings-point-2"><strong>One common question</strong><span>We ask every role about EU financial solidarity.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
 <span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-settings-code-0&quot;, &quot;#lab-settings-point-0&quot;]" data-note-indices="0" data-step-label="Local address and model"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen policy roles"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-settings-code-1&quot;, &quot;#lab-settings-point-1&quot;]" data-note-indices="1" data-step-label="All thirteen personas"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-settings-code-2&quot;, &quot;#lab-settings-point-2&quot;]" data-note-indices="2" data-step-label="One common question"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
@@ -1019,23 +1018,21 @@ print(&quot;Generation check:&quot;, check.choices[0].message.content)</span><sp
 
 :::
 
-## Read the profiles and speaking order {#lab-profiles .opening-slide .role-section .case-guided .lab-slide .english-notes}
+## Read the personas and speaking order {#lab-profiles .opening-slide .role-section .case-guided .lab-slide .english-notes}
 
 <div class="case-study-label">Lab · Local multi-agent simulation</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-profiles-code-0">PROFILE_FILES = {&quot;policy&quot;: &quot;data/mas_policy_personas.csv&quot;,
-                 &quot;original&quot;: &quot;data/agent_profiles.csv&quot;}
-PROFILE_FILE = LAB / PROFILE_FILES[PROFILE_SET]
+<div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-profiles-code-0">PROFILE_FILE = LAB / &quot;data/mas_policy_personas.csv&quot;
 all_profiles = pd.read_csv(PROFILE_FILE)
 profiles = all_profiles.head(N_COUNTRIES).copy()</span><span class="lab-code-group" id="lab-profiles-code-1">countries = profiles[&quot;country&quot;].tolist()
 route = list(zip(profiles[&quot;sender&quot;], profiles[&quot;country&quot;]))</span><span class="lab-code-group" id="lab-profiles-code-2">display(profiles[[&quot;country&quot;, &quot;leader&quot;, &quot;sender&quot;]])
-print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Select one profile preset</strong><span>Policy roles have explicit instruments, costs and refusal conditions.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>We read the order and one complete role prompt.</span></li></ol></div>
+print(&quot;First role prompt:\n&quot;, profiles.iloc[0][&quot;prompt&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-profiles-point-0"><strong>Load the personas</strong><span>Each role specifies instruments, costs and refusal conditions.</span></li><li id="lab-profiles-point-1"><strong>Keep sender and receiver</strong><span>The route includes a branch at Italy.</span></li><li id="lab-profiles-point-2"><strong>Inspect before running</strong><span>We read the order and one complete role prompt.</span></li></ol></div>
 
 <div class="source"><a href="../lab/notebooks/code-task.ipynb">Lab notebook</a> · Adapted from the supplied Birmingham exercise</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Select one profile preset"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-profiles-code-0&quot;, &quot;#lab-profiles-point-0&quot;]" data-note-indices="0" data-step-label="Load the personas"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-profiles-code-1&quot;, &quot;#lab-profiles-point-1&quot;]" data-note-indices="1" data-step-label="Keep sender and receiver"></span>
 <span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-profiles-code-2&quot;, &quot;#lab-profiles-point-2&quot;]" data-note-indices="2" data-step-label="Inspect before running"></span>
 </div>
@@ -1284,7 +1281,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 
 ::: {.slide-body}
 
-<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-rating-chart-output"><img src="../assets/lab/mas-policy-ratings.png" alt="Willingness to help (1–7) for all thirteen fixed statements, sorted highest to lowest from top to bottom, with original turn order retained for ties."></figure><ol class="lab-points"><li id="lab-rating-chart-point-0"><strong>Highest → lowest willingness</strong><span>Ties keep the original country-turn order.</span></li><li id="lab-rating-chart-point-1"><strong>Observed scores: 3–7</strong><span>Original archive: 5–6. Read grants, loans and refusal in the new replies.</span></li><li id="lab-rating-chart-point-2"><strong>Return to the actual wording</strong><span>We check the generated text behind each score.</span></li></ol></div>
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-rating-chart-output"><img src="../assets/lab/mas-policy-ratings.png" alt="Willingness to help (1–7) for all thirteen fixed statements, sorted highest to lowest from top to bottom, with recorded turn order retained for ties."></figure><ol class="lab-points"><li id="lab-rating-chart-point-0"><strong>Highest → lowest willingness</strong><span>Ties keep the recorded country-turn order.</span></li><li id="lab-rating-chart-point-1"><strong>Observed scores: 3–7</strong><span>Read grants, loans, refusal and conditions in the saved replies.</span></li><li id="lab-rating-chart-point-2"><strong>Return to the actual wording</strong><span>We check the generated text behind each score.</span></li></ol></div>
 
 <div class="source">Statements Dec 04, 07:06 · 1–7 ratings Dec 04, 07:09 Taipei · Figures from saved data</div>
 <div class="case-cues" aria-hidden="true">
@@ -1375,7 +1372,7 @@ display(statements_df)</span></code></pre></div><ol class="lab-points"><li id="l
 ::: {.slide-body}
 
 <div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Notebook code excerpts</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-save-files-code-0">results.to_csv(RUN_DIR / &quot;results.csv&quot;, index=False)
-profiles.to_csv(RUN_DIR / &quot;agent_profiles.csv&quot;, index=False)</span><span class="lab-code-group" id="lab-save-files-code-1">(RUN_DIR / &quot;ratings-raw.txt&quot;).write_text(raw_ratings, encoding=&quot;utf-8&quot;)
+profiles.to_csv(RUN_DIR / &quot;mas_policy_personas.csv&quot;, index=False)</span><span class="lab-code-group" id="lab-save-files-code-1">(RUN_DIR / &quot;ratings-raw.txt&quot;).write_text(raw_ratings, encoding=&quot;utf-8&quot;)
 (RUN_DIR / &quot;chat_results.json&quot;).write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding=&quot;utf-8&quot;)</span><span class="lab-code-group" id="lab-save-files-code-2">(RUN_DIR / &quot;run_info.json&quot;).write_text(json.dumps(run_info, indent=2), encoding=&quot;utf-8&quot;)
 print(&quot;Saved files:&quot;)
 for file in sorted(RUN_DIR.iterdir()):
@@ -1400,7 +1397,7 @@ for file in sorted(RUN_DIR.iterdir()):
 <div class="lab-layout"><div class="lab-left"><div class="lab-code-label">Read-back example using saved Lab files</div><pre class="lab-code"><code><span class="lab-code-group" id="lab-read-files-code-0">saved_results = pd.read_csv(RUN_DIR / &quot;results.csv&quot;)
 saved_ranked = saved_results.sort_values(&quot;rating&quot;, ascending=False, kind=&quot;stable&quot;)
 display(saved_ranked[[&quot;country&quot;, &quot;rating&quot;]])</span><span class="lab-code-group" id="lab-read-files-code-1">saved_run = json.loads((RUN_DIR / &quot;run_info.json&quot;).read_text())
-print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-read-files-point-0"><strong>Read and rank the saved table</strong><span>High → low; ties retain their original turn order.</span></li><li id="lab-read-files-point-1"><strong>Check the recorded model</strong><span>A saved record is not a new inference run.</span></li></ol></div>
+print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div><ol class="lab-points"><li id="lab-read-files-point-0"><strong>Read and rank the saved table</strong><span>High → low; ties retain their recorded turn order.</span></li><li id="lab-read-files-point-1"><strong>Check the recorded model</strong><span>A saved record is not a new inference run.</span></li></ol></div>
 
 <div class="source">Follow-up example · pandas.read_csv and pathlib.read_text · Saved Lab run files</div>
 <div class="case-cues" aria-hidden="true">
@@ -1429,73 +1426,55 @@ print(&quot;Model:&quot;, saved_run[&quot;model&quot;])</span></code></pre></div
 
 :::
 
-## A new question needs a separate exercise {#lab-calibration-design .opening-slide .role-section .case-guided .lab-slide .lab-calibration-design-slide .english-notes}
+## Ask the survey question directly {#lab-calibration-design .opening-slide .role-section .case-guided .lab-slide .lab-calibration-design-slide .english-notes}
 
-<div class="case-study-label">Separate Lab extension · Independent survey answers · Archived baseline preserved</div>
+<div class="case-study-label">Separate Lab extension · Survey personas · Direct 0–10 responses</div>
 
 ::: {.slide-body}
 
-<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units"><thead><tr><th>Compare</th><th>Archived MAS</th><th>New exercise</th></tr></thead><tbody><tr id="lab-calibration-design-baseline"><th>Response</th><td>Generated statement → RA rating, 1–7</td><td>Direct survey answer, 0–10</td></tr><tr id="lab-calibration-design-fresh"><th>Information</th><td>Persona + routed earlier reply</td><td>Persona + shared item; fresh call</td></tr><tr id="lab-calibration-design-fit"><th>Purpose</th><td>Inspect wording and role fidelity</td><td>Compare original and calibrated prototypes</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-calibration-design-point-0"><strong>Keep the archived MAS baseline</strong><span>December 3 statements → Separate 1–7 text ratings.</span></li><li id="lab-calibration-design-point-1"><strong>Start independent survey calls</strong><span>Original or revised profile → Direct 0–10 reply.</span></li><li id="lab-calibration-design-point-2"><strong>Call this calibration</strong><span>Observed means informed the revised, constructed profiles.</span></li></ol></div>
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units"><thead><tr><th>Compare</th><th>Policy-role MAS</th><th>Survey exercise</th></tr></thead><tbody><tr id="lab-calibration-design-response"><th>Response</th><td>Statement → RA rating, 1–7</td><td>Direct survey answer, 0–10</td></tr><tr id="lab-calibration-design-fresh"><th>Input</th><td>Policy persona + routed reply</td><td>Survey persona + shared item</td></tr><tr id="lab-calibration-design-fit"><th>Read as</th><td>Wording and role fidelity</td><td>Descriptive comparison</td></tr></tbody></table></div><ol class="lab-points"><li id="lab-calibration-design-point-0"><strong>Keep the two tasks separate</strong><span>MAS: 1–7 text rating. Survey exercise: direct 0–10 answer.</span></li><li id="lab-calibration-design-point-1"><strong>Use the survey personas</strong><span>13 personas × 10 fresh calls; no earlier country message.</span></li><li id="lab-calibration-design-point-2"><strong>Read the comparison limits</strong><span>Survey patterns informed these inputs; this is not an independent check.</span></li></ol></div>
 
-<div class="source"><a href="../lab/notebooks/persona-calibration.ipynb">Independent survey-item notebook</a> · <a href="../lab/notebooks/data/survey_calibrated_personas.csv">Constructed persona inputs</a></div>
+<div class="source"><a href="../lab/notebooks/survey-personas.ipynb">Survey notebook</a> · <a href="../lab/notebooks/data/survey_personas.csv">Survey personas</a></div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-design-baseline&quot;, &quot;#lab-calibration-design-point-0&quot;]" data-note-indices="0" data-step-label="Keep the archived MAS baseline"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-design-fresh&quot;, &quot;#lab-calibration-design-point-1&quot;]" data-note-indices="1" data-step-label="Start independent survey calls"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-design-fit&quot;, &quot;#lab-calibration-design-point-2&quot;]" data-note-indices="2" data-step-label="Call this calibration"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-design-response&quot;, &quot;#lab-calibration-design-point-0&quot;]" data-note-indices="0" data-step-label="Keep the two tasks separate"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-design-fresh&quot;, &quot;#lab-calibration-design-point-1&quot;]" data-note-indices="1" data-step-label="Use the survey personas"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-design-fit&quot;, &quot;#lab-calibration-design-point-2&quot;]" data-note-indices="2" data-step-label="Read the comparison limits"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
 :::
 
-## Compare generated answers with Figure 1 {#lab-calibration-comparison .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .lab-calibration-comparison-slide .english-notes}
+## Compare persona answers with Figure 1 {#lab-calibration-comparison .opening-slide .role-section .case-guided .lab-slide .lab-rating-chart-slide .lab-calibration-comparison-slide .english-notes}
 
-<div class="case-study-label">Lab extension · Shared 0–10 survey item · Approximate country reference</div>
+<div class="case-study-label">Lab extension · Saved persona answers · Approximate 0–10 reference</div>
 
 ::: {.slide-body}
 
-<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-calibration-comparison-output"><img src="../assets/lab/persona-calibration-comparison.png" alt="Saved means of ten independent survey-item responses for each of thirteen countries, comparing original and revised prompt conditions with approximately digitized Figure 1 country means."></figure><ol class="lab-points"><li id="lab-calibration-comparison-point-0"><strong>Read condition-country means</strong><span>We average all 10 saved replies, not one selected draw.</span></li><li id="lab-calibration-comparison-point-1"><strong>Read the approximate reference</strong><span>Figure 1 means rounded to 0.05; not exact microdata estimates.</span></li><li id="lab-calibration-comparison-point-2"><strong>Compare the complete pattern</strong><span>Repeated model draws are not sampled residents.</span></li></ol></div>
+<div class="lab-chart-layout"><figure class="lab-chart-full" id="lab-calibration-comparison-output"><img src="../assets/lab/survey-persona-comparison.png" alt="Means of ten saved replies for each of thirteen survey personas beside approximate Figure 1 human-survey means on the 0–10 response scale."></figure><ol class="lab-points"><li id="lab-calibration-comparison-point-0"><strong>Average all ten saved replies</strong><span>One mean for each survey persona.</span></li><li id="lab-calibration-comparison-point-1"><strong>Read the approximate reference</strong><span>Figure 1 values rounded to 0.05; not microdata estimates.</span></li><li id="lab-calibration-comparison-point-2"><strong>Inspect gaps and variation</strong><span>Repeated model calls do not sample residents.</span></li></ol></div>
 
-<div class="source"><a href="../lab/results/persona-calibration-summary.csv">Saved country summaries</a> · <a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), Figure 1</a> · Approximate plotted means, rounded to 0.05</div>
+<div class="source"><a href="../lab/results/survey-persona-summary.csv">Saved persona summaries</a> · <a href="../reading/eu-solidarity-in-times-covid-19.pdf">Cicchi et al. (2020), Figure 1</a> · Approximate plotted means, rounded to 0.05</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-0&quot;]" data-note-indices="0" data-step-label="Read condition-country means"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-0&quot;]" data-note-indices="0" data-step-label="Average all ten saved replies"></span>
 <span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-1&quot;]" data-note-indices="1" data-step-label="Read the approximate reference"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-2&quot;]" data-note-indices="2" data-step-label="Compare the complete pattern"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-comparison-output&quot;, &quot;#lab-calibration-comparison-point-2&quot;]" data-note-indices="2" data-step-label="Inspect gaps and variation"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 
 :::
 
-## What did our profile revision achieve? {#lab-calibration-interpret .opening-slide .role-section .case-guided .lab-slide .lab-calibration-interpret-slide .english-notes}
+## Read the persona and the comparison {#lab-calibration-interpret .opening-slide .role-section .case-guided .lab-slide .lab-calibration-interpret-slide .english-notes}
 
-<div class="case-study-label">Lab extension · Saved fit statistics · Country means inform the constructed inputs</div>
-
-::: {.slide-body}
-
-<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units" id="lab-calibration-interpret-metric"><thead><tr><th>Prompt condition</th><th>Mean absolute gap<br>(0–10 units)</th></tr></thead><tbody><tr><th>Original</th><td>2.23</td></tr><tr><th>Calibrated</th><td>0.53</td></tr></tbody></table><div class="lab-output-quote" id="lab-calibration-interpret-profile"><strong>Italy · Revised profile · Initial excerpt</strong><p>“Fictional teaching profile; not a real or representative respondent. You favor continuing European sharing because economic and health risks cross borders. You would accept a modest domestic opportunity cost to improve welfare elsewhere and strengthen mutual protection. Domestic …”</p></div><div class="lab-output-quote" id="lab-calibration-interpret-limit"><strong>Observed means → Constructed profiles → Model answers</strong><p>Closer fit to these same means remains a calibration result.</p></div></div><ol class="lab-points"><li id="lab-calibration-interpret-point-0"><strong>Read the saved absolute gaps</strong><span>Smaller = closer descriptive fit; not percentage correct.</span></li><li id="lab-calibration-interpret-point-1"><strong>Inspect the constructed input</strong><span>We read the exact revised prompt behind the output.</span></li><li id="lab-calibration-interpret-point-2"><strong>Separate fit from validation</strong><span>A new question can test profiles fixed before that comparison.</span></li></ol></div>
-
-<div class="source"><a href="../lab/results/persona-calibration-summary.csv">Saved country summaries</a> · <a href="../lab/notebooks/data/survey_calibrated_personas.csv">Constructed persona inputs</a> · Equal-country mean absolute gap from approximate Figure 1 means</div>
-<div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-interpret-metric&quot;, &quot;#lab-calibration-interpret-point-0&quot;]" data-note-indices="0" data-step-label="Read the saved absolute gaps"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-interpret-profile&quot;, &quot;#lab-calibration-interpret-point-1&quot;]" data-note-indices="1" data-step-label="Inspect the constructed input"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-interpret-limit&quot;, &quot;#lab-calibration-interpret-point-2&quot;]" data-note-indices="2" data-step-label="Separate fit from validation"></span>
-</div>
-<div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
-
-:::
-
-## Compare ratings and Wordfish positions {#lab-wordfish-results .opening-slide .role-section .case-guided .lab-slide .lab-full-figure-slide .lab-wordfish-slide .english-notes}
-
-<div class="case-study-label">Lab · Same policy texts · RA rubric 1–7 · Wordfish rescaled to 0–7</div>
+<div class="case-study-label">Lab extension · Persona inputs · Descriptive comparison and further checks</div>
 
 ::: {.slide-body}
 
-<figure class="lab-route-full" id="lab-wordfish-results-output" style="position:relative;width:865.45px;max-width:100%;margin:0 auto"><img src="../assets/lab/wordfish-policy-comparison.png" style="width:100%;height:auto;max-height:none" alt="The same thirteen December 4 policy-role statements, with RA willingness ratings from 1 to 7 on the left and Wordfish positions automatically rescaled to a 0–7 display on the right. Only point estimates are shown; the meanings differ."><span class="case-region" id="lab-wordfish-results-left" style="left:11.200000000000001%;top:15.299999999999999%;width:43.3%;height:74.5%"></span><span class="case-region" id="lab-wordfish-results-right" style="left:55.800000000000004%;top:15.299999999999999%;width:43.1%;height:74.5%"></span><span class="case-region" id="lab-wordfish-results-france" style="left:0.8%;top:65.4%;width:98.5%;height:4.3%"></span><span class="case-region" id="lab-wordfish-results-finland" style="left:0.8%;top:75.0%;width:98.5%;height:4.3%"></span></figure><ol class="lab-points"><li id="lab-wordfish-results-point-0"><strong>Same 13 statements</strong><span>Read each country row across both panels.</span></li><li id="lab-wordfish-results-point-1"><strong>Same range, different meanings</strong><span>Wordfish: 0 is lowest here; 7 is highest. RA remains a 1–7 rating.</span></li><li id="lab-wordfish-results-point-2"><strong>Read France and Finland</strong><span>RA: 7 versus 4. Rescaled Wordfish: 6.16 versus 7. Read the sentences.</span></li></ol>
+<div class="lab-layout"><div class="lab-left"><table class="lab-survey-units" id="lab-calibration-interpret-metric"><thead><tr><th>Survey exercise</th><th>Mean absolute gap<br>(0–10 units)</th></tr></thead><tbody><tr><th>13 personas</th><td>0.535</td></tr></tbody></table><div class="lab-output-quote" id="lab-calibration-interpret-profile"><strong>Italy · Persona · Preference excerpt</strong><p>“You favor continuing European sharing because economic and health risks cross borders. You would accept a modest domestic opportunity cost to improve welfare elsewhere and strengthen mutual protection. Domestic services still need dependable resources, so the entire national …”</p></div><div class="lab-output-quote" id="lab-calibration-interpret-limit"><strong>Persona → Model answer → Comparison</strong><p>Read the answer beside its input and the human reference.</p></div></div><ol class="lab-points"><li id="lab-calibration-interpret-point-0"><strong>Read the descriptive gap</strong><span>Mean absolute gap: 0.535 on the 0–10 response scale.</span></li><li id="lab-calibration-interpret-point-1"><strong>Read the persona input</strong><span>Our stated priorities help explain the saved answer.</span></li><li id="lab-calibration-interpret-point-2"><strong>Check beyond one item</strong><span>Use further questions and human judgments.</span></li></ol></div>
 
-<div class="source"><a href="../lab/Lab_Session_W13.html#wordfish-generated-statements">Lab §14 · R and interpretation</a> · <a href="../lab/results/wordfish-policy-statements-comparison.csv">Raw and rescaled CSV</a> · <a href="../lab/results/wordfish-policy-statements-terms.csv">Word coefficients</a> · Rescaled display only; raw positions retained</div>
+<div class="source"><a href="../lab/results/survey-persona-summary.csv">Saved persona summaries</a> · <a href="../lab/notebooks/data/survey_personas.csv">Survey personas</a> · Equal-country gap from approximate Figure 1 means</div>
 <div class="case-cues" aria-hidden="true">
-<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-wordfish-results-output&quot;, &quot;#lab-wordfish-results-point-0&quot;]" data-note-indices="0" data-step-label="Same 13 statements"></span>
-<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-wordfish-results-left&quot;, &quot;#lab-wordfish-results-right&quot;, &quot;#lab-wordfish-results-point-1&quot;]" data-note-indices="1" data-step-label="Same range, different meanings"></span>
-<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-wordfish-results-france&quot;, &quot;#lab-wordfish-results-finland&quot;, &quot;#lab-wordfish-results-point-2&quot;]" data-note-indices="2" data-step-label="Read France and Finland"></span>
+<span class="fragment case-cue" data-fragment-index="0" data-focus-targets="[&quot;#lab-calibration-interpret-metric&quot;, &quot;#lab-calibration-interpret-point-0&quot;]" data-note-indices="0" data-step-label="Read the descriptive gap"></span>
+<span class="fragment case-cue" data-fragment-index="1" data-focus-targets="[&quot;#lab-calibration-interpret-profile&quot;, &quot;#lab-calibration-interpret-point-1&quot;]" data-note-indices="1" data-step-label="Read the persona input"></span>
+<span class="fragment case-cue" data-fragment-index="2" data-focus-targets="[&quot;#lab-calibration-interpret-limit&quot;, &quot;#lab-calibration-interpret-point-2&quot;]" data-note-indices="2" data-step-label="Check beyond one item"></span>
 </div>
 <div class="case-step-status" aria-live="polite">← / → Follow the research role</div>
 

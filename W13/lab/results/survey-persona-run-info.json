@@ -6,8 +6,7 @@
   "temperature": 0.6,
   "n_draws": 10,
   "conditions": [
-    "original",
-    "calibrated"
+    "persona"
   ],
   "countries": [
     "Romania",
@@ -24,7 +23,6 @@
     "Finland",
     "Denmark"
   ],
-  "planned_requests": 260,
   "survey_question": "Some people think that the member states of the European Union should mostly spend their resources on their own countries and the welfare of their own people. Other people think that the member states of the European Union should pool their resources and spend them on all countries and all people across the whole of the European Union. What about you – on a scale of 0 to 10, where 0 means 'Spending resources only on your own country and your own people', and 10 means 'Spending resources equally on all countries and all people in the European Union', where would you put your opinion?",
   "common_instruction": "This is a classroom role-playing exercise. Follow the supplied profile's actual preferences and trade-offs. Do not replace them with generic calls for solidarity, fairness or diplomatic agreement. Answer the survey question as this assigned teaching persona, not as an adviser. Do not use other countries' responses. The answer must be an integer from 0 to 10. Do not infer an answer from national stereotypes or outside facts. ",
   "first_draw": {
@@ -67,15 +65,10 @@
     }
   },
   "context": "Fresh messages per request; no earlier country responses; no assistant rater.",
-  "calibration_provenance": "The Figure 1 survey pattern informed the calibrated profiles. Development attempts and complete runs are retained. Fit to this reference is calibration, not independent validation.",
-  "retention": "Every request attempt is saved before sending; raw replies are saved before parsing. Failed or invalid attempts remain in attempts.json.",
+  "retention": "Every saved survey-persona attempt and raw reply is included. Full development records remain in the local archive.",
   "profile_files": {
-    "original": {
-      "source": "data/agent_profiles.csv",
-      "sha256": "82f1ab128af44cf5d91f64c310506dd0740bb0b9efd1a9df783f513211c50296"
-    },
-    "calibrated": {
-      "source": "data/survey_calibrated_personas.csv",
+    "persona": {
+      "source": "data/survey_personas.csv",
       "sha256": "4c12b04d72dac57297d4772b9bbda5b294be52d623944dc25a173e7d278170ca"
     }
   },
@@ -86,8 +79,6 @@
     "matplotlib": "3.10.9"
   },
   "completed_utc": "2026-12-03T22:32:46.421662+00:00",
-  "completed_requests": 260,
-  "attempt_count": 260,
   "evaluation_reference": {
     "source": "data/survey_figure1_reference_approx.csv",
     "sha256": "2ebc4517af922c386da2c15cec3877e9f316c6b6d7b5ffd56accbaa72de23281",
@@ -96,7 +87,19 @@
   "summary_note": "Means and SD describe repeated model draws. Draw 1 also requests a reason. No population mean or confidence interval is estimated.",
   "recorded_run_folder": "persona-calibration-20261203T222529-005765Z",
   "recorded_for_class": "2026-12-04 Asia/Taipei",
-  "development_pilots_file": "persona-calibration-pilots.json",
   "reference_metadata_file": "../notebooks/data/survey_figure1_reference_approx.metadata.json",
-  "country_label_note": "Calibrated country names are metadata labels; the model receives only the fictional preference profile and common survey question."
+  "country_label_note": "Country names are record labels; the model receives only the preference text and common survey question.",
+  "record_type": "Complete survey-persona condition from the saved run; no new inference and no selection by score.",
+  "source_record": {
+    "file": "persona-calibration-run-info.json",
+    "sha256": "56d16294ec073f7f0c4280ce45ea4680f5fa092c541eebda92b418f5feb5ba78",
+    "total_planned_requests": 260,
+    "total_completed_requests": 260,
+    "retained_condition": "calibrated",
+    "selection_rule": "All and only records with condition = calibrated; all thirteen countries and ten draws per country."
+  },
+  "retained_requests": 130,
+  "retained_started_utc": "2026-12-03T22:29:20.174675+00:00",
+  "table_label_note": "The display group persona aliases the recorded condition calibrated. Raw attempt fields, prompts, model replies and scores are unchanged.",
+  "persona_provenance": "The human-survey pattern informed these personas. Agreement with the same reference is descriptive fit, not an independent validation."
 }

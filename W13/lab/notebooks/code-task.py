@@ -31,19 +31,13 @@ def main():
     MODEL_ID = ""  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.
     API_KEY = os.getenv("LM_STUDIO_API_KEY", "lm-studio")
     N_COUNTRIES = 13
-    PROFILE_SET = "policy"  # "policy" uses explicit trade-offs; "original" uses the supplied profiles.
-    PROFILE_FILES = {"policy": "data/mas_policy_personas.csv", "original": "data/agent_profiles.csv"}
     TEMPERATURE = 0.2
     TASK = "During COVID-19, how would you allocate European financial resources to help other EU countries?"
 
     LAB = Path.cwd()
-    if not (LAB / "data/agent_profiles.csv").is_file():
-        raise FileNotFoundError("Open the notebook with notebooks/ as the working directory.")
-    if PROFILE_SET not in PROFILE_FILES:
-        raise ValueError("PROFILE_SET must be policy or original.")
-    PROFILE_FILE = LAB / PROFILE_FILES[PROFILE_SET]
+    PROFILE_FILE = LAB / "data/mas_policy_personas.csv"
     if not PROFILE_FILE.is_file():
-        raise FileNotFoundError(f"Missing profile file: {PROFILE_FILE}")
+        raise FileNotFoundError("Open the notebook with notebooks/ as the working directory and keep data/mas_policy_personas.csv in place.")
     started = datetime.now(timezone.utc)
     RUN_DIR = LAB / "outputs" / started.strftime("run-%Y%m%dT%H%M%S-%fZ")
     RUN_DIR.mkdir(parents=True)
@@ -51,7 +45,6 @@ def main():
     print("Python:", platform.python_version())
     print("Kernel:", sys.executable)
     print("Packages:", {p: version(p) for p in ["pyautogen", "openai", "pandas", "networkx", "matplotlib"]})
-    print("Profile set:", PROFILE_SET)
     print("Profile source:", PROFILE_FILE.relative_to(LAB))
     print("New output folder:", RUN_DIR)
 
@@ -79,7 +72,6 @@ def main():
     if not 1 <= N_COUNTRIES <= len(all_profiles):
         raise ValueError("N_COUNTRIES must be between 1 and 13.")
     profiles = all_profiles.head(N_COUNTRIES).copy()
-    profiles.loc[profiles.index[0], "sender"] = "Moderator"
     countries = profiles["country"].tolist()
     route = list(zip(profiles["sender"], profiles["country"]))
     seen = {"Moderator"}
@@ -191,14 +183,14 @@ def main():
     plt.close()
 
     results.to_csv(RUN_DIR / "results.csv", index=False)
-    profiles.to_csv(RUN_DIR / "agent_profiles.csv", index=False)
+    profiles.to_csv(RUN_DIR / "mas_policy_personas.csv", index=False)
     all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Moderator",
                                 "country": "Research_Assistant", "chat_history": rating_result.chat_history,
                                 "summary": raw_ratings}]
     (RUN_DIR / "chat_results.json").write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding="utf-8")
     run_info = {"started_utc": started.isoformat(), "model": MODEL_ID, "base_url": BASE_URL,
                 "temperature": TEMPERATURE, "countries": countries, "task": TASK,
-                "profile_set": PROFILE_SET, "profile_source": str(PROFILE_FILE.relative_to(LAB)),
+                "profile_set": "policy", "profile_source": str(PROFILE_FILE.relative_to(LAB)),
                 "profile_sha256": profile_sha256,
                 "country_max_tokens": 192, "rating_max_tokens": 512, "cache_seed": None,
                 "rated_utc": rated_utc, "rating_scale": {"minimum": 1, "maximum": 7},

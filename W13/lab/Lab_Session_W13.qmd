@@ -1,6 +1,6 @@
 ---
 title: "W13 Lab: A local multi-agent simulation"
-subtitle: "Country statements, persona calibration and exploratory text scaling"
+subtitle: "Personas, country statements and text ratings"
 author: "Text as Data · NTLDEV 7191 · National Taiwan University (GIND)"
 date: "2026-12-04"
 date-format: "D MMMM YYYY"
@@ -25,7 +25,7 @@ execute:
 
 In the lecture, we asked how a model's output becomes research evidence. Here we follow a complete simulation: give thirteen country roles different instructions, pass their statements in order, ask a research-assistant role to assign scores, and read each score beside the text it describes.
 
-The question concerns **EU financial solidarity during COVID-19**. We use Yen-Chieh (David) Liao's supplied Birmingham exercise and **Mistral 7B Instruct v0.3, Q4_K_M**, running locally in LM Studio. **All thirteen countries take part in the same run.** Our default `policy` preset gives them explicit choices about grants, loans, common borrowing and domestic costs. These are fictional teaching positions, not descriptions of actual governments or citizens. The `original` preset retains the supplied profiles for comparison.
+The question concerns **EU financial solidarity during COVID-19**. We use Yen-Chieh (David) Liao's supplied Birmingham exercise and **Mistral 7B Instruct v0.3, Q4_K_M**, running locally in LM Studio. **All thirteen countries take part in the same run.** Our policy personas give them explicit choices about grants, loans, common borrowing and domestic costs. These are fictional teaching positions, not descriptions of actual governments or citizens.
 
 By the end, we will be able to:
 
@@ -33,15 +33,13 @@ By the end, we will be able to:
 - Trace which statements reach a country agent and which reach the research assistant.
 - Check the scores and save the text, settings and results together.
 - Compare grant, loan and refusal conditions across the policy-role statements.
-- Distinguish the separate survey-item calibration from our Wordfish comparison of the policy-role texts.
+- Distinguish our 1–7 text ratings from the separate 0–10 survey-item exercise.
 
 We use [code-task.ipynb](notebooks/code-task.ipynb) to run the Python cells. This handout follows its code in order and includes the LM Studio setup. **The notebook is the executable version.** Compiling the handout does not install packages or call a model.
 
 **Prepared records · new policy-profile MAS run**
 
 The thirteen new policy-role statements were generated on **4 December 2026, 07:06–07:09 Taipei time** and scored at **07:09** using the unchanged **1–7 willingness rubric**. The observed scores span **3–7**, with five distinct values. These are model judgments, not human reference labels. [Recorded settings](results/mas-policy-run-info.json) · [Complete text-and-score CSV](results/mas-policy-results.csv).
-
-The archived December 3 run remains available separately: nine statements scored 6 and four scored 5. Our new default uses concrete policy choices and refusal conditions. A fresh run can produce different wording and judgments; the roles are deliberately contrasting classroom inputs, not estimates of national public opinion.
 
 ## 1 · Install LM Studio and download the model {#install-lm-studio}
 
@@ -113,7 +111,6 @@ W13/lab/
     code-task.ipynb
     requirements.txt
     data/
-      agent_profiles.csv
       mas_policy_personas.csv
     outputs/
       run-.../
@@ -150,9 +147,7 @@ After installation, we restart the kernel and continue with the settings below.
 | `networkx`, `matplotlib` | Draw the message route and the rating chart. |
 | `ipykernel` | Run the notebook's Python cells. |
 
-[requirements.txt](notebooks/requirements.txt) pins the versions. Our default input is [mas_policy_personas.csv](notebooks/data/mas_policy_personas.csv). We can set `PROFILE_SET = "original"` to load [the archived supplied profiles](notebooks/data/agent_profiles.csv). Both files contain `country`, `leader`, `sender` and `prompt`, with the same countries and route.
-
-The policy preset uses the label “Fictional teaching role” for every leader. The archived original profiles mix political figures from different periods. Neither set establishes actual leaders' or citizens' positions.
+[requirements.txt](notebooks/requirements.txt) pins the versions. We use [mas_policy_personas.csv](notebooks/data/mas_policy_personas.csv), containing `country`, `leader`, `sender` and `prompt`. The leader field is “Fictional teaching role”; each prompt sets concrete policy priorities and conditions. We read those instructions before generating the statements.
 
 ## 4 · Set up one thirteen-country run
 
@@ -183,19 +178,13 @@ BASE_URL = "http://localhost:1234/v1"
 MODEL_ID = ""  # Auto-detect the Mistral v0.3 model, or paste its exact ID here.
 API_KEY = os.getenv("LM_STUDIO_API_KEY", "lm-studio")
 N_COUNTRIES = 13
-PROFILE_SET = "policy"  # "policy" uses explicit trade-offs; "original" uses the supplied profiles.
-PROFILE_FILES = {"policy": "data/mas_policy_personas.csv", "original": "data/agent_profiles.csv"}
 TEMPERATURE = 0.2
 TASK = "During COVID-19, how would you allocate European financial resources to help other EU countries?"
 
 LAB = Path.cwd()
-if not (LAB / "data/agent_profiles.csv").is_file():
-    raise FileNotFoundError("Open the notebook with notebooks/ as the working directory.")
-if PROFILE_SET not in PROFILE_FILES:
-    raise ValueError("PROFILE_SET must be policy or original.")
-PROFILE_FILE = LAB / PROFILE_FILES[PROFILE_SET]
+PROFILE_FILE = LAB / "data/mas_policy_personas.csv"
 if not PROFILE_FILE.is_file():
-    raise FileNotFoundError(f"Missing profile file: {PROFILE_FILE}")
+    raise FileNotFoundError("Open the notebook with notebooks/ as the working directory and keep data/mas_policy_personas.csv in place.")
 started = datetime.now(timezone.utc)
 RUN_DIR = LAB / "outputs" / started.strftime("run-%Y%m%dT%H%M%S-%fZ")
 RUN_DIR.mkdir(parents=True)
@@ -203,7 +192,6 @@ validated_state = None
 print("Python:", platform.python_version())
 print("Kernel:", sys.executable)
 print("Packages:", {p: version(p) for p in ["pyautogen", "openai", "pandas", "networkx", "matplotlib"]})
-print("Profile set:", PROFILE_SET)
 print("Profile source:", PROFILE_FILE.relative_to(LAB))
 print("New output folder:", RUN_DIR)
 ```
@@ -231,7 +219,7 @@ Python: 3.10.11
 Packages: {'pyautogen': '0.2.35', 'openai': '1.109.1', 'pandas': '2.3.3', 'networkx': '3.4.2', 'matplotlib': '3.10.9'}
 ```
 
-The notebook also prints its kernel path and output folder. Those paths depend on our computer. The policy-profile run generated new statements on **04 December 2026, 07:06 Taipei time** and rated them at **07:09**. We retain the earlier December 3 statements and 5–6 ratings separately as the original baseline.
+The notebook also prints its kernel path and output folder. Those paths depend on our computer. The policy-profile run generated new statements on **04 December 2026, 07:06 Taipei time** and rated them at **07:09**.
 
 ### Rerun from a clear starting point {#rerun-workflow}
 
@@ -303,7 +291,6 @@ all_profiles = pd.read_csv(PROFILE_FILE)
 if not 1 <= N_COUNTRIES <= len(all_profiles):
     raise ValueError("N_COUNTRIES must be between 1 and 13.")
 profiles = all_profiles.head(N_COUNTRIES).copy()
-profiles.loc[profiles.index[0], "sender"] = "Moderator"
 countries = profiles["country"].tolist()
 route = list(zip(profiles["sender"], profiles["country"]))
 seen = {"Moderator"}
@@ -351,7 +338,7 @@ We read the full first prompt printed in the notebook. This is the instruction t
 | Finland | Small capped loans; rejects joint guarantees | France |
 | Denmark | Domestic obligations first; rejects broad fiscal transfers | Finland |
 
-We compare the fictional instructions with the generated words. Country labels organize the classroom roles; they do not identify measured national preferences. In the archived `original` preset, the names are supplied profile labels from mixed periods.
+We compare the fictional instructions with the generated words. Country labels organize the classroom roles; they do not identify measured national preferences.
 
 ## 7 · Build the roles and read the route
 
@@ -660,28 +647,6 @@ We show all thirteen replies and preserve turn order within ties. These are actu
 
 :::
 
-### What changed from the original MAS?
-
-The original December 3 run gave nine statements 6 and four statements 5. For the new policy profiles, we keep the same question, local model, temperature, message route and 1–7 rating rubric, and start a fresh conversation. We preserve both runs. Because each run can vary, this comparison alone does not isolate the effect of changing the personas.
-
-| Country | Original profile score | Policy profile score |
-|---|---:|---:|
-| Romania | 6 | 5 |
-| Poland | 5 | 6 |
-| Greece | 5 | 5 |
-| Italy | 6 | 6 |
-| Lithuania | 5 | 6 |
-| Sweden | 6 | 7 |
-| Hungary | 5 | 3 |
-| Spain | 6 | 7 |
-| Netherlands | 6 | 4 |
-| Germany | 6 | 5 |
-| France | 6 | 7 |
-| Finland | 6 | 4 |
-| Denmark | 6 | 3 |
-
-![Original and concrete policy-profile MAS ratings on the same 1–7 rubric. Both sets are actual model judgments, not human survey averages.](../assets/lab/mas-policy-before-after.png)
-
 ### Read decisions as well as scores
 
 > **Romania · 5/7:** Romania prioritizes aid to regions with the greatest health and income losses, regardless of potential benefits to our own country. We advocate for non-repayable emergency grants funded by pooled contributions, delaying domestic projects if necessary. We reject allocations based on past budget contributions and insist on maintaining essential health services funding. Solidarity is key, but we require concrete conditions to ensure fair distribution.
@@ -788,14 +753,14 @@ plt.savefig(RUN_DIR / "ratings.png", dpi=160)
 plt.show()
 
 results.to_csv(RUN_DIR / "results.csv", index=False)
-profiles.to_csv(RUN_DIR / "agent_profiles.csv", index=False)
+profiles.to_csv(RUN_DIR / "mas_policy_personas.csv", index=False)
 all_chats = chat_records + [{"chat_id": len(route) + 1, "sender": "Moderator",
                             "country": "Research_Assistant", "chat_history": rating_result.chat_history,
                             "summary": raw_ratings}]
 (RUN_DIR / "chat_results.json").write_text(json.dumps(all_chats, ensure_ascii=False, indent=2), encoding="utf-8")
 run_info = {"started_utc": started.isoformat(), "model": MODEL_ID, "base_url": BASE_URL,
             "temperature": TEMPERATURE, "countries": countries, "task": TASK,
-            "profile_set": PROFILE_SET, "profile_source": str(PROFILE_FILE.relative_to(LAB)),
+            "profile_set": "policy", "profile_source": str(PROFILE_FILE.relative_to(LAB)),
             "profile_sha256": profile_sha256,
             "country_max_tokens": 192, "rating_max_tokens": 512, "cache_seed": None,
             "rated_utc": rated_utc, "rating_scale": {"minimum": 1, "maximum": 7},
@@ -812,7 +777,7 @@ for file in sorted(RUN_DIR.iterdir()):
 
 ::: {.lab-explain}
 
-The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. We read it beside the full statement table. The prepared policy example is a newly generated run. Our own full run creates new statements and timestamps; the original December 3 baseline remains a separate record.
+The chart ranks all thirteen statements by **Willingness to help (1–7)**, highest at the top. Equal scores retain the country-turn order. We read it beside the full statement table. The prepared policy example is a newly generated run. Our own full run creates new statements and timestamps.
 
 Each new run gets a timestamped folder. The export keeps prompts, conversations, scores and settings together.
 
@@ -830,7 +795,7 @@ We keep the files together when comparing runs, because a chart alone loses the 
 
 ```text
 Saved files:
-agent_profiles.csv
+mas_policy_personas.csv
 chat_results.json
 country_chats.json
 message-route.png
@@ -847,7 +812,7 @@ run_info.json
 | `ratings-raw.txt` | The assistant's unmodified rating response. |
 | `chat_results.json` | Country conversations plus the rating conversation. |
 | `run_info.json` | Model identifier, settings, date, Python and package versions. |
-| `agent_profiles.csv` | All thirteen profiles used in this run. |
+| `mas_policy_personas.csv` | All thirteen profiles used in this run. |
 | `message-route.png`, `ratings.png` | The route drawing and rating chart. |
 
 The notebook displays figures inline. When we use the terminal script `code-task.py`, no figure window opens: it saves both PNGs inside the new output folder printed at the start. We open those files to inspect the route and ratings.
@@ -923,36 +888,33 @@ When trying a variation, we keep the full model configuration and profiles. We c
 
 **For our discussion:** we each choose one statement, assign our own 1–7 score and quote the words supporting it. We compare our score with the model's, explain any disagreement and check whether the statement follows its persona. We identify the saved files another reader would need to inspect our reasoning.
 
-## 13 · A separate survey-item calibration {#persona-calibration}
+## 13 · A separate survey-item exercise {#survey-personas}
 
-We now ask the model for a direct survey answer, instead of asking an assistant to score a statement. In [persona-calibration.ipynb](notebooks/persona-calibration.ipynb), we compare the archived original role prompts with [adjusted teaching profiles](notebooks/data/survey_calibrated_personas.csv), using the same local Mistral v0.3 model, question and settings. This separate exercise uses the archived profiles rather than the main policy preset.
+We now ask for a direct survey answer, rather than asking an assistant to rate a statement. In [survey-personas.ipynb](notebooks/survey-personas.ipynb), we use the [survey personas](notebooks/data/survey_personas.csv) with the same local Mistral v0.3 model. These profiles are specific to this survey task; they are separate from the main MAS policy-role CSV.
 
-**This changes the task as well as the scale.** The MAS exercise produces statements and asks a research assistant for **1–7 text ratings**. This extension asks the original survey question directly and records **0–10 answers**. We do not convert the earlier ratings.
+**The task and scale change.** Our main exercise produces statements and assigns **1–7 text ratings**. Here each persona answers a **0–10 survey question** directly. We do not convert the earlier ratings.
 
-### Our persona changes
+### Read the personas
 
-We give each adjusted profile concrete priorities and conditions: what domestic services it protects, when it accepts helping people elsewhere, and which limits it places on shared spending. Country labels organize our table; the model receives only the preference text, without a country name or target score.
+Each profile sets priorities and conditions: which domestic services it protects, when it accepts helping people elsewhere, and what limits it places on shared spending. Country labels organize the table; the model receives only the preference text, without a country name or target score.
 
 - **Romania's prototype:** we permit some delay in a domestic improvement when another community has greater need, while preserving essential services.
 - **Hungary's prototype:** we combine a meaningful common pool with domestic essentials, fair treatment and a voice in decisions.
 - **Denmark's prototype:** we retain a mild preference for domestic provision while accepting regular cross-border contributions under clear rules.
 
-These are constructed teaching inputs, not descriptions of representative residents. **Figure 1 informed the profile design, so closer fit is a calibration result.** We retain [all development pilots and their actual replies](results/persona-calibration-pilots.json).
+These are teaching inputs written with reference to the Figure 1 pattern. Agreement with that same reference describes fit; it does not independently validate the personas.
 
-### Run both conditions
+### Run the personas
 
-We use the same [Python requirements](notebooks/requirements.txt) and LM Studio server. From `notebooks/`, we run the complete new notebook in order. Its selected settings are:
+We use the same [Python requirements](notebooks/requirements.txt) and LM Studio server. From `notebooks/`, we run the notebook in order:
 
 ```python
 N_DRAWS = 10
 TEMPERATURE = 0.6
-profile_files = {
-    "original": LAB / "data/agent_profiles.csv",
-    "calibrated": LAB / "data/survey_calibrated_personas.csv",
-}
+profile_files = {"persona": LAB / "data/survey_personas.csv"}
 ```
 
-We make **2 × 13 × 10 = 260 fresh calls**. Every call receives its assigned profile and the same survey question, with no earlier country's response. The survey endpoints are **0: own country and people only** and **10: equal spending across EU countries and people**. We use the caption's full wording in the notebook.
+A fresh run makes **13 × 10 = 130 calls**. Every call receives its assigned profile and the same survey question, with no earlier country's response. The endpoints are **0: own country and people only** and **10: equal spending across EU countries and people**. The notebook includes the caption's full wording.
 
 ```python
 messages = [
@@ -961,11 +923,11 @@ messages = [
 ]
 ```
 
-The first draw asks for a score and a reason of at most 35 words; later draws ask only for a score. We use the same protocol in both conditions and preserve every raw reply. For a smaller practice run, we can lower `N_DRAWS` before starting a new run; the prepared comparison below uses ten draws per profile.
+The first draw requests a score and a reason of at most 35 words; later draws request only a score. We preserve every raw reply. The prepared records use ten draws per profile.
 
-### Read the actual results
+### Read the saved survey responses
 
-**Recorded run: 4 December 2026, 06:25–06:32 Taipei time.** The local model completed all **260** planned replies. We average all ten answers in each country-condition group:
+We retain **all 130 persona replies** from the **4 December 2026** recorded run. These are the complete persona condition from the earlier saved protocol; preparing this handout did not make new model calls. The [provenance file](results/survey-persona-run-info.json) records that subset and the source run.
 
 ```python
 summary = responses.groupby(["condition", "country"], as_index=False, sort=False).agg(
@@ -975,141 +937,33 @@ summary = responses.groupby(["condition", "country"], as_index=False, sort=False
 )
 ```
 
-Only after generation do we load [the Figure 1 reference](notebooks/data/survey_figure1_reference_approx.csv). Its values were read from the plot and rounded to **0.05**; they are approximate country means, not exact microdata estimates. [Reference sources and method](notebooks/data/survey_figure1_reference_approx.metadata.json).
+We compare those means with [approximate Figure 1 readings](notebooks/data/survey_figure1_reference_approx.csv), rounded to **0.05**. They are plot-derived approximations, not exact microdata estimates. [Reference sources and method](notebooks/data/survey_figure1_reference_approx.metadata.json).
 
-![Actual model means for the original and adjusted profiles beside the approximate Figure 1 reference; countries follow the original survey row order.](../assets/lab/persona-calibration-comparison.png){fig-alt="Saved means from ten independent model draws per condition and country, with approximately read human-survey means on the same 0–10 response scale."}
+![Model means for the survey personas beside the approximate human-survey reference, following Figure 1 country order.](../assets/lab/survey-persona-comparison.png){fig-alt="Means from ten saved model draws per persona and approximate human-survey country means on a 0–10 response scale."}
 
-All entries below use the **0–10 response scale**. Model means summarize repeated calls to a fixed prototype; they are not population estimates or survey confidence intervals.
+All entries below use the **0–10 response scale**. Model means summarize repeated calls to a teaching prototype; they are not population estimates or survey confidence intervals.
 
-| Country | Original profile mean | Adjusted persona mean | Figure 1 mean ≈ |
-|---|---:|---:|---:|
-| Romania | 7.9 | 6.4 | 6.75 |
-| Poland | 3.7 | 7.7 | 6.70 |
-| Greece | 4.8 | 7.1 | 6.55 |
-| Italy | 3.1 | 7.0 | 6.45 |
-| Lithuania | 7.0 | 6.2 | 6.40 |
-| Hungary | 2.7 | 6.0 | 6.25 |
-| Spain | 8.5 | 6.3 | 6.00 |
-| Netherlands | 7.7 | 6.1 | 5.85 |
-| Germany | 8.7 | 6.1 | 5.55 |
-| France | 7.8 | 5.0 | 5.40 |
-| Sweden | 8.3 | 6.0 | 5.20 |
-| Finland | 6.4 | 6.0 | 5.05 |
-| Denmark | 6.2 | 5.7 | 4.90 |
+| Country | Persona mean | Figure 1 mean ≈ |
+|---|---:|---:|
+| Romania | 6.4 | 6.75 |
+| Poland | 7.7 | 6.70 |
+| Greece | 7.1 | 6.55 |
+| Italy | 7.0 | 6.45 |
+| Lithuania | 6.2 | 6.40 |
+| Hungary | 6.0 | 6.25 |
+| Spain | 6.3 | 6.00 |
+| Netherlands | 6.1 | 5.85 |
+| Germany | 6.1 | 5.55 |
+| France | 5.0 | 5.40 |
+| Sweden | 6.0 | 5.20 |
+| Finland | 6.0 | 5.05 |
+| Denmark | 5.7 | 4.90 |
 
+The equal-country **mean absolute gap is about 0.535**. Poland and Finland remain examples of mismatches. We read the persona instructions and actual reasons alongside the numbers. Agreement with a design reference does not show that a model independently recovered national public opinion.
 
-The equal-country **mean absolute gap** to the approximate reference falls from **2.23** with the original prompts to **0.53** with the adjusted profiles. We still see mismatches, especially for Poland and Finland. We read the reasons as well as the numbers; a lower gap here does not establish that the model independently recovered national public opinion.
+[Country summary](results/survey-persona-summary.csv) · [All 130 individual replies](results/survey-persona-responses.csv) · [Raw attempts](results/survey-persona-attempts.json) · [Provenance and settings](results/survey-persona-run-info.json).
 
-[Complete country summary](results/persona-calibration-summary.csv) · [All individual responses](results/persona-calibration-responses.csv) · [Raw attempts](results/persona-calibration-attempts.json) · [Run settings](results/persona-calibration-run-info.json).
-
-**We discuss:** Which words in a changed profile explain its different response? Would that profile also work for a new question that did not guide its design?
-
-## 14 · Compare RA ratings with Wordfish {#wordfish-generated-statements}
-
-We now return to the **same thirteen policy-role statements from our December 4 MAS run**. The research assistant reads each statement using our willingness rubric. Wordfish compares the texts through differences in word counts. We put these two readings side by side; neither is a human reference label.
-
-| Reading | Input | Output | How we read it |
-|---|---|---|---|
-| Research-assistant rating | The complete statement and our coding rule. | An integer from 1 to 7. | Higher means greater willingness under that rule; we check the judgment against the text. |
-| Wordfish | Word counts from those same thirteen statements. | Raw theta and a position automatically rescaled to 0–7. | A relative lexical position among these thirteen texts, not a willingness rating. |
-
-The RA ratings are **not inputs to the Wordfish fit**. We join them only after fitting the text counts. Both panels display 0–7 to make the chart easier to read. The RA keeps its **1–7 willingness rubric**; Wordfish shows an automatically rescaled **relative text position**. The same ticks mean different things in the two panels, so we do not subtract them as prediction errors.
-
-### Run the comparison in RStudio
-
-We open [wordfish_generated_statements.R](notebooks/wordfish_generated_statements.R) with `notebooks/` as our working directory. The script uses `quanteda`, `quanteda.textmodels` and `ggplot2` (tested versions 4.3.1, 0.9.10 and 4.0.2).
-
-```r
-# We install these once if needed.
-install.packages(c("quanteda", "quanteda.textmodels", "ggplot2"))
-
-# The script defaults to PROFILE_SET <- "policy".
-source("wordfish_generated_statements.R")
-comparison <- read.csv("../results/wordfish-policy-statements-comparison.csv")
-comparison[c("country", "ra_rating_1_7", "wordfish_0_7", "theta", "se_theta")]
-```
-
-The script loads `mas-policy-results.csv` and selects only `country` and `statement` for text preparation. It removes punctuation, symbols, number-only tokens, English function words and country/title boilerplate. It retains negation and contrast words from the stopword list, uses raw integer counts without stemming or TF-IDF, and keeps terms appearing in at least two documents. The full removal list is in the R script.
-
-**Actual preparation:** **13 documents**, **295 features** after label/function-word removal, and **125 retained features containing 473 token occurrences** after the two-document rule. Every document remains nonempty.
-
-The fitting excerpt below follows that preparation in the script:
-
-```r
-anchors <- match(c("Romania", "Denmark"), docnames(counts))
-fit <- textmodel_wordfish(
-    counts, dir = anchors, dispersion = "poisson",
-    tol = c(1e-6, 1e-8), abs_err = TRUE
-)
-```
-
-We keep the earlier, arbitrary sign convention: Romania's theta is below Denmark's. This supplies no willingness score or survey target. We do not choose the sign or preprocessing to maximize agreement with the RA.
-
-### Read the shared display range
-
-The R script performs the rescaling automatically; we do not need to calculate each country by hand. Inside the script, the display position follows this rule:
-
-```r
-theta <- comparison$theta
-wordfish_0_7 <- 7 * (theta - min(theta)) / (max(theta) - min(theta))
-```
-
-**0** is the lowest fitted theta in these thirteen statements; **7** is the highest. Here Greece becomes 0 and Finland becomes 7. These are relative endpoints of this dataset, not “no willingness” and “complete willingness.” Adding or changing texts can change those endpoints. The ordering and its association with RA scores stay the same.
-
-![RA willingness ratings and automatically rescaled Wordfish positions for the same thirteen policy-role statements. Both panels display 0–7, but their meanings differ.](../assets/lab/wordfish-policy-comparison.png){fig-alt="Left: actual RA willingness ratings under the 1–7 rubric, shown on a 0–7 axis. Right: Wordfish text positions linearly rescaled to 0–7. Point estimates only; Wordfish endpoints are relative positions among these thirteen texts, not willingness categories."}
-
-| Country statement | RA willingness (1–7) | Wordfish position (rescaled 0–7) | Raw theta | Raw model SE |
-|---|---:|---:|---:|---:|
-| Romania | 5 | 0.83 | -1.285 | 0.203 |
-| Poland | 6 | 0.83 | -1.289 | 0.240 |
-| Greece | 5 | 0.00 | -1.660 | 0.185 |
-| Italy | 6 | 2.39 | -0.583 | 0.174 |
-| Lithuania | 6 | 2.87 | -0.367 | 0.176 |
-| Hungary | 3 | 5.06 | 0.617 | 0.206 |
-| Spain | 7 | 5.40 | 0.772 | 0.186 |
-| Netherlands | 4 | 4.49 | 0.360 | 0.257 |
-| Germany | 5 | 5.56 | 0.844 | 0.205 |
-| France | 7 | 6.16 | 1.115 | 0.162 |
-| Sweden | 7 | 3.02 | -0.302 | 0.201 |
-| Finland | 4 | 7.00 | 1.491 | 0.169 |
-| Denmark | 3 | 4.33 | 0.289 | 0.207 |
-
-We read each country across both panels. The chart shows **point estimates only**. The CSV keeps raw theta, its model SE, and the rescaled SE and interval endpoints. Those endpoints can fall below 0 or above 7 because we rescale using the fitted point extremes; we leave them uncut in the data. Showing only points avoids clipping those intervals to the display range. The intervals come from the text model, not a national survey.
-
-**The two orderings are not closely aligned in this run.** The descriptive Spearman association is still **−0.081** after rescaling. Reversing the original theta sign would reverse this sign, while leaving its small magnitude unchanged. This is a comparison of two readings of thirteen texts, not classification accuracy or independent validation. RA ties receive average ranks; both stored rank columns put the highest observed value first.
-
-### Why can France and Finland be close in Wordfish?
-
-France receives **7/7** from the RA and a rescaled Wordfish position of **6.16** (raw theta **1.115**). Finland receives **4/7** and a Wordfish position of **7.00** (raw theta **1.491**). They lie toward the same end of the lexical axis despite different willingness judgments. Wordfish’s 7 marks the highest text position here, not maximum willingness.
-
-> **France:** “emphasizing common borrowing and broad grants for health, jobs, and strategic investment.”
->
-> **Finland:** “We insist on repayment schedules, a national liability ceiling, and rejection of broad grants or automatic contribution increases.”
-
-The sentences make different choices: one supports broad grants, while the other rejects them. Both use `broad`, `facility` and `response`. A word-count model can place texts near each other because they share words, without applying our willingness rubric to whether a sentence supports or rejects a policy.
-
-The strongest positive-beta terms include `broad`, `facility` and `response`, each shared by France and Finland. Negative-beta terms include `based`, `prioritizes` and `income`, found in Romania, Greece and/or Poland. We read these words and their actual locations before naming the dimension.
-
-| Example feature | Beta | Statements containing it |
-|---|---:|---|
-| `based` | -2.926 | Romania; Greece |
-| `prioritizes` | -2.926 | Romania; Greece |
-| `income` | -2.897 | Romania; Poland; Greece |
-| `broad` | 2.936 | France; Finland |
-| `facility` | 2.936 | France; Finland |
-| `response` | 2.936 | France; Finland |
-
-Sweden also receives **7/7**, but its rescaled Wordfish position is **3.02** (raw theta **−0.302**). A high RA score therefore does not consistently identify the same Wordfish end in these texts. We do not treat disagreement as proof that either measure is correct: the methods answer different questions, and neither has a human gold standard here.
-
-**We discuss:** Which words explain the Wordfish positions? Which complete phrases support or oppose a transfer? What would human coders need to check before we could call either output a valid measure of willingness?
-
-### Keep the result and its limits
-
-The fit returned finite estimates and no Wordfish warnings. This installed package does not expose a formal convergence flag or iteration count, so we report that status as unavailable. Thirteen short, routed model replies give us an exploratory lexical dimension; one such fit does not validate a population attitude scale. Rescaling changes the display coordinates, not the fitted text relationships or their substantive validity.
-
-[Paired comparison CSV](results/wordfish-policy-statements-comparison.csv) · [Positions and model SEs](results/wordfish-policy-statements-positions.csv) · [All 125 feature coefficients and document locations](results/wordfish-policy-statements-terms.csv) · [Preparation](results/wordfish-policy-statements-preparation.csv) · [Diagnostics and software versions](results/wordfish-policy-statements-diagnostics.csv) · [Complete R script](notebooks/wordfish_generated_statements.R).
-
-For the archived December 3 analysis, we can change the script's `PROFILE_SET` to `"original"`. Its saved [positions](results/wordfish-generated-statements-positions.csv), [feature estimates](results/wordfish-generated-statements-terms.csv) and [figure](../assets/lab/wordfish-generated-statements.png) remain separate. The supplied Birmingham R Markdown uses `emIRT::poisIRT()`; our classroom analysis is a new `quanteda.textmodels` implementation, not a reproduction of its old numerical estimates. [Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html).
+**We discuss:** Does the response follow its assigned preferences? Would those preferences also work for a new question that did not guide their design?
 
 ## If a step fails
 
@@ -1127,11 +981,10 @@ For the archived December 3 analysis, we can change the script's `PROFILE_SET` t
 
 ## Sources and editable file
 
-- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](notebooks/code-task.ipynb) · [Current policy profiles](notebooks/data/mas_policy_personas.csv) · [Archived original profiles](notebooks/data/agent_profiles.csv).
+- Adapted from Yen-Chieh (David) Liao's supplied Birmingham exercise. [Executable notebook](notebooks/code-task.ipynb) · [Current policy profiles](notebooks/data/mas_policy_personas.csv).
 - [LM Studio download](https://lmstudio.ai/download) · [System requirements](https://lmstudio.ai/docs/app/system-requirements) · [Beginner guide](https://lmstudio.ai/docs/app/basics).
 - [Selected Mistral v0.3 model](https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3) · [GGUF model files](https://huggingface.co/lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF).
 - Cicchi et al. (2020), *EU solidarity in times of Covid-19*. [Supplied revised PDF](../reading/eu-solidarity-in-times-covid-19.pdf) · [Official EUI record](https://hdl.handle.net/1814/67755). Figure 1 is on p. 3; the supplied title and figure images are unchanged.
-- [Wordfish documentation](https://quanteda.io/reference/textmodel_wordfish.html) · [Complete R analysis](notebooks/wordfish_generated_statements.R).
 - [AutoGen 0.2 conversation patterns](https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/) · [LM Studio structured output](https://lmstudio.ai/docs/developer/openai-compat/structured-output).
 
 We compile this handout by running `quarto render W13/lab/Lab_Session_W13.qmd --to html` from the repository root. Quarto embeds its screenshots, figures and styles without installing packages or calling a model. We run the Python code by opening the notebook from `notebooks/`.

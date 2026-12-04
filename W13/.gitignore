@@ -16,15 +16,11 @@
 !/assets/lab/
 /assets/lab/*
 !/assets/lab/thirteen-country-route.png
-!/assets/lab/thirteen-country-ratings.png
 !/assets/lab/eu-solidarity-title.png
 !/assets/lab/eu-solidarity-figure1.png
 !/assets/lab/lmstudio-discover.png
 !/assets/lab/lmstudio-loader.png
 !/assets/lab/mas-policy-ratings.png
-!/assets/lab/mas-policy-before-after.png
-!/assets/lab/persona-calibration-comparison.png
-!/assets/lab/wordfish-generated-statements.png
 !/assets/ntu-logo.png
 !/assets/tools/
 /assets/tools/*
@@ -89,34 +85,22 @@
 !/lab/results/mas-policy-ratings-raw.txt
 !/lab/results/mas-policy-chat-results.json
 !/lab/results/mas-policy-ranking-comparison.csv
-!/lab/results/thirteen-country-results.csv
-!/lab/results/thirteen-country-run-info.json
-!/lab/results/thirteen-country-ratings-raw.txt
-!/lab/results/thirteen-country-chat-results.json
-!/lab/results/eu-solidarity-ranking-comparison.csv
-!/lab/results/persona-calibration-summary.csv
-!/lab/results/persona-calibration-responses.csv
-!/lab/results/persona-calibration-attempts.json
-!/lab/results/persona-calibration-run-info.json
-!/lab/results/persona-calibration-pilots.json
-!/lab/results/wordfish-generated-statements-positions.csv
-!/lab/results/wordfish-generated-statements-terms.csv
-!/lab/results/wordfish-generated-statements-preparation.csv
-!/lab/results/wordfish-generated-statements-diagnostics.csv
+!/lab/results/survey-persona-summary.csv
+!/lab/results/survey-persona-responses.csv
+!/lab/results/survey-persona-attempts.json
+!/lab/results/survey-persona-run-info.json
 !/lab/LM_Studio_Setup.qmd
 !/lab/LM_Studio_Setup.html
 !/lab/notebooks/
 /lab/notebooks/*
 !/lab/notebooks/code-task.ipynb
 !/lab/notebooks/code-task.py
-!/lab/notebooks/persona-calibration.ipynb
-!/lab/notebooks/wordfish_generated_statements.R
+!/lab/notebooks/survey-personas.ipynb
 !/lab/notebooks/requirements.txt
 !/lab/notebooks/data/
 /lab/notebooks/data/*
-!/lab/notebooks/data/agent_profiles.csv
 !/lab/notebooks/data/mas_policy_personas.csv
-!/lab/notebooks/data/survey_calibrated_personas.csv
+!/lab/notebooks/data/survey_personas.csv
 !/lab/notebooks/data/survey_figure1_reference_approx.csv
 !/lab/notebooks/data/survey_figure1_reference_approx.metadata.json
 
@@ -128,14 +112,8 @@
 **/__pycache__/
 .DS_Store
 
-# Same-text comparison of the policy MAS ratings and Wordfish.
-!/lab/results/wordfish-policy-statements-positions.csv
-!/lab/results/wordfish-policy-statements-terms.csv
-!/lab/results/wordfish-policy-statements-preparation.csv
-!/lab/results/wordfish-policy-statements-diagnostics.csv
-!/lab/results/wordfish-policy-statements-comparison.csv
-!/assets/lab/wordfish-policy-comparison.png
 
 # Supplied case figures used by the lecture.
 !/assets/cases/governance-2026-sample.png
 !/assets/cases/game-theory-2026-decision-structure.png
+!/assets/lab/survey-persona-comparison.png

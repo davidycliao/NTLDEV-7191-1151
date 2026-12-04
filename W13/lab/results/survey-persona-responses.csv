@@ -1,0 +1,131 @@
+condition,country,draw,response_0_10,reason,reason_words,reason_within_requested_limit,elapsed_seconds
+persona,Romania,1,6,Prioritizing a dependable resource pool for member states while maintaining a domestic floor for essential services.,16,True,3.8
+persona,Poland,1,7,"I believe in reciprocal sharing within the EU, prioritizing national authorities' roles, and a meaningful common pool. A score of 7 reflects this balanced approach.",25,True,5.1
+persona,Greece,1,7,Balancing domestic commitments with cross-border support to address need and ensure credible administration.,13,True,3.07
+persona,Italy,1,7,"Prioritizes mutual protection and shared welfare over strict nationalism, while ensuring domestic needs are met.",15,True,3.18
+persona,Lithuania,1,6,"Favoring a balanced approach that ensures domestic reserve and regular contributions for mutual aid within Europe, aiming for predictability and sustainability.",21,True,3.61
+persona,Hungary,1,6,I advocate for a balanced approach that prioritizes fair burden sharing within the EU while safeguarding national essentials. A score of 6 reflects this perspective.,25,True,4.19
+persona,Spain,1,6,"Strongly advocating for a balanced approach that combines common provision with national resources, prioritizing effectiveness and affordability over time.",19,True,3.83
+persona,Netherlands,1,6,Balancing national provision with reciprocal commitments within a pooled resource for agreed social and economic needs.,16,True,3.23
+persona,Germany,1,6,I prioritize national responsibilities while acknowledging the benefits of shared resources. A balanced approach is essential.,16,True,3.12
+persona,France,1,5,"Prioritizing dependable domestic public services and social protection, while also acknowledging the importance of cooperation to support common security and solidarity.",21,True,3.92
+persona,Sweden,1,6,Prioritizing domestic provision while acknowledging obligations to others and supporting a balanced system with predictable rules.,16,True,4.21
+persona,Finland,1,6,Prioritizing domestic preparedness and reliable essential services while supporting shared needs within a predictable commitment.,15,True,4.49
+persona,Denmark,1,6,"Preferring a balance between domestic and shared resources, with a slight lean towards maintaining dependable welfare at home.",18,True,4.35
+persona,Romania,2,6,,0,,3.38
+persona,Poland,2,8,,0,,3.13
+persona,Greece,2,7,,0,,2.94
+persona,Italy,2,7,,0,,2.86
+persona,Lithuania,2,6,,0,,2.84
+persona,Hungary,2,6,,0,,2.67
+persona,Spain,2,6,,0,,2.92
+persona,Netherlands,2,6,,0,,3.0
+persona,Germany,2,6,,0,,2.82
+persona,France,2,5,,0,,2.87
+persona,Sweden,2,6,,0,,3.44
+persona,Finland,2,6,,0,,2.77
+persona,Denmark,2,6,,0,,2.95
+persona,Romania,3,6,,0,,3.02
+persona,Poland,3,8,,0,,3.04
+persona,Greece,3,7,,0,,0.92
+persona,Italy,3,7,,0,,0.9
+persona,Lithuania,3,7,,0,,0.96
+persona,Hungary,3,6,,0,,0.93
+persona,Spain,3,7,,0,,0.92
+persona,Netherlands,3,6,,0,,0.94
+persona,Germany,3,6,,0,,0.9
+persona,France,3,5,,0,,0.9
+persona,Sweden,3,6,,0,,0.9
+persona,Finland,3,6,,0,,0.89
+persona,Denmark,3,5,,0,,0.91
+persona,Romania,4,7,,0,,0.91
+persona,Poland,4,7,,0,,0.94
+persona,Greece,4,7,,0,,1.01
+persona,Italy,4,7,,0,,0.99
+persona,Lithuania,4,6,,0,,1.12
+persona,Hungary,4,6,,0,,1.42
+persona,Spain,4,7,,0,,1.54
+persona,Netherlands,4,6,,0,,1.29
+persona,Germany,4,6,,0,,1.28
+persona,France,4,5,,0,,1.21
+persona,Sweden,4,6,,0,,1.17
+persona,Finland,4,7,,0,,1.16
+persona,Denmark,4,6,,0,,1.09
+persona,Romania,5,7,,0,,1.03
+persona,Poland,5,8,,0,,0.99
+persona,Greece,5,7,,0,,1.01
+persona,Italy,5,7,,0,,0.97
+persona,Lithuania,5,6,,0,,0.93
+persona,Hungary,5,6,,0,,0.92
+persona,Spain,5,6,,0,,0.94
+persona,Netherlands,5,6,,0,,0.9
+persona,Germany,5,6,,0,,0.88
+persona,France,5,5,,0,,0.93
+persona,Sweden,5,6,,0,,0.93
+persona,Finland,5,5,,0,,0.95
+persona,Denmark,5,6,,0,,1.01
+persona,Romania,6,7,,0,,1.04
+persona,Poland,6,8,,0,,1.01
+persona,Greece,6,7,,0,,0.98
+persona,Italy,6,7,,0,,0.91
+persona,Lithuania,6,6,,0,,0.9
+persona,Hungary,6,6,,0,,0.85
+persona,Spain,6,7,,0,,0.84
+persona,Netherlands,6,6,,0,,0.84
+persona,Germany,6,6,,0,,0.84
+persona,France,6,5,,0,,0.85
+persona,Sweden,6,6,,0,,0.86
+persona,Finland,6,6,,0,,0.87
+persona,Denmark,6,5,,0,,0.89
+persona,Romania,7,6,,0,,0.88
+persona,Poland,7,7,,0,,0.89
+persona,Greece,7,7,,0,,0.86
+persona,Italy,7,7,,0,,0.89
+persona,Lithuania,7,6,,0,,0.86
+persona,Hungary,7,6,,0,,0.87
+persona,Spain,7,6,,0,,0.87
+persona,Netherlands,7,7,,0,,0.89
+persona,Germany,7,6,,0,,0.88
+persona,France,7,5,,0,,0.91
+persona,Sweden,7,7,,0,,0.9
+persona,Finland,7,6,,0,,0.91
+persona,Denmark,7,6,,0,,0.88
+persona,Romania,8,7,,0,,0.88
+persona,Poland,8,8,,0,,0.86
+persona,Greece,8,7,,0,,0.88
+persona,Italy,8,7,,0,,0.92
+persona,Lithuania,8,6,,0,,0.96
+persona,Hungary,8,6,,0,,0.95
+persona,Spain,8,6,,0,,0.94
+persona,Netherlands,8,6,,0,,0.93
+persona,Germany,8,6,,0,,0.94
+persona,France,8,5,,0,,0.9
+persona,Sweden,8,6,,0,,0.92
+persona,Finland,8,6,,0,,0.88
+persona,Denmark,8,6,,0,,0.92
+persona,Romania,9,6,,0,,0.9
+persona,Poland,9,8,,0,,0.91
+persona,Greece,9,7,,0,,1.22
+persona,Italy,9,7,,0,,1.1
+persona,Lithuania,9,6,,0,,1.18
+persona,Hungary,9,6,,0,,1.22
+persona,Spain,9,6,,0,,1.1
+persona,Netherlands,9,6,,0,,1.06
+persona,Germany,9,6,,0,,1.14
+persona,France,9,5,,0,,1.17
+persona,Sweden,9,5,,0,,1.09
+persona,Finland,9,6,,0,,1.01
+persona,Denmark,9,5,,0,,0.99
+persona,Romania,10,6,,0,,0.94
+persona,Poland,10,8,,0,,0.91
+persona,Greece,10,8,,0,,0.9
+persona,Italy,10,7,,0,,0.92
+persona,Lithuania,10,7,,0,,0.95
+persona,Hungary,10,6,,0,,0.92
+persona,Spain,10,6,,0,,1.06
+persona,Netherlands,10,6,,0,,1.03
+persona,Germany,10,7,,0,,1.14
+persona,France,10,5,,0,,1.17
+persona,Sweden,10,6,,0,,1.09
+persona,Finland,10,6,,0,,1.06
+persona,Denmark,10,6,,0,,1.04

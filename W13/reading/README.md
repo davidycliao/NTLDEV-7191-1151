@@ -2,7 +2,7 @@
 
 The ten studies are grouped by the role the LLM plays in the research.
 
-The deck ends with four reference pages on slides 84–87: text measurement, simulated behavior, model behavior, and Lab/tools.
+The deck ends with four reference pages on slides 83–86: text measurement, simulated behavior, model behavior, and Lab/tools.
 
 ## A · LLMs as annotators and measurement tools
 
@@ -65,6 +65,6 @@ The Lab uses Figure 1 on page 3 of the supplied text: thirteen EU-country means 
 
 The Lab separates persona instructions from multi-agent coordination. Romania, Hungary and Germany illustrate how role prompts shape country replies; the route determines which messages each role receives. All generated replies come from one local model.
 
-The main policy-profile run generated thirteen new statements on December 4, 2026, with scores spanning 3–7. The December 3 statements and their later 1–7 rerating remain the archived baseline. Scoring the wording and checking whether it follows the persona are separate tasks. The comparison table follows the original Figure 1 country-label order; **Figure 1 row (top = 1)** is a display reference. Lab midranks describe score ordering, not another 1–7 measurement.
+The policy-role run generated thirteen statements on December 4, 2026, with scores spanning 3–7. Scoring the wording and checking whether it follows the persona are separate tasks. The comparison table follows the original Figure 1 country-label order; **Figure 1 row (top = 1)** is a display reference. Lab midranks describe score ordering, not another 1–7 measurement.
 
-The persona-adjustment notebook reuses the original **0–10 question** in fresh conversations, comparing original profiles with survey-informed teaching prototypes. The reference values are approximate figure readings at 0.05-point increments. A closer fit after adjustment is a calibration result: the survey pattern helped construct the personas, so it is not independent validation. Wordfish compares word counts in the same current policy-role statements that the assistant rates. Its 0–7 display endpoints mark relative text extremes, not willingness anchors.
+The persona survey exercise uses the original **0–10 question** in fresh conversations. The reference values are approximate figure readings at 0.05-point increments. These personas were written with reference to the human survey pattern, so agreement with those means is not independent validation. Their direct answers remain separate from the MAS assistant's ratings of generated statements.
