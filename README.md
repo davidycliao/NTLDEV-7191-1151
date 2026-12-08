@@ -53,7 +53,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 - **Poster format guide:** [How to Make a Poster](https://yhoriuchi.github.io/academic-poster-guide/) by Yusaku Horiuchi. For the Week 14 workshop and Week 15 presentations.
 - **Poster template (LaTeX):** [Source files](resource/poster-template) · [Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip). Upload the ZIP to Overleaf, select `poster-template.tex` as the main document, and use XeLaTeX.
 - **Free short links and QR codes:** [URL Shortener](https://url-shortener.me). Create a short link and download its QR code for your poster.
-- [Course syllabus (PDF)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/932010466a74cc15b8c3fb01a2b873ecf1710520/resource/NTLDEV_7191_1151.pdf)
+- **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/10b165d598595b320bc357c65835f24bd29ad664/resource/NTLDEV_7191_1151.pdf) · [LaTeX source and compile instructions](resource/syllabus)
 - **Git & GitHub guide for Mac users:** [Git 與 GitHub 新手實戰完全手冊 / Git & GitHub Practical Guide (PDF)](resource/git-github-mac-guide.pdf). 感謝 **貴評（國發3）** 提供！
 - [同學自製互動自學講義 / Student-created interactive study notes](https://fdexpert.github.io/NTLDEV-7191/) · [English](https://fdexpert.github.io/NTLDEV-7191/index.en.html) · [GitHub](https://github.com/fdexpert/NTLDEV-7191/tree/gh-pages). 感謝 **台大商學博士生 鄭志偉 Jerry** 分享！
 - [Assignment template / 作業模板 (LaTeX)](resource/assignment-template) · [Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/assignment-template/assignment-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/assignment-template/assignment-template.zip). Upload the ZIP to Overleaf to create a project. It contains `main-template.tex`, `reference.bib`, and the `images` folder.
@@ -76,9 +76,10 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 11 | Nov 20 | **NTU Sports Day** |  |
 | Week 12 | Nov 27 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W12/slide/week12.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/slide/week12.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/lab/Lab_Session_W12.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-lab.zip) · [Instructions](W12/lab/README.md) |
 | Week 13 | Dec 4 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W13/slide/week13.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/a4476c5c06066190eda9d76d11d2d9476a652640/W13/slide/week13.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W13/download/week13-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/a4476c5c06066190eda9d76d11d2d9476a652640/W13/lab/Lab_Session_W13.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W13/download/week13-lab.zip) · [Instructions](W13/lab/README.md) |
-| Week 14 | Dec 11 |  |  |
+| Week 14 | Dec 11 | **Poster workshop and course wrap-up** | Poster revisions and selected special-topic applications |
 | Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
+| Final draft | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Submit via Overleaf with instructor editing access |
 
 ## Course Schedule
 
@@ -136,9 +137,9 @@ Examines LLMs as text annotators, simulated respondents and research subjects. T
 
 **Midterm research design report due: December 4.**
 
-### Week 14: Poster Workshop: Format, Visual Presentation, and 5-Minute Talk
+### Week 14: Poster Workshop and Course Wrap-Up
 
-This session focuses on poster format, visual presentation, and the 5-minute talk. We will review poster drafts together and discuss revisions before the Week 15 presentations.
+Reviews poster format, visual presentation, and 5-minute talks, followed by a course wrap-up and selected special-topic applications. Students discuss poster drafts and revisions before the Week 15 presentations.
 
 ### Week 15: Final Poster Presentations
 
