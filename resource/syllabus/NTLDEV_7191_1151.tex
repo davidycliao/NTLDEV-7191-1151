@@ -1,0 +1,1053 @@
+\documentclass[12pt, a4paper]{article}
+
+\input{general}
+\usepackage{xurl}
+\usepackage{needspace}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\IfFontExistsTF{TeX Gyre Termes}
+  {\setmainfont{TeX Gyre Termes}}
+  {\setmainfont{Times New Roman}}
+\IfFontExistsTF{Noto Serif CJK TC}
+  {\setCJKmainfont{Noto Serif CJK TC}[BoldFont = Noto Serif CJK TC Bold]}
+  {\setCJKmainfont{Songti TC}}
+\IfFontExistsTF{Noto Sans CJK TC}
+  {\setCJKsansfont{Noto Sans CJK TC}[BoldFont = Noto Sans CJK TC Bold]}
+  {\setCJKsansfont{Heiti TC}}
+
+\usepackage{booktabs}   % \toprule \midrule \bottomrule
+\usepackage{xcolor}     % \textcolor
+\usepackage{caption}    % \caption*（無編號）
+\usepackage{amssymb}  % 提供 \blacklozenge
+\newcommand{\sep}{\ \raisebox{0.25ex}{\scriptsize$\blacklozenge$}\ }
+\newcommand{\FinalDraftDeadline}{January 2, 2027, at 4:00~p.m. (Taipei time, UTC+8)}
+
+
+\begin{document}
+
+
+\pagestyle{fancyplain}
+\fancyhf{}
+
+\chead{Text as Data: Computational Methods for Social Science Research} 
+
+\rfoot{\fancyplain{}{\footnotesize \thepage /\pageref{LastPage}}}
+\thispagestyle{plain}
+
+
+\thispagestyle{empty}
+\hspace*{-1.9cm}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{-30pt}
+\includegraphics[width=8.5cm]{image/ntu-logo2.jpg}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\vspace{0pt}
+\raggedleft
+Yen-Chieh Liao \\
+\href{https://www.ntu.edu.tw}{\textcolor{ntublue}{National Taiwan University}}\sep
+\href{https://www.gradidev.ntu.edu.tw}{\textcolor{ntublue}{GIND}} \\
+\faEnvelope\ \href{mailto:davidycliao@gmail.com}{\textcolor{ntublue}{davidycliao@gmail.com}} \\
+\faGlobe\ \href{https://davidycliao.github.io}{\textcolor{ntublue}{davidycliao.github.io}} \\
+\end{minipage}
+
+\vspace*{1cm}
+
+
+\begin{center}
+{\large \textbf{Text as Data: Computational Methods for Social Science Research}} \\
+{\small 文本作為資料：社會科學研究的計算方法}\\
+\vspace{.25cm}
+Instructor: Yen-Chieh Liao 廖彥傑 \\
+\vspace{.1cm}
+Fall 2026 (115-1) \\
+\vspace{.1cm}
+Updated: December 8, 2026
+\end{center}
+
+
+\begin{center}
+\rule{\textwidth}{0.4pt}
+\begin{minipage}[t]{\textwidth}
+\begin{tabular}{@{}ll@{\hspace{1cm}}ll@{}}
+\textbf{Room:} & 國發 204 &
+\textbf{Credits:} & 2 \\
+
+\textbf{Audience:} & Postgraduate &
+\textbf{Time:} & Fri.\ 16:30--18:20 \\
+
+\textbf{Semester:} & 115-1 Fall &
+\textbf{Duration:} & 16 weeks \\
+
+\textbf{Format:} &
+\begin{tabular}[t]{@{}l@{}}
+Lecture and take-home labs
+\end{tabular} &
+\textbf{Office Hours:} &
+\href{https://calendly.com/ycliao/text-as-data-instructor}{Instructor}
+/
+\href{https://calendly.com/ycliao/text-as-data-ta}{TA} \\[0.5em]
+
+\textbf{Pre-course Survey:} &
+\href{https://docs.google.com/forms/d/e/1FAIpQLSct5xDoCBLACcZko6BucLyyTyySYPlF2mtOA-QH5wN6Ea5pbg/viewform}{Complete the survey} &
+\textbf{Course Page:} &
+\href{https://github.com/davidycliao/NTLDEV-7191-1151}{GitHub} \\
+\end{tabular}
+\vspace{0.1cm}
+\end{minipage}
+\rule{\textwidth}{0.4pt}
+\end{center}
+
+
+{\small
+\noindent\textit{Acknowledgments: This course is supported by NTU's Office of International Affairs (OIA) Fall 2026 (115-1) English-medium instruction subsidy and NTU start-up funding for new faculty. The design of this course draws primarily on Stefan M\"uller's quantitative text analysis syllabus. The lab exercises and teaching materials are adapted from those developed by Martijn Schoonvelde for the 2026 Essex Summer School course ``Introduction to QTA.''}
+\par}
+
+
+\vspace{.5cm}
+\setlength{\unitlength}{1in}
+\renewcommand{\arraystretch}{2}
+\vskip.05in
+
+
+\section{Course Description}
+
+Text-as-data and computational text analysis has become increasingly prominent in political science \parencite{Grimmer2013, Wilkerson2017, Gentzkow2019}, for a simple reason: most of what politicians, parties, and citizens do leaves a digital text record. Legislative corpora like \texttt{ParlSpeech V2} \parencite{rauh_schwalbach_2020}, the \texttt{Manifesto Project Database} \parencite{Lehmann2025manifesto}, and \texttt{legisTaiwan} \parencite{legisTaiwan} make it possible to study political behavior at a scale that wasn't feasible a decade ago. Designed for graduate students in political science and the social sciences, the course treats computational methods as tools for answering substantive research questions---about representation, polarization, party competition, and political communication---rather than as ends in themselves. The module covers both quantitative text analysis and NLP, with attention to underlying assumptions, applications, and implementation in R and Python.
+
+We begin with the assumptions behind text-as-data research, tokenisation, and document-feature matrices, then connect these representations to dictionaries and sentiment analysis. Subsequent sessions introduce human coding, classifiers such as Naive Bayes and SVM, text scaling, and topic models, including LDA, STM, and Keyword-Assisted Topic Models \parencite{Eshima2024}. Each method is paired with published applications from political science, including work that measures party positions, tracks issue attention, and detects conflict in legislative speech. Students examine what kinds of inferences a technique can support and where those inferences break down. These approaches provide baselines for later comparisons with embeddings and transformer-based models.
+
+
+Week 10 connects readability and text similarity to word embeddings. Students learn the intuition behind \texttt{Word2Vec} \parencite{Mikolov2013}, \texttt{GloVe} \parencite{Pennington2014}, and \texttt{FastText} \parencite{Bojanowski2017}, then examine applications of context-specific embeddings \parencite{Rodriguez2023, Wirsching2025}. Guided exercises use Flair word vectors and principal component analysis, followed by \texttt{conText} to compare the contexts in which groups use a word. Readability and further model comparisons remain available as supplementary exercises.
+
+Week 12 introduces Transformer architecture, from tokens and self-attention to pretraining and fine-tuning. BERT \parencite{Devlin2019}, RoBERTa \parencite{Liu2019}, and DistilBERT \parencite{sanh2019distilbert} illustrate how pretrained representations support text classification. Three classification cases show how predicted labels become research evidence, including the distinction between sentiment and stance. A separate section introduces natural language inference (NLI) and its use in stance detection \parencite{Laurer2024}. The lab compares Flair and Hugging Face Transformers fine-tuning workflows on shared data, then demonstrates NLI classification using text--hypothesis pairs. Students distinguish supervised training, zero-shot inference, and the validation needed for each approach.
+
+Week 13 examines LLMs as text annotators, simulated respondents, and research subjects. Research examples connect model outputs to measurement, experiments, and model behavior. The lab uses LM Studio and AutoGen \parencite{Wu2024} to run one local model with thirteen country personas, trace their messages, rate the generated statements, and check the ratings against the text. A separate survey-item exercise keeps direct 0--10 answers distinct from 1--7 text ratings.
+
+Take-home labs complement lectures and discussion. Students work through guided exercises independently outside class, following the text-analysis workflow: define the research question and corpus, preprocess the text, construct an appropriate representation, apply a method, and validate the interpretation. Weeks 2 and 4 introduce supplied political-text corpora and basic checks on data availability, sampling, metadata, and access conditions so that students can develop feasible projects before the Week 7 abstract deadline. By the end of the course, students should be able to select and evaluate methods in relation to substantive research questions.
+
+\clearpage
+\section{Course Objectives}
+
+Upon successful completion of the course, students will be able to:
+\begin{enumerate}
+    \item Apply core text analysis methods spanning classical NLP (tokenization, POS tagging, NER) and modern representations (embeddings, transformer-based models), with a working grasp of reliability, validation, and accuracy as methodological concerns.
+    
+    \item Build supervised classifiers and use large language models through prompt engineering and few-shot learning---knowing, in a given task, when traditional machine learning is the better choice over a pre-trained LLM.
+    
+    \item Carry out an original text analysis research project that addresses a substantive question in political science, attentive to reproducibility and methodological transparency throughout.
+    
+    \item Read published text-analysis research with a critical eye: is the method rigorous, are the inferences sound, and was the right technique chosen for the job?
+\end{enumerate}
+
+\vspace{0.5\baselineskip}
+\noindent\textit{\textbf{Note: This is an introductory course designed for students in the Graduate Institute of National Development and related social science disciplines. No advanced technical training is required. Instead, the course emphasizes how text-as-data and NLP techniques can be applied to answer substantive research questions in political science, political communication, legal studies, sociology, and other social science fields.}}
+
+
+\section{Course Requirements}
+
+This course requires prior experience with R and comfort running some code in a Python environment. Students will need basic programming skills to implement text
+analysis methods, complete assignments, and work with real political and social science text data. Students should also be comfortable using an IDE (RStudio or
+Positron). GitHub is the primary source for course materials and code. Written coursework and posters are submitted through shared Overleaf projects. A setup guide will be provided before Week 2. Week 1 introduces the course rules, expectations, and assignment workflow; GitHub Desktop and IDE setup will be covered in Week 2.
+
+\begin{itemize}
+    \item \textbf{Programming Languages:} The course is taught primarily in R.    Most lectures, examples, and methods use R packages like \texttt{quanteda},
+    \texttt{tidytext}, \texttt{text2vec}, \texttt{udpipe}, \texttt{keyATM}, and    \texttt{spacyr}. Python is introduced selectively for transformer models
+    (\texttt{transformers}, \texttt{flair}), NLP toolkits (\texttt{gensim}, \texttt{spacy}), and topic modeling (\texttt{BERTopic}).
+
+    \item \textbf{Development Environment:} Students will work primarily in RStudio (for R) or Positron (for Python and cross-language work). Essential skills include editing and running code, debugging, managing packages, and using integrated terminals. Familiarity with R Markdown / Quarto (RStudio) and Jupyter / Quarto notebooks (Positron) is helpful but not required. We will cover installation, project setup, and the practical workflow in Week 2. Students should review the setup guide beforehand; no software installation or coding exercise is required during Week 1.
+
+    \textbf{No Git experience required.} We'll use GitHub Desktop (\url{https://desktop.github.com}), a point-and-click interface that handles version control without command-line work. RStudio and Positron also have built-in Git tools. Week 1 explains the rules of the course and how materials, assignments, and communication are organized. Week 2 introduces accessing course materials, cloning repositories, and saving changes to practice code; students practise these steps in the take-home lab.
+
+    \textbf{Recommended:} Apply for the free GitHub Student Developer Pack (\url{https://education.github.com/pack}) using your university email. This gives you GitHub Pro, Copilot, and other developer tools at no cost.
+
+    \item \textbf{What Students Will Actually Do:} Labs are designed primarily as self-directed take-home practice. Students access guided exercises from the course GitHub repository and work through them outside class. They write code to preprocess text data, implement analysis methods, create visualizations, and interpret results. Students can book instructor or TA office hours for help with concepts, code, or troubleshooting. Written coursework and posters are prepared in \LaTeX\ using course templates and submitted through Overleaf with instructor editing access. Students check that their projects compile to PDF before submission. Practical work develops debugging, package-management, and reproducible-workflow skills.
+
+    Beginners should expect to spend extra time on the technical side—learning to read error messages, troubleshoot package conflicts, and structure reproducible analyses. These skills are as important as understanding the methods themselves.
+
+    \item \textbf{Local Model Practice:} The Week 13 lab uses LM Studio (\url{https://lmstudio.ai}) to run Mistral locally and connect it to the AutoGen workflow. The course repository provides installation instructions, the executable notebook, and recorded outputs for students to inspect.
+
+\end{itemize}
+
+
+\section{Student Workload (Expected weekly study hours before and/or after class)}
+
+This is a 2-credit course introducing NLP and text-as-data methods through concepts, published social-science applications, discussion, and guided practice. Class time focuses on lectures, discussion, and demonstrations; labs are primarily completed independently at home from Week 2 onward. Plan on approximately \textbf{3--4 hours per week} outside class, including take-home labs, readings, and steady work on the research project:
+
+\begin{center}
+\begin{tabular}{p{7.5cm} c}
+    \hline
+    \textbf{Activity} & \textbf{Hours / week} \\
+    \hline
+    \textit{Before class:} Reading the assigned text-as-data papers and
+    reviewing the week's slides & 1--2 \\
+    \textit{After class:} Working through take-home labs, reviewing code, and checking results & 0.5--1 \\
+    \textit{Research project:} Developing the abstract, research design, analysis, poster, and final paper & 1.5--2 \\
+    \hline
+    \textbf{Typical weekly total (outside class)} & \textbf{3--4} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\noindent Project work should begin early and continue throughout the semester. More time may be needed near submission deadlines or when learning unfamiliar software. The estimate above does not include optional supplementary readings or advanced exercises.
+
+\vspace{0.3cm}
+\noindent \textit{Note on the readings: we examine each paper's research question, data, measurement choices, substantive findings, and limitations. The aim is to understand how a method supports a social-science argument, not to reproduce every technical detail.}
+ 
+
+\section{Course Readings}
+
+\subsection{Reading Policy}
+
+This course does not require students to purchase any textbook. Each regular teaching week assigns \textbf{three core academic readings}, primarily journal articles. An assigned book chapter counts as one reading, as does a journal article about software. \textbf{Technical documentation and tutorials are listed separately and do not count toward this limit}; consult the relevant sections for setup and take-home labs. Supplementary readings are optional, not additional required preparation. No new core readings are assigned for holidays, the poster workshop, or the final poster presentations.
+
+Selected book chapters may be assigned when they provide necessary conceptual or technical scaffolding. Students are not expected to buy these books; required excerpts from books or edited volumes will be made available by the instructor or through library-access channels. Copyright-restricted readings will not be posted on public GitHub repositories. Where slides draw on copyrighted material, the relevant excerpts are included under fair-use / copyright-compliant terms and are for the use of enrolled students only.
+
+\subsection{General Readings and Textbook References}
+The works below provide general background for the course. Selected chapters may also appear in the weekly readings when they are especially useful for the course topic.
+
+\noindent\textbf{Quantitative text analysis and NLP}
+\begin{itemize}
+    \item \fullcite{VanAtteveldt2022}. \textit{Free online textbook; no purchase required.} Updated online draft: \url{https://v2.cssbook.net/}.
+    \item \fullcite{Nielbo2024}
+    \item \fullcite{Benoit2020}
+    \item \fullcite{Watanabe2023}
+    \item \fullcite{StoltzTaylor2024}
+    \item \fullcite{Hvitfeldt2021}
+    \item \fullcite{Grimmer2022}
+    \item \fullcite{Jurafsky2024}
+\end{itemize}
+
+\noindent\textbf{R, Quarto, data science, and research design}
+\begin{itemize}
+    \item \fullcite{Wickham2023}
+    \item \fullcite{Alexander2023}
+    \item \fullcite{HuntingtonKlein2025}
+    \item \fullcite{Cunningham2021}
+    \item \fullcite{Turrell2024}
+    \item \fullcite{Healy2019}
+    \item \fullcite{Tunstall2022}
+\end{itemize}
+
+
+\section{Office Hours}
+
+\noindent\textbf{Instructor student hours:} \href{https://calendly.com/ycliao/text-as-data-instructor}{\underline{Book an appointment.}}
+
+\medskip
+\noindent\textbf{TA office hours:} \href{https://calendly.com/ycliao/text-as-data-ta}{\underline{Book an appointment.}}
+
+\medskip
+\noindent Students are welcome to book instructor or TA office hours for help with take-home labs, including questions about methods, code, errors, and interpretation. Bring the relevant code or output and a short description of where you need help.
+
+\medskip
+\noindent\textbf{Getting help:}
+\begin{itemize}
+    \item \textit{Course technical questions:} GitHub Issues may be used for non-sensitive questions about the course code. Send personal matters and questions about individual grades directly to the instructor or TA.
+    \item \textit{Software/package problems:} I'll help you learn to raise issues on GitHub with package authors.
+    \item \textit{Other questions:} Email me with a short description, and I'll arrange a time to meet.
+    \item \textcolor{softgreen}{\textbf{\underline{Your wellbeing:}}} \textit{If you're feeling stressed or overwhelmed, please don't tough it out alone---email me or come talk to me after class, and I'll do my best to be flexible with deadlines. If you'd like to talk to a professional, NTU offers the following resources:}
+    \begin{itemize}
+        \item \textbf{Student Counseling Center} (an initial intake appointment is required; walk-ins are welcome in urgent situations): \url{https://my.ntu.edu.tw/counsel/index.html} \,|\, (02) 3366-2181. Main Campus: Wangle Building (望樂樓), next to Graduate Dorm 1 on Zhoushan Rd. (Gongguan MRT, Exit 2); City Campus: 3F, College of Medicine Library.
+        \item \textbf{In-college student support} (a counselor based in your own college; walk-ins welcome): \url{https://csw.ntu.edu.tw/}
+        \item \textbf{Emergencies:} Campus Security Center, 24 hours: (02) 3366-9119. If life is in danger, call \textbf{119} (medical) or \textbf{110} (police) right away.
+        \item \textbf{Free national hotlines (24 hours):} Mental Health Care Line \textbf{1925}; Lifeline \textbf{1995}.
+    \end{itemize}
+\end{itemize}
+
+
+\section{Course Schedule}
+
+\subsection{Course Content Summary}
+
+\noindent\textit{This schedule reflects the Week 7 closure due to Typhoon Champi.}
+
+
+\begin{itemize}
+
+\item[] \textbf{Week 1: Introduction to Quantitative Text Analysis}\\
+Introduces the basic concepts of quantitative text analysis and natural language processing, outlines course structure and expectations, and surveys the text-as-data paradigm in social science research.
+
+\item[] \textbf{Week 2: Text Preparation in R and Python: Collaborative Workflow}\\
+Covers the use of R and Python for text analysis, sets up development environments (RStudio and Positron), and establishes a GitHub-based coding workflow with written coursework submitted through shared Overleaf projects. Introduces supplied corpora and a basic data-feasibility checklist for students' research projects.
+
+\item[] \textbf{Week 3: Mid-Autumn Festival (No Class)}\\
+No class on September 25.
+
+\item[] \textbf{Week 4: Tokenisation, Document-Feature Matrices, Dictionaries, and Sentiment Analysis}\\
+Connects preprocessing decisions and bag-of-words representations to dictionary-based measurement. A single workflow moves from a documented corpus to tokens, document-feature matrices, sentiment scores, and validation in political texts. Students also check corpus boundaries and access conditions for potential projects.
+
+\item[] \textbf{Week 5: National Day Observed (No Class)}\\
+No class on October 9.
+
+\item[] \textbf{Week 6: Human Coding and Document Classification}\\
+Covers human coding, training-set construction, supervised document classification, validation, and performance metrics. Students connect coding rules and annotation quality to the substantive claims a classifier can support.
+
+\item[] \textbf{Week 7: Typhoon Champi (No Class)}\\
+No class on October 23 due to Typhoon Champi. \textbf{Individual research abstract due: October 23.}
+
+\item[] \textbf{Week 8: Supervised, Unsupervised, and Semi-Supervised Scaling}\\
+Introduces Wordscores, Wordfish, and Latent Semantic Scaling (LSS) for estimating positions from text, with attention to anchors, assumptions, and external validation.
+
+\item[] \textbf{Week 9: Topic Models and Their Variants}\\
+Covers LDA, structural topic models, and keyword-assisted topic models, with emphasis on interpreting topics, comparing issue attention, and validating topics as social-science measures.
+
+\item[] \textbf{Week 10: Describing and Comparing Texts: Readability, Similarity, and Word Embeddings}\\
+Uses political-science applications to study party positions, semantic change, nostalgia, and differences in word use. The lab introduces Flair word vectors and principal component analysis, then uses \texttt{conText} to compare the contexts in which groups use a word. Readability and further model comparisons are supplementary exercises.
+
+\item[] \textbf{Week 11: NTU Sports Day (No Class)}\\
+No class on November 20.
+
+\item[] \textbf{Week 12: Transformers: Concepts, Classification and NLI}\\
+Introduces tokens, self-attention, pretraining, and fine-tuning, followed by three classification cases and a separate section on NLI and stance detection. The lab uses Flair and Hugging Face Transformers on shared data and then compares supervised classification with an NLI stance demonstration.
+
+\item[] \textbf{Week 13: Large Language Models and Multi-Agent Systems}\\
+Examines LLMs as text annotators, simulated respondents, and research subjects. The lab uses LM Studio and AutoGen to explore personas, message routing, text ratings, and human validation. \textbf{Midterm research design report due: December 4.}
+
+\item[] \textbf{Week 14: Poster Workshop and Course Wrap-Up}\\
+This session reviews poster format, visual presentation, and the 5-minute talk. We will discuss poster revisions before the formal Week 15 presentations, bring the course methods together, and examine selected special-topic applications. Students are encouraged to share a draft through Overleaf before the formal presentation and discuss revisions with the instructor after class or during office hours.
+
+\item[] \textbf{Week 15: Final Poster Presentations}\\
+The formally assessed final poster presentations take place on December 18. Students present research posters featuring their analysis and results, give approximately 5-minute introductions, and respond to questions and feedback from faculty, classmates, and other participants.
+
+\item[] \textbf{Week 16: Constitution Day Holiday (No Class)}\\
+No class on December 25. Students revise their projects independently after the poster session. \textbf{Final draft due: \FinalDraftDeadline. Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Submit the final research paper through Overleaf with instructor editing access; include any bonus claim and its supporting documents in a shared Overleaf project.
+
+\end{itemize}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\resizebox{0.9\textwidth}{!}{%
+\begin{tabular}{p{0.9cm} p{1.6cm} p{8.4cm} p{3.2cm}}
+\toprule
+\textbf{Week} & \textbf{Date} & \textbf{Topic} & \textbf{Notes} \\
+\midrule
+W1  & Sep 11 & Introduction to Quantitative Text Analysis & \\
+W2  & Sep 18 & Text Preparation in R and Python: Collaborative Workflow & \\
+W3  & Sep 25 & \textbf{Mid-Autumn Festival (No Class)} & \\
+W4  & Oct 2 & Tokenisation, Document-Feature Matrices, Dictionaries, and Sentiment Analysis & \\
+W5  & Oct 9 & \textbf{National Day Observed (No Class)} & \\
+W6  & Oct 16 & Human Coding and Document Classification & \\
+W7  & Oct 23 & \textbf{Typhoon Champi (No Class)} & \textbf{Individual research abstract due} \\
+W8  & Oct 30 & Supervised, Unsupervised, and Semi-Supervised Scaling & \\
+W9  & Nov 6 & Topic Models and Their Variants & \\
+W10 & Nov 13 & Describing and Comparing Texts: Readability, Similarity, and Word Embeddings & \\
+W11 & Nov 20 & \textbf{NTU Sports Day (No Class)} & \\
+W12 & Nov 27 & Transformers: Concepts, Classification and NLI & \\
+W13 & Dec 4 & Large Language Models and Multi-Agent Systems & \textbf{Midterm research design report due} \\
+W14 & Dec 11 & \textbf{Poster Workshop and Course Wrap-Up} & Poster clinic; course synthesis; special topics \\
+W15 & Dec 18 & \textbf{Final Poster Presentations} & 5-minute talks; peer feedback \\
+W16 & Dec 25 & \textbf{Constitution Day Holiday (No Class)} & Independent project revision; bonus deadline: TBA \\
+-- & Jan 2, 2027 & \textbf{Final research paper draft due} & \textbf{16:00, Taipei (UTC+8)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\clearpage
+
+\subsection{Weekly Schedule}
+
+\noindent Only the three items under \textbf{Core Reading} are required academic preparation for each regular teaching week. Technical documents support practical work; all supplementary readings are optional.
+
+\subsubsection*{Week 1: Introduction to Quantitative Text Analysis}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item What are quantitative text analysis and natural language processing?
+    \item Course structure and expectations
+    \item Overview of text-as-data paradigm in social science
+    \item Why measurement validity, context, and language matter when choosing computational methods
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Benoit2020} (instructor-provided chapter excerpt)
+    \item \fullcite{Grimmer2013}
+    \item \fullcite{Baden2022}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Grimmer2021}
+    \item \fullcite{Wilkerson2017}
+    \item \fullcite{Gentzkow2019}
+    \item \fullcite{Nielbo2024}
+    \item \fullcite{Egami2022}
+\end{itemize}
+
+\noindent \textbf{Course orientation:}
+\begin{itemize}
+    \item Course expectations, assessment, participation, and AI-use disclosure
+    \item Overview of course tools and learning resources
+    \item Student backgrounds, research interests, and the preparation checklist for Week 2
+\end{itemize}
+Software installation, repository setup, and the first take-home lab are introduced in Week 2.
+
+
+\subsubsection*{Week 2: Text Preparation in R and Python: Collaborative Workflow}
+
+\noindent \textbf{Topics:}
+\begin{itemize}
+    \item Using R and Python for text analysis
+    \item Setting up development environments: RStudio and Positron
+    \item GitHub Desktop, private code repositories, and Overleaf submissions with instructor editing access
+    \item Structuring workflows for quantitative research projects
+    \item Supplied political-text corpora and a first check of data access, sampling, and project feasibility
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Grimmer2022}, Chapter 4 (instructor-provided excerpt)
+    \item \fullcite{Welbers2017}
+    \item \fullcite{Benoit2018}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Watanabe2023}, Chapter 1
+    \item \fullcite{Alexander2023}, Chapter 3
+    \item \fullcite{Wickham2023}, Chapters 1--2
+    \item \fullcite{flairR}
+    \item \fullcite{Manning2008}, Chapter 2
+\end{itemize}
+
+\underline{\textbf{Technical Documents (not counted toward the reading limit):}}
+\begin{itemize}
+    \item Overleaf: \href{https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes}{Learn \LaTeX\ in 30 minutes}; course templates will be provided
+    \item GitHub Desktop Documentation: \url{https://docs.github.com/en/desktop} (Skim ``Getting Started'' section)
+    \item Quarto Documentation: \url{https://quarto.org/docs/get-started/} (Optional, for analysis notebooks only; assessed writing uses \LaTeX)
+    \item Posit Blog: \href{https://posit.co/blog/trust-llm-tools/}{Privacy and AI Assistants} (Skim)
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Installing packages and dependencies; setting up a project in RStudio or Positron
+    \item Creating a GitHub account if needed, setting up GitHub Desktop, and cloning the course repository
+    \item Creating a short \LaTeX\ document in Overleaf, compiling it to PDF, and inviting the instructor with Editor access; practising GitHub commits
+    \item Inspecting a supplied corpus and identifying one feasible text source for a possible research project
+\end{itemize}
+
+
+\subsubsection*{Week 3: Mid-Autumn Festival (No Class)}
+
+No class on September 25.
+
+
+\subsubsection*{Week 4: Tokenisation, Document-Feature Matrices, Dictionaries, and Sentiment Analysis}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Bag-of-words assumptions; tokens, types, and features; stemming and lemmatisation
+    \item Building document-feature matrices and understanding how preprocessing affects measurement
+    \item Dictionary construction, multi-word expressions, and lexicon-based sentiment analysis
+    \item Political applications: measuring conflict and issue-related language in legislative speech
+    \item Validating dictionary scores through context, human coding, and error analysis
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Denny2018}
+    \item \fullcite{Rauh2018}
+    \item \fullcite{Proksch2019}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Watanabe2023}, Chapters 2--3
+    \item \fullcite{Grimmer2022}, Chapters 5 and 16 (instructor-provided excerpts)
+    \item \fullcite{Muddiman2019}
+    \item \fullcite{Hvitfeldt2021}, Chapters 2--5
+    \item \fullcite{Manning2008}, Chapters 2--3
+    \item \fullcite{Ofosu2023}
+    \item \fullcite{Rathje2024}
+    \item \fullcite{Jurafsky2024}, Chapter 22
+\end{itemize}
+
+\underline{\textbf{Technical Documents (not counted toward the reading limit):}}
+\begin{itemize}
+    \item \href{https://quanteda.io/}{quanteda documentation}: consult the corpus, tokenisation, DFM, and dictionary examples used in the take-home lab
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Check the source, document unit, sampling boundaries, metadata, and access conditions of a supplied political-text corpus
+    \item Follow the same example from corpus to tokens and a DFM using \texttt{quanteda}
+    \item Apply a dictionary, normalize scores, and inspect ambiguous matches in context
+    \item Compare a preprocessing choice and explain its effect on the substantive interpretation
+\end{itemize}
+Chinese segmentation with \texttt{jieba} or CKIP and extended dictionary comparisons are available as supplementary exercises.
+Students should use these checks to assess a potential project corpus before submitting their Week 7 abstract and begin obtaining data early.
+
+
+\subsubsection*{Week 5: National Day Observed (No Class)}
+
+No class on October 9.
+
+
+\subsubsection*{Week 6: Human Coding and Document Classification}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Classifying documents into pre-defined categories
+    \item Creating training and test sets for document classification
+    \item Assessing inter-coder reliability and annotation quality
+    \item Evaluating classification performance with precision, recall, F1, and related metrics
+    \item Bag-of-words classifiers and their relationship to transformer-based classifiers
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Mueller2022}
+    \item \fullcite{Gilardi2023}
+    \item \fullcite{Peterson2018}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Lacy2015}
+    \item \fullcite{Hvitfeldt2021}, Chapter 7
+    \item \fullcite{Manning2008}, Chapters 13, 14, and 15
+    \item \fullcite{Hanretty2023}
+    \item \fullcite{Kapoor2023}
+    \item \fullcite{Peterson2018}
+    \item \fullcite{Liao2025electoral}
+    \item \fullcite{Castanho2024}
+    \item \fullcite{Birkenmaier2024}
+    \item \fullcite{Benoit2016}
+\end{itemize}
+
+\textbf{Take-home lab:}
+\begin{itemize}
+    \item Supervised machine learning in quanteda
+    \item Training Naive Bayes and SVM classifiers
+    \item Creating train/test splits and cross-validation workflows
+    \item Evaluating classification accuracy as a substantive quantity of interest
+\end{itemize}
+
+
+\subsubsection*{Week 7: Typhoon Champi (No Class)}
+
+No class on October 23 due to Typhoon Champi.
+
+\noindent\textbf{Due: Individual research abstract, October 23, 2026.} Submit a research paper title and an abstract of no more than 1,000 words.
+
+
+\subsubsection*{Week 8: Supervised, Unsupervised, and Semi-Supervised Scaling}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Text scaling: estimating ideological positions from text
+    \item Wordscores: supervised scaling method
+    \item Wordfish: unsupervised scaling method
+    \item Latent Semantic Scaling (LSS): semi-supervised approach
+    \item Applications to party manifestos, parliamentary speeches, and comparative politics
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Laver2003}
+    \item \fullcite{Slapin2008}
+    \item \fullcite{Watanabe2021}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Slapin2018}
+    \item \fullcite{LeMens2024}
+    \item \fullcite{Zollinger2024}
+    \item \fullcite{Gessler2022}
+    \item \fullcite{Lim2025}
+    \item \fullcite{MuellerBrazys2024}
+\end{itemize}
+
+\underline{\textbf{Technical Documents (not counted toward the reading limit):}}
+\begin{itemize}
+    \item \href{https://koheiw.github.io/LSX/articles/pkgdown/introduction.html}{LSX: Introduction to Latent Semantic Scaling}
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Implementing Wordscores for party manifesto analysis
+    \item Estimating party positions with Wordfish
+    \item Semi-supervised scaling with LSS
+    \item Comparing scaling results across methods
+\end{itemize}
+
+
+\subsubsection*{Week 9: Topic Models and Their Variants}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Discovering patterns and issue attention with topic models
+    \item Latent Dirichlet Allocation (LDA) and structural topic models (STM)
+    \item Assumptions, advantages, and caveats of topic modeling
+    \item Keyword-assisted topic models
+    \item Validating topics as measures
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Grimmer2022}, Chapter 13 (instructor-provided excerpt)
+    \item \fullcite{Roberts2014}
+    \item \fullcite{Eshima2024}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Gessler2022b} (instructor-provided chapter excerpt)
+    \item \fullcite{Ying2022}
+    \item \fullcite{Mueller2023}
+    \item \fullcite{Catalinac2016}
+    \item \fullcite{Grootendorst2022}
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Implementing LDA topic models
+    \item Comparing unseeded and keyword-assisted models
+    \item Selecting and comparing candidate numbers of topics
+    \item Validating and interpreting topic model results with example documents
+\end{itemize}
+Embedding-based topic models such as BERTopic are previewed here, with representation concepts developed further in Week 10.
+
+
+\subsubsection*{Week 10: Describing and Comparing Texts: Readability, Similarity, and Word Embeddings}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Readability and complexity as measures of political language
+    \item Similarity, distance, keyness, and the choice of a comparison group
+    \item From sparse word counts to Word2Vec, GloVe, and FastText representations
+    \item Context-specific embeddings and embedding regression for comparing meaning across actors and groups
+    \item Validation, bias, and multilingual applications in political and social-science research
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Bischof2018}
+    \item \fullcite{Rodriguez2022}
+    \item \fullcite{Rodriguez2023}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Benoit2019}
+    \item \fullcite{Grimmer2022}, Chapter 8 (instructor-provided excerpt)
+    \item \fullcite{Hengel2022}
+    \item \fullcite{Shulman2024}
+    \item \fullcite{Blumenau2021}
+    \item \fullcite{Wirsching2025}
+    \item \fullcite{Reimers2019}
+    \item \fullcite{Rodriguez2023b}
+    \item \fullcite{Holman2024}
+    \item \fullcite{Mikolov2013}
+    \item \fullcite{Pennington2014}
+    \item \fullcite{Bojanowski2017}
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Load supplied Flair word vectors and compare words using cosine similarity
+    \item Use principal component analysis to visualize a small set of word vectors
+    \item Use \texttt{conText} to compare the contexts in which groups use a word
+    \item Return to example passages to assess the substantive meaning of the differences
+\end{itemize}
+Readability, further model comparisons, and advanced multilingual workflows are provided as supplementary exercises.
+
+
+\subsubsection*{Week 11: NTU Sports Day (No Class)}
+
+No class on November 20.
+
+
+\subsubsection*{Week 12: Transformers: Concepts, Classification and NLI}
+
+\textbf{Topics:}
+\begin{itemize}
+    \item Transformer architecture: tokens, word order, self-attention, and contextual representations
+    \item Pretraining and supervised fine-tuning: what the model learns from text and from research labels
+    \item Three classification applications, including sentiment versus target-aware stance
+    \item A separate NLI workflow: pairing a text with hypotheses and comparing entailment scores
+    \item Stance-detection applications and the difference between supervised classification and zero-shot NLI
+    \item Validation, class-specific performance, and substantive error analysis
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Kroon2024}
+    \item \fullcite{Timoneda2025}
+    \item \fullcite{Laurer2024}
+\end{itemize}
+\end{samepage}
+
+\newpage
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Straka2016}
+    \item \fullcite{Akbik2019}
+    \item \fullcite{Vaswani2017}
+    \item \fullcite{Jurafsky2024}, relevant NLP, transformer, and pretraining chapters
+    \item \fullcite{Tunstall2022}, Chapter 4 (instructor-provided excerpt)
+    \item \fullcite{Devlin2019}
+    \item \fullcite{Liu2019}
+    \item \fullcite{Sanh2019}
+    \item \fullcite{Bucher2024}
+    \item \fullcite{Sui2025}
+    \item \fullcite{MuellerProksch2024}
+    \item \fullcite{Widmann2024}
+    \item \fullcite{Ribeiro2016}
+    \item \fullcite{Murdoch2019}
+    \item \fullcite{Lundberg2017}
+    \item \fullcite{Belinkov2022}
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Technical Documents (not counted toward the reading limit):}}
+\begin{itemize}
+    \item \fullcite{HuggingFace2023} (Skim relevant tutorials)
+    \item The Illustrated Transformer: \url{https://jalammar.github.io/illustrated-transformer/}
+    \item flaiR R Documentation: \url{https://davidycliao.github.io/flaiR/}
+\end{itemize}
+\end{samepage}
+
+\begin{samepage}
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Load the necessary packages and shared Irish policy data; inspect labels and existing train, validation, and test splits
+    \item Follow the Flair and Hugging Face Transformers supervised fine-tuning workflows on the same data
+    \item Read printed outputs, distinguish saved 2024 training records from preparation checks, and compare class-specific performance
+    \item Run a separate NLI stance example with English texts and complete hypotheses; compare its inputs and training requirements with supervised classification
+\end{itemize}
+\end{samepage}
+The lecture separates Transformer architecture, supervised classification applications, and NLI applications before moving to the lab. Supplied training records allow students to inspect the full workflow when training is impractical on their own computers. Further NLP pipelines and model-interpretation tools are supplementary.
+
+
+\subsubsection*{Week 13: Large Language Models and Multi-Agent Systems}
+
+\noindent\textbf{Due: Midterm research design report, December 4, 2026.} Submit a research design report of no more than 10 pages and 2,500 words.
+
+Students should arrive with a draft based on the data-feasibility checks introduced in Weeks 2 and 4. They may use the discussion of measurement and validation to refine the draft before the 23:59 submission deadline.
+
+\textbf{Topics:}
+\begin{itemize}
+    \item LLMs as text annotators, simulated respondents, and research subjects
+    \item Annotation, stance detection, policy positions, and citizens' causal explanations
+    \item Survey responses, experimental effects, and bargaining choices
+    \item Political tone and governance choices as outcomes of model behavior
+    \item Personas, software roles, message routing, and records in a multi-agent system
+    \item Comparing outputs with human evidence and checking what each research design supports
+\end{itemize}
+
+\begin{samepage}
+\underline{\textbf{Core Reading:}}
+\begin{itemize}
+    \item \fullcite{Bail2024}
+    \item \fullcite{Benoit2025nlu}
+    \item \fullcite{Laurer2025validity}
+\end{itemize}
+\end{samepage}
+
+\underline{\textbf{Supplementary Reading:}}
+\begin{itemize}
+    \item \fullcite{Cova2024}
+    \item \fullcite{Ornstein2025}
+    \item \fullcite{Spirling2023}
+    \item \fullcite{Ollion2024}
+    \item \fullcite{Hu2025}
+    \item \fullcite{Brown2020}
+    \item \fullcite{Wei2022}
+    \item \fullcite{Kojima2022}
+    \item \fullcite{Ziems2024}
+    \item \fullcite{Park2023}
+    \item \fullcite{Argyle2023}
+    \item \fullcite{Bisbee2024}
+    \item \fullcite{Ollion2023}
+    \item \fullcite{Egami2023}
+    \item \fullcite{Liao2025multiagent}
+    \item \fullcite{Wu2024}
+\end{itemize}
+
+\underline{\textbf{Technical Documents (not counted toward the reading limit):}}
+\begin{itemize}
+    \item AutoGen 0.2 conversation patterns: \url{https://microsoft.github.io/autogen/0.2/docs/tutorial/conversation-patterns/}
+    \item LM Studio model setup and local server: \url{https://lmstudio.ai/docs/app/basics}
+\end{itemize}
+
+\noindent \textbf{Take-home lab:}
+\begin{itemize}
+    \item Install LM Studio, load Mistral 7B Instruct v0.3, and connect to the local server
+    \item Read thirteen country personas and trace which earlier message each role receives
+    \item Generate statements, assign 1--7 willingness ratings, and check each score against its wording
+    \item Check whether each statement follows its persona and save inputs, outputs, and settings
+    \item Keep the separate 0--10 survey-item exercise distinct from ratings of generated texts
+\end{itemize}
+The main exercise uses one local model for all country roles and the research assistant. The personas are fictional teaching inputs; model ratings are not human reference labels or population estimates.
+
+
+\subsubsection*{Week 14: Poster Workshop and Course Wrap-Up}
+
+\textbf{Poster Workshop Format:}
+\begin{itemize}
+    \item Focus on poster format, visual hierarchy, figure/table placement, and readable text density
+    \item Practice the structure of a 5-minute presentation: research question, data, method, key finding, and implication
+    \item Discuss concrete revision directions collectively before the formal Week 15 poster session
+    \item Bring together the course workflow: research question, data, representation, method, validation, and interpretation
+    \item Discuss selected special-topic applications and how the methods support students' research projects
+    \item Students are encouraged to share a poster draft through Overleaf before the formal presentation and use after-class discussions or office hours to refine the research content, visual presentation, and brief oral introduction for visitors
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\underline{\textbf{Recommended Resources:}}
+\begin{itemize}
+    \item Yusaku Horiuchi, \textit{How to Make a Poster}: \url{https://yhoriuchi.github.io/academic-poster-guide/}
+    \item Course poster template and preview: \url{https://github.com/davidycliao/NTLDEV-7191-1151/tree/main/resource/poster-template}
+    \item Poster Session Presentation Program: \href{https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150\#gid=2085867150}{Course presentation program}
+    \item PolMeth Poster Examples: \href{https://docs.google.com/spreadsheets/d/1yfqIdbYweyLzVrc5YqOBx-F0U3m4737jUHUSzGBtWJA/edit?gid=1197059414#gid=1197059414}{PolMeth 2025 Program}; see the examples linked under \textit{Final Poster Presentation (25\%)} below
+\end{itemize}
+
+
+\newpage
+
+
+\subsubsection*{Week 15: Final Poster Presentations}
+
+\noindent\textbf{Formal assessed presentation: December 18, 2026 (Week 15).} Faculty members from the department or institute will be invited to attend.
+
+\textbf{Poster Session Format:}
+\begin{itemize}
+    \item Present the research question, data and methods, key findings, and implications through clear, concise text, figures, and tables
+    \item Give an approximately 5-minute introduction, followed by questions and feedback from faculty, classmates, and other participants
+    \item Remain beside the poster throughout the display period to introduce the research to visitors and answer questions
+\end{itemize}
+
+
+\subsubsection*{Week 16: Constitution Day Holiday (No Class)}
+
+No class on December 25 because of the Constitution Day holiday. Students revise their projects independently after the Week 15 poster session. \textbf{Final draft due: \FinalDraftDeadline. Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Submit the final research paper through Overleaf with instructor editing access. Bonus claims are also submitted through a shared Overleaf project and must include the manuscript, submission confirmation, and required acceptance or editorial decision letter.
+
+
+\clearpage
+
+
+\clearpage
+
+\begingroup
+\sloppy
+\printbibliography
+\endgroup
+
+
+\clearpage
+\section{Grading}
+
+\subsection{Assessment and Grading}
+
+\noindent Assessment follows the development of an original research project, beginning with an individual research paper abstract (10\%), due in Week 7. The midterm research design report (20\%), due in Week 13, and final research paper (25\%), due \FinalDraftDeadline, are individual submissions in which students develop their own original research using the course's methods. The final project is presented in a formal poster session in Week 15 (25\%). Week 14 combines a poster workshop, course wrap-up, and selected special-topic applications; it counts toward class participation. Class participation accounts for 20\% and includes discussion of readings, methods, and applications, peer feedback, and contributions to the course discussion board. The co-authorship rules for optional conference or journal bonus submissions do not change the individual-submission requirement for assessed coursework.
+
+\noindent\textbf{Submission deadlines:} Unless a different time is explicitly stated, written assignments and bonus claims are due at 23:59 (Taipei time, UTC+8) on the stated dates. \textbf{The final research paper draft is due \FinalDraftDeadline; its deadline is 16:00 rather than 23:59.} The bonus-claim deadline remains TBA and will be announced by email and on the course GitHub homepage. Written coursework and bonus claims are submitted through shared Overleaf projects. Poster presentations take place during the scheduled Week 15 class. Approved extensions are handled under the Late Submission and Student Leave policy.
+
+\noindent\textbf{Submitting through Overleaf:} Prepare research abstracts, research design reports, final papers, and posters in \textbf{\LaTeX} using the supplied templates. For each assessed submission, use a separate Overleaf project (\url{https://www.overleaf.com}) named with your name and the assignment. By the deadline, invite \href{mailto:davidycliao@gmail.com}{davidycliao@gmail.com} with \textbf{Editor (can edit)} access so the instructor can provide comments and edit directly. A free account allows one invited collaborator per project and is sufficient for this arrangement; no paid subscription is required. View-only access is not sufficient for submission.
+
+The shared project must contain the complete, current source files and compile successfully to PDF. Local \LaTeX\ editing is permitted, but upload the current files to Overleaf before submission. After the deadline, wait for instructor feedback or approval before making substantive revisions. Quarto may be used for analysis notebooks, but not as an alternative authoring format for written submissions or posters.
+
+
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Component} & \textbf{Weight} & \textbf{Deadline} \\
+\midrule
+Research Paper Abstract & 10\% & Oct 23 (Week 7) \\
+Midterm Research Design Report & 20\% & Dec 4 (Week 13) \\
+Class Participation & 20\% & Throughout the semester \\
+Final Poster Presentation & 25\% & Dec 18 (Week 15), in class \\
+Final Research Paper & 25\% & Jan 2, 2027, 16:00 (UTC+8) \\
+\midrule
+\textbf{Total} & \textbf{100\%} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Research Paper Abstract (10\%)}
+
+Students submit a proposed research paper title and an abstract of no more than 1,000 words. The abstract introduces the study they plan to develop in the midterm and final research papers.
+
+\noindent\textbf{Due: Week 7, October 23, 2026.} This is an individual submission.
+
+\subsection*{Midterm Research Design Report (20\%)}
+Students apply methods learned in the course to their own research project or
+thesis. The midterm paper sets up the study that the final research project will
+complete, so it should establish the research question, situate it in the
+literature, and lay out the research design.
+
+\textbf{Requirements:}
+\begin{itemize}
+    \item Abstract
+    \item Introduction: research question and theoretical motivation
+    \item Literature review situating the study
+    \item Research design: data, methods, and analytical strategy
+    \item Preliminary results or planned analytical strategy
+    \item Feasibility, expected findings, and contribution
+    \item Manuscript: up to 10 pages, no more than 2,500 words
+    \item Due: Week 13, December 4, 2026
+\end{itemize}
+
+
+\subsection*{Class Participation (20\%)}
+Active engagement in the following activities:
+\begin{itemize}
+    \item Class discussions of readings, methods, and applications
+    \item Peer feedback activities
+    \item Constructive questions and answers on the NTU COOL course discussion board or course-code GitHub Issues
+\end{itemize}
+
+\subsection*{Final Poster Presentation (25\%)}
+Students are encouraged to share a poster draft with the instructor through Overleaf before the formal presentation. They are also encouraged to discuss their drafts after class or during office hours, focusing on poster format, visual presentation, and how to give visitors a brief, clear oral introduction to the research. These discussions should help students refine both their research content and its presentation. Week 14 provides a preparatory poster workshop.
+
+\textbf{All formally assessed final poster presentations will take place in Week 15 (December 18, 2026).} Students should use the \href{https://github.com/davidycliao/NTLDEV-7191-1151/tree/main/resource/poster-template}{course poster template} and Yusaku Horiuchi's \href{https://yhoriuchi.github.io/academic-poster-guide/}{poster format guide} when preparing their posters.\footnote{%
+For examples, see the \href{https://docs.google.com/spreadsheets/d/1yfqIdbYweyLzVrc5YqOBx-F0U3m4737jUHUSzGBtWJA/edit?gid=1197059414\#gid=1197059414}{PolMeth 2025 Program} and the following posters from the 2025 PolMeth Annual Meeting:
+\href{https://www.dropbox.com/scl/fi/hzjel4eaw60544g2kanve/Polmeth_Ppt_Updatedqr_soyeon-jeon.pdf?rlkey=a05vh3bjh97zww1welon144jx\&st=7w9tqpch\&e=1\&dl=0}{Soyeon Jeon};
+\href{https://www.dropbox.com/scl/fi/sn5xws3sc489p1kdlgy97/Liao_Polmeth_2025_Poster_David-Liao-3.pdf?rlkey=bc95cqdqjqroenp2m7j3jsqa9\&st=brj1yszy\&e=1\&dl=0}{Yen-Chieh Liao};
+\href{https://www.dropbox.com/scl/fi/zuvn4hf5a0k11l5j50j3k/Zikaili_Polmeth2025_Poster_Zikai-Li.pdf?rlkey=e7babtme7solw3esgbmewap9j\&st=3ef5c3a9\&e=1\&dl=0}{Zikai Li}; and
+\href{https://www.dropbox.com/scl/fi/3fs7g6iigkwo40ziy66qr/Dianalee_Polmeth2025_Diana-Da-In-Lee.pdf?rlkey=khfw1xngbb2925vn0tftdafyc\&st=7f0eyjz7\&e=1\&dl=0}{Yuki Atsusaka, Diana Da In Lee, and Hane Lee}.}
+Posters should use clear, concise visual design to present the research question, data and methods, key findings, and their substantive implications, using figures and tables to communicate the analysis and results.
+
+Faculty members from the department or institute will be invited to the Week 15 session. Each student will first give an approximately 5-minute introduction to their poster, followed by questions and feedback from faculty, classmates, and other participants. During the poster display period, students should remain beside their posters to introduce their research to visitors and answer questions.
+
+\subsection*{Final Research Paper (25\%)}
+Original text analysis research project demonstrating mastery of course methods, written as a Research Note in the style of \textit{Political Science Research and Methods} (PSRM).
+
+\textbf{Requirements:}
+\begin{itemize}
+    \item Build upon and complete the midterm paper with full empirical analysis
+    \item Strengthened research design with robust inference and interpretation
+    \item Rigorous analysis with proper validation and sensitivity tests
+    \item Discussion of substantive findings, limitations, and contributions
+    \item Main text: up to 4,000 words for this course, including footnotes and text in main-document tables and figure captions, but excluding references and a separate supplementary appendix. The assignment is inspired by the PSRM Research Note format; this is a course-specific word-count rule, not an exact reproduction of the journal's submission requirements. PSRM's own 4,000-word limit includes references and other main-manuscript material. Students preparing an actual journal submission must check the journal's \href{https://www.cambridge.org/core/journals/political-science-research-and-methods/information/author-instructions/preparing-your-materials}{current author instructions}.
+    \item Appendix: supplementary material with no word or page limit for this course. Students are encouraged to use the appendix to provide as much additional analysis as is useful, including robustness checks, alternative specifications, validation exercises, additional tables and figures, annotation protocols, prompts, model details, and code documentation.
+    \item Reproducible code repository via GitHub or CodeOcean (\url{https://codeocean.com})
+    \item \textbf{Final draft due: \FinalDraftDeadline.} Submit the shared Overleaf project with instructor editing access.
+\end{itemize}
+
+\textbf{Suggested Topics:}
+\begin{itemize}
+    \item Taiwan legislative behavior: roll call votes, speeches, and parliamentary questions
+    \item Party manifesto analysis across countries or time
+    \item Legislative speech analysis
+    \item Social media political discourse analysis
+    \item News media framing of political issues
+    \item Comparative analysis of political rhetoric
+    \item Analysis of CCP wolf warrior diplomacy and propaganda
+\end{itemize}
+
+\subsection{Bonus Opportunities (Up to 15\% Extra Credit)}
+
+\textbf{Conference Acceptance Bonus:} Up to 5\% extra credit.
+
+An eligible acceptance must be documented by the course bonus-claim deadline below. The following are examples of venues, not a list of deadlines for this course; students must check each venue's current call for papers. Submissions whose decisions arrive after the course cutoff may still support students' research development but are not eligible for this semester's bonus.
+\begin{itemize}
+    \item Japanese Society for Quantitative Political Science (JSQPS) (\url{https://sites.google.com/view/jsqps/})
+    \item European Political Science Society (EPSS) (\url{https://epssnet.org})
+    \item Midwest Political Science Association (MPSA) (\url{https://www.mpsanet.org})
+    \item American Political Science Association (APSA) (\url{https://www.apsanet.org})
+    \item PolMeth Conferences:
+    \begin{itemize}
+        \item PolMeth Annual Meeting (\url{https://polmeth.org/spm-central})
+        \item Europe PolMeth (\url{https://polmeth.eu})
+        \item Asian PolMeth (\url{https://polmeth.org/asia})
+    \end{itemize}
+    \item COMPTEXT Conference (\url{https://www.comptextconference.org})
+    \item Taiwan Political Science Association (TPSA) (\url{https://www.tpsa.org.tw})
+
+\end{itemize}
+
+\textbf{Journal Submission Bonus:} Up to 10\% extra credit
+\begin{itemize}
+    \item Acceptance, Revise \& Resubmit, or Major/Minor Revision: +10\%
+    \item Reject or Desk Reject: +5\%
+    \item Eligible journals: SSCI-indexed political science or social science journals
+\end{itemize}
+
+\textbf{Bonus Policy:}
+\begin{itemize}
+    \item \textbf{Bonus claim deadline: TBA.} The cutoff date will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Share the manuscript with the instructor through an Overleaf project with Editor access, and upload the submission confirmation and the acceptance or editorial decision letter required for the claimed bonus to the same project. The decision must have been received and all supporting documents made available by the announced deadline. This is the course's bonus-claim cutoff, not a conference or journal submission deadline.
+    \item A submission still awaiting a decision at the cutoff does not receive provisional bonus credit. Decisions received after the cutoff are not counted toward this semester's course bonus. A conference submission without acceptance does not qualify for the conference acceptance bonus. The listed journal decision categories determine the journal bonus.
+    \item Submissions used to claim bonus credit must comply with NTU regulations on academic integrity, research ethics, student conduct, authorship, copyright, data protection, and generative AI use, as well as the rules of the relevant conference or journal. A submission that violates these rules is not eligible for bonus credit and may be handled under the relevant NTU procedures.
+    \item Students must use accurate institutional and geographic identification in the manuscript text, submission metadata, cover letter, acknowledgements, slides, posters, and any public-facing materials. When listing affiliation, students should use the official name \textit{National Taiwan University}. This follows NTU's \href{https://www.ntu.edu.tw/contact.html}{official public name and address usage} and the \href{https://sec.ntu.edu.tw/administration_88-2-2minute.html}{university record} asking members to maintain the official English name \textit{National Taiwan University}. Students must not alter, omit, or downgrade the university name, and must not use wording that misrepresents or diminishes Taiwan's status. Where a location is required, use a form consistent with NTU's official usage, such as ``Taipei, Taiwan'' or ``Taipei, Taiwan (R.O.C.)''. If a conference, journal, submission system, or editor requests wording that changes or downgrades NTU or Taiwan, students must consult the instructor before proceeding.
+    \item This rule does not prohibit evidence-based criticism of Taiwanese politics, institutions, or public policy. It applies to accurate affiliation, geographic description, professional conduct, and non-misleading representation in scholarly submissions.
+    \item Students writing an MA thesis are encouraged to develop thesis-related conference or journal submissions in co-authorship with their thesis supervisor, where appropriate and consistent with NTU academic-integrity, authorship, and research-ethics regulations. For students in the Graduate Institute of National Development, eligible thesis-related co-authored submissions for course bonus credit must \textit{be co-authored with a faculty member affiliated with the Graduate Institute of National Development}. To claim course bonus credit for a thesis-related co-authored submission, the student must be listed as both first author and corresponding author.
+    \item If a student achieves both conference and journal bonuses, both can be claimed (maximum 15\% total)
+    \item Students are strongly encouraged to discuss their submission plans with the instructor before submitting
+\end{itemize}
+
+\section{Course Policies}
+
+\subsection{Academic Integrity and Plagiarism}
+
+Although this should be obvious, plagiarism is not allowed. Students must acknowledge all sources of ideas, text, code, data, figures, tables, and research materials that are not their own. This includes direct copying without quotation and citation, close paraphrasing without citation, reusing one's own previous work without acknowledgement, unauthorized collaboration, fabricated data or references, and submitting AI-generated material as one's own work without disclosure when disclosure is required.
+
+This course follows National Taiwan University policies on academic integrity and student conduct. Relevant NTU resources include the Office of Research Integrity (\url{https://ori.ntu.edu.tw/}), the NTU academic ethics regulations page (\url{https://ori.ntu.edu.tw/laws}), the NTU student academic ethics page (\url{https://ori.ntu.edu.tw/ethics/index/ethics_type/2}), and the NTU student regulations page maintained by the Office of Student Affairs (\url{https://advisory.ntu.edu.tw/CMS/Page/265}). Suspected academic misconduct will be handled according to NTU procedures and may receive a zero on the relevant course component. Serious or repeated cases may be referred to the department, college, or relevant university office for formal handling under NTU regulations. Similarity-checking tools may be used as an aid, but final judgments require human review of the evidence and context.
+
+
+\subsection{Use of Generative AI}
+
+This course follows NTU's \textit{Guidelines for the Use of Generative AI and Research Integrity} (\url{https://ori.ntu.edu.tw/news/download/fileSn/59}). Generative AI tools may be used as support tools, but they do not replace students' own academic judgment, original analysis, source verification, or responsibility for the final submission. Generative AI tools must not be listed as authors, and students must not submit unverified AI-generated citations, data, code, analysis, translations, or prose as their own work. Students should retain relevant records of AI use when the tool materially shapes research design, analysis, coding, writing, or revision, and they must not enter personal data, sensitive data, unpublished research materials, confidential review materials, or other protected information into open generative AI systems unless this is lawful, necessary, and appropriately protected.
+
+Students may use generative AI tools for the following aspects of their assignments:
+\begin{itemize}
+    \item Conceptualisation: brainstorming topics, outlining arguments, planning research designs, and organizing study schedules.
+    \item Initial literature screening: identifying potentially relevant literature, search terms, debates, or venues for further human verification.
+    \item Supporting writing and editing: improving clarity, structure, grammar, translation, or formatting, provided that the intellectual argument and substantive analysis remain the student's own.
+    \item Audiovisual and interactive components, where relevant to an assignment, such as help with captions, storyboards, interface drafts, or presentation materials.
+\end{itemize}
+
+Students must always disclose their use of generative AI in every assignment, poster, final paper, and bonus-credit submission. To draft this declaration, students may use the free, open-source AI Disclosure Generator at \url{https://disclose-ai.app}. The declaration does not need to include every exact prompt, but it must state which tool and version were used, what the student asked the tool to do, how the output was used, and how the student checked or validated the output. If no generative AI tools were used, students must include the following statement: ``No generative AI tools were used in the preparation of this assignment.''
+
+Assignments submitted without an AI-use declaration will not be accepted until a complete declaration is provided. Misrepresenting AI use, failing to verify AI-generated content, fabricating sources or data through AI, or using AI to bypass the assignment's learning goals may be treated as academic misconduct under the relevant NTU procedures.
+
+\subsection{Late Submission and Student Leave}
+
+Students should submit all assignments by the stated deadline. Students who cannot attend class, participate in a presentation, take an in-class assessment, or submit coursework on time because of illness, emergency, official duty, mental-health leave, bereavement, childbirth, military service, or another ground covered by NTU regulations must follow the National Taiwan University student leave procedures (\url{https://advisory.ntu.edu.tw/CMS/Page/44}). Students should notify the instructor as early as possible and, where applicable, complete the leave request through the NTU student leave system. In urgent situations, students should first notify the instructor by email or another available channel, then complete the required NTU leave procedure afterward within the university's time limits.
+
+Approved leave or an instructor-approved extension does not automatically waive coursework. The instructor will arrange a reasonable make-up deadline or alternative activity when appropriate. Students who do not follow NTU leave procedures and do not receive prior approval will be marked absent for missed in-class activities. Coursework submitted after the deadline without approved NTU leave or an instructor-approved extension may receive no credit; partial credit for late work, if any, is at the instructor's discretion and will be applied consistently across students.
+
+\subsection{Syllabus Modification Rights}
+
+The instructor reserves the right to reasonably alter elements of the syllabus during the semester. The reading list may be adjusted to keep pace with new research, software changes, student interests, and the actual pace of the course. Specific session content may also change depending on participants' prior knowledge and research projects. Any substantive changes will be announced by email and through the course platform or GitHub repository.
+
+\subsection{Dignity and Respect}
+\begingroup\setstretch{1.2}
+
+
+National Taiwan University is committed to a respectful, inclusive, and safe learning environment. Students have the right to study in an environment free from bullying, harassment, discrimination, sexual harassment, sexual assault, sexual bullying, stalking, and other conduct that undermines dignity or safety. Classroom discussion may involve politically sensitive materials, but disagreement should remain evidence-based, professional, and respectful.
+
+\textbf{Students who experience or witness harassment, gender-based misconduct, discrimination, bullying, or threats to their safety are encouraged to seek support. Reports and requests for assistance will be handled in accordance with the relevant NTU procedures. Students are also welcome to contact me directly for support and guidance.}
+
+{\small\setstretch{1.1}
+\noindent NTU resources include the \href{https://homepage.ntu.edu.tw/~gender/Default.html}{Gender Equity Education Committee  (國立臺灣大學性別平等教育委員會) }, the \href{https://www.personnel.ntu.edu.tw/News_n_202_sms_21511.html}{NTU sexual harassment prevention resources (國立臺灣大學性騷擾防治專區)}, the NTU sexual harassment prevention contact line \textbf{(02) 3366-5903} and email \href{mailto:leader@ntu.edu.tw}{leader@ntu.edu.tw}, and the Gender Equity Education Committee complaint lines \textbf{(02) 3366-9607} and \textbf{(02) 3366-9608} and email \href{mailto:gender@ntu.edu.tw}{gender@ntu.edu.tw}. For immediate safety concerns, contact the Campus Security Center at \textbf{(02) 3366-9119}. If someone’s life or physical safety is in danger, call \textbf{119} or \textbf{110}.\par}
+
+
+\par\endgroup
+\end{document}
