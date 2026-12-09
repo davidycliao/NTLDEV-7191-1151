@@ -20,11 +20,13 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 ## Announcements
 
-*Last updated December 8, 2026 (Taipei).*
+*Last updated December 9, 2026 (Taipei).*
 
 1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)**
 
-2. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Submit your final research paper through Overleaf and give the instructor editing access.
+2. ![Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).](resource/final-draft-deadline.svg)
+
+   Write and revise your final research paper directly in Overleaf, and give the instructor editing access. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
 
 3. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
 
@@ -53,7 +55,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 - **Poster format guide:** [How to Make a Poster](https://yhoriuchi.github.io/academic-poster-guide/) by Yusaku Horiuchi. For the Week 14 workshop and Week 15 presentations.
 - **Poster template (LaTeX):** [Source files](resource/poster-template) · [Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip). Upload the ZIP to Overleaf, select `poster-template.tex` as the main document, and use XeLaTeX.
 - **Free short links and QR codes:** [URL Shortener](https://url-shortener.me). Create a short link and download its QR code for your poster.
-- **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/10b165d598595b320bc357c65835f24bd29ad664/resource/NTLDEV_7191_1151.pdf) · [LaTeX source and compile instructions](resource/syllabus)
+- **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/ad532cd1c83075b86bc7c5c6a1f5b5fb53dee4db/resource/NTLDEV_7191_1151.pdf) · [LaTeX source and compile instructions](resource/syllabus)
 - **Git & GitHub guide for Mac users:** [Git 與 GitHub 新手實戰完全手冊 / Git & GitHub Practical Guide (PDF)](resource/git-github-mac-guide.pdf). 感謝 **貴評（國發3）** 提供！
 - [同學自製互動自學講義 / Student-created interactive study notes](https://fdexpert.github.io/NTLDEV-7191/) · [English](https://fdexpert.github.io/NTLDEV-7191/index.en.html) · [GitHub](https://github.com/fdexpert/NTLDEV-7191/tree/gh-pages). 感謝 **台大商學博士生 鄭志偉 Jerry** 分享！
 - [Assignment template / 作業模板 (LaTeX)](resource/assignment-template) · [Preview PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/assignment-template/assignment-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/assignment-template/assignment-template.zip). Upload the ZIP to Overleaf to create a project. It contains `main-template.tex`, `reference.bib`, and the `images` folder.
@@ -79,7 +81,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 14 | Dec 11 | **Poster workshop and course wrap-up** | Poster revisions and selected special-topic applications |
 | Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
-| Final draft | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Submit via Overleaf with instructor editing access |
+| Final draft | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Write and revise directly in Overleaf; give the instructor editing access |
 
 ## Course Schedule
 
@@ -147,4 +149,4 @@ Students present final research posters, deliver 5-minute presentations, join in
 
 ### Week 16: Constitution Day Holiday (No Class)
 
-No class on December 25. Students revise their projects independently after the poster session. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8). Bonus claim deadline: TBA.** Submit the final research paper through Overleaf with instructor editing access; include any bonus claim and its supporting documents in a shared Overleaf project.
+No class on December 25. Students revise their projects independently after the poster session. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8). Bonus claim deadline: TBA.** Write and revise the final research paper directly in Overleaf, and give the instructor editing access. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system. Include any bonus claim and its supporting documents in a shared Overleaf project.
