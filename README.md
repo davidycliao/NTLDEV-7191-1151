@@ -24,7 +24,7 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)**
 
-2. ![Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).](resource/final-draft-deadline.svg)
+2. <img src="resource/final-draft-deadline.svg" alt="Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8)." width="400" height="48" align="top">
 
    Write and revise your final research paper directly in Overleaf, and give the instructor editing access. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
 
