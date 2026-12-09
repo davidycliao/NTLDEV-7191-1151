@@ -28,7 +28,7 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 3. **Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.
 
-4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/84311d81b2f8c97c8a2ce50f691e92d08df26200/resource/NTLDEV_7191_1151.pdf) · *Updated December 9, 2026, at 11:02 (Taipei time, UTC+8).*
+4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/255c5b2c90bf6cebda79fa2416d531eecb8afd80/resource/NTLDEV_7191_1151.pdf) · *Updated December 9, 2026, at 16:26 (Taipei time, UTC+8).*
 
 5. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
 
