@@ -22,15 +22,15 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 ## Announcements
 
-*Last updated December 9, 2026 (Taipei).*
+*Last updated December 10, 2026 (Taipei).*
 
 1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)** · **December 18, 2026 · Starts at 12:30 · Room 400, GIND Building.**
 
-2. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
+2. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
 
 3. **Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.
 
-4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/255c5b2c90bf6cebda79fa2416d531eecb8afd80/resource/NTLDEV_7191_1151.pdf) · *Updated December 9, 2026, at 16:26 (Taipei time, UTC+8).*
+4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/f7dabf055f2f0485788884ef4bf1f0384aee1333/resource/NTLDEV_7191_1151.pdf) · *Updated December 10, 2026, at 03:00 (Taipei time, UTC+8).*
 
 5. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
 
@@ -84,7 +84,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 14 | Dec 11 | **Poster workshop and course wrap-up** | Poster revisions and selected special-topic applications |
 | Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) · **12:30 start · Room 400, GIND Building** | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
-| Final draft | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Continue in the Overleaf project already shared with the instructor |
+| Final draft + bonus claims | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Continue in the Overleaf project already shared with the instructor |
 
 Use **HTML** to view slides in your browser, **PDF** for a downloadable copy, and **Source ZIP** for editable slide files.
 
@@ -156,4 +156,4 @@ Students present final research posters, deliver 5-minute presentations, join in
 
 ### Week 16: Constitution Day Holiday (No Class)
 
-No class on December 25. Students revise their projects independently after the poster session. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8). Bonus claim deadline: TBA.** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system. Include any bonus claim and its supporting documents in a shared Overleaf project.
+No class on December 25. Students revise their projects independently after the poster session. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system. Include any bonus claim and its supporting documents in a shared Overleaf project.
