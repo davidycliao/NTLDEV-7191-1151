@@ -94,3 +94,6 @@ W12/**
 !W12/lab/results/burnham-nli-demo.txt
 W4/classroom/udpipe_models/
 W6/instructor/
+
+# Keep syllabus source files local; publish the PDF only.
+/resource/syllabus/
