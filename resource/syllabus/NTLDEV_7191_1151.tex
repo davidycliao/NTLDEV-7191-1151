@@ -24,7 +24,9 @@
 \usepackage{caption}    % \caption*（無編號）
 \usepackage{amssymb}  % 提供 \blacklozenge
 \newcommand{\sep}{\ \raisebox{0.25ex}{\scriptsize$\blacklozenge$}\ }
-\newcommand{\FinalDraftDeadline}{January 2, 2027, at 4:00~p.m. (Taipei time, UTC+8)}
+\definecolor{DeadlineRed}{HTML}{C62828}
+\newcommand{\FinalDraftDeadline}{\textcolor{DeadlineRed}{January 2, 2027, at 4:00~p.m. (Taipei time, UTC+8)}}
+\newcommand{\FinalDraftNotice}{\textcolor{DeadlineRed}{\textbf{Final draft due: \FinalDraftDeadline.}}}
 
 
 \begin{document}
@@ -67,7 +69,7 @@ Instructor: Yen-Chieh Liao 廖彥傑 \\
 \vspace{.1cm}
 Fall 2026 (115-1) \\
 \vspace{.1cm}
-Updated: December 8, 2026
+Updated: December 9, 2026
 \end{center}
 
 
@@ -316,7 +318,7 @@ This session reviews poster format, visual presentation, and the 5-minute talk. 
 The formally assessed final poster presentations take place on December 18. Students present research posters featuring their analysis and results, give approximately 5-minute introductions, and respond to questions and feedback from faculty, classmates, and other participants.
 
 \item[] \textbf{Week 16: Constitution Day Holiday (No Class)}\\
-No class on December 25. Students revise their projects independently after the poster session. \textbf{Final draft due: \FinalDraftDeadline. Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Submit the final research paper through Overleaf with instructor editing access; include any bonus claim and its supporting documents in a shared Overleaf project.
+No class on December 25. Students revise their projects independently after the poster session. \FinalDraftNotice\ \textbf{Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Write and revise your final research paper directly in Overleaf, and give the instructor editing access; include any bonus claim and its supporting documents in a shared Overleaf project.
 
 \end{itemize}
 
@@ -344,7 +346,7 @@ W13 & Dec 4 & Large Language Models and Multi-Agent Systems & \textbf{Midterm re
 W14 & Dec 11 & \textbf{Poster Workshop and Course Wrap-Up} & Poster clinic; course synthesis; special topics \\
 W15 & Dec 18 & \textbf{Final Poster Presentations} & 5-minute talks; peer feedback \\
 W16 & Dec 25 & \textbf{Constitution Day Holiday (No Class)} & Independent project revision; bonus deadline: TBA \\
--- & Jan 2, 2027 & \textbf{Final research paper draft due} & \textbf{16:00, Taipei (UTC+8)} \\
+-- & \textcolor{DeadlineRed}{Jan 2, 2027} & \textcolor{DeadlineRed}{\textbf{Final research paper draft due}} & \textcolor{DeadlineRed}{\textbf{16:00, Taipei (UTC+8)}} \\
 \bottomrule
 \end{tabular}%
 }
@@ -846,7 +848,7 @@ The main exercise uses one local model for all country roles and the research as
 
 \subsubsection*{Week 16: Constitution Day Holiday (No Class)}
 
-No class on December 25 because of the Constitution Day holiday. Students revise their projects independently after the Week 15 poster session. \textbf{Final draft due: \FinalDraftDeadline. Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Submit the final research paper through Overleaf with instructor editing access. Bonus claims are also submitted through a shared Overleaf project and must include the manuscript, submission confirmation, and required acceptance or editorial decision letter.
+No class on December 25 because of the Constitution Day holiday. Students revise their projects independently after the Week 15 poster session. \FinalDraftNotice\ \textbf{Bonus claim deadline: TBA.} The bonus-claim deadline will be announced by email and on the \href{https://github.com/davidycliao/NTLDEV-7191-1151}{course GitHub homepage}. Write and revise your final research paper directly in Overleaf, and give the instructor editing access. Bonus claims are also submitted through a shared Overleaf project and must include the manuscript, submission confirmation, and required acceptance or editorial decision letter.
 
 
 \clearpage
@@ -871,7 +873,7 @@ No class on December 25 because of the Constitution Day holiday. Students revise
 
 \noindent\textbf{Submitting through Overleaf:} Prepare research abstracts, research design reports, final papers, and posters in \textbf{\LaTeX} using the supplied templates. For each assessed submission, use a separate Overleaf project (\url{https://www.overleaf.com}) named with your name and the assignment. By the deadline, invite \href{mailto:davidycliao@gmail.com}{davidycliao@gmail.com} with \textbf{Editor (can edit)} access so the instructor can provide comments and edit directly. A free account allows one invited collaborator per project and is sufficient for this arrangement; no paid subscription is required. View-only access is not sufficient for submission.
 
-The shared project must contain the complete, current source files and compile successfully to PDF. Local \LaTeX\ editing is permitted, but upload the current files to Overleaf before submission. After the deadline, wait for instructor feedback or approval before making substantive revisions. Quarto may be used for analysis notebooks, but not as an alternative authoring format for written submissions or posters.
+Write and revise your final research paper directly in the shared Overleaf project. The project must contain the complete, current source files and compile successfully to PDF. Contact the instructor well before the deadline if you need help with writing or encounter compilation problems. To request an extension, submit a formal application through the university's official system. After the deadline, wait for instructor feedback or approval before making substantive revisions. Quarto may be used for analysis notebooks, but not as an alternative authoring format for written submissions or posters.
 
 
 \begin{center}
@@ -883,7 +885,7 @@ Research Paper Abstract & 10\% & Oct 23 (Week 7) \\
 Midterm Research Design Report & 20\% & Dec 4 (Week 13) \\
 Class Participation & 20\% & Throughout the semester \\
 Final Poster Presentation & 25\% & Dec 18 (Week 15), in class \\
-Final Research Paper & 25\% & Jan 2, 2027, 16:00 (UTC+8) \\
+Final Research Paper & 25\% & \textcolor{DeadlineRed}{Jan 2, 2027, 16:00 (UTC+8)} \\
 \midrule
 \textbf{Total} & \textbf{100\%} & \\
 \bottomrule
@@ -948,7 +950,7 @@ Original text analysis research project demonstrating mastery of course methods,
     \item Main text: up to 4,000 words for this course, including footnotes and text in main-document tables and figure captions, but excluding references and a separate supplementary appendix. The assignment is inspired by the PSRM Research Note format; this is a course-specific word-count rule, not an exact reproduction of the journal's submission requirements. PSRM's own 4,000-word limit includes references and other main-manuscript material. Students preparing an actual journal submission must check the journal's \href{https://www.cambridge.org/core/journals/political-science-research-and-methods/information/author-instructions/preparing-your-materials}{current author instructions}.
     \item Appendix: supplementary material with no word or page limit for this course. Students are encouraged to use the appendix to provide as much additional analysis as is useful, including robustness checks, alternative specifications, validation exercises, additional tables and figures, annotation protocols, prompts, model details, and code documentation.
     \item Reproducible code repository via GitHub or CodeOcean (\url{https://codeocean.com})
-    \item \textbf{Final draft due: \FinalDraftDeadline.} Submit the shared Overleaf project with instructor editing access.
+    \item \FinalDraftNotice\ Write and revise the paper directly in the shared Overleaf project, and give the instructor editing access.
 \end{itemize}
 
 \textbf{Suggested Topics:}
