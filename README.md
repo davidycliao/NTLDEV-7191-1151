@@ -26,9 +26,13 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 2. **Final draft due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
 
-3. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/84311d81b2f8c97c8a2ce50f691e92d08df26200/resource/NTLDEV_7191_1151.pdf) · *Updated December 9, 2026, at 11:02 (Taipei time, UTC+8).*
+3. **Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.
 
-4. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
+4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/84311d81b2f8c97c8a2ce50f691e92d08df26200/resource/NTLDEV_7191_1151.pdf) · *Updated December 9, 2026, at 11:02 (Taipei time, UTC+8).*
+
+5. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
+
+6. ~~**Midterm research paper due: December 4, 2026 (Week 13).** Complete the paper through the research design section.~~
 
 ## Conference Info
 
