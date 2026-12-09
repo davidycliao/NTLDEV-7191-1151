@@ -142,7 +142,7 @@ Introduces Transformer architecture, classification, and NLI through political s
 
 Examines LLMs as text annotators, simulated respondents and research subjects. The Lab uses LM Studio and AutoGen to explore personas, message routing, text ratings and human validation.
 
-**Midterm research design report due: December 4.**
+~~**Midterm research design report due: December 4.**~~
 
 ### Week 14: Poster Workshop and Course Wrap-Up
 
