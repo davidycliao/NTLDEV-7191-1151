@@ -1,0 +1,43 @@
+{% if site.ga4_measurement_id and page.url == "/" %}
+<!-- Google Analytics 4: the published course homepage only. -->
+<script>
+(function () {
+  'use strict';
+  var sitePath = '/NTLDEV-7191-1151/';
+  var isHomepage = location.pathname === sitePath ||
+    location.pathname === sitePath + 'index.html';
+  if (location.hostname !== 'davidycliao.github.io' || !isHomepage ||
+      window.self !== window.top || navigator.globalPrivacyControl === true ||
+      window.__ntlCourseAnalyticsLoaded) return;
+
+  window.__ntlCourseAnalyticsLoaded = true;
+  var measurementId = {{ site.ga4_measurement_id | jsonify }};
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + sitePath
+  });
+
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.appendChild(tag);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = document.querySelector('.markdown-body');
+    if (!main) return;
+    var notice = document.createElement('p');
+    notice.className = 'border-top border-gray-light mt-5 pt-3 text-small text-gray';
+    notice.textContent = 'This course homepage uses Google Analytics for visitor statistics. ';
+    var policy = document.createElement('a');
+    policy.href = 'https://policies.google.com/privacy';
+    policy.textContent = 'Google Privacy Policy';
+    notice.appendChild(policy);
+    main.appendChild(notice);
+  }, { once: true });
+})();
+</script>
+{% endif %}

@@ -10,6 +10,8 @@
 **Semester:** Fall 2026 (115-1)<br>
 **Instructor:** Yen-Chieh Liao 廖彥傑
 
+**Course website:** [Homepage](https://davidycliao.github.io/NTLDEV-7191-1151/)
+
 **Office hours:** [Instructor](https://calendly.com/ycliao/text-as-data-instructor?month=2026-09) · [TA (Matt Lee)](https://calendly.com/ycliao/text-as-data-ta?month=2026-09)
 
 ## Acknowledgments

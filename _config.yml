@@ -1,0 +1,7 @@
+# Keep the existing README-based GitHub Pages homepage and its Primer theme.
+theme: jekyll-theme-primer
+url: https://davidycliao.github.io
+baseurl: /NTLDEV-7191-1151
+
+# This public identifier belongs to the course website's GA4 web stream.
+ga4_measurement_id: G-3DRLQLV0QE
