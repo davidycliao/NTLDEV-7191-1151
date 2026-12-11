@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-09 17:02:42 +0800",
+  "completed": "2026-12-09 17:02:43 +0800",
+  "timezone": "Asia/Taipei",
+  "record_type": "New classroom NER inference on six original budget-speech sentences",
+  "model": "flair/ner-english-fast",
+  "device": "cpu",
+  "seed": 2026,
+  "n_sentences": 6,
+  "n_entities": 16,
+  "model_file_md5": "b13e9cd48c0851d748a2f298dde776a8",
+  "R": "4.4.1",
+  "flaiR": "0.1.8",
+  "reticulate": "1.45.0",
+  "python": "3.10.16",
+  "flair": "0.15.0",
+  "torch": "2.1.2",
+  "transformers": "4.37.2",
+  "sentence_segmentation": "quanteda::tokens(what = 'sentence'), quanteda 4.3.1",
+  "extraction_warnings": "Internet connection issue. Please check your network settings.",
+  "interpretation": "Predicted spans and categories, not independently validated reference labels"
+}

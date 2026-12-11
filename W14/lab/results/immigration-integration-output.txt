@@ -1,0 +1,28 @@
+E01a
+[1] 400
+   
+      F   M
+  D 100 100
+  R 100 100
+
+E01b
+[1] 500 300
+[1] 300 300
+
+E02a
+ [1] "president" "rise"      "today"     "honor"     "one"       "great"    
+ [7] "leaders"   "history"   "boston"    "might"     "seem"      "describe" 
+
+E02b
+[1] 3694
+
+E03
+924 instances of "immigration" found.
+[1] 924 300
+  party gender
+1     D      F
+2     D      F
+3     D      F
+
+E04
+[1] "(Intercept)" "party_R"     "gender_M"   

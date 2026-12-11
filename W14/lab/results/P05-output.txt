@@ -1,0 +1,4 @@
+ vocabulary documents features tokens
+        all        14     1893  46611
+  component        14      760   6724
+     phrase        14      309   1204

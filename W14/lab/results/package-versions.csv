@@ -1,0 +1,8 @@
+"package","version"
+"udpipe","0.8.16"
+"quanteda","4.3.1"
+"quanteda.textmodels","0.9.10"
+"ggplot2","4.0.2"
+"igraph","2.2.2"
+"ggraph","2.2.2"
+"jsonlite","2.0.0"

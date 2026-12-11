@@ -1,0 +1,7 @@
+"sentence_id","doc_id","speaker","sentence_number","text"
+"ner_01","ie_01","Lenihan",8,"The measures we have taken have been commended by international bodies, such as the European Central Bank, the European Commission, the IMF and the OECD."
+"ner_02","ie_01","Lenihan",18,"The European Commission approved that plan but recently recommended a revised deadline of 2014 by which to reduce our deficit below 3% of GDP."
+"ner_03","ie_02","Bruton",40,"The banks came in here last week and told us the transfer of money to NAMA would not make a cent of difference to availability of credit."
+"ner_04","ie_03","Burton",1,"The other day, Goldman Sachs circulated a note about the Irish budget which referred to the remarkable degree of consensus in Ireland about the necessity for budget adjustments."
+"ner_05","ie_06","Kenny",23,"The point made by the Minister for Finance in his pre-budget outlook was that the advice from the IMF, the OECD, the ESRI and every independent commentator was that it would be far better to deal with the deficit in the public finances by current spending cuts rather than taxation."
+"ner_06","ie_07","ODonnell",65,"However, the former chief executive of AIB was before the Oireachtas Joint Committee on Finance and the Public Services last week and stated NAMA would make no difference."

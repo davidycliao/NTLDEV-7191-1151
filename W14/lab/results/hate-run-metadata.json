@@ -1,0 +1,57 @@
+{
+  "analysis": "Descriptive comparison of Taiwanese political comments by preserved human reference label. No prediction model is fitted or evaluated.",
+  "prepared": "2026-12-11 (Asia/Taipei)",
+  "analysis_script": "lab/source/Taiwan_Hate_Speech_W14.R",
+  "source_reference_sha256": "031380d8ccbf25cd4a1e7eaa5a9ec304b020b85ae514186af8f51a552cdfb7bb",
+  "tokens_sha256": "4d54e6497ac7c2c786faf5f88b9b2fb27a77315a38edc3197ebf136a11b65d08",
+  "units": {
+    "keyness": "Word tokens pooled by human-reference group",
+    "cooccurrence": "A complete original comment containing the exact token 台灣; repeated occurrence within a comment counts once"
+  },
+  "sample_summary": [
+    {
+      "group": "NonHateSpeech",
+      "comments": "1759",
+      "word_tokens": "31168",
+      "mean_word_tokens": "17.7191586128482",
+      "taiwan_comments": "195",
+      "mean_taiwan_comment_word_tokens": "40.0410256410256"
+    },
+    {
+      "group": "HateSpeech",
+      "comments": "209",
+      "word_tokens": "5823",
+      "mean_word_tokens": "27.8612440191388",
+      "taiwan_comments": "26",
+      "mean_taiwan_comment_word_tokens": "103.269230769231"
+    }
+  ],
+  "display": {
+    "keyness": "Six positive and six negative signed LR values, among Chinese words of at least two characters, outside a documented display stoplist, with support in at least ten comments. Full counts and rates precede display filtering.",
+    "cooccurrence": "Six largest positive and negative percentage-point gaps, using one shared neighbor list. Candidates have at least ten pooled pair-comments and word support in at least three comments. Selection highlights large observed differences."
+  },
+  "limitations": [
+    "The validation sample is selected rather than population representative.",
+    "Hate-reference comments are longer on average, which changes opportunities for shared mention.",
+    "Comment boundaries do not identify sentence-level grammatical relations.",
+    "Negation and the target of an attack require original-text reading.",
+    "A keyword or cooccurrence cannot assign or validate a hate-speech label."
+  ],
+  "files": {
+    "hate-sample-summary.csv": "32756cf1c74a63335e3445d38de46c77fa5ab3123012893d5d226ec2a5fa39dc",
+    "hate-keyness.csv": "5d7da957f23056ef3367e1f7b77b68d14396522916f4a53c4d868172076d9ac7",
+    "hate-keyness-display.csv": "ae942ef6dc4ef3e9c7583657c427a0f0c71067ff63ac9b6688ebadb1583713ec",
+    "hate-cooccurrence.csv": "00d9c3c7eabac45701ece26f38d64735c6dcbdd78eec256e1ceac85d4db397ae",
+    "hate-cooccurrence-display.csv": "8a7a96c76f906682bcaeaa5429c588d9b0e7adcb3520870496fe7bf23886b56b",
+    "hate-source-examples.csv": "587340318fd90e5df4ff7d7a27f03d6772ae7f3c43f5f1022881f9e254054b21",
+    "lab/source/Taiwan_Hate_Speech_W14.R": "c72aa57be819e8ef27248712527a63842a3028a50c7113f7150efba48d5b19b6"
+  },
+  "runtime": {
+    "R": "4.4.1",
+    "quanteda": "4.3.1",
+    "quanteda.textstats": "0.97.2",
+    "ggplot2": "4.0.2",
+    "png_device": "grDevices::png, type = cairo"
+  },
+  "keyness_terms": 8990
+}

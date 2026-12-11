@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-09 17:16:57 +0800",
+  "completed": "2026-12-09 17:19:22 +0800",
+  "timezone": "Asia/Taipei",
+  "model": "flair/ner-english-fast",
+  "source_sentences": 2501,
+  "entity_spans": 1146,
+  "PER_spans": 232,
+  "device": "cpu",
+  "seed": 2026,
+  "flaiR": "0.1.8",
+  "flair": "0.15.0",
+  "torch": "2.1.2",
+  "python": "3.10.16",
+  "sentence_segmentation": "UDPipe english-ewt UD 2.5; doc_id + paragraph_id + sentence_id",
+  "sentence_input_md5": "2364ab0f35ddb6ede1c05e5aeee0c6a2",
+  "extraction_warnings": "Internet connection issue. Please check your network settings.",
+  "interpretation": "PER model predictions become politician candidates, followed by an explicit manual alias review"
+}

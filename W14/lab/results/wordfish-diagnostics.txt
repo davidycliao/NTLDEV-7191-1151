@@ -1,0 +1,1 @@
+No warnings from the three Wordfish fits. All theta estimates are finite.

@@ -1,0 +1,5 @@
+Whole-speaker permutation p: 0.069 
+LOO sensitivity range: 0.2692984 0.3102107 
+ direction top1_hits candidates top1_rate median_own_rank
+  DE_to_EN        26         29 0.8965517               1
+  EN_to_DE        23         29 0.7931034               1

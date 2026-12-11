@@ -1,0 +1,282 @@
+{
+  "versions": {
+    "all": "All words",
+    "component": "Phrase words",
+    "phrase": "POS phrases"
+  },
+  "rule": "Within each original document/paragraph/sentence: A*N+ with A=ADJ and N=NOUN; other tags are boundaries. Keep 2-4 original contiguous tokens. Choose the longest available match at each start, left to right, without overlap. PROPN-tagged tokens are excluded, but POS errors can let names enter.",
+  "minimum_length": 2,
+  "maximum_length": 4,
+  "selection": "longest available non-overlapping match, left to right",
+  "feature_delimiter": "underscore",
+  "phrase_occurrences": 3564,
+  "component_token_occurrences": 7786,
+  "unique_phrases_before_trim": 2525,
+  "matrix_sizes": [
+    {
+      "vocabulary": "all",
+      "documents": 14,
+      "features": 1893,
+      "tokens": 46611
+    },
+    {
+      "vocabulary": "component",
+      "documents": 14,
+      "features": 760,
+      "tokens": 6724
+    },
+    {
+      "vocabulary": "phrase",
+      "documents": 14,
+      "features": 309,
+      "tokens": 1204
+    }
+  ],
+  "primary_comparison": {
+    "first": "component",
+    "second": "phrase",
+    "rho": 0.6615384615385,
+    "largest_movers": [
+      {
+        "speaker": "OCaolain",
+        "party": "SF",
+        "rank_all": 8,
+        "rank_component": 11,
+        "rank_phrase": 4,
+        "rank_gap": 7
+      },
+      {
+        "speaker": "Cuffe",
+        "party": "Green",
+        "rank_all": 11,
+        "rank_component": 6,
+        "rank_phrase": 12,
+        "rank_gap": 6
+      },
+      {
+        "speaker": "Kenny",
+        "party": "FG",
+        "rank_all": 5,
+        "rank_component": 5,
+        "rank_phrase": 10,
+        "rank_gap": 5
+      }
+    ]
+  },
+  "all_vs_phrase_rho": 0.4241758241758,
+  "examples": [
+    {
+      "phrase_id": "NP00001",
+      "doc_id": "ie_01",
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "start_token": 5,
+      "end_token": 6,
+      "ngram": 2,
+      "surface": "supplementary budget",
+      "lemma_phrase": "supplementary budget",
+      "term": "supplementary_budget",
+      "upos_pattern": "ADJ NOUN",
+      "sentence": "When I presented the supplementary budget to this House last April, I said we could work our way through this period of severe economic distress."
+    },
+    {
+      "phrase_id": "NP00002",
+      "doc_id": "ie_01",
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "start_token": 24,
+      "end_token": 26,
+      "ngram": 3,
+      "surface": "severe economic distress",
+      "lemma_phrase": "severe economic distress",
+      "term": "severe_economic_distress",
+      "upos_pattern": "ADJ ADJ NOUN",
+      "sentence": "When I presented the supplementary budget to this House last April, I said we could work our way through this period of severe economic distress."
+    },
+    {
+      "phrase_id": "NP00003",
+      "doc_id": "ie_01",
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "start_token": 12,
+      "end_token": 14,
+      "ngram": 3,
+      "surface": "past eight months",
+      "lemma_phrase": "past eight month",
+      "term": "past_eight_month",
+      "upos_pattern": "ADJ NOUN NOUN",
+      "sentence": "Today, I can report that notwithstanding the difficulties of the past eight months, we are now on the road to economic recovery."
+    },
+    {
+      "phrase_id": "NP00004",
+      "doc_id": "ie_01",
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "start_token": 23,
+      "end_token": 24,
+      "ngram": 2,
+      "surface": "economic recovery",
+      "lemma_phrase": "economic recovery",
+      "term": "economic_recovery",
+      "upos_pattern": "ADJ NOUN",
+      "sentence": "Today, I can report that notwithstanding the difficulties of the past eight months, we are now on the road to economic recovery."
+    },
+    {
+      "phrase_id": "NP00005",
+      "doc_id": "ie_01",
+      "paragraph_id": 2,
+      "sentence_id": 3,
+      "start_token": 4,
+      "end_token": 5,
+      "ngram": 2,
+      "surface": "enormous benefit",
+      "lemma_phrase": "enormous benefit",
+      "term": "enormous_benefit",
+      "upos_pattern": "ADJ NOUN",
+      "sentence": "It is of enormous benefit that the main political parties in this House share a common understanding of the extent of our difficulties and even if we disagree on how to solve our problems, our agreement on the amount of savings required sends a powerful signal to the rest of the world that we are able and willing to put our own house in order."
+    },
+    {
+      "phrase_id": "NP00006",
+      "doc_id": "ie_01",
+      "paragraph_id": 2,
+      "sentence_id": 3,
+      "start_token": 8,
+      "end_token": 10,
+      "ngram": 3,
+      "surface": "main political parties",
+      "lemma_phrase": "main political party",
+      "term": "main_political_party",
+      "upos_pattern": "ADJ ADJ NOUN",
+      "sentence": "It is of enormous benefit that the main political parties in this House share a common understanding of the extent of our difficulties and even if we disagree on how to solve our problems, our agreement on the amount of savings required sends a powerful signal to the rest of the world that we are able and willing to put our own house in order."
+    }
+  ],
+  "most_frequent": [
+    {
+      "term": "public_service",
+      "occurrences": 43,
+      "documents": 9
+    },
+    {
+      "term": "next_year",
+      "occurrences": 36,
+      "documents": 10
+    },
+    {
+      "term": "child_benefit",
+      "occurrences": 35,
+      "documents": 8
+    },
+    {
+      "term": "social_welfare",
+      "occurrences": 32,
+      "documents": 9
+    },
+    {
+      "term": "public_sector",
+      "occurrences": 23,
+      "documents": 8
+    },
+    {
+      "term": "young_people",
+      "occurrences": 21,
+      "documents": 7
+    },
+    {
+      "term": "income_tax",
+      "occurrences": 16,
+      "documents": 6
+    },
+    {
+      "term": "private_sector",
+      "occurrences": 15,
+      "documents": 7
+    },
+    {
+      "term": "economic_recovery",
+      "occurrences": 13,
+      "documents": 5
+    },
+    {
+      "term": "public_finances",
+      "occurrences": 13,
+      "documents": 5
+    }
+  ],
+  "loading_examples": [
+    {
+      "term": "tax_fugitive",
+      "beta": -5.100164945636,
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "term": "third_level",
+      "beta": -4.647489757494,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "fairer_society",
+      "beta": -3.970853313764,
+      "frequency": 2,
+      "documents": 2
+    },
+    {
+      "term": "tax_exile",
+      "beta": -3.926863732335,
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "term": "other_side",
+      "beta": -3.6683850148,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "tax_economy",
+      "beta": -3.6683850148,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "day_spending",
+      "beta": 2.421506655226,
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "term": "tourism_sector",
+      "beta": 2.702922047168,
+      "frequency": 4,
+      "documents": 2
+    },
+    {
+      "term": "global_economy",
+      "beta": 2.791212536137,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "older_people",
+      "beta": 2.791212536137,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "visitor_attraction",
+      "beta": 2.791212536137,
+      "frequency": 3,
+      "documents": 2
+    },
+    {
+      "term": "welfare_rate",
+      "beta": 3.158295831599,
+      "frequency": 4,
+      "documents": 2
+    }
+  ],
+  "source_url": "https://bnosac.github.io/udpipe/docs/doc7.html",
+  "api_url": "https://search.r-project.org/CRAN/refmans/udpipe/html/keywords_phrases.html",
+  "qualification": "A bounded POS-pattern heuristic, not dependency-parsed noun phrases. POS errors can let names enter. Both feature grouping and resulting min-document-frequency sparsity can affect the comparison. These fits do not validate an ideological interpretation."
+}

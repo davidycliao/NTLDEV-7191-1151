@@ -1,0 +1,77 @@
+{
+  "prepared_date": "2026-12-11",
+  "teaching_case": "W14 flaiR-to-conText matrix integration with immigration contexts",
+  "tutorial": "https://davidycliao.github.io/flaiR/articles/tutorial.html#extending-contexts-embedding-regression",
+  "corpus_source": "conText::cr_sample_corpus, package 3.0.0",
+  "original_corpus_source": "https://data.stanford.edu/congress_text",
+  "corpus_scope": "111th to 114th United States Congresses; supplied corpus sampled 100 documents per party-gender pair after an immigration-term filter",
+  "documents": 400,
+  "original_doc_ids": "text1 through text400; original conText corpus docnames",
+  "docvars": [
+    "party",
+    "gender",
+    "nominate_dim1"
+  ],
+  "text_preservation": "Exact supplied corpus strings, already lowercased/prepared by the source package; not newly generated or translated",
+  "vocabulary_source": "500 row names from conText::cr_glove_subset; GloVe numerical coordinates are NOT used",
+  "embedding": {
+    "framework": "Flair WordEmbeddings through flaiR namespace calls",
+    "flair_alias": "en-news",
+    "cached_model": "en-fasttext-news-300d-1M",
+    "family": "FastText static word vectors",
+    "dimension": 300,
+    "subset_words": 500,
+    "tokenization": "Sentence(paste(vocabulary, collapse=\" \"), use_tokenizer=FALSE); all 500 tokens retained in the reference vocabulary order",
+    "extraction": "WordEmbeddings(local_cached_file); embed(sentence); flaiR::process_embeddings(sentence)",
+    "device": "CPU",
+    "new_downloads": false,
+    "trained_on_classroom_labels": false,
+    "source": "https://fasttext.cc/docs/en/english-vectors.html",
+    "model_identity": "FastText wiki-news-300d-1M English news vectors as distributed by Flair en-news",
+    "license": "CC BY-SA 3.0; attribution to FastText authors/Mikolov et al. (2018)",
+    "cache_sha256": {
+      "en-fasttext-news-300d-1M": "721631b0778b2ef201d6fe933b575f8d3e77272473f4ee8526c7f5dc01157aa6",
+      "en-fasttext-news-300d-1M.vectors.npy": "6b0fed9975a52b246c6c9b266e2eea99cfcfabae0aeb487cf277d800b0ea06cc"
+    },
+    "versions": {
+      "flaiR": "0.1.8",
+      "Flair": "0.15.0",
+      "Python": "3.10.16",
+      "torch": "2.6.0",
+      "gensim": "4.3.3"
+    }
+  },
+  "transform": {
+    "method": "conText::compute_transform",
+    "dimension": [
+      300,
+      300
+    ],
+    "corpus": "Same 400 Congressional Record source documents",
+    "fcm": {
+      "context": "window",
+      "window": 6,
+      "count": "frequency",
+      "tri": false
+    },
+    "weighting": "log",
+    "embeddings": "Matching exported FastText 500 x 300; not conText::cr_transform",
+    "preparation": "Lowercase; remove punctuation, symbols and numbers; remove English stopwords with padding=TRUE; retain corpus terms with frequency >=5, preserving padding"
+  },
+  "classroom_target": {
+    "term": "immigration",
+    "valuetype": "fixed",
+    "window": 6,
+    "same_target_in_regression": true
+  },
+  "sha256": {
+    "congress-sample.csv": "91ccb34b3f7b689ba3d0b58b5067a1440d5a99cc9ca28c28556d2b02d1256758",
+    "fasttext-subset.csv": "54999ba17c0948466f67cfacfd24913870d0b34790090719922b8727805923e9",
+    "fasttext-transform.csv": "6673b25b2ab6f42ac428c173bfdd1bcc97f7237e954b62c88a5fca508d760cc6"
+  },
+  "supporting_scripts": [
+    "../../source/Immigration_Preparation_W14.R",
+    "../../source/Immigration_Embedding_W14.R"
+  ],
+  "teaching_scope": "Word matrix, matching transformation, function arguments and object structures; no substantive results comparison"
+}

@@ -1,0 +1,3 @@
+Annotation rows: 54970
+Documents: 14
+Model: english-ewt-ud-2.5-191206; parser: none

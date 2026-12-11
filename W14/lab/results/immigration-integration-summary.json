@@ -1,0 +1,30 @@
+{
+  "scope": "flaiR word-vector matrix and matching transformation passed to conText; structural checks only",
+  "documents": 400,
+  "fasttext_dimensions": [
+    500,
+    300
+  ],
+  "transformation_dimensions": [
+    300,
+    300
+  ],
+  "context_dimensions": [
+    924,
+    300
+  ],
+  "coefficient_row_names": [
+    "(Intercept)",
+    "party_R",
+    "gender_M"
+  ],
+  "checkpoints": [
+    "E01a",
+    "E01b",
+    "E02a",
+    "E02b",
+    "E03",
+    "E04"
+  ],
+  "source": "data/immigration/provenance.json"
+}

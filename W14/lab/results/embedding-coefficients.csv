@@ -1,0 +1,4 @@
+"term","norm","squared_norm","interpretation"
+"(Intercept)",0.821661022017487,0.675126835102822,"fitted reference centroid"
+"stance_centered",0.275406782511753,0.0758488958534761,"semantic association per one human-score unit, controlling language"
+"language_DE",0.224098772356275,0.0502202597715895,"German-English vector difference, controlling human score"

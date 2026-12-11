@@ -1,0 +1,4 @@
+"doc_id","entity","tag","score","text_id","speech_id","worked_reading"
+"ie_01_p20_s52","Ireland","LOC",0.999700784683228,"The single currency has provided huge protection and support to Ireland in the current crisis.","ie_01","A direct geographical reference to Ireland."
+"ie_03_p4_s23","Sainsburys","LOC",0.992081165313721,"His half point VAT mistake sent shoppers scurrying over the Border to queue in ASDA in Enniskillen and Sainsburys in Newry.","ie_03","A named shop or venue in Newry in this sentence; a place reference at a different level from a country or city."
+"ie_08_p10_s80","Lisbon","LOC",0.996199429035187,"Just as we supported the Government on Lisbon because it was right for the country, so too did we support a reduction in the deficit of €4 billion in this budget.","ie_08","Treaty shorthand in this context, rather than a direct reference to the city."

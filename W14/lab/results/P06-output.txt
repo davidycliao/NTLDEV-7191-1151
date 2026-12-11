@@ -1,0 +1,4 @@
+ vocabulary  Bruton Lenihan
+        all -0.7063   1.960
+  component  0.4142   1.355
+     phrase  0.2503   1.773

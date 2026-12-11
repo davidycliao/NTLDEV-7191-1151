@@ -1,0 +1,7 @@
+Actors: 14 
+Unordered candidate pairs: 91 
+Ordered candidate pairs: 182 
+
+    not reviewed reviewed passage 
+             177                5 
+Not reviewed is separate from unclear after reading a passage.

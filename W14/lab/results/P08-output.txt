@@ -1,0 +1,13 @@
+               term   beta frequency documents
+       tax_fugitive -5.100         5         2
+        third_level -4.647         3         2
+     fairer_society -3.971         2         2
+          tax_exile -3.927         7         3
+         other_side -3.668         3         2
+        tax_economy -3.668         3         2
+       day_spending  2.422         6         2
+     tourism_sector  2.703         4         2
+     global_economy  2.791         3         2
+       older_people  2.791         3         2
+ visitor_attraction  2.791         3         2
+       welfare_rate  3.158         4         2

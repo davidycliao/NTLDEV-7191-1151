@@ -1,0 +1,12 @@
+Quote and target checks passed for all five passages.
+    relation reviewed_passages
+ cooperation                 1
+  opposition                 2
+     unclear                 2
+                        display actors directed_pairs
+   All reviewed candidate pairs      7              5
+ Explicitly coded relationships      6              3
+Ordered candidate pairs among 14 original speakers: 182 
+Unreviewed candidate pairs: 177 
+The graph includes five reviewed candidate pairs; two unclear pairs are dashed.
+These selected examples do not estimate corpus-wide relationship prevalence.

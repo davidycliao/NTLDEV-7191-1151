@@ -1,0 +1,10 @@
+      term1   term2 cooc
+     social welfare   69
+     public service   64
+    benefit   child   43
+       next    year   43
+     public  sector   40
+     people    year   31
+     people   young   29
+ government  people   28
+Displayed nodes: 22 Displayed edges: 25

@@ -1,0 +1,11 @@
+Source: five selected passages from the original W8 Irish budget speeches.
+Record type: worked manual teaching annotations, not automated predictions.
+Issue: the 2010 Irish budget and economic response; subissues retained per passage.
+Cooperation: explicitly reported joint action involving source and target.
+Opposition: explicit disagreement or criticism directed at the named target on the issue.
+Unclear: insufficient evidence for those two relationship labels in the selected passage.
+Agreement wording is a separate cue; it does not establish joint action.
+Target names are explicit in every selected quote; no Minister-only alias resolution.
+Graph arrows follow the speaker's report and do not establish reciprocal views.
+These selected passages do not estimate the prevalence of relationships in the corpus.
+We preserve original evidence and coding notes before extending to a larger sample.

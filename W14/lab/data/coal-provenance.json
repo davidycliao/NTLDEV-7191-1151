@@ -1,0 +1,76 @@
+{
+  "source_archive": "Benoit et al. (2016) coal debate crowdsourcing replication, as retained in the instructor research archive",
+  "source_files": [
+    {
+      "name": "dat_coal_alllanguages.csv",
+      "bytes": 3100179,
+      "sha256": "5e2946119bbd3c283b1e41703e371b76e8ac13e8263a7044ff8f738443e365ae"
+    },
+    {
+      "name": "coal-debate-position.csv",
+      "bytes": 4360,
+      "sha256": "7ebd211ab8cd8236fa73cde86e04fa85ea37a0710bba7d024dfcc37ca3e9a16e"
+    },
+    {
+      "name": "data_crowdscores_coaldebate.csv",
+      "bytes": 14128,
+      "sha256": "ae946d710f137ddc5de12ff4fb61754cb224ec72aa3e23c93e6915d4168149f1"
+    },
+    {
+      "name": "01_prepare_coaldebate.R",
+      "bytes": 4654,
+      "sha256": "443f022770a7d89663769a4a0f25538d25fd61113791860261c80be59340a06d"
+    }
+  ],
+  "preparation_date": "2026-12-09",
+  "encoded_languages": [
+    "EN",
+    "DE"
+  ],
+  "duplicate_english_jobs_omitted": [
+    "EN1",
+    "EN2"
+  ],
+  "benchmark": "coal-debate-position.csv subsidyMean numerically matches EN1_meansubsidy; it is not the combined EN mean",
+  "benchmark_coder_scale": {
+    "-1": "against continuing/extended coal subsidies",
+    "0": "neutral or not directly taking a position",
+    "1": "for continuing/extended coal subsidies"
+  },
+  "benchmark_aggregation": "English job EN1 mean of original coder ratings, then equal-contribution mean for a repeated named speaker with retained target contexts",
+  "gold_reason_check": "Original EN1 gold reasons explicitly contrast extended aid (+1) with phase-out support (-1)",
+  "unit_note": "Source contribution pairing precedes actual speaker aggregation; same underlying matched contributions supply each language profile.",
+  "local_research_cache_reused": false,
+  "target_window_choice": "Unicode letter/number tokens; ±6 surrounding tokens plus target; original substring with punctuation/function words/negation retained",
+  "prepared_files": [
+    {
+      "name": "coal-source-sentences.csv",
+      "bytes": 164246,
+      "sha256": "f9a8d40595bf11533266d3d348dff7fb7f961c961c99bd99db1a71561a92643d"
+    },
+    {
+      "name": "coal-speaker-benchmark.csv",
+      "bytes": 2366,
+      "sha256": "e99084c2cd031a63944dcbaa86e6d83b4046bb80a8c26035f85a91675112aeb2"
+    }
+  ],
+  "dictionary_coverage_review_before_refit": {
+    "reason": "German coal compounds can begin with Stein/Import/Anthrazit; a word-prefix-only rule omitted genuine coal references. Linguistic coverage corrected before re-running inference/regression, not selected by statistical results.",
+    "German_include": "kohle anywhere within a Unicode word",
+    "German_exclude": "kohlenwasserstoff* hydrocarbon compounds",
+    "reviewed_added_forms": [
+      "anthrazitkohle",
+      "importkohle",
+      "steinkohle",
+      "steinkohlebergbau",
+      "steinkohlebergbaus",
+      "steinkohlebergwerke",
+      "steinkohlebergwerken",
+      "steinkohlenbergbau",
+      "steinkohlezechen"
+    ],
+    "added_occurrences_in_labelled_source": 18,
+    "English_review": "The only coal-containing English word in the labelled source is coal (125occurrences); no unhyphenated coalfield/coalmine compounds. Keep exact wholecoal, naturally retaining hyphen-separatedcoal."
+  },
+  "cohort_rule_before_refit": "First intersect labelled source contribution IDs with retained coal contexts in BOTH translations; then aggregate by actual named speaker. This gives30contributions29speakers; Almunia2and29 share one speaker; Rapkay1 retained and German-onlycoal contribution30 excluded from both profile input and human benchmark."
+}

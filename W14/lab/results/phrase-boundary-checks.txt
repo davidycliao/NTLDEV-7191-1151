@@ -1,0 +1,9 @@
+Handcrafted boundary and selection checks:
+           punctuation_is_a_boundary             determiner_is_a_boundary 
+                                TRUE                                 TRUE 
+      sentence_boundary_is_preserved       document_boundary_is_preserved 
+                                TRUE                                 TRUE 
+missing_token_position_is_a_boundary              propn_tag_is_a_boundary 
+                                TRUE                                 TRUE 
+  longest_match_retains_three_tokens       max_four_tokens_and_no_overlap 
+                                TRUE                                 TRUE 

@@ -1,0 +1,85 @@
+{
+  "analysis": "Fresh W14 classroom sentence-context embedding regression; not original research replication",
+  "source": "European Parliament coal-subsidy debate, multilingual research archive",
+  "model": "sentence-transformers/distiluse-base-multilingual-cased-v2",
+  "revision": "03a0532331151aeb3e1d2e602ffad62bb212a38d",
+  "dimensions": 512,
+  "source_sentences_EN_DE": 975,
+  "unlabelled_speech0_sentences": 100,
+  "english_target": "whole coal, including hyphen component; not coalition",
+  "german_target": "kohle anywhere within a Unicode word, including Steinkohle/Importkohle/Anthrazitkohle compounds; excluding kohlenwasserstoff*",
+  "hydrocarbon_occurrences_excluded": 1,
+  "speakers": 29,
+  "profiles": 58,
+  "context_sentences": 198,
+  "paired_source_contributions": 30,
+  "cohort_rule": "retain source contributions with coal contexts in BOTH EN and DE, then aggregate repeated contributions by actual speaker",
+  "target_windows": 252,
+  "sentence_counts": {
+    "DE": 101,
+    "EN": 97
+  },
+  "window_counts": {
+    "DE": 127,
+    "EN": 125
+  },
+  "human_score_range": [-0.60869565, 0.92307692],
+  "human_positive_speakers": 20,
+  "human_negative_speakers": 9,
+  "human_score_source": "English coding job EN1 subsidyMean = mean(-1/0/+1 coder ratings); repeated matched contributions equal-speech mean",
+  "human_score_direction": "higher scores indicate more coded support for continuing or extending coal subsidies; not approval of a phase-out proposal",
+  "raw_position_label": "separate qualitative reference; not converted to a binary label",
+  "aggregation": "normalized window vectors -> mean within sentence -> equal-sentence speaker-language mean -> normalize",
+  "regression": "512-dimensional context centroid Y ~ centered continuous human stance + German indicator",
+  "stance_norm": 0.2754067825118,
+  "language_norm": 0.2240987723563,
+  "permutation_p": 0.069,
+  "permutations": 999,
+  "permutation_seed": 1403,
+  "permutation_null": "human score exchangeable across whole speakers; both translations move together",
+  "loo_stance_norm_range": [0.2692984271874, 0.310210739449],
+  "loo_interpretation": "whole-speaker leave-one-out sensitivity range; not confidence interval",
+  "retrieval": {
+    "DE_to_EN": {
+      "top1_hits": 26,
+      "candidates": 29,
+      "top1_rate": 0.8965517241379,
+      "median_own_rank": 1,
+      "median_own_cosine": 0.8657796246112
+    },
+    "EN_to_DE": {
+      "top1_hits": 23,
+      "candidates": 29,
+      "top1_rate": 0.7931034482759,
+      "median_own_rank": 1,
+      "median_own_cosine": 0.8657796246112
+    }
+  },
+  "retrieval_chance_top1": 0.03448275862069,
+  "example": [
+    {
+      "profile_id": "sp18__DE",
+      "speaker_id": "sp18",
+      "speaker": "Joaquín Almunia",
+      "language": "DE",
+      "human_stance": -0.087820515,
+      "source_sentence_id": "coal_29_DE_s29009",
+      "speech_id": 29,
+      "cosine_to_fitted_centroid": 0.7736849240504,
+      "text": "Wir befinden uns - im Gegensatz zu dem Hintergrund, vor dem vergangene Debatten stattfanden - in einer Zeit, in der wir Beihilfen für den Kohlenbergbau in Betracht ziehen müssen."
+    },
+    {
+      "profile_id": "sp18__EN",
+      "speaker_id": "sp18",
+      "speaker": "Joaquín Almunia",
+      "language": "EN",
+      "human_stance": -0.087820515,
+      "source_sentence_id": "coal_29_EN_s29009",
+      "speech_id": 29,
+      "cosine_to_fitted_centroid": 0.7823165913843,
+      "text": "This is a time when, unlike the context in which past debates took place, we have to take into consideration aid for coal mining."
+    }
+  ],
+  "truncated_windows": 0,
+  "limitations": ["small, selected translated debate corpus; no population generalization", "human benchmark is a speaker-level average, not a sentence-level ground truth", "coefficient length has no positive/negative political direction", "language difference includes translation and encoder differences", "retrieval checks shared-space behavior; it is not political-label prediction accuracy"]
+}

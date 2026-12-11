@@ -1,0 +1,89 @@
+entity,person_id,person_label,decision,review_basis,context_ids
+Achilles,,,exclude,"Mythological reference, outside the politician codebook.",ie_06_p7_s38
+Ahern,bertie_ahern,Bertie Ahern,include,Professor Ahern in the economic-collapse passage refers to the former Taoiseach already named Bertie Ahern in the corpus.,ie_08_p31_s180
+Augustine,,,exclude,"Religious/historical reference, outside the politician codebook.",ie_06_p4_s17
+Batt O'Keeffe,batt_okeeffe,Batt O'Keeffe,include,"Explicit Minister for Education and Science, Deputy Batt O'Keeffe.",ie_10_p4_s26
+Bertie Ahern,bertie_ahern,Bertie Ahern,include,Full name and former Taoiseach/Deputy appear explicitly in the speeches.,ie_03_p11_s50;ie_06_p5_s21;ie_06_p15_s84;ie_09_p2_s9
+Big Tom,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_06_p25_s134
+Bill Gates,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p2_s9
+Boucher,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p24_s145
+Brendan Drumm,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_04_p33_s197;ie_04_p34_s202
+Brian,,,exclude,Given name alone is ambiguous. The adjacent Deputy Cowen mention is retained separately.,ie_03_p11_s53
+Brian Cowen,brian_cowen,Brian Cowen,include,Full name in the source-document metadata and Taoiseach/Deputy wording in the text.,ie_06_p5_s21;ie_08_p31_s180
+Brian Lenihan,brian_lenihan,Brian Lenihan,include,Full name in the source-document metadata and Deputy/Minister wording in the text.,ie_03_p11_s51;ie_03_p11_s56;ie_03_p12_s58;ie_03_p12_s60;ie_06_p5_s21;ie_06_p15_s91;ie_10_p5_s36;ie_14_p28_s109;ie_14_p38_s153
+Burton,joan_burton,Joan Burton,include,"Explicit Deputy Burton, Labour spokesperson on finance; source metadata gives Joan Burton.",ie_09_p5_s28
+Caoláin,ocaolain,Ó Caoláin,include,Explicit Deputy Ó Caoláin; linked to source-document metadata for OCaolain.,ie_04_p46_s274
+Carer,,,exclude,"Ordinary benefit/category word, not a personal name.",ie_08_p3_s33
+Charlie McCreevy,charlie_mccreevy,Charlie McCreevy,include,The text names Charlie McCreevy and later Commissioner McCreevy.,ie_04_p15_s72
+Cliff Taylor,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p30_s206
+Colm McCarthy,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_04_p37_s221
+Connaughton,connaughton,Deputy Connaughton,include,The sentence explicitly identifies Deputy Connaughton. Given name is not inferred.,ie_06_p19_s111
+Cowen,brian_cowen,Brian Cowen,include,Deputy Cowen and Taoiseach wording; source-document metadata supplies Brian Cowen.,ie_02_p23_s140;ie_03_p11_s53
+David,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p51_s301
+David Begg,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_13_p4_s19
+Devins,devins,Deputy Devins,include,The sentence explicitly identifies Deputies Devins and Scanlan. Given name is not inferred.,ie_08_p35_s205
+Dominic,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p51_s298
+Eamon Gilmore,eamon_gilmore,Eamon Gilmore,include,Explicit Deputy Eamon Gilmore; also a source speaker.,ie_10_p2_s13
+Eamon Ryan,eamon_ryan,Eamon Ryan,include,Explicit Minister Deputy Eamon Ryan; also a source speaker.,ie_13_p5_s24
+Eileen,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p51_s298
+Enda Kenny,enda_kenny,Enda Kenny,include,Explicit Deputy Enda Kenny; also a source speaker.,ie_07_p9_s70
+Fianna,,,exclude,"Fragment of the political party name Fianna Fáil, not a person.",ie_03_p27_s172;ie_08_p6_s51;ie_08_p8_s66;ie_08_p16_s109;ie_10_p4_s22
+Fianna Fáil,,,exclude,Political party name misclassified as PER; not a person.,ie_02_p1_s2;ie_03_p3_s17;ie_03_p11_s56;ie_03_p19_s98;ie_03_p48_s287;ie_04_p10_s42;ie_04_p12_s54;ie_04_p12_s55;ie_04_p14_s65;ie_04_p15_s72;ie_04_p17_s95;ie_04_p19_s101;ie_04_p26_s146;ie_04_p35_s216;ie_04_p44_s270;ie_04_p55_s336;ie_06_p4_s18;ie_06_p12_s71;ie_06_p30_s156;ie_08_p2_s10;ie_08_p2_s19;ie_08_p2_s26;ie_08_p5_s46;ie_08_p6_s50;ie_08_p7_s58;ie_08_p8_s63;ie_08_p8_s64;ie_08_p9_s69;ie_08_p9_s71;ie_08_p9_s72;ie_08_p10_s81;ie_08_p12_s87;ie_08_p16_s105;ie_08_p17_s111;ie_08_p20_s126;ie_08_p23_s144;ie_08_p34_s195;ie_10_p1_s4;ie_10_p1_s5;ie_10_p2_s11;ie_14_p1_s2
+Fine Gael,,,exclude,Political party name misclassified as PER; not a person.,ie_04_p14_s64;ie_04_p18_s96;ie_04_p18_s98;ie_06_p10_s62;ie_06_p28_s144;ie_08_p33_s191;ie_13_p1_s3;ie_14_p31_s119
+Finneran,finneran,Deputy Finneran,include,"The sentence explicitly identifies Minister of State, Deputy Finneran. Given name is not inferred.",ie_07_p15_s110
+Fáil,,,exclude,"Fragment of the political party name Fianna Fáil, not a person.",ie_03_p27_s173;ie_08_p8_s67;ie_08_p16_s110
+Gael,,,exclude,Fragment of a political party name; not a person.,ie_02_p23_s137;ie_02_p25_s172;ie_02_p28_s199;ie_04_p19_s103;ie_05_p54_s224;ie_05_p54_s228;ie_06_p11_s68
+Garret FitzGerald,garret_fitzgerald,Garret FitzGerald,include,Named historical Irish political figure quoted on policy in the source.,ie_08_p20_s127
+George Bush,george_bush,George Bush,include,Named US political figure in the Mission accomplished/Iraq comparison; given name beyond source is not inferred.,ie_02_p18_s87
+Gilmore,eamon_gilmore,Eamon Gilmore,include,Explicit Deputy Gilmore; full name supplied by source speaker metadata and other mentions.,ie_13_p1_s1;ie_13_p2_s13;ie_13_p6_s29
+God,,,exclude,"Religious expression, outside the politician codebook.",ie_03_p18_s91;ie_04_p17_s95
+Gormley,john_gormley,John Gormley,include,Explicit Minister/Deputy Gormley; source metadata gives John Gormley.,ie_04_p33_s199;ie_04_p33_s200
+Grealish,grealish,Deputy Grealish,include,The sentence explicitly identifies Deputy Grealish. Given name is not inferred.,ie_08_p35_s203
+Haughey,haughey,Deputy Haughey,include,The source explicitly calls this person Deputy Haughey. Given name is not inferred.,ie_10_p9_s56;ie_10_p9_s58
+Healy-Rae,healy_rae,Deputy Healy-Rae,include,The sentence explicitly identifies Deputy Healy-Rae. Given name is not inferred.,ie_08_p35_s200
+Holland,,,exclude,"Country reference, not a personal name.",ie_07_p10_s77
+Iarnród Éireann,,,exclude,Rail operator misclassified as PER.,ie_01_p116_s381
+Janus,,,exclude,"Mythological character, outside the politician codebook.",ie_03_p40_s247;ie_03_p40_s248
+Jens Henriksonn,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_08_p21_s132
+Jeremy Clarkson,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p5_s25
+John B. Keane,,,exclude,"The sentence identifies a playwright and a play, outside the politician codebook.",ie_03_p9_s38
+John F,,,exclude,Incomplete name caused by an automatic sentence boundary within John F Kennedy. Excluded rather than guessing from the fragment.,ie_01_p119_s390
+John Monaghan,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p16_s77
+John Trethowan,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_01_p103_s342
+Kate,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p51_s301
+Kennedy,,,exclude,"Ambiguous surname across Senator Ted Kennedy, President John F Kennedy and the Kennedy family. Unresolved surname-only spans are excluded.",ie_01_p118_s386;ie_01_p119_s391;ie_02_p12_s47;ie_14_p39_s156
+Kenny,enda_kenny,Enda Kenny,include,Explicit Deputy Kenny; linked to full Enda Kenny in the same ODonnell speech.,ie_07_p15_s108
+Lemass,sean_lemass,Seán Lemass,include,Same distinctive surname as full Seán Lemass elsewhere in the debate.,ie_02_p3_s10;ie_08_p9_s71
+Lenihan,brian_lenihan,Brian Lenihan,include,Deputy Lenihan; source-document metadata supplies Brian Lenihan.,ie_03_p17_s83;ie_03_p18_s94;ie_14_p2_s4;ie_14_p7_s35
+Leona Helmsley,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p1_s7
+Lowry,lowry,Deputy Lowry,include,The sentence explicitly identifies Deputy Lowry. Given name is not inferred.,ie_08_p35_s202
+Mansergh,mansergh,Deputy Mansergh,include,"The sentence explicitly identifies Minister of State, Deputy Mansergh. Given name is not inferred.",ie_05_p38_s167
+Marian Finucane,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p16_s75
+Mary Harney,mary_harney,Mary Harney,include,Explicit Deputy Mary Harney in the source sentence.,ie_04_p33_s195
+McCarthy,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_01_p73_s249;ie_02_p19_s99;ie_02_p19_s102;ie_02_p23_s143;ie_02_p24_s151;ie_03_p52_s308
+McCreevy,charlie_mccreevy,Charlie McCreevy,include,Commissioner McCreevy in the same debate; full Charlie McCreevy occurs elsewhere in the corpus.,ie_08_p31_s180
+McDaid,mcdaid,Deputy McDaid,include,The sentence explicitly identifies Deputy McDaid. Given name is not inferred.,ie_08_p35_s204
+Micawber,,,exclude,"Fictional character, outside the politician codebook.",ie_03_p38_s243
+Michael D. Higgins,michael_higgins,Michael D. Higgins,include,Explicit Deputy Michael D. Higgins; source metadata also identifies the speaker Higgins.,ie_10_p1_s8
+Molloy,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_06_p8_s48
+Neary,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_06_p8_s48
+Perry,perry,Deputy Perry,include,The sentence explicitly identifies Deputy Perry. Given name is not inferred.,ie_06_p17_s103
+Quinn,ruairi_quinn,Ruairí Quinn,include,Explicit Deputy Quinn; source metadata and Ruairí Quinn mention supply full name.,ie_11_p5_s23
+Richard Bruton,richard_bruton,Richard Bruton,include,Explicit Deputy Richard Bruton; also a source speaker.,ie_06_p2_s4
+Robin Hood,,,exclude,"Fictional character, outside the politician codebook.",ie_04_p16_s81
+Ronald Reagan,ronald_reagan,Ronald Reagan,include,Named historical US political figure in the Reagan-versus-Kennedy policy comparison.,ie_08_p2_s14
+Ruairí Quinn,ruairi_quinn,Ruairí Quinn,include,Full name refers to the parliamentary colleague and source speaker Quinn.,ie_12_p4_s34
+Ryan Tubridy,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p3_s16
+Scanlan,scanlan,Deputy Scanlan,include,The sentence explicitly identifies Deputies Devins and Scanlan. Given name is not inferred.,ie_08_p35_s205
+Seán Lemass,sean_lemass,Seán Lemass,include,Named historical political figure in the discussion of Fianna Fáil and public service.,ie_08_p9_s70
+Shatter,shatter,Deputy Shatter,include,The sentence explicitly identifies Deputy Shatter. Given name is not inferred.,ie_06_p27_s143
+Sheehy,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p24_s145;ie_03_p24_s146;ie_06_p15_s90
+Sorry,,,exclude,"Quoted ordinary word, not a personal name.",ie_10_p1_s4
+TINA,,,exclude,"Acronym for There is no alternative, not a personal name.",ie_09_p1_s4
+Taoiseach,,,exclude,Office title rather than an explicit personal name; no automatic coreference resolution.,ie_02_p2_s7;ie_02_p4_s16;ie_02_p23_s140;ie_03_p25_s153;ie_03_p47_s284;ie_04_p2_s9;ie_04_p11_s51;ie_04_p13_s60;ie_04_p13_s63;ie_06_p1_s1;ie_06_p3_s12;ie_06_p5_s21;ie_06_p6_s27;ie_06_p7_s31;ie_06_p8_s46;ie_06_p8_s48;ie_06_p14_s79;ie_06_p15_s84;ie_06_p15_s86;ie_06_p15_s87;ie_07_p1_s5;ie_07_p2_s13;ie_07_p5_s29;ie_07_p7_s41;ie_07_p7_s42;ie_07_p7_s43;ie_07_p8_s53;ie_07_p8_s59;ie_07_p8_s64;ie_07_p8_s67;ie_07_p12_s91;ie_07_p16_s115;ie_07_p16_s119;ie_07_p18_s127;ie_08_p12_s88;ie_08_p31_s180;ie_08_p33_s189;ie_08_p33_s190;ie_08_p33_s191;ie_09_p3_s17;ie_09_p5_s35;ie_10_p1_s2;ie_10_p9_s55
+Ted Kennedy,ted_kennedy,Ted Kennedy,include,The speeches explicitly identify Senator Ted Kennedy.,ie_01_p118_s385;ie_03_p2_s9;ie_08_p1_s1;ie_08_p1_s2;ie_08_p1_s3;ie_08_p1_s5;ie_08_p2_s8;ie_08_p2_s14
+Thatcher,thatcher,Thatcher,include,Named historical British political figure in the Thatcher/Thatcherism comparisons.,ie_09_p1_s4;ie_14_p11_s48
+Tiger Woods,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p14_s69
+Vincent de Paul,,,exclude,These passages refer to the Society of St Vincent de Paul charity rather than a politician.,ie_03_p16_s80
+Warren Buffet,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_03_p2_s9
+Whitaker,,,exclude,Political office or representative role is not established in the supplied passage. Excluded from this narrow politician graph.,ie_02_p3_s10

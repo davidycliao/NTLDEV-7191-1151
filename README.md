@@ -22,15 +22,15 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 ## Announcements
 
-*Last updated December 10, 2026 (Taipei).*
+*Last updated December 11, 2026 (Taipei).*
 
-1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)** · **December 18, 2026 · Starts at 12:30 · Room 400, GIND Building.**
+1. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150)** · **December 18, 2026 · Starts at 12:30 · Room 401, GIND Building.**
 
 2. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
 
 3. **Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.
 
-4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/f7dabf055f2f0485788884ef4bf1f0384aee1333/resource/NTLDEV_7191_1151.pdf) · *Updated December 10, 2026, at 03:00 (Taipei time, UTC+8).*
+4. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/NTLDEV_7191_1151.pdf) · *Updated December 11, 2026 (Taipei time, UTC+8).*
 
 5. ~~**Research title + abstract due: October 23, 2026 (Week 7).** You are welcome to book [instructor office hours](https://calendly.com/ycliao/text-as-data-instructor) to discuss your research ideas, title, or abstract before the deadline.~~
 
@@ -81,8 +81,8 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 11 | Nov 20 | **NTU Sports Day** |  |
 | Week 12 | Nov 27 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W12/slide/week12.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/slide/week12.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/443bc607cddeccd8d7847447f291e55679958f27/W12/lab/Lab_Session_W12.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W12/download/week12-lab.zip) · [Instructions](W12/lab/README.md) |
 | Week 13 | Dec 4 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W13/slide/week13.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/a4476c5c06066190eda9d76d11d2d9476a652640/W13/slide/week13.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W13/download/week13-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/a4476c5c06066190eda9d76d11d2d9476a652640/W13/lab/Lab_Session_W13.html) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W13/download/week13-lab.zip) · [Instructions](W13/lab/README.md) |
-| Week 14 | Dec 11 | **Poster workshop and course wrap-up** | Poster revisions and selected special-topic applications |
-| Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) · **12:30 start · Room 400, GIND Building** | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
+| Week 14 | Dec 11 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W14/slide/week14.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W14/slide/week14.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/W14/lab/Lab_Session_W14.html) · [R script](W14/classroom/W14_Slide_Code.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-lab.zip) · [Instructions](W14/lab/README.md) |
+| Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=2085867150#gid=2085867150) · **12:30 start · Room 401, GIND Building** | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
 | Final draft + bonus claims | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Continue in the Overleaf project already shared with the instructor |
 
@@ -148,7 +148,7 @@ Examines LLMs as text annotators, simulated respondents and research subjects. T
 
 ### Week 14: Poster Workshop and Course Wrap-Up
 
-Reviews poster format, visual presentation, and 5-minute talks, followed by a course wrap-up and selected special-topic applications. Students discuss poster drafts and revisions before the Week 15 presentations.
+Compares original, POS-filtered and TextRank word baselines for Wordfish, then contrasts TextRank words with 2–5-word phrases in fitted feature plots. Other cases examine Taiwan hate-speech keyness and context, review person and place names, and check how flaiR word matrices and matching transformations enter `dem()` and `conText()`. Includes copyable R code and outputs, followed by a twenty-minute poster workshop. Cross-lingual analysis, networks, DAGs and the LaTeX template walkthrough remain optional.
 
 ### Week 15: Final Poster Presentations
 

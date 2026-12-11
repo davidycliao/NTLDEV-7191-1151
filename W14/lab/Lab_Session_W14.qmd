@@ -1,0 +1,2426 @@
+---
+title: "W14 Lab: Scaling, hate speech, named entities and embeddings"
+subtitle: "Political speeches, Taiwan comments and immigration contexts"
+author: "Text as Data · NTLDEV 7191 · National Taiwan University (GIND)"
+date: "2026-12-11"
+date-format: "D MMMM YYYY"
+language:
+  title-block-published: "Class date"
+lang: en
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    toc-location: right
+    code-copy: true
+    code-fold: show
+    embed-resources: true
+    link-external-newwindow: true
+    css: lab.css
+execute:
+  eval: false
+  echo: true
+---
+
+Our shared question is: **how can we turn text into a measure we can explain and check?** We introduce **one case at a time: question → method flow → standard R code → result or object check**. Each case takes a guided copy-and-run route: we paste each classroom code block in slide order, inspect its output and continue in the same R session. Cases 1 and 3 reuse the fourteen Irish budget speeches from Week 8. Case 2 reuses the Week 6 human-reference Taiwan political comments. Case 4 uses an English Congressional Record sample to show how flaiR-prepared FastText vectors connect to conText in R. This is **ungraded practice; no submission**.
+
+| Time | Activity |
+|---|---|
+| 16:30–16:35 | Opening and R setup (P00–P01) |
+| 16:35–16:50 | Case 1: POS keywords, TextRank, Wordfish and textplot |
+| 16:50–17:05 | Case 2: Taiwan hate speech, keyness and same-comment co-occurrence |
+| 17:05–17:15 | Case 3: person aliases, LOC candidate counts and source checks |
+| 17:15–17:25 | Case 4: connect flaiR word vectors to conText in R |
+
+
+Case 2 adds a **new 11 December 2026 keyness/co-occurrence analysis** of the supplied Taiwan hate-speech reference comments. We retain the human reference labels and original Chinese text. Case 1 reports a **new 11 December 2026 run** of the Irish-budget POS/TextRank pipeline, including a separate Wordfish comparison of selected words and two- to five-word phrases. Case 3 retains its **9 December 2026** NER predictions. The main immigration case uses the **11 December 2026** flaiR + conText preparation to explain how the packages connect; we inspect the input and object structures. The earlier English/German pilot is optional. Rendering this QMD displays the saved records; it does not run analysis. The classroom script fits the current Wordfish models and builds the conText objects from the supplied inputs. The [run record](results/run-metadata.csv), original source IDs and fuller technical explanations remain available in the [optional appendix](#optional-extensions). **Full term/actor network and DAG exercises are optional extensions.**
+
+## Open the R project and follow each case {#start}
+
+**16:30–16:35 · opening and setup.** Keep the supplied `W14` folder intact. Open [W14_lab.Rproj](../W14_lab.Rproj), then [classroom/W14_Slide_Code.R](../classroom/W14_Slide_Code.R), in RStudio or Positron. The project working directory must be `W14`. Install the core packages before class if needed:
+
+```r
+# Install once if needed:
+# install.packages(c("quanteda", "quanteda.textmodels", "quanteda.textplots",
+#                    "textrank", "ggplot2", "ggrepel", "quanteda.textstats", "conText"),
+#                  repos = "https://cloud.r-project.org")
+```
+
+Open the student slides beside RStudio. On each classroom code page, click **Copy**, paste the block into the Console or your R script, and run it. If the page has a second classroom block, run that next. Continue from top to bottom and in slide order without restarting R. The plots on later pages use objects we have just created. **Optional preparation examples explain how inputs were produced; we run them only when separately regenerating those inputs.**
+
+The [exact slide-code file](../classroom/W14_Slide_Code.R) is generated from those same visible blocks. It is a catch-up file if we miss a step, rather than an extra preparation script. Its comments identify the slide and block. No hidden helper script is required.
+
+| Stage | What we execute from the slides | Result to check |
+|---|---|---|
+| Before class | Install the eight core packages; open `W14_lab.Rproj` | Project contains `lab/data/irish_budget2010.csv` |
+| Setup | Load packages and read the Irish speeches | 14 complete speeches |
+| Case 1 | Review three unigram fits, then fit a separate 2–5-word phrase model and compare feature plots | 4,885 / 1,560 / 586 unigram features; 425 phrase features; 1,011 points in the word–phrase plot |
+| Case 2 | Read reference labels and prepared Chinese words, calculate keyness/rates and co-occurrence, draw both plots | 1,759 NonHateSpeech / 209 HateSpeech comments; check the words around Taiwan |
+| Case 3 | Review person aliases, count LOC candidates and plot the most frequent strings | Ahern 1 + Bertie Ahern 4 = 5; 226 LOC spans and 96 written forms |
+| Case 4 | Read the flaiR-prepared matrix and matching transformation; pass them to `dem()` and `conText()` | Word rows, context rows, coordinate dimensions and retained source IDs |
+
+Figures appear in RStudio's **Plots** pane. Wordfish, hate-speech and LOC PNGs are also saved in `output/`, which the code creates. The supplied Chinese word segmentation, POS labels, NER predictions, manual alias decisions and small FastText vector/transform tables are **prepared inputs**. We compute the counts, model fits, displayed plot data and plots in class. We do not download or train language models during this route. In Case 4, flaiR prepares the FastText matrix and `conText` receives that matrix and its matching transformation in R.
+
+The notes below explain the main checkpoints and source decisions. The slides contain the complete code for the displayed analyses and figures. The older `classroom/W14.R` and longer helper-based preparation routes remain optional technical reference.
+
+## Case 1. From POS keywords to a speech scale {#case1}
+
+<span id="pos"></span>
+
+**16:35–16:50 · about 15 minutes.** We use the classic fourteen Irish budget speeches from Week 8. Our question is: **can a shared vocabulary of content words give us a readable comparison of the speeches?** POS selects candidate word occurrences and TextRank selects a shared vocabulary. We first review the three unigram baselines, then compare a separate Wordfish model that counts adjacent selected-word phrases of two to five words.
+
+<div role="img" aria-label="Original speeches to POS content words, TextRank vocabulary, word or phrase count matrices and separate Wordfish fits" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Original speeches + POS</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">TextRank vocabulary</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Word or phrase counts</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Separate Wordfish fits</span>
+</div>
+
+**Purpose:** Connect linguistic choices to feature selection, then ask whether counting whole phrases helps us explain a fitted speech scale. We compare new phrase parameters with the existing unigram fit and keep the earlier baselines as reference.
+
+### Read the supplied inputs
+
+The CSV contains fourteen complete speeches delivered on **9 December 2009** about the 2010 budget. The supplied UDPipe table has **54,970 token rows**. Its saved model labels let us run this exercise in R without downloading or rerunning a tagger. We can expand [How was the UDPipe CSV created?](#udpipe-preparation) below to see the preparation code and how the output was saved.
+
+The code below runs in order from the supplied **W14 working directory**. We can also open the complete [copy-and-paste R script](source/Irish_Budget_Keywords_W14.R). Every input is included in the Lab ZIP.
+
+```r
+library(textrank)
+library(quanteda)
+library(quanteda.textmodels)
+library(quanteda.textplots)
+library(ggplot2)
+quanteda_options(threads = 1)
+
+speeches <- read.csv("lab/data/irish_budget2010.csv",
+                     stringsAsFactors = FALSE)
+annotation <- read.csv("lab/data/irish_budget2010_udpipe.csv",
+                       stringsAsFactors = FALSE,
+                       colClasses = c(token_id = "character",
+                                      head_token_id = "character"))
+```
+
+::: {.callout-note collapse="true" #udpipe-preparation}
+## How was the UDPipe CSV created?
+
+We started with **`irish_budget2010.csv`**, the same fourteen complete speeches used in Week 8. We passed the full texts and their document IDs to a pretrained English UDPipe model. It split the texts into sentences and tokens, predicted a base form (**lemma**) and a grammatical label (**POS**) for each token, and returned a table. We then saved that table as a CSV. The speeches are in English, so we use an English model even though the debate took place in Ireland.
+
+**Preparation flow:** original speeches → load the English model → annotate each token → save the annotation table.
+
+The supplied table was generated on **9 December 2026** with **udpipe 0.8.16** and **`english-ewt-ud-2.5-191206.udpipe`** from the [UDPipe UD 2.5 model repository](https://github.com/jwijffels/udpipe.models.ud.2.5). We use the default tokenizer and tagger, with **`parser = "none"`**. This keeps sentence splitting, tokenization, POS tags and lemmas, while skipping dependency parsing. We need POS and lemmas for this case. See the [official annotation walkthrough](https://bnosac.github.io/udpipe/docs/doc2.html).
+
+**Optional preparation code.** Run from the **W14 project folder**. We need the `udpipe` package only when regenerating the annotation. The first run downloads the model if it is missing; later runs reuse the local file. We save this new copy under `output/`, keeping the supplied classroom input available in `lab/data/`.
+
+```r
+# Install once if needed:
+# install.packages("udpipe")
+library(udpipe)
+
+speeches <- read.csv("lab/data/irish_budget2010.csv",
+                     stringsAsFactors = FALSE)
+dir.create("lab/models", recursive = TRUE, showWarnings = FALSE)
+model_file <- "lab/models/english-ewt-ud-2.5-191206.udpipe"
+if (!file.exists(model_file)) {
+  model_info <- udpipe_download_model(
+    language = "english-ewt", model_dir = "lab/models",
+    udpipe_model_repo = "jwijffels/udpipe.models.ud.2.5")
+  model_file <- model_info$file_model
+}
+model <- udpipe_load_model(model_file)
+annotation_new <- as.data.frame(udpipe_annotate(
+  model, x = speeches$text, doc_id = speeches$doc_id,
+  tagger = "default", parser = "none"))
+
+dir.create("output", showWarnings = FALSE)
+write.csv(annotation_new,
+  "output/irish_budget2010_udpipe.csv",
+  row.names = FALSE, na = "")
+
+nrow(annotation_new)
+length(unique(annotation_new$doc_id))
+print(head(annotation_new[c("token", "lemma", "upos")], 6),
+      row.names = FALSE)
+```
+
+**Recorded output for the supplied texts and model:**
+
+```text
+[1] 54970
+[1] 14
+         token         lemma  upos
+          When          when   ADV
+             I             I  PRON
+     presented       present  VERB
+           the           the   DET
+ supplementary supplementary   ADJ
+        budget        budget  NOUN
+```
+
+| Field | What we read from it |
+|---|---|
+| `token` | The word form or punctuation mark found in the text. |
+| `lemma` | The model's proposed base form: `presented` becomes `present`. |
+| `upos` | The predicted Universal POS tag: `VERB`, `ADJ` and `NOUN` are examples. |
+| `doc_id` | The original speech ID, such as `ie_01`. |
+| `paragraph_id`, `sentence_id`, `token_id` | Positions that let us keep tokens in order and return to their source. |
+| `sentence` | The source sentence, repeated beside each of its tokens. |
+
+The CSV contains **model predictions**. We still inspect the original wording when a tag or lemma looks questionable. Because dependency parsing is disabled, dependency fields such as `head_token_id` and `dep_rel` are empty. For the main Lab, we continue with the supplied CSV; if we change the source speeches, we regenerate their annotation too.
+
+:::
+
+### Keep the original Week 8 recipe as a comparison
+
+Before applying the POS/TextRank selection, we also prepare the original Week 8 word-count recipe. It lowercases surface word forms and removes punctuation, symbols and numbers. **It keeps stopwords, does not lemmatize and does not apply a minimum document-frequency threshold.**
+
+```r
+original_tokens <- tokens(speeches$text, remove_punct = TRUE,
+                           remove_symbols = TRUE, remove_numbers = TRUE)
+original_tokens <- tokens_tolower(original_tokens)
+dfm_original <- dfm(original_tokens)
+docnames(dfm_original) <- speeches$doc_id
+dim(dfm_original)
+```
+
+The original recipe gives **14 speeches × 4,885 features**. This is a recomputation of the Week 8 preparation recipe using the supplied original speeches.
+
+### Select candidate content words
+
+We use the lemma, or base form, so that word forms can be counted together. `NOUN`, `VERB` and `ADJ` mean nouns, verbs and adjectives. We exclude common English stopwords. `candidate` marks eligible **occurrences** while the annotation keeps every original row in place.
+
+```r
+annotation$term <- tolower(ifelse(
+  is.na(annotation$lemma) | annotation$lemma %in% c("", "_"),
+  annotation$token, annotation$lemma))
+annotation$candidate <- annotation$upos %in% c("NOUN", "VERB", "ADJ") &
+  !annotation$term %in% stopwords("en") &
+  grepl("[[:alpha:]]", annotation$term)
+```
+
+We keep sentence boundaries when preparing the TextRank input. `split()` groups the original word order by sentence. `c()` appends one missing value and an ineligible flag after each sentence, preventing a graph link from crossing that boundary. We do not remove intervening words before forming the keyword graph.
+
+```r
+sentence_id <- interaction(annotation$doc_id, annotation$paragraph_id,
+                           annotation$sentence_id, drop = TRUE)
+words <- unlist(lapply(split(annotation$term, sentence_id),
+                      c, NA_character_), use.names = FALSE)
+relevant <- unlist(lapply(split(annotation$candidate, sentence_id),
+                         c, FALSE), use.names = FALSE)
+textrank_result <- textrank_keywords(words, relevant = relevant)
+```
+
+`relevant` is the package's standard argument for candidate eligibility. We use its default top-one-third selection. TextRank ranks **2,115 graph terms** and selects **705 terms** for one vocabulary shared by all speeches. A high score means a word is well connected in this graph; it is not a political stance score.
+
+### Inspect the TextRank result
+
+We first check what R has returned. `names()` lists the four parts, while `str()` shows their types and sizes without printing every item.
+
+```r
+names(textrank_result)
+str(textrank_result, max.level = 1)
+```
+
+**Recorded output, 11 December 2026 · textrank 0.3.1:**
+
+```text
+[1] "terms" "pagerank" "keywords" "keywords_by_ngram"
+
+List of 4
+ $ terms            : chr [1:705] "tax" "public" "people" "new" ...
+ $ pagerank         :List of 3
+ $ keywords         :'data.frame': 2836 obs. of 3 variables:
+ $ keywords_by_ngram:'data.frame': 3362 obs. of 3 variables:
+ - attr(*, "class")= chr "textrank_keywords"
+```
+
+We use `$` to read one named part of this list. `$terms` is a character vector containing our selected word strings. This is the shared vocabulary we pass to `dfm_select()` for Wordfish.
+
+```r
+head(textrank_result$terms, 8)
+length(textrank_result$terms)
+```
+
+```text
+[1] "tax"      "public"   "people"   "new"      "economic" "service"
+[7] "welfare"  "budget"
+[1] 705
+```
+
+`$pagerank` is another list. Its `$vector` contains the named graph scores. We can sort those scores to read the highest six; they describe word connections, rather than word frequencies or political positions.
+
+```r
+head(sort(textrank_result$pagerank$vector,
+  decreasing = TRUE), 6)
+```
+
+```text
+     tax   public   people      new economic  service
+0.011677 0.010777 0.009892 0.008155 0.007890 0.007725
+```
+
+We can inspect two-word combinations, or **bigrams**, in `$keywords_by_ngram`. `subset(..., ngram == 2)` keeps only two-word items, and `head(..., 3)` prints the first three. `freq` counts how often each bigram was extracted. The table follows **extraction frequency**, rather than PageRank score.
+
+```r
+head(subset(textrank_result$keywords_by_ngram,
+  ngram == 2), 3)
+```
+
+```text
+            keyword ngram freq
+706  public-service     2   73
+707  social-welfare     2   71
+708   child-benefit     2   43
+```
+
+For example, *public-service* joins two words and appears as an extracted bigram 73 times. `$keywords_by_ngram` also retains a two-word combination when more selected words follow it in a longer run. In contrast, `$keywords` reports each starting position's final extended run. We use the fixed-length table here so we can read all extracted bigrams together.
+
+For the **unigram models below**, we use `$terms` to select vocabulary and keep raw word counts as the Wordfish input. The later word–phrase comparison builds a separate two- to five-word count matrix and fits its own Wordfish model. [Official TextRank reference](https://cran.r-project.org/web/packages/textrank/refman/textrank.html).
+
+### Count the same selected vocabulary in every speech
+
+We now count eligible word occurrences by speech. `dfm_select()` selects the shared TextRank vocabulary. `dfm_trim(min_docfreq = 2)` keeps features appearing in at least two speeches. These are standard quanteda calls. **The matrix contains raw counts, not TextRank scores.** We do not choose a different keyword list for every speech.
+
+```r
+candidate_rows <- subset(annotation, candidate)
+speech_terms <- split(candidate_rows$term,
+  factor(candidate_rows$doc_id, levels = speeches$doc_id))
+dfm_pos <- dfm(as.tokens(speech_terms))
+dfm_keywords <- dfm_select(dfm_pos, pattern = textrank_result$terms,
+                           valuetype = "fixed")
+dfm_pos <- dfm_trim(dfm_pos, min_docfreq = 2, docfreq_type = "count")
+dfm_keywords <- dfm_trim(dfm_keywords, min_docfreq = 2,
+                         docfreq_type = "count")
+dim(dfm_pos)
+dim(dfm_keywords)
+```
+
+**Recorded 11 December output:**
+
+```text
+[1]   14 1560
+[1]  14 586
+```
+
+All three matrices contain the same fourteen speeches:
+
+| Stage | Feature recipe | Features | Raw counts |
+|---|---|---:|---:|
+| Original W8 | Lowercased word forms; stopwords kept; no frequency trim. | 4,885 | 48,900 |
+| POS filter | NOUN/VERB/ADJ lemmas; English stopwords removed; at least two speeches. | 1,560 | 18,387 |
+| POS + TextRank | One selected vocabulary from the same POS candidate occurrences; at least two speeches. | 586 | 13,792 |
+
+The original → POS transition changes several preparation choices together, so it does not isolate the effect of POS tagging. The POS baseline retains **1,560 features**; the TextRank-selected version retains **586**, with **13,792 word occurrences** in total. Every speech retains at least **214** selected-word occurrences. Some of the 705 selected terms are removed by the common two-speech threshold.
+
+### Fit Wordfish and draw the positions
+
+Wordfish uses differences in word counts to estimate one relative position per speech. `set.seed()` repeats the same random starting conditions; its number is only a reproducibility setting. We retain seed 7197 for the original Week 8 recipe and the fixed 71914 seed for the two newer versions. `dir` sets a common orientation: Bruton below Lenihan. It supplies no human-coded support scores. Party labels identify the speakers; they do not train the model.
+
+```r
+direction <- match(c("ie_02", "ie_01"), speeches$doc_id)
+set.seed(7197)
+wf_original <- textmodel_wordfish(dfm_original, dir = direction,
+                                  dispersion = "poisson")
+set.seed(71914)
+wf_pos <- textmodel_wordfish(dfm_pos, dir = direction,
+                             dispersion = "poisson")
+set.seed(71914)
+wf_keywords <- textmodel_wordfish(dfm_keywords, dir = direction,
+                                  dispersion = "poisson")
+keyword_plot <- textplot_scale1d(wf_keywords,
+  doclabels = paste(speeches$speaker, speeches$party, sep = " · "))
+print(keyword_plot)
+cor(wf_pos$theta, wf_keywords$theta, method = "spearman")
+```
+
+![Wordfish positions from a shared POS and TextRank vocabulary.](../assets/results/keyword-wordfish.png){fig-alt="Fourteen Irish budget speeches on a common relative Wordfish ruler, with points and model-based uncertainty intervals."}
+
+**Read the plot:** each point is one speech's estimated position. Horizontal bars show approximate 95% model-based intervals. Lenihan is about **2.263**, Cowen **1.919**, Gormley **0.890**, and Higgins **−1.115**. The direction is set by the anchors; a positive value does not automatically mean approval or a right-wing position. These intervals do not include uncertainty over our feature-selection choices.
+
+### Compare original words, POS filtering and TextRank on one figure
+
+We compare **within-model ranks** for the same fourteen speeches. The original, POS and TextRank panels use the same speaker rows and a 1–14 rank ruler, so we can follow one speech horizontally across the three versions. These rank panels have **no uncertainty intervals**; they show an ordering comparison, not common theta distances.
+
+The following standard `ggplot2` calls stack the three rank vectors, retain one speaker order and draw three panels:
+
+```r
+speaker_labels <- paste(speeches$speaker, speeches$party, sep = " · ")
+original_order <- speaker_labels[order(wf_original$theta)]
+comparison_ranks <- data.frame(
+  speaker_label = rep(speaker_labels, 3),
+  representation = rep(c("Original W8", "POS filter", "POS + TextRank"),
+                        each = nrow(speeches)),
+  rank = c(rank(wf_original$theta), rank(wf_pos$theta),
+           rank(wf_keywords$theta)))
+comparison_ranks$speaker_label <- factor(comparison_ranks$speaker_label,
+                                         levels = original_order)
+comparison_ranks$representation <- factor(comparison_ranks$representation,
+  levels = c("Original W8", "POS filter", "POS + TextRank"))
+three_way_plot <- ggplot(comparison_ranks, aes(rank, speaker_label)) +
+  geom_point() + facet_wrap(~ representation, nrow = 1) +
+  scale_x_continuous(breaks = c(1, 4, 7, 10, 14), limits = c(0.5, 14.5)) +
+  labs(x = "Rank within each model (1 = lower; 14 = higher)", y = NULL)
+print(three_way_plot)
+round(cor(cbind(Original = wf_original$theta, POS = wf_pos$theta,
+                TextRank = wf_keywords$theta), method = "spearman"), 3)
+```
+
+![The same speeches under original Week 8 word forms, POS content words and TextRank-selected words.](../assets/results/keyword-three-way-ranks.png){fig-alt="Three rank panels with identical speaker rows for the fourteen speeches: original word forms, POS filtering and TextRank selection."}
+
+**Read the changes carefully:** original → POS changes **lemmatization, stopword removal and the two-speech frequency rule as well as POS filtering**. This is not an isolated causal effect of POS. POS → TextRank uses the same candidate occurrence counts and chooses a smaller shared vocabulary. TextRank scores still do not enter Wordfish as count weights.
+
+**Recorded rank correlations:** original–POS **0.802**, original–TextRank **0.820**, and POS–TextRank **0.991**. For example, Burton moves **1 → 6 → 6**, Ryan **10 → 4 → 5**, and Gilmore **5 → 8 → 9** across the three stages. The later POS/TextRank selection gives very similar orderings in this run. That tells us the ordering persists; we next ask whether the words make that ordering easier to explain.
+
+### Which scale is easier to interpret?
+
+We now compare **TextRank words** with **TextRank phrases of two to five words**. These are **two actual Wordfish fits**. The earlier word model counts individual selected words; the new model counts whole adjacent phrases. We keep the same fourteen speeches, occurrence-level POS eligibility and TextRank word selection. Both count matrices retain features found in at least two speeches. TextRank scores select vocabulary; **raw occurrence counts enter Wordfish**.
+
+We continue in the same R session after the Case 1 blocks above. The complete [word–phrase comparison script](source/TextRank_Phrase_Comparison_W14.R) also includes the package imports and initial setup. The earlier three-unigram comparison remains in the collapsed reference below.
+
+#### Q01. Choose phrase names of two to five words
+
+We repeat the same TextRank calculation with `sep = "_"`. This changes the separator in phrase names, while the selected word vocabulary stays the same. An underscore joins original tokens, so a hyphen already inside a token remains distinguishable. `ngram >= 2` keeps two- to five-word phrases, using the package's default maximum of five.
+
+```r
+textrank_phrases <- textrank_keywords(words,
+  relevant = relevant, sep = "_")
+phrase_vocabulary <- subset(
+  textrank_phrases$keywords_by_ngram,
+  ngram >= 2)$keyword
+length(phrase_vocabulary)
+```
+
+```text
+[1] 2657
+```
+
+These **2,657 candidate phrase names** are a vocabulary, rather than the final count matrix. We next count eligible occurrences of those phrases in the original speeches.
+
+#### Q02. Keep original gaps and sentence boundaries
+
+We retain a word only when that **occurrence** has an eligible POS tag and its lemma is in the shared TextRank word list. Other positions receive a visible gap marker. We convert each original sentence to tokens, then remove the marker with `padding = TRUE`. This order matters because converting empty strings directly with `as.tokens()` would discard the gaps.
+
+```r
+phrase_words <- ifelse(annotation$candidate &
+  annotation$term %in% textrank_result$terms,
+  annotation$term, "__gap__")
+phrase_tokens <- as.tokens(
+  split(phrase_words, sentence_id))
+phrase_tokens <- tokens_remove(phrase_tokens,
+  "__gap__", valuetype = "fixed", padding = TRUE)
+```
+
+A gap prevents the words on either side from becoming a new phrase. Keeping sentences as separate token documents also prevents a phrase from crossing a sentence boundary.
+
+#### Q03. Count phrases in the same fourteen speeches
+
+`tokens_ngrams(n = 2:5)` creates consecutive two- to five-token features. Overlap is allowed: one three-word run can contribute its two bigrams and its complete trigram. We first count by original sentence, then use the speech ID to group those counts back into fourteen speeches. In a sentence ID such as `ie_01.1.1`, `sub()` keeps `ie_01`, the part before the first dot. We retain phrases found in at least two speeches and restore the original speech row order.
+
+```r
+phrase_tokens <- tokens_ngrams(phrase_tokens,
+  n = 2:5, concatenator = "_")
+phrase_sentence_counts <- dfm(phrase_tokens)
+docvars(phrase_sentence_counts, "speech_id") <-
+  sub("\\..*$", "", docnames(phrase_sentence_counts))
+dfm_phrases <- dfm_group(phrase_sentence_counts,
+  groups = docvars(phrase_sentence_counts, "speech_id"))
+dfm_phrases <- dfm_select(dfm_phrases,
+  pattern = phrase_vocabulary, valuetype = "fixed")
+dfm_phrases <- dfm_trim(dfm_phrases, min_docfreq = 2)
+dfm_phrases <- dfm_phrases[speeches$doc_id, ]
+dim(dfm_phrases)
+range(ntoken(dfm_phrases))
+```
+
+```text
+[1]  14 425
+[1]  17 370
+```
+
+| Representation | Speeches | Features retained | Raw retained occurrences | Fewest occurrences in one speech |
+|---|---:|---:|---:|---:|
+| TextRank words | 14 | 586 | 13,792 | 214 |
+| TextRank phrases, 2–5 words | 14 | 425 | 1,807 | 17 |
+
+The **1,807 phrase occurrences** are counts of overlapping features, rather than a count of original words. The phrase matrix is much sparser: one speech retains only **17** phrase occurrences.
+
+The earlier bigram table and this model use different counting rules. `$keywords_by_ngram` extracts adjacent selected **word strings**. Our model additionally requires the original occurrence's POS eligibility and preserves ineligible positions as gaps. Thus *public service* has **73** occurrences in the printed bigram table but **71** eligible model occurrences; *social welfare* changes from **71** to **70**. *Child benefit* remains **43** in both. [Full frequency check](results/textrank-phrase-frequency-check.csv).
+
+#### Q04. Fit a separate phrase-count model
+
+We fit new phrase parameters from `dfm_phrases`. We keep the same seed and anchor order, Bruton below Lenihan. The existing `wf_keywords` remains the individual-word fit; its coefficients are not relabelled as phrase coefficients.
+
+```r
+set.seed(71914)
+wf_phrases <- textmodel_wordfish(
+  dfm_phrases, dir = direction)
+cor(wf_keywords$theta, wf_phrases$theta,
+  method = "spearman")
+```
+
+```text
+[1] 0.4637363
+```
+
+The word and phrase document rankings have a **Spearman correlation of about 0.464**. Their ordering changes substantially. A common direction helps us read the models, but does not establish that they measure the same political construct or that one is more accurate.
+
+#### Q05. Keep the fitted parameters and their count support
+
+We create one row per fitted feature, keeping beta, psi, total occurrence count and the number of speeches containing it. The following calls use the actual word and phrase model objects we have just fitted.
+
+```r
+word_comparison <- data.frame(
+  model = "TextRank words", term = wf_keywords$features,
+  beta = wf_keywords$beta, psi = wf_keywords$psi,
+  frequency = as.numeric(colSums(dfm_keywords)),
+  documents = as.numeric(docfreq(dfm_keywords)))
+phrase_comparison <- data.frame(
+  model = "TextRank phrases (2-5 words)",
+  term = wf_phrases$features, beta = wf_phrases$beta,
+  psi = wf_phrases$psi,
+  frequency = as.numeric(colSums(dfm_phrases)),
+  documents = as.numeric(docfreq(dfm_phrases)))
+```
+
+#### Q06. Combine the two tables and choose readable labels
+
+`rbind()` joins the fitted tables. We replace underscores with spaces only for display; the feature IDs keep their original names.
+
+```r
+feature_comparison <- rbind(
+  word_comparison, phrase_comparison)
+feature_comparison$model <- factor(
+  feature_comparison$model, levels = c(
+    "TextRank words", "TextRank phrases (2-5 words)"))
+feature_comparison$label <- gsub(
+  "_", " ", feature_comparison$term, fixed = TRUE)
+```
+
+We use a support rule of **at least 20 occurrences in at least three speeches** to select labels. This affects labels only: every retained feature remains in the fitted model and grey point cloud.
+
+```r
+word_support <- subset(word_comparison,
+  frequency >= 20 & documents >= 3)
+phrase_support <- subset(phrase_comparison,
+  frequency >= 20 & documents >= 3)
+nrow(phrase_support)
+```
+
+```text
+[1] 7
+```
+
+#### Q07. Label word examples and all seven qualifying phrases
+
+For words, we choose supported examples from both beta ends and the most frequent words, then remove duplicate rows. For phrases, we label **all seven** features meeting the same support rule. This gives **13 labels** across the two panels.
+
+```r
+comparison_labels <- rbind(
+  head(word_support[order(word_support$beta), ], 2),
+  head(word_support[order(-word_support$beta), ], 2),
+  head(word_support[order(-word_support$frequency), ], 2),
+  phrase_support)
+comparison_labels <- unique(comparison_labels)
+comparison_labels$label <- gsub(
+  "_", " ", comparison_labels$term, fixed = TRUE)
+comparison_labels$model <- factor(
+  comparison_labels$model,
+  levels = levels(feature_comparison$model))
+nrow(comparison_labels)
+```
+
+```text
+[1] 13
+```
+
+#### Q08. Draw and save the two fitted parameter clouds
+
+The plot retains **1,011 feature points: 586 words and 425 phrases**. Each grey point represents a fitted feature. Blue labels make the selected examples easier to locate. Both panels share numeric display limits, while the model parameters remain separately estimated.
+
+```r
+phrase_feature_plot <- ggplot(feature_comparison,
+  aes(beta, psi)) +
+  geom_point(colour = "grey55", alpha = .25, size = 1) +
+  geom_point(data = comparison_labels,
+    colour = "#0271bb", size = 1.9) +
+  ggrepel::geom_text_repel(data = comparison_labels,
+    aes(label = label), colour = "#0271bb", size = 5.1,
+    seed = 71914, max.overlaps = Inf) +
+  facet_wrap(~ model, nrow = 1, scales = "fixed") +
+  labs(x = "Wordfish beta (discrimination)",
+    y = "Wordfish psi (baseline usage parameter)") +
+  theme_minimal(base_size = 17) +
+  theme(strip.text = element_text(face = "bold", size = 17))
+```
+
+```r
+print(phrase_feature_plot)
+dir.create("output", showWarnings = FALSE)
+ggsave("output/textrank-phrase-comparison.png",
+  phrase_feature_plot, width = 12.8, height = 5.4,
+  dpi = 180)
+```
+
+![Actual TextRank word and two- to five-word phrase Wordfish fits.](../assets/results/textrank-phrase-comparison.png){fig-alt="Two Wordfish beta–psi panels comparing 586 TextRank word features with 425 phrase features of two to five words. Six word examples and all seven phrases with at least twenty occurrences across three speeches receive blue labels."}
+
+**Read horizontally:** beta describes how a feature's use is associated with the fitted speech dimension. A value near zero offers little separation along that dimension. **Read vertically:** psi is the model's baseline-usage parameter, rather than an observed count.
+
+The phrase panel gives us recognizable topics such as *child benefit*, *social welfare* and *public service*, alongside broader wording such as *next year*. Specific wording does not automatically make a feature strongly discriminating: **child benefit (beta about −0.099)** and **social welfare (about 0.127)** are close to zero, while **public service (about 3.128)** lies farther toward the higher-beta side of this phrase fit. We still read the original sentences before attaching a political meaning to either side.
+
+**What we can conclude:** phrases can make some feature labels easier to explain, but this run does not show an automatic improvement in political scaling. It changes the counting unit, produces fewer retained occurrences and substantially changes speech ranks. Overlapping phrases also share tokens, adding dependence among features. We treat this as a sensitivity comparison and would use source reading and an independent benchmark to evaluate the intended political interpretation.
+
+**One check:** Choose one phrase near beta zero and one farther from zero. Explain the difference between a clear topic label, observed frequency and discrimination in the fitted model. Then name the original passage we should inspect. [Phrase vocabulary](results/textrank-phrase-vocabulary.csv) · [Labelled features](results/textrank-phrase-labels.csv) · [All fitted parameters](results/textrank-phrase-word-parameters.csv) · [Document positions](results/textrank-phrase-positions.csv) · [Run record](results/textrank-phrase-summary.json).
+
+:::: {.callout-note collapse="true"}
+## Earlier reference: three unigram feature recipes
+
+We now compare the **words that help us describe each fitted scale**. Each grey dot is one model feature. The panels use common numeric plot limits so that the display is consistent, but the three models are still estimated separately. These limits are a visual reference, not shared political measurement units.
+
+For readable examples, we label the two lower-beta and two higher-beta words among terms occurring **at least 20 times in at least three speeches**, plus the shared words *tax* and *government*. This rule chooses **labels only**. All **7,031 feature points** remain visible and all three fitted models are unchanged.
+
+```r
+word_parameters <- rbind(
+  data.frame(model = "Original W8", term = wf_original$features,
+    beta = wf_original$beta, psi = wf_original$psi,
+    frequency = as.numeric(colSums(dfm_original)),
+    documents = as.numeric(docfreq(dfm_original))),
+  data.frame(model = "POS filter", term = wf_pos$features,
+    beta = wf_pos$beta, psi = wf_pos$psi,
+    frequency = as.numeric(colSums(dfm_pos)),
+    documents = as.numeric(docfreq(dfm_pos))),
+  data.frame(model = "POS + TextRank", term = wf_keywords$features,
+    beta = wf_keywords$beta, psi = wf_keywords$psi,
+    frequency = as.numeric(colSums(dfm_keywords)),
+    documents = as.numeric(docfreq(dfm_keywords))))
+word_parameters$model <- factor(word_parameters$model,
+  levels = c("Original W8", "POS filter", "POS + TextRank"))
+# The supplied table records the label choices, not a new model fit.
+interpretation_keys <- read.csv("lab/results/keyword-interpretation-words.csv",
+                                stringsAsFactors = FALSE)
+interpretation_words <- merge(word_parameters,
+  interpretation_keys[c("model", "term", "role")], by = c("model", "term"))
+interpretation_plot <- ggplot(word_parameters, aes(beta, psi)) +
+  geom_point(colour = "grey60", alpha = 0.2, size = 0.8) +
+  geom_point(data = interpretation_words, colour = "#0271bb", size = 1.6) +
+  ggrepel::geom_text_repel(data = interpretation_words, aes(label = term),
+                          colour = "#0271bb", seed = 71914, max.overlaps = Inf) +
+  facet_wrap(~ model, nrow = 1, scales = "fixed") +
+  labs(x = "Word association with the fitted scale (beta)",
+       y = "Model baseline word usage (psi)")
+print(interpretation_plot)
+```
+
+`merge()` connects each saved label choice to the corresponding word in our current fitted parameters. The complete R script also shows the `subset()`, `order()` and `head()` calls that rebuild the label choices if we change the inputs.
+
+![Comparison of substantively interpretable word examples under the three feature recipes.](../assets/results/keyword-three-way-interpretation.png){fig-alt="Three Wordfish word-parameter panels on common numeric plot limits, with all 7031 features visible and supported low-side and high-side word examples labelled."}
+
+**Read horizontally:** beta tells us which side of the fitted document dimension is associated with a word's use; it is not positive or negative sentiment. **Read vertically:** psi is the model's baseline-usage parameter, not an observed raw count. We use the labelled examples to ask: **can we name the policy or rhetorical contrast in ordinary language?**
+
+| Recipe | Lower-beta examples | Higher-beta examples | Our first substantive reading |
+|---|---|---|---|
+| Original W8 | bank; taoiseach | reductions; review | Banking and leadership references versus adjustments and administrative review. |
+| POS filter | alternative; speak | review; level | Some words concern a policy choice, while others are general speech or administrative wording. |
+| POS + TextRank | alternative; carer | review; detail | *Carer* names a concrete welfare topic, but the higher-side examples remain broad administrative words. |
+
+**What we learn here:** the original labels already include recognizable banking and leadership references. The filtered vocabularies give us fewer features to inspect, but their two sides are not automatically more coherent. The 586-feature TextRank vocabulary is shorter, yet these examples add **little obvious substantive clarity** over the POS version. We still have to explain broad words such as *speak*, *level*, *review* and *detail*. A more compact list does not automatically give us a clearer policy contrast. We return to the original passages to decide whether our tentative description fits the speeches. [Labelled words and their counts](results/keyword-interpretation-words.csv) · [All word parameters](results/keyword-three-way-word-weights.csv).
+
+::: {.callout-note collapse="true"}
+### Optional reference — Follow the same shared words
+
+The earlier shared-word figure tracks *tax*, *welfare*, *government*, *alternative* and *innovation*, with *not* available only in the original recipe. It uses separate axis ranges for each panel. The [complete R script](source/Irish_Budget_Keywords_W14.R) retains its plotting code. This is a reference view; the main interpretability comparison above uses supported low/high examples and common plot limits.
+
+![Optional shared-word view of the three Wordfish parameter clouds.](../assets/results/keyword-three-way-features.png){fig-alt="Optional free-axis Wordfish word-parameter panels with the same selected shared-word examples."}
+
+TextRank centrality asks whether a word is well connected; Wordfish discrimination describes its association with the fitted speech scale. Those are different questions. A rare extreme-beta word need not be the most helpful word for describing a policy contrast.
+:::
+
+**One check:** Choose a panel, describe its lower-versus-higher word contrast, and name one source passage we should read next. [Selected vocabulary](results/keyword-selected-vocabulary.csv) · [Model sizes](results/keyword-matrix-sizes.csv) · [Three-way positions](results/keyword-three-way-positions.csv) · [Rank correlations](results/keyword-three-way-correlations.csv) · [Positions](results/keyword-positions.csv) · [Run record](results/keywords-summary.json).
+
+TextRank also reports adjacent word runs through `textrank_result$keywords` and `$keywords_by_ngram`. Examples such as *public-service*, *social-welfare* and *child-benefit* introduce phrase output; the new word–phrase fit above counts such features in its own matrix. **These earlier three fitted recipes use individual words from `$terms`.** Adjacent runs are not automatically dependency-based compound nouns; the supplied annotation used `parser = "none"`.
+
+::::
+
+## Case 2. Hate speech in Taiwan political comments {#case-hate}
+
+**16:50–17:05 · about 15 minutes.** We return to the Taiwan political comments used in Week 6. Our question is: **which words differ between the two human reference groups, and how does their context change?** We compare **209 HateSpeech** and **1,759 NonHateSpeech** comments. We describe their wording using the supplied labels. We do not train a classifier.
+
+<div role="img" aria-label="Human reference labels and prepared Chinese words to keyness, whole-comment cooccurrence and original text" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Reference labels + Chinese words</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Raw counts + keyness</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Whole-comment cooccurrence</span><span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Read the original comment</span>
+</div>
+
+Copy every Case 2 slide block in order, including the word rates, common display selection and both plotting calls. The exact companion is [Slide_Case2_W14.R](source/Slide_Case2_W14.R). The examples below explain the main calculations. We retain the original Chinese text as data and use English for the instructions. [Source and preparation notes](data/taiwan-hate/README.md).
+
+### H01. Read the reference labels and prepared words
+
+The study is **Wang, Day and Wu (2022), “Political Hate Speech Detection and Lexicon Building: A Study in Taiwan,” IEEE Access**. The supplied validation files contain final human reference categories. The earlier Week 6 preparation removed duplicate texts and conflicting duplicates, leaving **1,968 comments**. Their `source` values identify the original BERT/Lexicon files, rather than a model prediction.
+
+We read the original comments and a separate prepared word file, then align them by `doc_id`. Chinese usually has no spaces between words. The saved segmentation supplies those boundaries and keeps listed political names together. Students can inspect both the original wording and its token sequence without installing or rerunning a tokenizer.
+
+```r
+hate_data <- read.csv("lab/data/taiwan-hate/reference.csv",
+                      stringsAsFactors = FALSE)
+hate_segments <- read.csv("lab/data/taiwan-hate/tokens.csv",
+                          stringsAsFactors = FALSE)
+hate_data$tokens <- hate_segments$tokens[
+  match(hate_data$doc_id, hate_segments$doc_id)]
+hate_data$group <- factor(hate_data$label,
+  levels = c("NonHateSpeech", "HateSpeech"))
+table(hate_data$group)
+head(hate_data[c("doc_id", "label", "text", "tokens")], 2)
+```
+
+**Expected group counts:** `NonHateSpeech = 1759`; `HateSpeech = 209`. These are selected validation materials. Their balance does not estimate how common hate speech is in Taiwan. We preserve the final categories rather than reconstructing them from individual coder scores.
+
+### H02–H03. Count words and compare their relative use
+
+`strsplit()` reads the supplied spaces. `as.tokens()` preserves these word units, and `dfm()` counts them. Each row is one complete comment. We group the counts by the human reference label before calculating keyness.
+
+```r
+library(quanteda)
+library(quanteda.textstats)
+library(ggplot2)
+hate_words <- strsplit(hate_data$tokens, " ", fixed = TRUE)
+names(hate_words) <- hate_data$doc_id
+hate_tokens <- as.tokens(hate_words)
+hate_counts <- dfm(hate_tokens)
+hate_group_counts <- dfm_group(hate_counts, groups = hate_data$group)
+hate_token_n <- ntoken(hate_group_counts)
+hate_keyness <- textstat_keyness(hate_group_counts,
+  target = which(docnames(hate_group_counts) == "HateSpeech"),
+  measure = "lr")
+hate_keyness$p <- NULL
+hate_keyness$hate_per_1000 <- 1000 * hate_keyness$n_target /
+  hate_token_n["HateSpeech"]
+hate_keyness$nonhate_per_1000 <- 1000 * hate_keyness$n_reference /
+  hate_token_n["NonHateSpeech"]
+```
+
+![Words distinguishing the two human-reference comment groups.](../assets/results/hate-keyness-slide.png){fig-alt="Signed keyness bars compare the same Taiwan comment sample by human reference category. Positive values indicate greater relative use in HateSpeech comments and negative values greater use in NonHateSpeech comments."}
+
+We count **5,823 word tokens** in HateSpeech comments and **31,168** in NonHateSpeech comments. *Han supporters* (`韓粉`) occurs **8.07 versus 0.71 times per 1,000 words**. We compare normalized rates because the groups contain different amounts of text. Positive signed keyness points toward the HateSpeech reference group. A word can occur in both groups.
+
+We calculate keyness from the complete count matrix, then display six words in each direction. Each displayed term has at least two Chinese characters, occurs in at least ten comments and lies outside the display stoplist. The display rule affects which bars we read, while the original token totals stay in the denominator. The chart ranks an observed sample difference. It does not supply a new hate-speech dictionary or establish that a word determines a label. [All word counts and rates](results/hate-keyness.csv).
+
+### H04. Compare neighbours of the same word
+
+Our focal word is *Taiwan* (`台灣`). We count whether each word is present at least once within a **whole original comment**. Repeating a word in one comment still contributes one presence. We match the exact token `台灣`, so `台灣人` is a different feature.
+
+```r
+hate_binary <- dfm_weight(hate_counts, scheme = "boolean")
+hate_has_taiwan <- as.numeric(hate_binary[, "台灣"]) > 0
+hate_taiwan_n <- table(hate_data$group[hate_has_taiwan])
+hate_taiwan_counts <- dfm_group(hate_binary[hate_has_taiwan, ],
+  groups = hate_data$group[hate_has_taiwan])
+hate_taiwan_rates <- 100 * as.matrix(hate_taiwan_counts) /
+  as.numeric(hate_taiwan_n[docnames(hate_taiwan_counts)])
+hate_taiwan_n
+hate_taiwan_rates[, c("主權", "支持", "國家")]
+```
+
+![The same neighbours around Taiwan under both reference labels.](../assets/results/hate-cooccurrence-slide.png){fig-alt="Paired percentages compare the same twelve neighbours among 195 NonHateSpeech and 26 HateSpeech comments containing the exact Taiwan token, using one percentage axis."}
+
+The denominators are **195 NonHateSpeech comments** and **26 HateSpeech comments** containing the exact token *Taiwan*. *Sovereignty* (`主權`) occurs in **6/195 = 3.08%** versus **7/26 = 26.92%**. *Support* (`支持`) occurs in **8/195 = 4.10%** versus **7/26 = 26.92%**. The same neighbour occupies each chart row. The connecting line helps us compare its two percentages.
+
+We select six neighbours from each direction of the observed percentage-point differences, requiring at least ten pooled shared comments and word support in at least three comments. We use that one neighbour list for both groups. This exploratory display highlights large gaps by design. The [complete table](results/hate-cooccurrence.csv) retains all terms and both raw counts. A shared comment can contain several sentences. Two words appearing together do not necessarily form a direct grammatical relation, and their joint presence does not show support or opposition.
+
+We also check length. The Taiwan-containing comments average **40.04 words** in NonHateSpeech and **103.27 words** in HateSpeech. Longer comments offer more chances for words to co-occur. Converting the group totals to percentages does not remove that difference. The small HateSpeech denominator means a few comments can change a percentage substantially.
+
+### H05. Read the original claim before interpreting it
+
+```r
+hate_kwic <- kwic(hate_tokens, pattern = "台灣", window = 10,
+                  valuetype = "fixed")
+head(hate_kwic, 6)
+hate_examples <- subset(hate_data,
+  doc_id %in% c("lexicon_0432", "lexicon_0514"))
+hate_examples[c("doc_id", "source", "label", "text")]
+```
+
+The context window helps us find relevant wording. We then use its `doc_id` to read the complete original comment beside its reference label. Ask **who is targeted, what is said about them, and which words support our reading**. A political name, a country term or criticism alone cannot explain the annotation.
+
+We can read two short comments that both contain *Taiwan*:
+
+| Reference label and ID | Complete original comment | English translation |
+|---|---|---|
+| NonHateSpeech · `lexicon_0432` | 台灣是自由民主的國家 | Taiwan is a free and democratic country. |
+| HateSpeech · `lexicon_0514` | 死回去香港啦！不要來污染台灣 | Go back to Hong Kong! Don't come and pollute Taiwan. |
+
+The first describes Taiwan's political character. The second tells an outsider to leave and describes their presence as pollution. The target and hostile exclusion help explain the reference label. Both comments use *Taiwan*, so that word by itself cannot distinguish them. The translations help us discuss the original Chinese wording in English.
+
+The slide examples retain their original wording and source IDs. [Source examples](results/hate-source-examples.csv) · [Sample and length checks](results/hate-sample-summary.csv) · [Run record](results/hate-run-metadata.json).
+
+**One written check:** Choose a displayed word and report its two rates with their denominators. Read one complete source comment containing that word and explain how the context changes its meaning. State one limitation of the sample or the co-occurrence unit.
+
+## Case 3. Who and where are mentioned? {#case2}
+
+<span id="ner"></span>
+
+**17:05–17:15 · about 10 minutes.** We return to the fourteen Irish budget speeches from Case 1. We first review person aliases, then count **LOC geographical-name candidates**. The same saved NER table supplies both PER and LOC spans. We inspect source sentences before interpreting the counts.
+
+<div role="img" aria-label="Case 3: original sentences to person and location candidates, source review and counts" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Original sentences</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">PER and LOC candidates</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Review identity and context</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Count mentions and source coverage</span>
+</div>
+
+**Purpose:** Count a person consistently across aliases, then describe which predicted geographical-name strings occur in the speeches.
+
+Copy the Case 3 blocks in slide order. We read cached model spans and the manual alias-review table, join them with `merge()` and calculate the mention counts ourselves. The matching code is in [Slide_Case34_W14.R](source/Slide_Case34_W14.R).
+
+```r
+ner_spans <- read.csv("lab/results/people-ner-all-spans.csv")
+ner_people <- subset(ner_spans, tag == "PER")
+alias_review <- read.csv("lab/results/people-alias-review.csv")
+stopifnot(!anyDuplicated(alias_review$entity))
+reviewed_mentions <- merge(ner_people, alias_review,
+  by = "entity", all.x = TRUE, sort = FALSE)
+ahern <- subset(reviewed_mentions,
+  decision == "include" & person_id == "bertie_ahern")
+as.data.frame(table(ahern$entity))
+nrow(ahern)
+```
+
+**Selected recorded output:**
+
+```text
+       entity    person_id decision
+        Ahern bertie_ahern  include
+ Bertie Ahern bertie_ahern  include
+
+         Var1 Freq
+        Ahern    1
+ Bertie Ahern    4
+
+[1] 5
+```
+
+**Source check:** In **ie_08_p31_s180**, Gilmore refers to “Professor Ahern” alongside McCreevy and Brian Cowen. The review uses this wording and the explicit full-name passages (**ie_03_p11_s50**, **ie_06_p5_s21**, **ie_06_p15_s84**, **ie_09_p2_s9**) to link the surname to **Bertie Ahern**. We preserve those source IDs in `context_ids` and retain `review_basis` beside each decision.
+
+**What we say:** “One surname mention and four full-name mentions become five mentions of the same reviewed person.” We do not automatically merge an ambiguous surname such as Kennedy or an office title such as Taoiseach. The worked review retains **70 mentions of 33 politicians across all fourteen speeches**. This is a teaching review, not an independently coded validation set, and excluded candidates are not all NER mistakes. Counts describe attention in these texts, not approval or influence.
+
+**One check:** Why would counting distinct strings undercount Bertie Ahern's mentions? [Alias decisions](results/people-alias-review.csv) · [Original wording with model labels](results/ner-case-highlighted-examples.html). The separate six-sentence NER demonstration contains 16 spans and 12 strings; its frequencies are a different population.
+
+### N02. Count geographical-name candidates
+
+We now keep rows with the model label **LOC**, which means location. We reuse the saved `flair/ner-english-fast` output from **9 December 2026**. We calculate new counts and a plot from these rows in R. No additional package, model download or geocoding is needed beyond the tools already loaded.
+
+Our question is: **which exact LOC strings appear most often, and in how many source sentences and speeches?** A name can recur inside one sentence. We therefore keep mention totals and distinct-source coverage beside one another. The [standalone LOC script](source/Geographical_Terms_W14.R) contains the same standard calls.
+
+In this saved NER table, `doc_id` identifies the source sentence and `text_id` contains its full text. We recover the speech ID from the part of `doc_id` before `_p`.
+
+#### Select LOC and count complete spans
+
+```r
+library(ggplot2)
+ner_spans <- read.csv(
+  "lab/results/people-ner-all-spans.csv")
+ner_locations <- subset(ner_spans, tag == "LOC")
+ner_locations$speech_id <- sub(
+  "_p.*", "", ner_locations$doc_id)
+nrow(ner_locations)
+length(unique(ner_locations$entity))
+# [1] 226
+# [1] 96
+
+location_counts <- as.data.frame(
+  table(ner_locations$entity))
+names(location_counts) <- c("location", "mentions")
+location_counts$location <- as.character(
+  location_counts$location)
+location_counts <- location_counts[
+  order(-location_counts$mentions,
+        location_counts$location), ]
+head(location_counts, 10)
+```
+
+Each row in `ner_locations` is one saved predicted span. The result has **226 LOC spans with 96 exact written forms**, in **148 distinct sentences across 13 of the fourteen speeches**. We preserve names such as *Northern Ireland*, *UK*, *United Kingdom* and *Britain* as separate strings. We have not merged them into place IDs or assigned map coordinates.
+
+#### Add sentence and speech coverage
+
+```r
+location_sentence_rows <- unique(
+  ner_locations[c("entity", "doc_id")])
+location_sentence_n <- as.data.frame(
+  table(location_sentence_rows$entity))
+names(location_sentence_n) <-
+  c("location", "sentences")
+location_speech_rows <- unique(
+  ner_locations[c("entity", "speech_id")])
+location_speech_n <- as.data.frame(
+  table(location_speech_rows$entity))
+names(location_speech_n) <- c("location", "speeches")
+
+location_counts <- merge(
+  location_counts, location_sentence_n,
+  by = "location", sort = FALSE)
+location_counts <- merge(
+  location_counts, location_speech_n,
+  by = "location", sort = FALSE)
+location_counts <- location_counts[
+  order(-location_counts$mentions,
+        location_counts$location), ]
+head(location_counts, 10)
+```
+
+`unique()` keeps one row per name and sentence, or per name and speech. `table()` counts those rows. `merge()` places both coverage measures beside the raw span count.
+
+| Predicted LOC string | Mentions | Distinct sentences | Speeches |
+|---|---:|---:|---:|
+| Ireland | 73 | 73 | 11 |
+| Border | 8 | 7 | 4 |
+| Europe | 8 | 8 | 4 |
+| Britain | 5 | 4 | 4 |
+
+*Border* appears twice in one source sentence, so its eight mention rows cover seven sentences. The three columns answer different questions. The number of speeches with a model match describes the saved extraction; an unmatched speech may still contain geography that the model missed.
+
+#### Draw the ranking and read its source
+
+```r
+location_top <- head(location_counts, 10)
+location_top$location <- factor(
+  location_top$location,
+  levels = rev(location_top$location))
+location_plot <- ggplot(
+  location_top, aes(mentions, location)) +
+  geom_col(fill = "#307a9b", width = 0.7) +
+  geom_text(aes(label = mentions),
+    hjust = -0.2, size = 5) +
+  labs(x = "Predicted LOC spans", y = NULL) +
+  theme_minimal(base_size = 18) +
+  theme(panel.grid.major.y = element_blank())
+print(location_plot)
+
+dir.create("output", showWarnings = FALSE)
+ggsave("output/location-mentions.png",
+  location_plot, width = 10, height = 4.8)
+location_examples <- subset(ner_locations,
+  doc_id %in% c("ie_01_p20_s52", "ie_03_p4_s23",
+                "ie_08_p10_s80") &
+  entity %in% c("Ireland", "Sainsburys", "Lisbon"))
+location_examples[
+  c("doc_id", "entity", "score", "text_id")]
+```
+
+![The ten most frequent exact strings tagged LOC by the model.](../assets/results/loc-mentions.png){fig-alt="Bar chart of predicted LOC span counts for the ten most frequent written forms, led by Ireland with 73. These are model candidates requiring source review."}
+
+The chart ranks **predicted LOC strings**. We use the ten highest span counts, with alphabetical ordering for ties. It describes this extraction, rather than a validated list of distinct places, their political importance or the speaker's attitude toward them.
+
+| Source check | Original wording | Worked reading |
+|---|---|---|
+| Ireland · `ie_01_p20_s52` | “The single currency has provided huge protection and support to Ireland in the current crisis.” | A direct geographical reference. |
+| Sainsburys · `ie_03_p4_s23` | “… queue in ASDA in Enniskillen and Sainsburys in Newry.” | Sainsburys can name the physical shop in Newry here. We retain it as a LOC candidate, at a different geographical level from a country or city. |
+| Lisbon · `ie_08_p10_s80` | “Just as we supported the Government on Lisbon because it was right for the country …” | Lisbon refers to the treaty in this sentence. |
+
+Sainsburys receives a model score of **0.992**, and this Lisbon span receives **0.996**. The score does not define the geographical level or the use of the name. We can retain a physical shop under a broad location definition. If our research question concerns countries or cities only, we first define and review those categories separately. Lisbon shows why we also inspect whether a place name directly refers to a place in that sentence. These three readings illustrate review; they do not validate every LOC candidate.
+
+**One check:** Explain why the Border mention and sentence totals differ. Then choose a LOC string from the chart, find its source wording and say what further review is needed before treating it as a geographical reference. [All candidate counts](results/loc-counts.csv) · [Three worked source checks](results/loc-examples.csv) · [LOC run record](results/loc-summary.json).
+
+## Case 4. Immigration in R: connect flaiR to conText {#case4}
+
+**17:15–17:25 · about 10 minutes.** We adapt the [flaiR + conText tutorial](https://davidycliao.github.io/flaiR/articles/tutorial.html#extending-contexts-embedding-regression), *Extending conText's Embedding Regression*. Our main question is: **how do embeddings produced through flaiR become inputs to conText in R?** We use the words around *immigration* to follow that connection and inspect the objects passed between the packages.
+
+![From flaiR word vectors to matching conText inputs and object checks in R.](../assets/methods/flair-context-flow.svg){fig-alt="flaiR loads FastText through WordEmbeddings and extracts a 500 by 300 R word matrix with process_embeddings. conText estimates a matching 300 by 300 transformation from corpus co-occurrences and these vectors. Target contexts, the word matrix and the transformation feed dem and conText; we inspect dimensions and source IDs."}
+
+We read the flow chart in the same four steps as the slides:
+
+1. **Get word vectors through flaiR.** We load static FastText with `WordEmbeddings`, place our words in a Flair `Sentence`, embed them and use `process_embeddings()` to bring the numerical matrix into R.
+2. **Estimate a matching transformation.** Matrix row names identify words and columns contain their vector coordinates. `compute_transform()` uses corpus co-occurrences and these same vectors to estimate a matching transformation. We prepare both tables before class and read them together in R.
+3. **Build a context matrix.** We find *immigration* and the six token positions on each side. `dem()` combines the available nearby word vectors and applies the transformation. We inspect its context rows, coordinate columns and attached source information.
+4. **Pass the inputs to conText.** We give `conText()` the same word matrix and transformation through `pre_trained` and `transform_matrix`. Its `data` argument receives the full prepared tokenized corpus; the formula `immigration ~ party + gender` identifies the target and metadata fields. We check the returned object's structure.
+
+
+**Purpose:** Follow the handoff from a Flair model through flaiR to an R word-vector matrix, then pass that matrix and its matching transformation to `dem()` and `conText()`.
+
+### Step 1. Bring Flair word vectors into R
+
+**flaiR supplies the bridge; conText uses the resulting numerical matrix.** `flaiR::flair_data()$Sentence` gives us Flair's text container, and `flaiR::flair_embeddings()$WordEmbeddings` gives us the model loader. Calling `$embed(sentence)` attaches word vectors to the tokens. `flaiR::process_embeddings(sentence)` extracts them into an R matrix: **word names as rows, vector coordinates as columns**.
+
+We use **static FastText vectors**. The prepared matrix contains **500 words × 300 coordinates**. We can hand this matrix to conText through its `pre_trained` argument. conText does not need the original Python model once these numerical inputs are ready.
+
+The preparation calls below show how the connection works. They are **optional preparation reference**; our guided R route starts with the prepared CSV files in Step 2.
+
+::: {.callout-note collapse="true"}
+## Optional preparation: from flaiR to conText
+
+We need a working Flair Python environment, with R already connected to it through reticulate. The first snippet shows the standard `en-news` alias; it can download the model if the model is not cached. Our supplied tables were prepared with the equivalent local cached FastText file. The complete [preparation script](source/Immigration_Preparation_W14.R) selects that environment, checks the local cache and prepares the corpus without a download.
+
+**A. Load the model, embed the words and extract an R matrix.** The loader creates a model object. `$embed()` then attaches vectors to the sentence's tokens; `process_embeddings()` moves those numbers into an R matrix.
+
+```{.r .preparation-code}
+Sentence <- flaiR::flair_data()$Sentence
+WordEmbeddings <- flaiR::flair_embeddings()$WordEmbeddings
+embedding <- WordEmbeddings("en-news")
+
+data("cr_glove_subset", package = "conText")
+vocabulary <- rownames(cr_glove_subset)
+sentence <- Sentence(paste(vocabulary, collapse = " "),
+  use_tokenizer = FALSE)
+embedding$embed(sentence)
+fasttext_from_flair <- flaiR::process_embeddings(sentence)
+dim(fasttext_from_flair)
+```
+
+The supplied preparation gives **500 × 300**: one row per vocabulary word and 300 numbers per row. We borrow only the 500 **word names** from `cr_glove_subset`; the numbers here come from FastText. `use_tokenizer = FALSE` keeps those supplied words as the tokens. Joining this vocabulary is suitable for this **static** lookup. To use contextual Flair or BERT meaningfully, we would embed real source sentences or passages and define a compatible context-based analysis separately.
+
+**B. Learn a matching transformation with conText.** After E02b has created `toks_clean`, we form a co-occurrence matrix from that same corpus and pass our exported FastText matrix to `compute_transform()`.
+
+```{.r .preparation-code}
+toks_fcm <- quanteda::fcm(toks_clean,
+  context = "window", window = 6L,
+  count = "frequency", tri = FALSE)
+ft_transform_from_flair <- conText::compute_transform(
+  toks_fcm, pre_trained = fasttext_from_flair,
+  weighting = "log")
+dim(ft_transform_from_flair)
+```
+
+The matching transformation has **300 × 300** entries. We prepare it from the same corpus and FastText coordinate system, then save both inputs as the two CSVs used in E01b. The full preparation script includes the export calls.
+
+**C. Use the pair in R.** `dem()` and `conText()` both receive the word matrix as **`pre_trained = fasttext`** and the matching mapping as **`transform_matrix = ft_transform`**, with **`transform = TRUE`**. Their text inputs differ: `dem()` receives the extracted context DFM, while `conText()` receives the full prepared tokenized corpus and constructs its target contexts internally. We do not pass the output of `dem()` as `conText()`'s `data`. E03 and E04 show these actual classroom calls.
+
+:::
+
+::: {.callout-note collapse="true"}
+## Optional reference: other embedding families
+
+Flair supports several model families through the same flaiR bridge. These are model choices for later work, rather than additional models we run in this case.
+
+| Flair class available through flaiR | What it represents | Typical model examples |
+|---|---|---|
+| `WordEmbeddings` | Static word vectors: the same written word has the same vector across contexts. | GloVe; FastText |
+| `FlairEmbeddings` | Context-sensitive vectors from character language models. | Forward/backward Flair language models |
+| `TransformerWordEmbeddings` | Context-sensitive token vectors from a Transformer. | BERT and other supported Hugging Face models |
+
+Changing families can change dimensions, tokenization and the use of context. We prepare real contextual inputs and a suitable analysis for that representation; sharing an R interface does not make the vectors or transformations interchangeable.
+
+:::
+
+The **eight core R packages** include `conText`; `flaiR` and its Python environment are needed only to regenerate the FastText inputs. The [input notes](data/immigration/README.md) record how those tables were prepared. Keep the supplied W14 folder and run the code in order. The [integration workflow script](source/Immigration_Embedding_W14.R) and generated [Cases 3–4 slide companion](source/Slide_Case34_W14.R) provide catch-up routes.
+
+::: {.callout-note collapse="true"}
+## How we adapt the tutorial
+
+We use one embedding setup for the classroom analysis. The tutorial also explores other models; the table below records the choices behind our supplied inputs and outputs.
+
+| Choice | Our classroom version |
+|---|---|
+| Target word | We use exact **`immigration`** in both context extraction and regression. The tutorial's broader `immigr*` search also captures related forms, so it can produce a different set of contexts. |
+| Word positions | We use `padding = TRUE` from the first stopword removal onward, keeping gaps when we select the vocabulary too. |
+| FastText model | We use **`en-news`**, the English news vectors. `en-crawl` names a different FastText model. Our 500 vocabulary names come from `cr_glove_subset`; their numerical vectors come from FastText. |
+| Contextual alternatives | We introduce Flair and BERT as model choices. A meaningful contextual analysis embeds actual source sentences or passages; joining vocabulary words into an artificial sentence does not preserve their original contexts. |
+
+We keep these choices fixed when preparing the objects. A different target, model or preprocessing route requires compatible inputs and a matching transformation.
+
+:::
+
+### Step 2. Read the texts and matching inputs
+
+#### E01a. Read the texts and their metadata
+
+We read one row per supplied Congressional Record document. This teaching sample contains **400 documents**, with **100 in each party-by-gender cell**. The source package has already lowercased and prepared these texts; we preserve that supplied wording unchanged, rather than describe it as a pristine transcript. `doc_id` lets us return from a context window to its full source. Party and gender are the covariates carried into the regression.
+
+```r
+library(quanteda)
+library(conText)
+library(ggplot2)
+quanteda_options(threads = 1)
+congress <- read.csv(
+  "lab/data/immigration/congress-sample.csv")
+nrow(congress)
+table(congress$party, congress$gender)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+[1] 400
+   
+      F   M
+  D 100 100
+  R 100 100
+```
+
+#### E01b. Read the matching FastText inputs
+
+We read two prepared tables with different jobs:
+
+| Input | What it does | Dimensions printed below |
+|---|---|---|
+| `fasttext` | A dictionary of numbers: each row is a word, and its 300 columns give that word's fixed vector. | 500 words × 300 coordinates |
+| `ft_transform` | A learned adjustment applied to the average of nearby word vectors when we build a context vector. conText estimated it from our corpus and these same FastText vectors. | 300 × 300 |
+
+**Why must they match?** Think of the word vectors as a map of words. The transformation was learned for this particular map. Another embedding model places words differently, so its transformation may not fit—even if it also has 300 rows and 300 columns. We keep the supplied tables together. **Flair supplies the word vectors; conText learns and applies the transformation.** Neither table is a set of regression coefficients.
+
+Both files are already prepared. This code reads them and checks their dimensions; it does not download or run a neural model. The first CSV column preserves the row labels. **`row.names = 1` restores the word names in `fasttext`, so conText can match text features to their vectors.** `as.matrix()` restores the numerical matrix expected by `pre_trained`.
+
+```r
+fasttext <- as.matrix(read.csv(
+  "lab/data/immigration/fasttext-subset.csv",
+  row.names = 1, check.names = FALSE))
+ft_transform <- as.matrix(read.csv(
+  "lab/data/immigration/fasttext-transform.csv",
+  row.names = 1, check.names = FALSE))
+dim(fasttext)
+dim(ft_transform)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+[1] 500 300
+[1] 300 300
+```
+
+### Step 3. Build context vectors
+
+#### E02a. Tokenize without inventing neighbours
+
+We create a corpus carrying the document metadata. We keep the unfiltered token object for source checking. When removing stopwords for analysis, `padding = TRUE` leaves empty positions, so separated words do not become neighbours.
+
+```r
+cr <- corpus(congress, docid_field = "doc_id",
+  text_field = "text")
+toks <- tokens(cr, remove_punct = TRUE,
+  remove_symbols = TRUE, remove_numbers = TRUE)
+toks <- tokens_tolower(toks)
+toks_clean <- tokens_remove(toks,
+  stopwords("en"), padding = TRUE)
+head(as.list(toks_clean)[[1]], 12)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+[1] "president" "rise"      "today"     "honor"     "one"       "great"    
+ [7] "leaders"   "history"   "boston"    "might"     "seem"      "describe"
+```
+
+#### E02b. Use one local vocabulary
+
+We retain features occurring at least five times across the corpus and leave their original positions in place. This same preparation is used for all groups. The printed **3,694** describes the selected corpus vocabulary, while the supplied lookup has **500 word vectors**. Only overlapping words can contribute numerical vectors; the teaching lookup is not an exhaustive semantic dictionary.
+
+```r
+feats <- featnames(dfm_trim(dfm(toks_clean),
+  min_termfreq = 5))
+toks_clean <- tokens_select(toks_clean,
+  pattern = feats, padding = TRUE)
+length(feats)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+[1] 3694
+```
+
+#### E03. Build vectors around the same target
+
+We use the exact word `immigration` and a six-token window on each side. We use that same target in the regression below. **`pre_trained = fasttext` connects the flaiR-prepared word matrix to `dem()`; `transform_matrix = ft_transform` supplies its matching transformation.** Each row of the document-embedding matrix represents one target context; its columns are embedding coordinates. Party and gender remain attached as document variables. In this run we retain **924 exact-target contexts × 300 coordinates**. A context occurrence is one row; repeated target occurrences in one source document can therefore create several rows.
+
+```r
+immig_toks <- tokens_context(toks_clean,
+  pattern = "immigration", window = 6L,
+  valuetype = "fixed")
+immig_dfm <- dfm(immig_toks)
+immig_dem <- dem(immig_dfm, pre_trained = fasttext,
+  transform = TRUE, transform_matrix = ft_transform,
+  verbose = FALSE)
+dim(immig_dem)
+head(immig_dem@docvars[c("party", "gender")], 3)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+924 instances of "immigration" found.
+[1] 924 300
+  party gender
+1     D      F
+2     D      F
+3     D      F
+```
+
+### Step 4. Pass the same inputs to conText
+
+#### E04. Call conText with the same inputs
+
+**We pass the same `fasttext` and `ft_transform` objects to `conText()` that we used in `dem()`.** `pre_trained` receives the word matrix, `transform_matrix` receives its matching transformation, and `transform = TRUE` applies that mapping. The text inputs are different:
+
+| Call | Text input |
+|---|---|
+| `dem(immig_dfm, ...)` | The DFM of extracted target contexts. |
+| `conText(..., data = toks_clean, ...)` | The full prepared tokenized corpus, from which conText constructs the target contexts internally. |
+
+We do not pass `immig_dem` into `conText()`. The formula `immigration ~ party + gender` names the target and the document variables attached to the tokenized corpus. The printed row names are a structural check that the returned object contains the expected intercept and metadata terms.
+
+```r
+set.seed(71914)
+immig_fit <- conText(immigration ~ party + gender,
+  data = toks_clean, pre_trained = fasttext,
+  transform = TRUE, transform_matrix = ft_transform,
+  window = 6L, valuetype = "fixed",
+  jackknife = FALSE, permute = FALSE,
+  verbose = FALSE)
+rownames(immig_fit)
+```
+
+**Recorded output · 11 December 2026:**
+
+```text
+[1] "(Intercept)" "party_R"     "gender_M"
+```
+
+**One check:** Explain how `process_embeddings()` turns Flair's token embeddings into the R matrix used as `pre_trained`. What does a row mean in the **500 × 300 word matrix**, and what does a row mean in the **924 × 300 context matrix**? Which function receives the context DFM, and which receives the full prepared tokenized corpus? Explain why both receive the same `fasttext` and `ft_transform` objects. Find the source party and gender fields carried into the context matrix.
+
+## Optional extensions appendix {#optional-extensions}
+
+**The required class path ends above.** These sections are reference material for later practice. They include the preparation algorithms and teaching-specific helper interfaces, which we do not walk through in the 10-minute cases. The core route above uses standard functions and prepared tables. The supplied fuller support scripts, input records, original quotations and saved outputs remain available.
+
+### Optional whole-script quick run for self-study
+
+For the exact class route, open `classroom/W14_Slide_Code.R`. The older script below is an optional extended preparation and audit route, with extra exports and checks. This is an alternative to the checkpoint-by-checkpoint classroom route.
+
+```r
+source("classroom/W14.R", echo = FALSE)
+```
+
+::: {.callout-note collapse="true"}
+## Optional detail — Setup and package versions
+
+## Setup reference {#setup-reference}
+
+### P00. Load the tools
+
+We install packages once. We load them again whenever we begin a new R session.
+
+```r
+install.packages(c(
+  "udpipe", "textrank", "quanteda", "quanteda.textmodels",
+  "quanteda.textplots", "quanteda.textstats", "ggplot2", "ggrepel", "jsonlite", "conText"
+))
+```
+
+| Tool | What we use it for |
+|---|---|
+| `udpipe` | Prepare token, lemma and POS labels; we read the supplied table in class. |
+| `textrank` | Rank candidate content words and select one shared vocabulary. |
+| `quanteda` | Build a document–feature matrix containing raw word counts. |
+| `quanteda.textmodels` | Fit Wordfish to the count matrix. |
+| `quanteda.textplots` | Draw document positions and feature-weight plots. |
+| `quanteda.textstats` | Compare word counts between the two human-labelled groups with keyness. |
+| `ggplot2` | Arrange the three model panels and export plots. |
+| `ggrepel` | Move the few selected word labels apart so they are readable. |
+| `jsonlite` | Read saved checks and save structured run settings. |
+| `conText` | Receive the flaiR-prepared word matrix and matching transformation; construct context embeddings and the regression object. |
+
+We select a block in `classroom/W14.R` and press **Cmd+Enter** on Mac or **Ctrl+Enter** on Windows. P00–P09 cover our setup and Case 1. H01–H05 compare human-reference Taiwan political comments in Case 2. We then read the saved NER tables for Case 3. The current Case 4 integration route is E01–E04 in `Immigration_Embedding_W14.R`; the older C01–C06 aligned English/German vector route below is optional. The term-network appendix requires a separate opt-in. Cases 1–3 save their figures and tables, while Case 4 checks inputs and object structures.
+
+```r
+# Install once if needed:
+# install.packages(c("udpipe", "textrank", "quanteda", "quanteda.textmodels",
+#                    "quanteda.textplots", "quanteda.textstats", "ggplot2", "ggrepel", "jsonlite"))
+suppressPackageStartupMessages({
+  library(udpipe)
+  library(textrank)
+  library(quanteda)
+  library(quanteda.textmodels)
+  library(quanteda.textplots)
+  library(ggplot2)
+  library(jsonlite)
+})
+quanteda_options(threads = 1)
+options(width = 78, digits = 4)
+package_names <- c("udpipe", "textrank", "quanteda", "quanteda.textmodels",
+                   "quanteda.textplots", "quanteda.textstats", "ggplot2", "ggrepel", "jsonlite")
+package_versions <- data.frame(
+  package = package_names,
+  version = vapply(package_names,
+    function(p) as.character(packageVersion(p)), character(1)))
+print(package_versions, row.names = FALSE)
+stopifnot(file.exists("lab/data/irish_budget2010.csv"))
+dir.create("lab/results", recursive = TRUE, showWarnings = FALSE)
+dir.create("assets/results", recursive = TRUE, showWarnings = FALSE)
+```
+
+**Selected recorded output:**
+
+```text
+package version
+              udpipe  0.8.16
+            textrank   0.3.1
+            quanteda   4.3.1
+ quanteda.textmodels  0.9.10
+  quanteda.textplots  0.96.1
+             ggplot2   4.0.2
+             ggrepel   0.9.8
+            jsonlite   2.0.0
+```
+
+**Check:** Which package supplied the POS labels, which selects keywords, which estimates the positions and which draws the plot? We should be able to identify their separate jobs.
+
+### P01. Read the same fourteen speeches
+
+Our unit is one complete speech. The politicians discussed the **2010 Irish budget on 9 December 2009**. The supplied CSV copies the Week 8 corpus and retains the original wording. It includes a unique `doc_id`, speaker and party. [Data source and fields](data/README.md).
+
+```r
+speeches <- read.csv("lab/data/irish_budget2010.csv", stringsAsFactors = FALSE)
+stopifnot(nrow(speeches) == 14L, !anyNA(speeches$text),
+          !anyDuplicated(speeches$doc_id))
+print(speeches[c("doc_id", "speaker", "party")], row.names = FALSE)
+cat("Speeches:", nrow(speeches), "\n")
+```
+
+**Selected recorded output:**
+
+```text
+doc_id  speaker party
+  ie_01  Lenihan    FF
+  ie_02   Bruton    FG
+  ie_03   Burton   LAB
+  ie_04   Morgan    SF
+  ie_05    Cowen    FF
+  ie_06    Kenny    FG
+  ie_07 ODonnell    FG
+  ie_08  Gilmore   LAB
+  ie_09  Higgins   LAB
+  ie_10    Quinn   LAB
+  ie_11  Gormley Green
+  ie_12     Ryan Green
+  ie_13    Cuffe Green
+  ie_14 OCaolain    SF
+```
+
+We keep the metadata beside the text. Party helps us describe the results, but it does not enter the Wordfish count matrix as an input feature.
+
+**Check:** Why would a unique `doc_id` work better than a speaker's name if a later dataset contained several speeches by the same person?
+
+:::
+
+::: {.callout-note collapse="true"}
+## Optional illustration — Whole POS phrases and an earlier scaling comparison
+
+## Optional alternative: count whole POS phrases {#case1-detail}
+
+
+
+This **9 December 2026** alternative compares words inside the same selected spans with whole POS phrases counted as single features. It remains optional reference, separate from the **11 December POS/TextRank primary case** above. Its saved estimates and figures retain their earlier filenames. The phrase rule is a surface POS pattern, not dependency parsing.
+
+### Load the supplied annotation
+
+UDPipe creates one row for each token. We supply the annotation table so that everyone can begin the analysis without downloading a model during class. The script reads that table by default.
+
+```r
+annotation <- read.csv("lab/data/irish_budget2010_udpipe.csv",
+  stringsAsFactors = FALSE,
+  colClasses = c(token_id = "character", head_token_id = "character"))
+stopifnot(setequal(unique(annotation$doc_id), speeches$doc_id))
+cat("Annotation rows:", nrow(annotation), "\n")
+cat("Documents:", length(unique(annotation$doc_id)), "\n")
+cat("Model: english-ewt-ud-2.5-191206; parser: none\n")
+```
+
+**Selected recorded output:**
+
+```text
+Annotation rows: 54970
+Documents: 14
+Model: english-ewt-ud-2.5-191206; parser: none
+```
+
+The table records which document and sentence each token came from. We retain those identifiers when filtering words, so that we can return to the original text later.
+
+The supplied annotation contains **54,970 token rows across fourteen speeches**.
+
+For optional fresh preparation, expand [How was the UDPipe CSV created?](#udpipe-preparation) in Case 1. It includes the model download, annotation call and `write.csv()` step, saving a new copy under `output/`.
+
+We use the supplied CSV as the input for this run. If we replace the speeches, we also regenerate the annotation rather than reuse tags for the earlier text.
+
+### Read token, lemma and upos
+
+| Column | Plain English meaning |
+|---|---|
+| `token` | A particular word or punctuation mark as it appears in the text. |
+| `lemma` | The model's proposed base form of that word. |
+| `upos` | Its Universal POS tag, such as `NOUN`, `VERB` or `ADJ`. |
+| `doc_id` | The speech containing the token. |
+| `paragraph_id`, `sentence_id` | Its location within that speech. |
+
+```r
+print(head(annotation[c("doc_id", "token", "lemma", "upos")], 12), row.names = FALSE)
+pos_counts <- as.data.frame(sort(table(annotation$upos), decreasing = TRUE))
+names(pos_counts) <- c("upos", "tokens")
+print(head(pos_counts, 10), row.names = FALSE)
+```
+
+**Selected recorded output:**
+
+```text
+doc_id         token         lemma  upos
+  ie_01          When          when   ADV
+  ie_01             I             I  PRON
+  ie_01     presented       present  VERB
+  ie_01           the           the   DET
+  ie_01 supplementary supplementary   ADJ
+  ie_01        budget        budget  NOUN
+  ie_01            to            to   ADP
+  ie_01          this          this   DET
+  ie_01         House         house  NOUN
+  ie_01          last          last   ADJ
+  ie_01         April         April PROPN
+  ie_01             ,             , PUNCT
+  upos tokens
+  NOUN  11495
+  VERB   5996
+   ADP   5960
+   DET   5855
+ PUNCT   4395
+  PRON   3952
+   ADJ   3880
+   AUX   3786
+   ADV   1995
+ CCONJ   1696
+```
+
+For example, lemmatization can group singular and plural forms under one base form. The annotation still needs checking. A word's grammatical role can change with its sentence, and the model can make mistakes.
+
+`NOUN` means a common noun. `PROPN` means a proper noun. A proper-noun tag alone does not tell us whether a name identifies a person, an organization or a place. We return to that distinction in Case 3.
+
+**Check:** Find one word in the displayed table. Read its sentence, explain its tag, and decide whether the proposed lemma looks reasonable.
+
+### How the prepared POS phrase tables were built
+
+This optional alternative starts from the supplied annotation and rebuilds phrase and token-span tables. It is independent of the primary keyword-scaling script above.
+
+We use Wordfish to compare **words inside the same selected spans** with **whole phrases counted as single features**. Keeping separate `NOUN` or `ADJ` words is a different operation from keeping an ordered phrase together.
+
+We look within each original document, paragraph and sentence. The short pattern is **`ADJ* NOUN+`**: zero or more adjectives followed by one or more common nouns, with **two to four original tokens in total**. At the earliest available start, we keep the longest valid match, then continue after it without overlap.
+
+We retain the complete POS sequence while locating spans. Punctuation, other POS categories and tokens tagged `PROPN` form boundaries. We do not first remove words and then join the remaining neighbors. This is a bounded POS-pattern heuristic, rather than a full noun-phrase parser.
+
+```r
+lexical <- subset(annotation, !is.na(upos) &
+                    !upos %in% c("PUNCT", "SYM", "NUM", "X"))
+lexical$term <- tolower(ifelse(is.na(lexical$lemma) | lexical$lemma == "_" |
+                               lexical$lemma == "", lexical$token, lexical$lemma))
+lexical <- lexical[grepl("[[:alpha:]]", lexical$term), ]
+source("lab/source/POS_Phrases_W14.R")
+boundary_checks <- check_pos_phrase_boundaries()
+phrase_result <- extract_pos_phrases(annotation, min_n = 2L, max_n = 4L)
+phrase_rows <- phrase_result$occurrences
+component_rows <- phrase_result$tokens
+stopifnot(nrow(phrase_rows) > 0L, !anyDuplicated(component_rows$source_row),
+          sum(phrase_rows$ngram) == nrow(component_rows))
+retention <- data.frame(
+  vocabulary = c("All words", "Words inside phrases", "POS phrases"),
+  feature_occurrences = c(nrow(lexical), nrow(component_rows), nrow(phrase_rows)),
+  source_tokens = c(nrow(lexical), nrow(component_rows), nrow(component_rows)),
+  unit = c("lemma unigram", "lemma unigram", "phrase"))
+print(retention, row.names = FALSE)
+print(head(phrase_rows[c("doc_id", "start_token", "end_token", "surface", "term", "upos_pattern")], 6),
+      row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+vocabulary feature_occurrences source_tokens          unit
+            All words               48844         48844 lemma unigram
+ Words inside phrases                7786          7786 lemma unigram
+          POS phrases                3564          7786        phrase
+ doc_id start_token end_token                  surface
+  ie_01           5         6     supplementary budget
+  ie_01          24        26 severe economic distress
+  ie_01          12        14        past eight months
+  ie_01          23        24        economic recovery
+  ie_01           4         5         enormous benefit
+  ie_01           8        10   main political parties
+                     term  upos_pattern
+     supplementary_budget      ADJ NOUN
+ severe_economic_distress  ADJ ADJ NOUN
+         past_eight_month ADJ NOUN NOUN
+        economic_recovery      ADJ NOUN
+         enormous_benefit      ADJ NOUN
+     main_political_party  ADJ ADJ NOUN
+```
+
+The extraction retains **3,564 phrase occurrences**, containing **7,786 source-token occurrences**, with **2,525 distinct phrase strings before frequency filtering**. The component-word and whole-phrase versions begin with exactly the same selected spans.
+
+#### Read one phrase in its original position
+
+In Lenihan's speech, **main political parties** occupies token positions **8–10** in paragraph 2, sentence 3. We can inspect the selected token rows directly:
+
+```r
+example_span <- subset(component_rows, phrase_id == "NP00006")
+print(example_span[c("doc_id", "paragraph_id", "sentence_id",
+                     "token_id", "token", "lemma", "upos")],
+      row.names = FALSE)
+```
+
+```text
+ doc_id paragraph_id sentence_id token_id     token     lemma upos
+  ie_01            2           3        8      main      main  ADJ
+  ie_01            2           3        9 political political  ADJ
+  ie_01            2           3       10   parties     party NOUN
+```
+
+The original sentence is:
+
+> It is of enormous benefit that the main political parties in this House share a common understanding of the extent of our difficulties and even if we disagree on how to solve our problems, our agreement on the amount of savings required sends a powerful signal to the rest of the world that we are able and willing to put our own house in order.
+
+The phrase version counts **`main_political_party` as one feature**. The component version counts `main`, `political` and `party` separately, using those same occurrences. The underscore keeps the phrase together in the feature table; it does not appear in the original wording.
+
+| Version | Feature unit | Role in our comparison |
+|---|---|---|
+| All words | Individual retained word lemmas from the speeches. | A broad baseline. |
+| Phrase words | Individual word lemmas from the selected phrase spans. | The main comparison for the phrase representation. |
+| POS phrases | Each selected, ordered lemma phrase as one feature. | The phrase representation. |
+
+[Phrase examples and original sentences](results/phrase-examples.csv) · [All phrase occurrences](results/phrase-occurrences.csv) · [Original token spans](results/phrase-token-spans.csv) · [Extraction checks](results/phrase-validation.csv).
+
+**Human check:** The tagger labels **Deputy Ó Caoláin** as `NOUN NOUN NOUN` in one passage, so the rule keeps it despite our boundary for `PROPN`-tagged tokens. We exclude a predicted tag, rather than guarantee that every real personal name disappears. Which examples would we flag for review before interpreting the scale?
+
+<span id="wordfish"></span>
+
+### Count the features
+
+We build one document–feature matrix for each version. Rows remain the same fourteen speeches. A cell counts an individual lemma or a complete phrase, depending on the version. We keep raw counts and retain a feature only when it occurs in **at least two speeches**.
+
+```r
+# Each feature must occur in at least two speeches, using the same rule in each fit.
+all_terms <- split(lexical$term,
+                   factor(lexical$doc_id, levels = speeches$doc_id))
+component_terms <- split(component_rows$term,
+                         factor(component_rows$doc_id, levels = speeches$doc_id))
+phrase_terms <- split(phrase_rows$term,
+                      factor(phrase_rows$doc_id, levels = speeches$doc_id))
+all_counts <- dfm_trim(dfm(as.tokens(all_terms)),
+                       min_docfreq = 2, docfreq_type = "count")
+component_counts <- dfm_trim(dfm(as.tokens(component_terms)),
+                             min_docfreq = 2, docfreq_type = "count")
+phrase_counts <- dfm_trim(dfm(as.tokens(phrase_terms)),
+                          min_docfreq = 2, docfreq_type = "count")
+counts <- list(all = all_counts, component = component_counts,
+               phrase = phrase_counts)
+matrix_sizes <- data.frame(vocabulary = names(counts),
+  documents = vapply(counts, ndoc, integer(1)),
+  features = vapply(counts, nfeat, integer(1)),
+  tokens = vapply(counts, function(x) sum(ntoken(x)), numeric(1)))
+rownames(matrix_sizes) <- NULL
+stopifnot(all(vapply(counts, function(x)
+  identical(docnames(x), speeches$doc_id) && all(ntoken(x) > 0), logical(1))))
+print(matrix_sizes, row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+vocabulary documents features tokens
+        all        14     1893  46611
+  component        14      760   6724
+     phrase        14      309   1204
+```
+
+After this rule, the component-word matrix contains **760 features and 6,724 counts**. The phrase matrix contains **309 features and 1,204 counts**. Each retains all fourteen speeches with nonempty rows.
+
+The versions start with the same selected spans, but grouping words changes feature identity and sparsity. The minimum-frequency rule can then retain different combinations of features. We examine the consequence of that whole representation choice, rather than describe the comparison as a pure causal effect of grouping.
+
+**Check:** Why can the component version retain a common word from several different phrases even when an individual complete phrase fails the two-speech rule?
+
+### Fit Wordfish to each representation
+
+We fit the same Wordfish model and use the same document order and settings. We keep **Bruton below Lenihan** to orient each scale. That ordering fixes the sign, rather than supply independently measured budget-support scores.
+
+```r
+# dir sets Bruton below Lenihan. It does not provide human position scores.
+wf_dir <- match(c("ie_02", "ie_01"), speeches$doc_id)
+fit_warnings <- character()
+fits <- lapply(counts, function(x) {
+  set.seed(71914)
+  withCallingHandlers(
+    textmodel_wordfish(x, dir = wf_dir, dispersion = "poisson"),
+    warning = function(w) fit_warnings <<- c(fit_warnings, conditionMessage(w)))
+})
+if (any(grepl("not converge", fit_warnings, ignore.case = TRUE))) {
+  stop("A Wordfish fit did not converge. Read the warning before interpreting it.")
+}
+stopifnot(all(vapply(fits, function(x)
+  all(is.finite(x$theta)) && x$theta[wf_dir[1]] < x$theta[wf_dir[2]], logical(1))))
+positions <- speeches[c("doc_id", "speaker", "party")]
+for (nm in names(fits)) {
+  positions[[paste0("theta_", nm)]] <- fits[[nm]]$theta
+  positions[[paste0("rank_", nm)]] <- rank(fits[[nm]]$theta)
+}
+orientation <- data.frame(vocabulary = names(fits),
+  Bruton = vapply(fits, function(x) x$theta[wf_dir[1]], numeric(1)),
+  Lenihan = vapply(fits, function(x) x$theta[wf_dir[2]], numeric(1)))
+print(orientation, row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+vocabulary  Bruton Lenihan
+        all -0.7063   1.960
+  component  0.4142   1.355
+     phrase  0.2503   1.773
+```
+
+These are the earlier 9 December fits of the 2009 speeches. Within this optional alternative, the focal comparison is **phrase words versus POS phrases**. The all-word baseline gives us a broader point of reference. We still need to inspect the features and source texts before interpreting any scale politically.
+
+### Read the document-position plot
+
+We reproduce the three panels from the saved theta table:
+
+```r
+source("lab/source/Wordfish_Position_Plot_W14.R")
+```
+
+![Actual Wordfish positions under three feature representations.](../assets/results/wordfish-positions.png){fig-alt="Fourteen speeches under the all-word, phrase-component-word and whole-POS-phrase representations, using a common direction and separate relative scales."}
+
+Each panel represents a **separate relative scale**, with the same Bruton-below-Lenihan direction. The rows keep a common speech order so that we can follow a speaker across panels. We do not transform theta into another range or treat distances across fits as shared political units. Zero is the scale's origin, rather than a validated neutral budget stance. The saved CSV has no standard-error columns, so the display shows points without intervals. [All estimates](results/wordfish-positions.csv).
+
+### Compare the speech rankings
+
+We first compare the **phrase words** and **whole phrases**. They use the same selected spans before feature trimming. Rank 1 is the lower end of each oriented scale.
+
+```r
+positions$rank_gap <- abs(positions$rank_component - positions$rank_phrase)
+rank_changes <- positions[order(-positions$rank_gap, positions$doc_id), ]
+rank_columns <- c("speaker", "party", "rank_all", "rank_component", "rank_phrase", "rank_gap")
+print(rank_changes[rank_columns], row.names = FALSE)
+rank_correlations <- cor(positions[c("theta_all", "theta_component", "theta_phrase")],
+                         method = "spearman")
+print(round(rank_correlations, 3))
+```
+
+**Recorded output:**
+
+```text
+speaker party rank_all rank_component rank_phrase rank_gap
+ OCaolain    SF        8             11           4        7
+    Cuffe Green       11              6          12        6
+    Kenny    FG        5              5          10        5
+   Morgan    SF        9              7           3        4
+ ODonnell    FG        6             12           8        4
+   Burton   LAB        4              4           6        2
+  Higgins   LAB        1              3           5        2
+  Lenihan    FF       14             14          13        1
+   Bruton    FG        3             10          11        1
+    Cowen    FF       13             13          14        1
+  Gormley Green       12              8           7        1
+  Gilmore   LAB        7              9           9        0
+    Quinn   LAB        2              1           1        0
+     Ryan Green       10              2           2        0
+                theta_all theta_component theta_phrase
+theta_all           1.000           0.534        0.424
+theta_component     0.534           1.000        0.662
+theta_phrase        0.424           0.662        1.000
+```
+
+![Rankings using separate phrase words and whole POS phrases.](../assets/results/wordfish-ranks.png){fig-alt="Fourteen speeches compared by their component-word and whole-phrase Wordfish ranks."}
+
+The recorded Spearman rank correlation is **0.662**. **OCaolain moves from rank 11 to rank 4**, a gap of seven places. Cuffe moves from **6 to 12**, and Kenny from **5 to 10**. These changes show sensitivity to representation and the resulting feature selection. They do not establish which version measures budget support better.
+
+**Check:** Which rankings remain the same? What independent evidence would help us evaluate the intended political interpretation?
+
+### Read the phrases distinguishing positions
+
+We inspect the phrase model's feature loadings, `beta`, along with each phrase's count and number of speeches. A loading describes the fitted association between that feature's expected use and the model's dimension.
+
+```r
+word_weights <- do.call(rbind, lapply(names(fits), function(nm) {
+  m <- fits[[nm]]
+  data.frame(vocabulary = nm, term = m$features, beta = m$beta, psi = m$psi,
+    frequency = as.numeric(colSums(counts[[nm]])),
+    documents = as.numeric(docfreq(counts[[nm]])))
+}))
+filtered_weights <- subset(word_weights, vocabulary == "phrase")
+filtered_weights <- filtered_weights[order(filtered_weights$beta), ]
+weight_examples <- rbind(head(filtered_weights, 6), tail(filtered_weights, 6))
+print(weight_examples[c("term", "beta", "frequency", "documents")], row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+term   beta frequency documents
+       tax_fugitive -5.100         5         2
+        third_level -4.647         3         2
+     fairer_society -3.971         2         2
+          tax_exile -3.927         7         3
+         other_side -3.668         3         2
+        tax_economy -3.668         3         2
+       day_spending  2.422         6         2
+     tourism_sector  2.703         4         2
+     global_economy  2.791         3         2
+       older_people  2.791         3         2
+ visitor_attraction  2.791         3         2
+       welfare_rate  3.158         4         2
+```
+
+![Phrase features at the two ends of the fitted scale.](../assets/results/wordfish-word-weights.png){fig-alt="Six negative and six positive phrase-loading examples from the POS-phrase Wordfish fit."}
+
+For example, **tax_fugitive** has a large negative loading but appears only **five times in two speeches**. **welfare_rate** appears four times in two speeches and has a positive loading. We read those contexts before assigning substantive meaning to either end.
+
+**Check:** Do these phrases capture positions, policy topics, rhetorical choices, or a mixture? We support our answer with original sentences rather than rely only on the loading size.
+
+### Return to the speech with the largest rank change
+
+The script selects the largest component-word versus whole-phrase rank difference. We read the opening of that speech, then inspect its retained phrases and original contexts.
+
+```r
+read_id <- rank_changes$doc_id[1]
+read_speaker <- rank_changes$speaker[1]
+sentence_columns <- c("doc_id", "paragraph_id", "sentence_id", "sentence")
+sentences <- unique(annotation[sentence_columns])
+read_sentences <- subset(sentences, doc_id == read_id)
+print(rank_changes[1, rank_columns], row.names = FALSE)
+cat("Opening of", read_speaker, "\n")
+cat(strwrap(paste(head(read_sentences$sentence, 3), collapse = " "), width = 75), sep = "\n")
+```
+
+**Recorded output:**
+
+```text
+speaker party rank_all rank_component rank_phrase rank_gap
+ OCaolain    SF        8             11           4        7
+Last night, the gulf between Government Deputies and those who elected
+them grew wider than ever before. The people looked on with horror as the
+members of Fianna Fáil and the Green Party applauded a savage budget that
+attacks the poor, the low-paid and the medium income earners. It was a
+budget cobbled together by economic illiterates.
+```
+
+OCaolain's rank moves from **11 to 4** in this comparison. The displayed opening clearly criticizes the budget. We use that wording to examine what the model's ordering might capture, while keeping the full speech and its phrase features available for closer reading.
+
+**Discussion:** Which parts of the budget argument do the retained phrases preserve? What information disappears when a short POS rule excludes other wording? We distinguish these observations from a claim that one representation has greater validity.
+
+:::
+
+::: {.callout-note collapse="true"}
+## Optional detail — Case 3: model labels, source wording and sample counts
+
+## Case 3. Who is mentioned? {#case2-detail}
+
+
+
+Named entity recognition identifies spans such as people, organizations and places. We read each label beside the original wording before using its counts as a measure. A UDPipe `PROPN` tag identifies a grammatical category. The flaiR model supplies a different set of entity categories, including `PER`, `ORG`, `LOC` and `MISC`.
+
+### NER reference 1. Read the saved NER case in R
+
+The saved route needs **R only**. We use six selected sentences to introduce the entity labels, then show politician counts from the full fourteen-speech corpus. The original model predictions remain available beside the source sentences.
+
+```r
+source("lab/source/NER_Case_Study_W14.R")
+ner_case <- run_w14_ner_case()
+```
+
+**Selected recorded output:**
+
+```text
+Case 3: saved NER predictions, aggregated in R without Python.
+Six selected sentences: 16 spans, 12 distinct entity strings.
+```
+
+[Complete colored examples and tables](results/ner-case-highlighted-examples.html) · [Sample source sentences](data/ner-sentences.csv) · [Sample predictions](results/ner-entities.csv).
+
+### NER reference 2. Read the labels beside the original words
+
+The colors identify the model's proposed category. The explicit labels remain visible so that we can read the example without relying on color alone.
+
+**Lenihan, ie_01: organizations in the six-sentence sample**
+
+<div class="ner-case-excerpt">
+<p>The measures we have taken have been commended by international bodies, such as the <span id="ner-case-lenihan-1" class="ner-case-span" style="background:#e8f1fb;color:#064c7e;border-bottom:2px solid #0271bb;padding:0 2px">European Central Bank<small style="font-size:0.65em;font-weight:600;margin-left:3px">ORG</small></span>, the <span id="ner-case-lenihan-2" class="ner-case-span" style="background:#e8f1fb;color:#064c7e;border-bottom:2px solid #0271bb;padding:0 2px">European Commission<small style="font-size:0.65em;font-weight:600;margin-left:3px">ORG</small></span>, the <span id="ner-case-lenihan-3" class="ner-case-span" style="background:#e8f1fb;color:#064c7e;border-bottom:2px solid #0271bb;padding:0 2px">IMF<small style="font-size:0.65em;font-weight:600;margin-left:3px">ORG</small></span> and the <span id="ner-case-lenihan-4" class="ner-case-span" style="background:#e8f1fb;color:#064c7e;border-bottom:2px solid #0271bb;padding:0 2px">OECD<small style="font-size:0.65em;font-weight:600;margin-left:3px">ORG</small></span>.</p>
+</div>
+
+**Burton, ie_03: an organization, a location and a miscellaneous label in the sample**
+
+<div class="ner-case-excerpt">
+<p>The other day, <span id="ner-case-burton-1" class="ner-case-span" style="background:#e8f1fb;color:#064c7e;border-bottom:2px solid #0271bb;padding:0 2px">Goldman Sachs<small style="font-size:0.65em;font-weight:600;margin-left:3px">ORG</small></span> circulated a note about the <span id="ner-case-burton-2" class="ner-case-span" style="background:#fff0d8;color:#805115;border-bottom:2px solid #b77a28;padding:0 2px">Irish<small style="font-size:0.65em;font-weight:600;margin-left:3px">MISC</small></span> budget which referred to the remarkable degree of consensus in <span id="ner-case-burton-3" class="ner-case-span" style="background:#e6f3eb;color:#235641;border-bottom:2px solid #4c8b6a;padding:0 2px">Ireland<small style="font-size:0.65em;font-weight:600;margin-left:3px">LOC</small></span> about the necessity for budget adjustments.</p>
+</div>
+
+**Gilmore, ie_08: an additional person-name example from the full corpus**
+
+<div class="ner-case-excerpt">
+<p>The Minister has spoken much about confidence, and well he might because he destroyed it along with the other three horsemen of economic collapse, Professor <span id="ner-case-gilmore-1" class="ner-case-span" style="background:#f1e9f8;color:#613a7b;border-bottom:2px solid #8a60a5;padding:0 2px">Ahern<small style="font-size:0.65em;font-weight:600;margin-left:3px">PER</small></span>, Commissioner <span id="ner-case-gilmore-2" class="ner-case-span" style="background:#f1e9f8;color:#613a7b;border-bottom:2px solid #8a60a5;padding:0 2px">McCreevy<small style="font-size:0.65em;font-weight:600;margin-left:3px">PER</small></span> and the <span id="ner-case-gilmore-3" class="ner-case-span" style="background:#f1e9f8;color:#613a7b;border-bottom:2px solid #8a60a5;padding:0 2px">Taoiseach<small style="font-size:0.65em;font-weight:600;margin-left:3px">PER</small></span>, Deputy <span id="ner-case-gilmore-4" class="ner-case-span" style="background:#f1e9f8;color:#613a7b;border-bottom:2px solid #8a60a5;padding:0 2px">Brian Cowen<small style="font-size:0.65em;font-weight:600;margin-left:3px">PER</small></span>.</p>
+</div>
+
+We inspect the boundaries and categories. In Gilmore's sentence, **Taoiseach** receives a `PER` prediction even though it is an office title. The worked review excludes that title as a separate politician and resolves the explicit person names. This extra quotation comes from the full-corpus records, outside the six-sentence frequency sample below.
+
+Another sample sentence splits **Oireachtas Joint Committee on Finance and the Public Services** into two organization spans. We inspect that wording before deciding how to record the intended organization, keeping any correction separate from the original prediction.
+
+**Check:** Which proposed labels would we retain or revise? Does a high confidence score establish that the span boundary or entity category is correct?
+
+### NER reference 3. Count mentions and keep the population clear
+
+We first count the labels in the **six selected sentences**:
+
+```r
+entity_frequency <- read.csv(
+  "lab/results/ner-case-entity-frequency.csv"
+)
+print(entity_frequency, row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+                                entity  tag mentions distinct_sentences
+                   European Commission  ORG        2                  2
+                                   IMF  ORG        2                  2
+                                  NAMA  ORG        2                  2
+                                  OECD  ORG        2                  2
+                                   AIB  ORG        1                  1
+                                  ESRI  ORG        1                  1
+                 European Central Bank  ORG        1                  1
+                         Goldman Sachs  ORG        1                  1
+                               Ireland  LOC        1                  1
+                                 Irish MISC        1                  1
+ Oireachtas Joint Committee on Finance  ORG        1                  1
+                       Public Services  ORG        1                  1
+```
+
+European Commission, IMF, NAMA and OECD each appear twice in this small sample. These are counts of entity strings under the model's labels. We check spelling variants and boundaries before combining strings into a common entity ID.
+
+We also inspect the reviewed politician counts from **all fourteen speeches**, using the full-corpus alias review:
+
+```r
+politician_frequency <- read.csv(
+  "lab/results/ner-case-politician-frequency.csv"
+)
+print(head(politician_frequency, 5), row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+     person_id  person_label mentions distinct_sentences
+ brian_lenihan Brian Lenihan       13                 13
+   ted_kennedy   Ted Kennedy        8                  8
+  bertie_ahern  Bertie Ahern        5                  5
+   brian_cowen   Brian Cowen        4                  4
+ eamon_gilmore Eamon Gilmore        4                  4
+```
+
+The worked review retains **70 mentions of 33 politicians**. These frequencies describe attention in these texts. They do not establish approval, cooperation or political influence. We keep the six-sentence sample counts separate from the full-corpus politician counts.
+
+### NER reference 4. Optionally regenerate the model predictions
+
+The recorded CPU run used flaiR **0.1.8**, Python **3.10.16**, Flair **0.15.0** and PyTorch **2.1.2**. We first prepare an environment following the [flaiR installation instructions](https://davidycliao.github.io/flaiR/). In a **fresh R session**, we point to an existing Python executable containing Flair before initializing reticulate:
+
+```r
+# Replace this example path with our prepared Python executable.
+Sys.setenv(W14_FLAIR_PYTHON = "/path/to/python")
+source("lab/source/NER_Supplement_W14.R")
+ner_new <- run_w14_ner("infer")
+```
+
+The model downloads on its first use if it is not already available locally. We retain the supplied sentence sample when comparing a rerun with the recorded results.
+
+
+We can inspect the saved sentences and predictions in R without setting up Python. To rerun the NER model, we need `flaiR`, `reticulate`, and a Python environment containing Flair and its model dependencies. We follow the supplement script's environment instructions and use the same model when comparing with the recorded outputs.
+
+**Check:** Find an organization in the original sentence. Did the model identify its full name and category? If it missed the name or chose another category, what correction would we record before building an entity network?
+
+---
+
+:::
+
+::: {.callout-note collapse="true"}
+## Optional cross-lingual copy-along {#cross-lingual-copy-along}
+
+**Optional self-study.** Our focus is **regressing bilingual coal-context vectors on a human stance score and language**. The vector is the outcome. We ask whether context vectors vary with the external score after accounting for an additive language-version difference. This is an advanced illustration of model design and uncertainty.
+
+<div role="img" aria-label="Optional English and German passages to saved context vectors, regression and association" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Paired EN/DE passages</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Saved context vectors</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Regression on human score + language</span>
+<span aria-hidden="true">→</span>
+<span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Read the association</span>
+</div>
+
+**Purpose:** Use context vectors as a regression outcome and check the evidence of an association with human attitudes. Language is an additional predictor.
+
+First read the paired wording: **coal_29_EN_s29009** includes “to take into consideration aid for coal mining”; **coal_29_DE_s29009** includes “in der wir Beihilfen für den Kohlenbergbau in Betracht ziehen müssen.” We keep negation and source wording in the context windows. These are Almunia's two language versions, not independent people.
+
+The saved shared multilingual encoder produces 512-coordinate context vectors. We retain 30 matched EN/DE contributions by 29 actual speakers, giving **58 paired speaker-language profiles**. The external score is the source archive's continuous **EN1 `subsidyMean`**: higher values mean greater coded support for continuing subsidies. It is a predictor, not a label we ask this model to predict.
+
+**Run the optional [Crosslingual_Embedding_W14.R](source/Crosslingual_Embedding_W14.R) companion in a separate R session.** This earlier route is not part of the current main Case 4. The selected code below describes its checkpoints; the companion contains the complete executable route. We read two saved CSVs directly: one identifies each speaker-language profile; the other contains its vector. `match()` puts vector rows in the same order as the profile table before we create the response matrix:
+
+```r
+profiles <- read.csv("lab/results/embedding-profiles.csv",
+                     stringsAsFactors = FALSE)
+profile_vectors <- read.csv("lab/results/embedding-profile-vectors.csv",
+                            stringsAsFactors = FALSE)
+profile_vectors <- profile_vectors[
+  match(profiles$profile_id, profile_vectors$profile_id), ]
+Y <- as.matrix(profile_vectors[-1])
+print(dim(Y))
+```
+
+The first vector-table column is its ID. `[-1]` removes that ID column; `as.matrix()` turns the remaining numeric columns into the response matrix. C01 checks the row IDs and values. We then use base R's model functions:
+
+```r
+X <- model.matrix(~ stance_centered + language_DE, data = profiles)
+embedding_fit <- lm.fit(x = X, y = Y)
+coefficient_lengths <- sqrt(rowSums(embedding_fit$coefficients^2))
+print(coefficient_lengths, digits = 7)
+```
+
+`model.matrix()` turns the formula into predictor columns. The standard `x` and `y` arguments identify predictors and outcome. `rowSums()` adds each coefficient vector's squared coordinates; `sqrt()` gives its length. **The human score and language indicator use different units. Comparing 0.275 with 0.224 does not rank predictor importance.**
+
+The 999 whole-speaker shuffled-score results are **supplied preparation inputs**. The slide code compares their coefficient lengths with our freshly fitted result and recalculates the p-value:
+
+```r
+permutations <- read.csv("lab/results/embedding-permutations.csv")
+observed_norm <- unname(coefficient_lengths["stance_centered"])
+permutation_p <- (1 + sum(permutations$stance_norm >= observed_norm)) /
+  (1 + nrow(permutations))
+permutation_p
+```
+
+**Selected recorded output:**
+
+```text
+[1]  58 512
+     (Intercept) stance_centered      language_DE
+       0.8216610        0.2754068        0.2240988
+
+[1] 0.069
+```
+
+**What we say:** “We use a 512-coordinate context vector as the outcome and check its association with human attitudes and language.” A coefficient length has no positive or negative political direction and does not put a speaker on a stance scale. This is **not a stance classifier**. The recorded whole-speaker permutation check is **p = 0.069** (999 shuffles, keeping each speaker's EN/DE pair together); it leaves the attitude association uncertain in this small pilot. The coefficient lengths do not identify which specific words differ, and the two translations from one speaker are a source check rather than a comparison between attitudes.
+
+The shared encoder, target selection, translation and small selected corpus limit interpretation. This fresh sentence-context pilot does not reproduce the original research estimates or the `conText` à la carte pipeline.
+
+**One check:** Say the outcome and the two predictors aloud. [Source sentences](data/coal-source-sentences.csv) · [Contexts](data/coal-target-windows.csv) · [Model record](results/embedding-model-metadata.json). Pairing, averaging, retrieval and sensitivity details are optional below.
+
+
+:::
+
+::: {.callout-note collapse="true"}
+## Optional detail — Cross-lingual coal contexts
+
+## Optional cross-lingual embedding regression {#cross-lingual-detail}
+
+We now use a **different dataset**: English and German versions of a European Parliament debate about coal subsidies. We ask whether the wording around coal varies with an external human-coded subsidy score after accounting for language. This is a fresh classroom pilot using multilingual sentence contexts. It does not reproduce the research project's original estimates.
+
+### C01. Keep the speakers, language versions and human scores distinct
+
+**Optional full preparation route:** this support helper rebuilds profiles and reruns the diagnostics from saved multilingual vectors. Its teaching-specific interface is reference material, outside the 10-minute walkthrough. The optional C01–C06 route instead reads the prepared CSVs directly and refits only the regression; the permutation result is loaded separately as a saved check. Neither route downloads an encoder or starts Python.
+
+```r
+source("lab/source/Embedding_Regression_W14.R")
+embedding <- run_embedding_regression()
+```
+
+**Selected recorded output:**
+
+```text
+Context windows: 252 | source sentences: 198
+Paired speakers: 29 | speaker-language profiles: 58 | dimensions: 512
+```
+
+We first retain an original contribution only when **both its English and German versions contain eligible coal contexts**. The resulting **30 matched contributions** come from **29 actual speakers**, giving **58 speaker-by-language profiles**. Joaquín Almunia contributes twice; we combine those retained contributions under his speaker ID. The two language versions are paired observations, not two independent people. [Contribution-pairing review](data/coal-pairing-review.csv).
+
+The predictor is the source archive's **continuous `subsidyMean` from the English coding job EN1**. Coders used −1 for phasing out subsidies, 0 for neutral and +1 for continuing or extending subsidies; the source aggregates their ratings. A higher score therefore means greater coded support for subsidies. We average scores over each speaker's retained matched contributions, giving those contributions equal weight. Rapkay's contribution 30 has a German target context but no English one, so neither that contribution nor its score enters the primary profile. Almunia's contributions 2 and 29 both remain. A separate source text label is not substituted for this numerical score. [Source data, exclusions and fields](data/README.md).
+
+**Check:** Why do 58 rows not give us 58 independent speakers? What would go wrong if we treated Almunia's two contributions as different people?
+
+### C02. Find the target word and keep its original context
+
+We declare the target dictionary before inspecting the result:
+
+| Language | Included target | Exclusion |
+|---|---|---|
+| English | The whole word `coal`, including the coal component of a hyphenated expression. | A different word such as `coalition` is not a match. |
+| German | Unicode words containing `kohle`, including compounds such as `Steinkohle` and `Importkohle`. | `kohlenwasserstoff*` means hydrocarbon and is excluded. |
+
+We keep up to **six word tokens before and after each target**, within its original sentence. The substring retains the function words, punctuation and negation between its endpoints. We retain speaker IDs and human scores as metadata, without adding them to the text sent to the encoder.
+
+```r
+windows <- embedding$windows
+print(table(windows$language))
+```
+
+```text
+ DE  EN
+127 125
+```
+
+The 252 windows come from **198 source sentence units: 97 English and 101 German**. For Almunia's later contribution, we can inspect one context from each language version:
+
+```r
+show <- subset(windows, source_sentence_id %in%
+  c("coal_29_DE_s29009", "coal_29_EN_s29009"))
+show <- show[!duplicated(show$source_sentence_id), ]
+for (i in seq_len(nrow(show)))
+  cat(show$language[i], ": ", show$context[i], "\n", sep = "")
+```
+
+```text
+DE: in der wir Beihilfen für den Kohlenbergbau in Betracht ziehen müssen
+EN: to take into consideration aid for coal mining
+```
+
+We inspect [every retained window](data/coal-target-windows.csv), the [declared dictionary](data/coal-target-dictionary.csv) and the [target review](data/coal-target-review.csv). Multiple target occurrences can create several windows inside one source sentence. A window is a short context for the encoder; it is not a human stance label.
+
+**Check:** Why do we retain a negation such as “not”? Why would matching every string beginning with `coal` incorrectly include `coalition`?
+
+### C03. Read the cached vectors and the averaging rule
+
+Both languages use **the same multilingual `distiluse-base-multilingual-cased-v2` sentence encoder**, with **512 coordinates** per window. We do not fit unrelated English and German vector spaces and assume their coordinates match.
+
+We average windows **within each source sentence first**. We then give each eligible sentence equal weight within its speaker-by-language profile and normalize the final vector to length one. This prevents a sentence containing several target occurrences from receiving extra weight merely because it has more windows.
+
+```r
+profiles <- embedding$profiles
+Y <- embedding$vectors
+print(dim(Y))
+print(table(profiles$language))
+```
+
+```text
+[1]  58 512
+
+DE EN
+29 29
+```
+
+The saved vector CSV and model metadata allow the R calculation to run without the large encoder weights. The helper checks each window ID and input string against the saved encoder-input record. If we change the contexts, we regenerate their vectors instead of silently reusing the old cache. [Model and inference record](results/embedding-model-metadata.json) · [Encoded input strings](results/embedding-encoded-inputs.csv). The fresh run truncated **none of the 252 windows**.
+
+Optional fresh encoding requires a prepared Python environment and the complete pinned local encoder, including its pooling and trained Dense layer. The student materials include the vectors, not the large model weights. We need neither Python nor `conText` to reproduce this saved-vector regression in R.
+
+**Check:** Which is the model's response: the human score or the 512-coordinate vector? Does a coordinate have a natural interpretation as “support for subsidies”?
+
+### C04. Put context embeddings on the left of the regression
+
+We center the human score and add a German-language indicator. We fit the same ordinary least-squares design to every embedding coordinate:
+
+```r
+X <- model.matrix(~ stance_centered + language_DE, data = embedding$profiles)
+embedding_fit <- lm.fit(x = X, y = Y)
+print(embedding$coefficients[c("term", "norm")],
+      row.names = FALSE, digits = 7)
+```
+
+```text
+            term      norm
+     (Intercept) 0.8216610
+ stance_centered 0.2754068
+     language_DE 0.2240988
+```
+
+The human-score coefficient length is **0.275407**. The German indicator's coefficient length is **0.224099**. These are vector lengths under this encoder and model specification, not values on the source human-score scale.
+
+| Part | Plain-English meaning |
+|---|---|
+| `Y` | The 512-coordinate context vector we try to describe. |
+| `stance_centered` | The external human-coded subsidy score, centered across the included speakers. |
+| `language_DE` | 1 for German and 0 for English, accounting for an additive language-version difference. |
+| One coefficient row | A vector describing the fitted association across all 512 coordinates. |
+| Coefficient length | The size of that vector; it has no positive or negative political direction. |
+
+This model asks **how context vectors vary with an external score**. We do not train a classifier to predict the human score from embeddings. We use base R for a sentence-context adaptation of embedding regression, not an exact reproduction of the `conText` package's à la carte transformation or estimation pipeline.
+
+![One illustrative embedding coordinate, with the full regression using all 512 coordinates.](../assets/results/embedding-design.png){fig-alt="English and German speaker profiles plotted against the external human score for one illustrative embedding coordinate; the coordinate is not a political stance scale."}
+
+**Check:** If the human-score coefficient has a larger length, can we describe the speaker as more supportive? Explain why the vector's length alone cannot answer that question.
+
+### C05. Read three different diagnostics
+
+#### Compare the observed association with shuffled speaker scores
+
+We shuffle human scores **across whole speakers** 999 times. Both language versions move together, while the profiles and language indicator remain fixed. We compare the observed human-score coefficient length with this null distribution.
+
+```r
+embedding$summary$permutation_p
+```
+
+```text
+[1] 0.069
+```
+
+**Recorded result:** `p = 0.069` from **999 whole-speaker permutations**. This does not cross the conventional 0.05 threshold. We report the result as it stands; it does not establish an absence of all semantic association. [Saved permutation draws](results/embedding-permutations.csv).
+
+![The observed coefficient length compared with a whole-speaker permutation distribution.](../assets/results/embedding-permutation.png){fig-alt="A histogram of 999 shuffled-score coefficient lengths with the observed association marked by a vertical line; the recorded permutation p-value is 0.069."}
+
+The permutation result is conditional on exchanging the scores across these speakers under the null. The original scores were not randomly assigned treatments. We do not interpret this check as a causal effect.
+
+#### Leave one whole speaker out
+
+We remove one speaker, including both language versions, and refit. The observed range is a **sensitivity range**, not a confidence interval and not a prediction score.
+
+```r
+range(embedding$loo$norm[embedding$loo$term == "stance_centered"])
+```
+
+```text
+[1] 0.2693 0.3102
+```
+
+The human-score coefficient length ranges from **0.2693 to 0.3102** across the 29 leave-one-speaker-out refits. [All sensitivity refits](results/embedding-leave-one-speaker.csv).
+
+The helper also fits a score-by-language interaction as a consistency diagnostic. It allows the score association to differ across language versions. This remains a small selected corpus; the extra model is not evidence of population-wide stability. [Interaction record](results/embedding-interaction-diagnostic.csv).
+
+#### Retrieve the same speaker in the other language
+
+We use each English profile to find its closest German profile, then repeat in the opposite direction. A successful top match identifies the **same speaker** among 29 candidates. A simple chance reference is **1/29, approximately 3.45%**.
+
+```r
+read.csv("lab/results/embedding-retrieval-summary.csv")
+```
+
+| Direction | Correct top match | Rate | Median rank of the same speaker |
+|---|---:|---:|---:|
+| English → German | 23 / 29 | 79.3% | 1 |
+| German → English | 26 / 29 | 89.7% | 1 |
+
+[Every retrieval result](results/embedding-retrieval.csv).
+
+![Same-speaker top-match retrieval in the two directions.](../assets/results/embedding-retrieval.png){fig-alt="Two bars show 23 of 29 correct English-to-German matches and 26 of 29 correct German-to-English matches, with a one-in-29 chance reference."}
+
+This retrieval check assesses whether the shared encoder brings the two language versions of a speaker together. It is not accuracy for predicting political stance. Translation style, context selection and the encoder can all affect it.
+
+**Check:** Which diagnostic concerns the score association, which concerns sensitivity to one speaker, and which concerns cross-language matching? Why do they answer different questions?
+
+### C06. Return to a bilingual source example
+
+We read one English/German speaker example from the saved source records. The helper chooses the speaker with the largest minimum context count across the two languages, then selects an in-sample sentence close to each fitted profile centroid. This is an illustration of the fitted result, not independent validation.
+
+```r
+examples <- read.csv("lab/results/embedding-bilingual-example.csv")
+print(examples[c("speaker", "language", "source_sentence_id", "human_stance")],
+      row.names = FALSE)
+```
+
+```text
+         speaker language source_sentence_id human_stance
+ Joaquín Almunia       DE  coal_29_DE_s29009     -0.08782
+ Joaquín Almunia       EN  coal_29_EN_s29009     -0.08782
+```
+
+**English:**
+
+> This is a time when, unlike the context in which past debates took place, we have to take into consideration aid for coal mining.
+
+**German:**
+
+> Wir befinden uns - im Gegensatz zu dem Hintergrund, vor dem vergangene Debatten stattfanden - in einer Zeit, in der wir Beihilfen für den Kohlenbergbau in Betracht ziehen müssen.
+
+We inspect the [original sentences](data/coal-source-sentences.csv), [selected windows](data/coal-target-windows.csv), [speaker cohort](data/coal-cohort.csv) and [full source-example table](results/embedding-source-examples.csv) before giving a political interpretation. Sentence boundaries can differ across language versions; source selection takes place separately within each speaker-language profile.
+
+**Check:** What can we learn by reading the original wording that a coefficient length cannot tell us? Name one additional validation step before applying this pilot to a larger multilingual research question.
+
+:::
+
+## Optional comparison. A network of terms {#network}
+
+### P10. Count terms that appear in the same sentence
+
+For this optional comparison, we return to the Irish speeches and individual nouns and adjectives. These are separate word features from the corpus; Case 1 instead treats each selected complete phrase as one feature. We count pairs that appear within the same sentence. We identify a sentence by **document, paragraph and sentence together**. This prevents a sentence numbered 1 in one speech from merging with sentence 1 in another.
+
+```r
+# Run the opted-in script first, or load igraph/ggraph for these standalone blocks.
+nouns_adj <- subset(lexical, upos %in% c("NOUN", "ADJ"))
+sentence_terms <- unique(nouns_adj[c("doc_id", "paragraph_id", "sentence_id", "term")])
+network_edges <- cooccurrence(sentence_terms,
+  group = c("doc_id", "paragraph_id", "sentence_id"), term = "term")
+network_edges <- network_edges[order(-network_edges$cooc, network_edges$term1,
+                                    network_edges$term2), ]
+print(head(network_edges, 8), row.names = FALSE)
+# Readable display: terms in >=5 speeches, then the strongest 25 pairs.
+term_document_counts <- table(unique(nouns_adj[c("doc_id", "term")])$term)
+frequent_terms <- names(term_document_counts[term_document_counts >= 5])
+network_display <- head(subset(network_edges, term1 %in% frequent_terms &
+                                term2 %in% frequent_terms), 25)
+network_graph <- graph_from_data_frame(network_display, directed = FALSE)
+cat("Displayed nodes:", vcount(network_graph), "Displayed edges:", ecount(network_graph), "\n")
+```
+
+**Selected recorded output:**
+
+```text
+term1   term2 cooc
+     social welfare   69
+     public service   64
+    benefit   child   43
+       next    year   43
+     public  sector   40
+     people    year   31
+     people   young   29
+ government  people   28
+Displayed nodes: 22 Displayed edges: 25
+```
+
+![A network of the twenty-five strongest sentence co-occurrence pairs among terms appearing in at least five speeches.](../assets/results/term-network.png){fig-alt="A term co-occurrence network with twenty-two nodes and twenty-five displayed edges."}
+
+The recorded display contains **22 nodes and 25 edges**. The strongest pair, **social–welfare**, appears in **69 sentence groups**. This common phrase illustrates why a strong edge can reflect ordinary wording as well as a political topic.
+
+In our network, a **node is a lemma**. An **edge joins two lemmas that occur in the same sentence**. Its weight records the number of sentence groups containing that pair. The plot displays a selected set of edges so that labels remain readable. The complete edge table remains available for inspection.
+
+We read this as a network of wording in these speeches. A line between two terms can arise in support, criticism, a comparison, or a list. Its meaning depends on the source sentence.
+
+**Check:** What changes if we define co-occurrence using a whole speech instead of a sentence? Would that give us the same interpretation of an edge?
+
+### P11. Trace one edge to its source
+
+We select an edge from the plotted network and recover the sentences containing both terms.
+
+```r
+chosen_edge <- network_display[1, ]
+edge_terms <- c(chosen_edge$term1, chosen_edge$term2)
+edge_sentences <- merge(subset(sentence_terms, term == edge_terms[1]),
+  subset(sentence_terms, term == edge_terms[2]),
+  by = c("doc_id", "paragraph_id", "sentence_id"), suffixes = c("_a", "_b"))
+edge_sentences <- merge(edge_sentences, sentences,
+  by = c("doc_id", "paragraph_id", "sentence_id"), sort = FALSE)
+edge_sentences <- merge(edge_sentences, speeches[c("doc_id", "speaker")],
+  by = "doc_id", sort = FALSE)
+cat("Edge:", paste(edge_terms, collapse = " / "), "Shared sentences:", chosen_edge$cooc, "\n")
+stopifnot(nrow(edge_sentences) == chosen_edge$cooc)
+print(edge_sentences[1, c("doc_id", "speaker", "paragraph_id", "sentence_id")], row.names = FALSE)
+cat(strwrap(edge_sentences$sentence[1], width = 75), sep = "\n")
+```
+
+**Selected recorded output:**
+
+```text
+Edge: social / welfare Shared sentences: 69
+Falling economic prices will also cushion the effects of reduced pay and
+social welfare payments
+```
+
+In Case 1, we count **32 selected `social_welfare` phrase occurrences**. Here, we count **69 sentence units containing both lemmas**. Longer selected phrases, such as `social_welfare_payment`, form other features, while sentence co-occurrence can include words at separate positions.
+
+We read the complete sentence before describing the relationship. The edge tells us that the terms appear together. To claim a causal link or agreement between actors, we would need an additional coding rule and evidence from the wording.
+
+**Check:** Describe the displayed edge in one accurate sentence. Then name one stronger claim that the edge count cannot establish.
+
+### P12. Run and save only after opting in
+
+The default classroom script saves all three core Wordfish figures and their underlying tables. To also recompute the optional term network, first install its packages if needed, then explicitly enable the switch:
+
+```r
+# Optional packages only:
+# install.packages(c("igraph", "ggraph"))
+Sys.setenv(W14_OPTIONAL_NETWORK = "true")
+source("classroom/W14.R", echo = TRUE)
+Sys.unsetenv("W14_OPTIONAL_NETWORK")
+```
+
+This reruns the core analysis and adds the term-network figure, edge tables and source sentences. The optional block is visibly guarded in [classroom/W14_Slide_Code.R](../classroom/W14_Slide_Code.R). The saved display remains 22 nodes and 25 edges; no term-network calculation or graph-package loading occurs on the default route.
+
+## Optional extension. People who are named together {#people-network}
+
+After the alias review, an undirected co-mention edge can count **two different reviewed politicians explicitly named in the same original sentence unit**. Repeated mentions within one unit are deduplicated. The speaker stays metadata; the speaker does not acquire an edge merely by speaking about a person.
+
+```r
+# Optional graph packages only; cached predictions keep this route in R.
+# install.packages(c("igraph", "ggraph"))
+source("lab/source/People_Network_W14.R")
+people <- run_people_network("saved")
+```
+
+The saved teaching review has 33 politicians. Seven pairs occur across four sentence units; eight politicians have an edge, and 25 are isolates under this rule. Ahern–Cowen has weight two; the other six pairs have weight one. The display selects connected nodes; the full node table keeps all 33. Every edge is traceable in `people-edge-sentences.csv`. A shared mention gives no approval, cooperation or opposition label and does not describe a complete political relationship network. [Review notes and source caveats](results/people-alias-review-notes.md).
+
+## Optional extension. Actor relationships on an issue {#actor-relationships}
+
+The optional term network connects lemmas that appear in the same sentence. We now ask whether a passage describes **cooperation or opposition between two named political actors on an issue**. This requires a coding rule and evidence from the wording.
+
+### R01. Read the codebook and code the passages
+
+We use **five selected passages from the same budget speeches**. These are **worked manual teaching annotations**. We retain the source speaker, named target, issue, subissue and complete evidence passage. [Passages and worked labels](data/dyad-annotation.csv).
+
+| Label | Evidence required for this exercise |
+|---|---|
+| `cooperation` | The speaker explicitly reports joint action involving the named target. |
+| `opposition` | The speaker explicitly disagrees with or criticizes the named target on the issue. |
+| `unclear` | The selected passage provides insufficient evidence for either label. |
+
+We keep **agreement wording as a separate cue**. Agreeing with a phrase does not by itself establish joint action under this codebook.
+
+For example, ODonnell says:
+
+> We have travelled throughout the country with Deputy Enda Kenny to meet business people.
+
+We code this as **reported cooperation in business outreach**. It describes reported joint activity in the economic response. It does not establish that both politicians supported the entire 2010 budget, or independently verify that the activity occurred.
+
+We run the complete supplement from the W14 project root:
+
+```r
+source("lab/source/Political_Relations_W14.R", echo = TRUE)
+```
+
+The script checks that every evidence passage occurs in its original speech and every selected target name occurs in that passage. It also creates [an uncoded copy](results/dyad-annotation-blank.csv). We can enter our own labels and notes there before comparing with the worked examples.
+
+### R02. Inspect the labels and directed graph
+
+```r
+dyads <- read.csv("lab/data/dyad-annotation.csv")
+print(table(dyads$relation))
+print(dyads[c("annotation_id", "source", "target", "relation")],
+      row.names = FALSE)
+```
+
+The worked examples contain **one cooperation, two opposition and two unclear cases**. [Recorded checks and output](results/dyad-recorded-output.txt) · [Coding rules](results/dyad-codebook.txt).
+
+| Source | Target | Subissue | Worked label |
+|---|---|---|---|
+| ODonnell | Kenny | Business outreach | cooperation |
+| Cuffe | Gilmore | Government response to the crisis | opposition |
+| Gormley | Quinn | Tax exiles | unclear, with an agreement cue |
+| Quinn | Gilmore | Youthreach education support | unclear |
+| Morgan | Gormley | Budget fairness and public-sector pay | opposition |
+
+### R03. Draw the explicit relationships
+
+```r
+shown <- subset(dyads, relation %in% c("cooperation", "opposition"))
+relation_graph <- igraph::graph_from_data_frame(
+  shown[c("source", "target", "relation", "subissue")],
+  directed = TRUE
+)
+```
+
+We can inspect all five reviewed candidate directions, including the two unclear cases:
+
+```r
+source("lab/source/Analyse_Dyads_W14.R", echo = TRUE)
+```
+
+![All five reviewed candidate pairs, including two unclear cases.](../assets/results/dyad-all-reviewed.png){fig-alt="Five reviewed directed pairs: one cooperation, two opposition and two unclear examples. Gray dashed arrows identify the unclear cases after review."}
+
+Gray dashed links mean **unclear after reading the selected passage**. They do not represent confirmed political ties, and the 177 unreviewed candidate directions remain outside this graph. [All-reviewed checks](results/dyad-all-reviewed-output.txt) · [Earlier explicit-only graph](../assets/results/dyad-relationships.png).
+
+The all-reviewed graph contains **five reviewed candidate pairs involving seven actors**. The explicit-only view retains **three relationships involving six actors**. Arrows follow the direction of the speaker's report about a target. For the joint-activity example, that arrow records who reported the activity, rather than establishing a one-way or reciprocal cooperation structure. The two unclear examples remain visible as dashed candidate links in the all-reviewed display and as unclear records in the table. This selected teaching sample does not estimate how common those relationships are across all speeches.
+
+### R04. Inspect agreement without assuming joint action
+
+Gormley says:
+
+> The budget also tackles the issue of tax exiles or, as Deputy Quinn referred to them, tax fugitives. I agree with that description.
+
+We record the explicit agreement cue, while leaving the strict cooperation label unclear because the passage does not describe joint action. If our research question concerns **expressed agreement**, we can define and evaluate that category separately. We should decide that rule before applying it to the full corpus.
+
+**Check:** Which words establish the target and the type of relationship in each passage? Does a label describe the selected issue, the speaker's report, or the actors' entire relationship? We explain our choice using the evidence and keep uncertain cases for review.
+
+### R05. Enumerate the candidate pairs
+
+Here we use the **fourteen original speakers** as our actor list, rather than all thirty-three politicians reviewed in Case 3. We can enumerate **91 unordered pairs** or **182 ordered pairs** among those fourteen speakers. We retain direction because a statement by A about B can differ from a statement by B about A.
+
+```r
+actors <- unique(speeches_rel$speaker)
+candidate_pairs <- expand.grid(
+  source = actors, target = actors, stringsAsFactors = FALSE
+)
+candidate_pairs <- subset(candidate_pairs, source != target)
+
+pair_table <- merge(
+  candidate_pairs,
+  dyads[c("source", "target", "annotation_id", "relation", "evidence")],
+  by = c("source", "target"), all.x = TRUE
+)
+pair_table$review_status <- ifelse(
+  is.na(pair_table$annotation_id), "not reviewed", "reviewed passage"
+)
+nrow(pair_table)
+table(pair_table$review_status)
+```
+
+```text
+[1] 182
+
+    not reviewed reviewed passage
+             177                5
+```
+
+[Candidate-pair table](results/dyad-candidate-pairs.csv) · [Recorded pair checks](results/dyad-pair-checks.txt).
+
+The five worked passages cover five candidate directions. The other **177 remain not reviewed** in this exercise. That status differs from **unclear**, which records a decision after reading a passage. We do not fill unreviewed pairs with opposition or zero, and these five passages do not estimate all relationships in the debate. A larger study would define how to handle several passages, subissues and potentially mixed evidence for the same pair.
+
+## Optional extension. A stated causal account as a DAG {#dag}
+
+A directed graph can also represent a respondent's explanation of how something happens. Here, an arrow represents a **coded causal belief** in the response. It differs from a same-sentence co-occurrence edge and from an actor relationship.
+
+We use a teaching transcription of **three selected links in the simplified Democratic Example 1** from *Folk Theories of Partisan Conflict*. This small exercise uses the supplied example and phrase mapping. It does not run an LLM or reproduce the study's complete stored edge list.
+
+### D01. Read the words and factor mapping
+
+[Teaching response](data/dag-teaching-response.csv) · [Phrase mapping](data/dag-teaching-phrase-map.csv) · [Nodes](data/dag-teaching-nodes.csv) · [Selected directed links](data/dag-teaching-edges.csv).
+
+In this example, references to **Fox, talk radio and MSNBC** map to **partisan media**. **Facebook and the feeds** map to **social media**. The phrase **rooting against an enemy team** maps to **partisan tribalism**. The graph's outcome is partisan hostility, represented by the node ID `affective_polarization`.
+
+We run the complete supplement from the W14 project root:
+
+```r
+source("lab/source/DAG_Supplement_W14.R", echo = TRUE)
+```
+
+### D02. Preserve direction and check for a loop
+
+These are the central graph commands from the script:
+
+```r
+nodes <- read.csv("lab/data/dag-teaching-nodes.csv")
+edges <- read.csv("lab/data/dag-teaching-edges.csv")
+g <- igraph::graph_from_data_frame(
+  edges, directed = TRUE, vertices = nodes
+)
+igraph::is_dag(g)
+```
+
+```text
+[1] TRUE
+```
+
+### D03. Read the directed account
+
+![Three selected causal-belief links in the supplied teaching example.](../assets/results/dag-example.png){fig-alt="Partisan media and social media each point to partisan tribalism, which points to partisan hostility."}
+
+The recorded graph contains **four nodes and three directed edges**. Partisan media and social media are the two upstream starting factors in this small graph. The longest directed chain contains **two edges**. [Recorded graph checks](data/dag-teaching-checks.csv).
+
+`is_dag()` checks that the directed graph contains no loop. It does not establish that we coded the words correctly or that the respondent's causal account is true.
+
+### D04. Diagnose a hypothetical feedback link
+
+The script makes a separate copy and adds a **constructed feedback edge** from partisan tribalism back to partisan media:
+
+```r
+feedback_check <- igraph::add_edges(
+  g, c("partisan_tribalism", "partisan_media")
+)
+igraph::is_dag(feedback_check)
+```
+
+```text
+[1] FALSE
+```
+
+This extra edge is a structural check, rather than a claim from the response. If a real response describes feedback, we retain that evidence and decide how to represent it. We do not silently delete a link to force the result into a DAG.
+
+**Check:** Explain what the arrow from partisan media to tribalism means in this exercise. What additional evidence would we need to claim that this is an actual causal effect in society?
+
+---
+
+
+## References and further practice {#references}
+
+- [W8 data notes](data/README.md): the original speeches and metadata.
+- [UDPipe documentation](https://bnosac.github.io/udpipe/en/): annotation in R.
+- [UDPipe analytical examples](https://bnosac.github.io/udpipe/docs/doc7.html): POS, phrases and co-occurrence networks.
+- [Slapin and Proksch (2008)](https://doi.org/10.1111/j.1540-5907.2008.00338.x): the Wordfish model.
+- [Lowe and Benoit (2013)](https://doi.org/10.1093/pan/mpt002): validating text scales with human judgments.
+- [flaiR tutorial](https://davidycliao.github.io/flaiR/articles/tutorial.html): POS, named entities and the immigration embedding-regression example.
+- [flaiR + conText immigration walkthrough](https://davidycliao.github.io/flaiR/articles/tutorial.html#extending-contexts-embedding-regression): FastText preparation and the main Case 4 workflow.
+- [conText Quick Start](https://github.com/prodriguezsosa/conText/blob/master/vignettes/quickstart.md): target contexts, embedding regression and interpretation.

@@ -1,0 +1,73 @@
+{
+  "model": "sentence-transformers/distiluse-base-multilingual-cased-v2",
+  "revision": "03a0532331151aeb3e1d2e602ffad62bb212a38d",
+  "model_source": "https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v2",
+  "architecture": "DistilBERT -> mean token pooling -> trained Dense768to512 + Tanh",
+  "normalization": "unit length after complete trained SentenceTransformer pipeline",
+  "max_sequence_length": 128,
+  "max_observed_tokenized_length": 35,
+  "truncated_windows": 0,
+  "window_count": 252,
+  "dimensions": 512,
+  "context_csv_md5": "943afcf8adaeccb3b5e78bded9647072",
+  "window_vector_csv_sha256": "a5ae9e644dca876c316c85b7b499111e67b1222d238e9a0d46f8901b822b6815",
+  "device": "cpu",
+  "fresh_inference_date": "2026-12-09",
+  "training": "Pretrained official model; no target-task fine-tuning",
+  "compatibility": "Dense .bin is a local lossless serialization of the pinned official safetensors state for older SentenceTransformers",
+  "versions": {
+    "torch": "2.2.2",
+    "transformers": "4.54.0",
+    "sentence-transformers": "2.6.1",
+    "numpy": "1.26.2"
+  },
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 610,
+      "sha256": "1d17c6ca084881da80813dfe2670ea25d0ef9f56cc8c780dec64c8c8c281fabf"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 538947416,
+      "sha256": "e8c2aed21297045330bd7c36ad1fee2ca8a7c527ac94cf19d20c3dd2bee564d7"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 1961847,
+      "sha256": "5b4e1a8171c81dfd666ae40265b9530c6e0b3d53923fe8ac493dcc84229adf81"
+    },
+    {
+      "path": "vocab.txt",
+      "bytes": 995526,
+      "sha256": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+    },
+    {
+      "path": "modules.json",
+      "bytes": 341,
+      "sha256": "f83ea5d68ac85ec15f650b350f0dc37b03d63abd60442f518e14c06f479beee6"
+    },
+    {
+      "path": "sentence_bert_config.json",
+      "bytes": 53,
+      "sha256": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f"
+    },
+    {
+      "path": "1_Pooling/config.json",
+      "bytes": 190,
+      "sha256": "a37f83ada23e7887be6b88f4998927dbeac0038af301553c7cd5461413bf1a56"
+    },
+    {
+      "path": "2_Dense/config.json",
+      "bytes": 114,
+      "sha256": "3f8cb931199629aac321339504a3258b5de76b568bf718d724cd921bcd22bd14"
+    },
+    {
+      "path": "2_Dense/model.safetensors",
+      "bytes": 1575104,
+      "sha256": "0a21b1ce908e772ebf09f93c20ca09524c32706e9918d9c0169a3f0663b191ed"
+    }
+  ],
+  "encoded_input_guard": "Exact parsed UTF-8 window_id and context strings in embedding-encoded-inputs.csv; CSV byte hashes are provenance only",
+  "encoded_inputs_csv_sha256": "8ed5ce3d31da753c01422d89691f6cd662293c49ee1884f29a2f89404c49c457"
+}

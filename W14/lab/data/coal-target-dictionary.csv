@@ -1,0 +1,4 @@
+"language","rule","decision","reason"
+"EN","whole coal","include","coal-related target"
+"DE","Unicode word containing kohle","include","German coal compounds"
+"DE","word beginning kohlenwasserstoff","exclude","hydrocarbon, not coal"

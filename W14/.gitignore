@@ -1,0 +1,47 @@
+# Local teaching, build and model files stay out of student materials.
+/instructor/
+/scripts/
+/slide/*-presenter.*
+/lab/source/*Answers*
+/lab/models/*
+!/lab/models/README.md
+**/*_files/
+**/.quarto/
+**/.Rhistory
+**/.RData
+**/.DS_Store
+**/__pycache__/
+/Rplots.pdf
+/lab/results/*-log*
+/lab/results/*_log*
+/lab/results/log*
+/lab/results/ner-entities-raw.csv
+
+# Retired keyword-network experiment stays local; current Case 3 reviews NER counts.
+/lab/source/People_Keywords_W14.R
+/lab/results/people-keyword-*
+/assets/results/people-keywords*
+/assets/results/people-network.png
+/assets/results/people-network.svg
+/lab/results/people-edges.csv
+/lab/results/people-edge-sentences.csv
+/lab/results/people-recorded-output.txt
+/lab/results/embedding-analysis.rds
+
+# Former Case 2 is retained locally only.
+/lab/data/populism/
+/lab/source/Populist_Speech_W14.R
+/lab/results/populism-*
+/assets/results/populism-*
+/output/
+
+# Retired immigration analysis results stay local.
+/lab/results/immigration-*
+!/lab/results/immigration-integration-output.txt
+!/lab/results/immigration-integration-summary.json
+/assets/results/immigration-similarity.png
+/lab/results/textrank-phrase-append-check.txt
+
+# Reviewed student source files override broad repository defaults.
+!/slide/week14.qmd
+!/W14_lab.Rproj

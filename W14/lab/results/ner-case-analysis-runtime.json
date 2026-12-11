@@ -1,0 +1,15 @@
+{
+  "analysis_completed": "2026-12-09 20:36:23 +0800",
+  "analysis": "R aggregation and exact-match highlighting of saved NER predictions; no new inference",
+  "sample_sentences": 6,
+  "sample_spans": 16,
+  "sample_entity_strings": 12,
+  "full_population_speeches": 14,
+  "reviewed_politician_mentions": 70,
+  "reviewed_politicians": 33,
+  "highlighted_examples": 3,
+  "highlighted_spans": 11,
+  "span_alignment": "Exact literal matches in selected original sentences; ambiguous repeated or overlapping strings require review",
+  "model": "flair/ner-english-fast",
+  "inference_date": "2026-12-09"
+}

@@ -1,0 +1,3 @@
+"group","comments","word_tokens","mean_word_tokens","taiwan_comments","mean_taiwan_comment_word_tokens"
+"NonHateSpeech",1759,31168,17.7191586128482,195,40.0410256410256
+"HateSpeech",209,5823,27.8612440191388,26,103.269230769231

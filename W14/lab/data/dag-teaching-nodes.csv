@@ -1,0 +1,5 @@
+name,label,group,role
+partisan_media,Partisan media,Media and information,coded factor
+social_media,Social media,Media and information,coded factor
+partisan_tribalism,Partisan tribalism,"Identity, culture and economy",coded factor
+affective_polarization,Partisan hostility,Outcome,outcome

@@ -1,0 +1,88 @@
+"left_out","speaker","term","norm"
+"sp01","Adam Gierek","(Intercept)",0.821867549524262
+"sp01","Adam Gierek","stance_centered",0.27540379963374
+"sp01","Adam Gierek","language_DE",0.22730160357886
+"sp03","Andreas Mölzer","(Intercept)",0.823566701383233
+"sp03","Andreas Mölzer","stance_centered",0.289002039303354
+"sp03","Andreas Mölzer","language_DE",0.222709861146954
+"sp04","Antonio Masip Hidalgo","(Intercept)",0.822180323799537
+"sp04","Antonio Masip Hidalgo","stance_centered",0.276978754994485
+"sp04","Antonio Masip Hidalgo","language_DE",0.225990742215088
+"sp05","Bernhard Rapkay","(Intercept)",0.818895378273556
+"sp05","Bernhard Rapkay","stance_centered",0.275218590717284
+"sp05","Bernhard Rapkay","language_DE",0.223609006611208
+"sp06","Bogdan Kazimierz Marcinkiewicz","(Intercept)",0.82456905659651
+"sp06","Bogdan Kazimierz Marcinkiewicz","stance_centered",0.269298427187371
+"sp06","Bogdan Kazimierz Marcinkiewicz","language_DE",0.228278016309821
+"sp07","Edit Herczog","(Intercept)",0.820949948161019
+"sp07","Edit Herczog","stance_centered",0.272173872721968
+"sp07","Edit Herczog","language_DE",0.225228793756532
+"sp08","Eija-Riitta Korhola","(Intercept)",0.818092969483929
+"sp08","Eija-Riitta Korhola","stance_centered",0.27813841933481
+"sp08","Eija-Riitta Korhola","language_DE",0.223862116621251
+"sp09","Elmar Brok","(Intercept)",0.823351189521713
+"sp09","Elmar Brok","stance_centered",0.278442427871584
+"sp09","Elmar Brok","language_DE",0.225399749679707
+"sp10","George Sabin Cutaş","(Intercept)",0.823117372833385
+"sp10","George Sabin Cutaş","stance_centered",0.282266149559672
+"sp10","George Sabin Cutaş","language_DE",0.224128941093955
+"sp11","Gunnar Hökmark","(Intercept)",0.818161860627427
+"sp11","Gunnar Hökmark","stance_centered",0.287056163658147
+"sp11","Gunnar Hökmark","language_DE",0.223924710378722
+"sp12","Herbert Reul","(Intercept)",0.823192624052589
+"sp12","Herbert Reul","stance_centered",0.289857923750098
+"sp12","Herbert Reul","language_DE",0.226294145475946
+"sp15","Ivo Strejček","(Intercept)",0.826168501250497
+"sp15","Ivo Strejček","stance_centered",0.310210739449028
+"sp15","Ivo Strejček","language_DE",0.226372226396901
+"sp16","Jan Březina","(Intercept)",0.821975043263365
+"sp16","Jan Březina","stance_centered",0.276773551530456
+"sp16","Jan Březina","language_DE",0.223087118766957
+"sp17","Jens Geier","(Intercept)",0.821694490841945
+"sp17","Jens Geier","stance_centered",0.273853897060279
+"sp17","Jens Geier","language_DE",0.219641276924935
+"sp18","Joaquín Almunia","(Intercept)",0.817974301350276
+"sp18","Joaquín Almunia","stance_centered",0.27710412357908
+"sp18","Joaquín Almunia","language_DE",0.222910850864564
+"sp20","Konrad Szymański","(Intercept)",0.819688524874551
+"sp20","Konrad Szymański","stance_centered",0.277291334910212
+"sp20","Konrad Szymański","language_DE",0.226126703047316
+"sp21","María Muñiz De Urquiza","(Intercept)",0.820665790674946
+"sp21","María Muñiz De Urquiza","stance_centered",0.269712707638911
+"sp21","María Muñiz De Urquiza","language_DE",0.225167032388524
+"sp22","Miloslav Ransdorf","(Intercept)",0.827605280417159
+"sp22","Miloslav Ransdorf","stance_centered",0.277734794093666
+"sp22","Miloslav Ransdorf","language_DE",0.227956105282838
+"sp23","Olle Ludvigsson","(Intercept)",0.81940228228056
+"sp23","Olle Ludvigsson","stance_centered",0.272178505699931
+"sp23","Olle Ludvigsson","language_DE",0.223856874835864
+"sp24","Petru Constantin Luhan","(Intercept)",0.826613365221727
+"sp24","Petru Constantin Luhan","stance_centered",0.292956568837644
+"sp24","Petru Constantin Luhan","language_DE",0.225280423497305
+"sp25","Philippe Lamberts","(Intercept)",0.823768548673071
+"sp25","Philippe Lamberts","stance_centered",0.269804354799946
+"sp25","Philippe Lamberts","language_DE",0.225373364872525
+"sp26","Salvador Garriga Polledo","(Intercept)",0.820673318155314
+"sp26","Salvador Garriga Polledo","stance_centered",0.27292049578044
+"sp26","Salvador Garriga Polledo","language_DE",0.225462900163856
+"sp27","Silvia-Adriana Ţicău","(Intercept)",0.821373932146786
+"sp27","Silvia-Adriana Ţicău","stance_centered",0.28245346965995
+"sp27","Silvia-Adriana Ţicău","language_DE",0.225749308037521
+"sp28","Sirpa Pietikäinen","(Intercept)",0.819474074352676
+"sp28","Sirpa Pietikäinen","stance_centered",0.288687473069822
+"sp28","Sirpa Pietikäinen","language_DE",0.223763461577598
+"sp30","Theodor Dumitru Stolojan","(Intercept)",0.818813348496812
+"sp30","Theodor Dumitru Stolojan","stance_centered",0.275235508391729
+"sp30","Theodor Dumitru Stolojan","language_DE",0.227674282856857
+"sp31","Vasilica Viorica Dăncilă","(Intercept)",0.823587849349456
+"sp31","Vasilica Viorica Dăncilă","stance_centered",0.282584836474385
+"sp31","Vasilica Viorica Dăncilă","language_DE",0.221745483619914
+"sp32","Veronica Lope Fontagné","(Intercept)",0.820690418250239
+"sp32","Veronica Lope Fontagné","stance_centered",0.283561491249161
+"sp32","Veronica Lope Fontagné","language_DE",0.224458876429134
+"sp33","Werner Langen","(Intercept)",0.821665895342721
+"sp33","Werner Langen","stance_centered",0.275113817165534
+"sp33","Werner Langen","language_DE",0.224516987193694
+"sp34","Wolf Klinz","(Intercept)",0.826990394786056
+"sp34","Wolf Klinz","stance_centered",0.284556757341557
+"sp34","Wolf Klinz","language_DE",0.22400931899271

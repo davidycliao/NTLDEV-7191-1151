@@ -1,0 +1,4 @@
+"representation","documents","features","occurrences","minimum_speech_occurrences"
+"Original W8",14,4885,48900,919
+"POS candidates",14,1560,18387,368
+"POS + TextRank",14,586,13792,214

@@ -1,0 +1,55 @@
+Prepared POS labels -> pooled TextRank -> shared raw counts -> Wordfish
+ representation documents features occurrences minimum_speech_occurrences
+    Original W8        14     4885       48900                        919
+ POS candidates        14     1560       18387                        368
+ POS + TextRank        14      586       13792                        214
+Graph terms: 2115 | Default selected: 705
+       term textrank selected
+        tax 0.011677     TRUE
+     public 0.010777     TRUE
+     people 0.009892     TRUE
+        new 0.008155     TRUE
+   economic 0.007890     TRUE
+    service 0.007725     TRUE
+    welfare 0.007351     TRUE
+     budget 0.006833     TRUE
+ government 0.006346     TRUE
+       year 0.006298     TRUE
+     social 0.006203     TRUE
+     sector 0.006004     TRUE
+ doc_id  speaker party theta_original theta_pos theta_keywords rank_original
+  ie_01  Lenihan    FF        1.77503    2.0927        2.26266            13
+  ie_02   Bruton    FG       -0.58490   -0.6392       -0.63100             6
+  ie_03   Burton   LAB       -1.15003   -0.4512       -0.41401             1
+  ie_04   Morgan    SF       -0.09294   -0.1259       -0.14119             9
+  ie_05    Cowen    FF        1.79366    1.9606        1.91859            14
+  ie_06    Kenny    FG       -0.78927   -0.5376       -0.60439             4
+  ie_07 ODonnell    FG       -0.49337   -0.2597       -0.30661             7
+  ie_08  Gilmore   LAB       -0.58726   -0.2915       -0.17430             5
+  ie_09  Higgins   LAB       -0.97891   -1.0663       -1.11454             2
+  ie_10    Quinn   LAB       -0.92076   -1.0175       -0.77396             3
+  ie_11  Gormley Green        1.12196    1.0505        0.89006            12
+  ie_12     Ryan Green        0.21166   -0.5558       -0.55963            10
+  ie_13    Cuffe Green        0.79266    0.1548        0.06054            11
+  ie_14 OCaolain    SF       -0.09752   -0.3139       -0.41224             8
+ rank_pos rank_keywords
+       14            14
+        3             3
+        6             6
+       10            10
+       13            13
+        5             4
+        9             8
+        8             9
+        1             1
+        2             2
+       12            12
+        4             5
+       11            11
+        7             7
+POS versus TextRank rank correlation: 0.9912088
+               theta_original theta_pos theta_keywords
+theta_original          1.000     0.802          0.820
+theta_pos               0.802     1.000          0.991
+theta_keywords          0.820     0.991          1.000
+Caution: relative text positions are not independently validated ideology scores.

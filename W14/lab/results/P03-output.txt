@@ -1,0 +1,24 @@
+ doc_id         token         lemma  upos
+  ie_01          When          when   ADV
+  ie_01             I             I  PRON
+  ie_01     presented       present  VERB
+  ie_01           the           the   DET
+  ie_01 supplementary supplementary   ADJ
+  ie_01        budget        budget  NOUN
+  ie_01            to            to   ADP
+  ie_01          this          this   DET
+  ie_01         House         house  NOUN
+  ie_01          last          last   ADJ
+  ie_01         April         April PROPN
+  ie_01             ,             , PUNCT
+  upos tokens
+  NOUN  11495
+  VERB   5996
+   ADP   5960
+   DET   5855
+ PUNCT   4395
+  PRON   3952
+   ADJ   3880
+   AUX   3786
+   ADV   1995
+ CCONJ   1696

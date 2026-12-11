@@ -1,0 +1,3 @@
+"profile_id","speaker_id","speaker","language","human_stance","source_sentence_id","speech_id","cosine_to_fitted_centroid","text"
+"sp18__DE","sp18","Joaquín Almunia","DE",-0.087820515,"coal_29_DE_s29009",29,0.773684924050405,"Wir befinden uns - im Gegensatz zu dem Hintergrund, vor dem vergangene Debatten stattfanden - in einer Zeit, in der wir Beihilfen für den Kohlenbergbau in Betracht ziehen müssen."
+"sp18__EN","sp18","Joaquín Almunia","EN",-0.087820515,"coal_29_EN_s29009",29,0.782316591384319,"This is a time when, unlike the context in which past debates took place, we have to take into consideration aid for coal mining."

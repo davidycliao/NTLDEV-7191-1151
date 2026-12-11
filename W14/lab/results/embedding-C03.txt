@@ -1,0 +1,6 @@
+Response matrix:[1]  58 512
+         speaker language n_sentences n_windows
+ Bernhard Rapkay       DE           5         7
+ Bernhard Rapkay       EN           6         8
+ Joaquín Almunia       DE          11        13
+ Joaquín Almunia       EN          10        13

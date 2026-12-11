@@ -1,0 +1,27 @@
+Case 2: saved NER predictions, aggregated in R without Python.
+Six selected sentences: 16 spans, 12 distinct entity strings.
+
+                                entity  tag mentions distinct_sentences
+                   European Commission  ORG        2                  2
+                                   IMF  ORG        2                  2
+                                  NAMA  ORG        2                  2
+                                  OECD  ORG        2                  2
+                                   AIB  ORG        1                  1
+                                  ESRI  ORG        1                  1
+                 European Central Bank  ORG        1                  1
+                         Goldman Sachs  ORG        1                  1
+                               Ireland  LOC        1                  1
+                                 Irish MISC        1                  1
+ Oireachtas Joint Committee on Finance  ORG        1                  1
+                       Public Services  ORG        1                  1
+
+Full fourteen-speech population: worked review retains 70 mentions of 33 politicians.
+The first five politicians below are sorted by distinct sentence count.
+     person_id  person_label mentions distinct_sentences
+ brian_lenihan Brian Lenihan       13                 13
+   ted_kennedy   Ted Kennedy        8                  8
+  bertie_ahern  Bertie Ahern        5                  5
+   brian_cowen   Brian Cowen        4                  4
+ eamon_gilmore Eamon Gilmore        4                  4
+
+Mention frequency describes attention in these texts. It does not establish approval or influence.

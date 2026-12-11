@@ -1,0 +1,21 @@
+Selected passages: 5 
+All evidence quotes match the original speeches: TRUE 
+ annotation_id   source  target                              subissue
+          DY01 ODonnell   Kenny                     Business outreach
+          DY02    Cuffe Gilmore     Government response to the crisis
+          DY03  Gormley   Quinn                            Tax exiles
+          DY04    Quinn Gilmore          Youthreach education support
+          DY05   Morgan Gormley Budget fairness and public-sector pay
+    relation
+ cooperation
+  opposition
+     unclear
+     unclear
+  opposition
+    relation passages
+ cooperation        1
+  opposition        2
+     unclear        2
+Displayed actors: 6 
+Displayed relationships: 3 
+Two unclear cases remain in the table, outside this display.

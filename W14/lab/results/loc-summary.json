@@ -1,0 +1,14 @@
+{
+  "analysis": "Exact written-form counts of predicted LOC spans, not validated places",
+  "source": "lab/results/people-ner-all-spans.csv",
+  "model": "flair/ner-english-fast",
+  "model_predictions_date": "2026-12-09",
+  "count_preparation_date": "2026-12-11 (Asia/Taipei)",
+  "total_loc_spans": 226,
+  "exact_strings": 96,
+  "source_sentences_with_loc": 148,
+  "source_speeches_with_loc": 13,
+  "alias_merging": false,
+  "chart_selection": "Top ten mention counts; ties use alphabetical written form",
+  "limitations": ["LOC types and metonymic uses need contextual interpretation.", "Exact strings are not unique geocoded places.", "Frequency does not establish importance, sentiment or policy effects.", "No span offsets are saved; separate rows are predicted mentions."]
+}

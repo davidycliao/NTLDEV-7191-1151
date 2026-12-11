@@ -1,0 +1,842 @@
+"EN_speaker","DE_speaker","cosine"
+"Bernhard Rapkay","Bernhard Rapkay",0.892483017355714
+"Bernhard Rapkay","Joaquín Almunia",0.704334481480015
+"Bernhard Rapkay","Herbert Reul",0.675385929746362
+"Bernhard Rapkay","Jan Březina",0.728593214325504
+"Bernhard Rapkay","Werner Langen",0.770827835895662
+"Bernhard Rapkay","Olle Ludvigsson",0.711015277997894
+"Bernhard Rapkay","Philippe Lamberts",0.555489442246551
+"Bernhard Rapkay","Konrad Szymański",0.819461625613111
+"Bernhard Rapkay","Andreas Mölzer",0.645859478286371
+"Bernhard Rapkay","Gunnar Hökmark",0.763474068769999
+"Bernhard Rapkay","Wolf Klinz",0.500853064125085
+"Bernhard Rapkay","George Sabin Cutaş",0.685523436881602
+"Bernhard Rapkay","Ivo Strejček",0.586808005978932
+"Bernhard Rapkay","Salvador Garriga Polledo",0.766970151998963
+"Bernhard Rapkay","Silvia-Adriana Ţicău",0.754653672555268
+"Bernhard Rapkay","Theodor Dumitru Stolojan",0.787861848181126
+"Bernhard Rapkay","Petru Constantin Luhan",0.635864558924911
+"Bernhard Rapkay","Elmar Brok",0.651517655856873
+"Bernhard Rapkay","Antonio Masip Hidalgo",0.779811036785348
+"Bernhard Rapkay","María Muñiz De Urquiza",0.776979646403692
+"Bernhard Rapkay","Miloslav Ransdorf",0.577725765727111
+"Bernhard Rapkay","Bogdan Kazimierz Marcinkiewicz",0.717905188933905
+"Bernhard Rapkay","Jens Geier",0.614905047819447
+"Bernhard Rapkay","Vasilica Viorica Dăncilă",0.614201392063344
+"Bernhard Rapkay","Adam Gierek",0.736437552471273
+"Bernhard Rapkay","Edit Herczog",0.78700622085181
+"Bernhard Rapkay","Eija-Riitta Korhola",0.830272576878574
+"Bernhard Rapkay","Veronica Lope Fontagné",0.814546253416637
+"Bernhard Rapkay","Sirpa Pietikäinen",0.74089724415603
+"Joaquín Almunia","Bernhard Rapkay",0.728609624797076
+"Joaquín Almunia","Joaquín Almunia",0.915530406555844
+"Joaquín Almunia","Herbert Reul",0.599152934669361
+"Joaquín Almunia","Jan Březina",0.776525405979821
+"Joaquín Almunia","Werner Langen",0.696740257088351
+"Joaquín Almunia","Olle Ludvigsson",0.798975050701477
+"Joaquín Almunia","Philippe Lamberts",0.698765709292567
+"Joaquín Almunia","Konrad Szymański",0.757251717279234
+"Joaquín Almunia","Andreas Mölzer",0.631941207014732
+"Joaquín Almunia","Gunnar Hökmark",0.808509613743042
+"Joaquín Almunia","Wolf Klinz",0.487347843282081
+"Joaquín Almunia","George Sabin Cutaş",0.656942207187387
+"Joaquín Almunia","Ivo Strejček",0.596095122802386
+"Joaquín Almunia","Salvador Garriga Polledo",0.720052738582626
+"Joaquín Almunia","Silvia-Adriana Ţicău",0.823728369002333
+"Joaquín Almunia","Theodor Dumitru Stolojan",0.797443093263163
+"Joaquín Almunia","Petru Constantin Luhan",0.670302452682385
+"Joaquín Almunia","Elmar Brok",0.683448749023847
+"Joaquín Almunia","Antonio Masip Hidalgo",0.730535619879718
+"Joaquín Almunia","María Muñiz De Urquiza",0.714887863105461
+"Joaquín Almunia","Miloslav Ransdorf",0.553195606642323
+"Joaquín Almunia","Bogdan Kazimierz Marcinkiewicz",0.657677712313356
+"Joaquín Almunia","Jens Geier",0.55860820358946
+"Joaquín Almunia","Vasilica Viorica Dăncilă",0.643574359737815
+"Joaquín Almunia","Adam Gierek",0.742505797825596
+"Joaquín Almunia","Edit Herczog",0.70604850620046
+"Joaquín Almunia","Eija-Riitta Korhola",0.754901627491477
+"Joaquín Almunia","Veronica Lope Fontagné",0.728600655067242
+"Joaquín Almunia","Sirpa Pietikäinen",0.675088671153925
+"Herbert Reul","Bernhard Rapkay",0.695271926325547
+"Herbert Reul","Joaquín Almunia",0.636931026724606
+"Herbert Reul","Herbert Reul",0.726403304925862
+"Herbert Reul","Jan Březina",0.735707175735895
+"Herbert Reul","Werner Langen",0.761316440439874
+"Herbert Reul","Olle Ludvigsson",0.518292391399235
+"Herbert Reul","Philippe Lamberts",0.388605255796387
+"Herbert Reul","Konrad Szymański",0.710186810497767
+"Herbert Reul","Andreas Mölzer",0.4724661120187
+"Herbert Reul","Gunnar Hökmark",0.648833289685859
+"Herbert Reul","Wolf Klinz",0.389209608605744
+"Herbert Reul","George Sabin Cutaş",0.51378511411112
+"Herbert Reul","Ivo Strejček",0.481649366283675
+"Herbert Reul","Salvador Garriga Polledo",0.651747131229115
+"Herbert Reul","Silvia-Adriana Ţicău",0.677476533085353
+"Herbert Reul","Theodor Dumitru Stolojan",0.644152649236664
+"Herbert Reul","Petru Constantin Luhan",0.486361126992107
+"Herbert Reul","Elmar Brok",0.650701555157525
+"Herbert Reul","Antonio Masip Hidalgo",0.636509727273217
+"Herbert Reul","María Muñiz De Urquiza",0.699846600120123
+"Herbert Reul","Miloslav Ransdorf",0.629479446841555
+"Herbert Reul","Bogdan Kazimierz Marcinkiewicz",0.626093099205005
+"Herbert Reul","Jens Geier",0.510470974580183
+"Herbert Reul","Vasilica Viorica Dăncilă",0.510947175219885
+"Herbert Reul","Adam Gierek",0.637416107480191
+"Herbert Reul","Edit Herczog",0.667592623150482
+"Herbert Reul","Eija-Riitta Korhola",0.671012627435649
+"Herbert Reul","Veronica Lope Fontagné",0.738408328792104
+"Herbert Reul","Sirpa Pietikäinen",0.519185445947447
+"Jan Březina","Bernhard Rapkay",0.651987034171397
+"Jan Březina","Joaquín Almunia",0.741732905973978
+"Jan Březina","Herbert Reul",0.645711636738559
+"Jan Březina","Jan Březina",0.859054528867154
+"Jan Březina","Werner Langen",0.712530155356733
+"Jan Březina","Olle Ludvigsson",0.709196343799735
+"Jan Březina","Philippe Lamberts",0.503771926682852
+"Jan Březina","Konrad Szymański",0.716182518547806
+"Jan Březina","Andreas Mölzer",0.529552870298844
+"Jan Březina","Gunnar Hökmark",0.64965950517189
+"Jan Březina","Wolf Klinz",0.428723464523781
+"Jan Březina","George Sabin Cutaş",0.592867906451602
+"Jan Březina","Ivo Strejček",0.5418021269073
+"Jan Březina","Salvador Garriga Polledo",0.667615156898029
+"Jan Březina","Silvia-Adriana Ţicău",0.778303008928884
+"Jan Březina","Theodor Dumitru Stolojan",0.740043331798232
+"Jan Březina","Petru Constantin Luhan",0.601741333593858
+"Jan Březina","Elmar Brok",0.673294697843445
+"Jan Březina","Antonio Masip Hidalgo",0.678160182469964
+"Jan Březina","María Muñiz De Urquiza",0.730154997649663
+"Jan Březina","Miloslav Ransdorf",0.451623233155385
+"Jan Březina","Bogdan Kazimierz Marcinkiewicz",0.742612756922465
+"Jan Březina","Jens Geier",0.441712823381163
+"Jan Březina","Vasilica Viorica Dăncilă",0.591512764596643
+"Jan Březina","Adam Gierek",0.709115430944446
+"Jan Březina","Edit Herczog",0.73214903727237
+"Jan Březina","Eija-Riitta Korhola",0.684205198228689
+"Jan Březina","Veronica Lope Fontagné",0.672623656442996
+"Jan Březina","Sirpa Pietikäinen",0.61294489497096
+"Werner Langen","Bernhard Rapkay",0.758323902883451
+"Werner Langen","Joaquín Almunia",0.647294307667143
+"Werner Langen","Herbert Reul",0.690657708939401
+"Werner Langen","Jan Březina",0.667335427131245
+"Werner Langen","Werner Langen",0.878606977874492
+"Werner Langen","Olle Ludvigsson",0.591275208893759
+"Werner Langen","Philippe Lamberts",0.465481985308077
+"Werner Langen","Konrad Szymański",0.728972112563628
+"Werner Langen","Andreas Mölzer",0.549279092241944
+"Werner Langen","Gunnar Hökmark",0.695064562345119
+"Werner Langen","Wolf Klinz",0.491795693375604
+"Werner Langen","George Sabin Cutaş",0.567448297529811
+"Werner Langen","Ivo Strejček",0.484346225557394
+"Werner Langen","Salvador Garriga Polledo",0.676601929630648
+"Werner Langen","Silvia-Adriana Ţicău",0.690383598987669
+"Werner Langen","Theodor Dumitru Stolojan",0.672884660773212
+"Werner Langen","Petru Constantin Luhan",0.5316669754161
+"Werner Langen","Elmar Brok",0.688112629036439
+"Werner Langen","Antonio Masip Hidalgo",0.710385996521476
+"Werner Langen","María Muñiz De Urquiza",0.726755160100062
+"Werner Langen","Miloslav Ransdorf",0.604254627969746
+"Werner Langen","Bogdan Kazimierz Marcinkiewicz",0.620785289835425
+"Werner Langen","Jens Geier",0.544356369372266
+"Werner Langen","Vasilica Viorica Dăncilă",0.516722534278858
+"Werner Langen","Adam Gierek",0.675572374778892
+"Werner Langen","Edit Herczog",0.723484538587153
+"Werner Langen","Eija-Riitta Korhola",0.721324173792473
+"Werner Langen","Veronica Lope Fontagné",0.784462346636294
+"Werner Langen","Sirpa Pietikäinen",0.609970325499765
+"Olle Ludvigsson","Bernhard Rapkay",0.712803784497003
+"Olle Ludvigsson","Joaquín Almunia",0.794970412285736
+"Olle Ludvigsson","Herbert Reul",0.536994851969599
+"Olle Ludvigsson","Jan Březina",0.690061753720823
+"Olle Ludvigsson","Werner Langen",0.623314169643182
+"Olle Ludvigsson","Olle Ludvigsson",0.851559048860387
+"Olle Ludvigsson","Philippe Lamberts",0.740430431711084
+"Olle Ludvigsson","Konrad Szymański",0.69111400819891
+"Olle Ludvigsson","Andreas Mölzer",0.635290023680597
+"Olle Ludvigsson","Gunnar Hökmark",0.772699670024292
+"Olle Ludvigsson","Wolf Klinz",0.498730458788009
+"Olle Ludvigsson","George Sabin Cutaş",0.625481179913325
+"Olle Ludvigsson","Ivo Strejček",0.484687451265539
+"Olle Ludvigsson","Salvador Garriga Polledo",0.698814985970785
+"Olle Ludvigsson","Silvia-Adriana Ţicău",0.762897003704956
+"Olle Ludvigsson","Theodor Dumitru Stolojan",0.77134051360411
+"Olle Ludvigsson","Petru Constantin Luhan",0.622365883663943
+"Olle Ludvigsson","Elmar Brok",0.633152679280683
+"Olle Ludvigsson","Antonio Masip Hidalgo",0.70269770342184
+"Olle Ludvigsson","María Muñiz De Urquiza",0.660656937386878
+"Olle Ludvigsson","Miloslav Ransdorf",0.514756957669984
+"Olle Ludvigsson","Bogdan Kazimierz Marcinkiewicz",0.606580964563942
+"Olle Ludvigsson","Jens Geier",0.580630582312012
+"Olle Ludvigsson","Vasilica Viorica Dăncilă",0.568983600489399
+"Olle Ludvigsson","Adam Gierek",0.674701986512416
+"Olle Ludvigsson","Edit Herczog",0.666210745107376
+"Olle Ludvigsson","Eija-Riitta Korhola",0.733445024319085
+"Olle Ludvigsson","Veronica Lope Fontagné",0.650956457349757
+"Olle Ludvigsson","Sirpa Pietikäinen",0.670737953584598
+"Philippe Lamberts","Bernhard Rapkay",0.631079275678749
+"Philippe Lamberts","Joaquín Almunia",0.730861678001212
+"Philippe Lamberts","Herbert Reul",0.495948384547844
+"Philippe Lamberts","Jan Březina",0.617344169957007
+"Philippe Lamberts","Werner Langen",0.577199569512271
+"Philippe Lamberts","Olle Ludvigsson",0.704952435257186
+"Philippe Lamberts","Philippe Lamberts",0.792886756119365
+"Philippe Lamberts","Konrad Szymański",0.671963918196078
+"Philippe Lamberts","Andreas Mölzer",0.62085315308422
+"Philippe Lamberts","Gunnar Hökmark",0.674257164900922
+"Philippe Lamberts","Wolf Klinz",0.382048546411014
+"Philippe Lamberts","George Sabin Cutaş",0.541984676800228
+"Philippe Lamberts","Ivo Strejček",0.401477242636012
+"Philippe Lamberts","Salvador Garriga Polledo",0.63620358430736
+"Philippe Lamberts","Silvia-Adriana Ţicău",0.67410406235043
+"Philippe Lamberts","Theodor Dumitru Stolojan",0.649310924639257
+"Philippe Lamberts","Petru Constantin Luhan",0.50451643317588
+"Philippe Lamberts","Elmar Brok",0.566684885693033
+"Philippe Lamberts","Antonio Masip Hidalgo",0.611199824957389
+"Philippe Lamberts","María Muñiz De Urquiza",0.618064787393228
+"Philippe Lamberts","Miloslav Ransdorf",0.493916849341551
+"Philippe Lamberts","Bogdan Kazimierz Marcinkiewicz",0.511737176886688
+"Philippe Lamberts","Jens Geier",0.535672423821518
+"Philippe Lamberts","Vasilica Viorica Dăncilă",0.444100697501628
+"Philippe Lamberts","Adam Gierek",0.551260426814838
+"Philippe Lamberts","Edit Herczog",0.570774233209452
+"Philippe Lamberts","Eija-Riitta Korhola",0.635829648959865
+"Philippe Lamberts","Veronica Lope Fontagné",0.599498044118843
+"Philippe Lamberts","Sirpa Pietikäinen",0.595160068041007
+"Konrad Szymański","Bernhard Rapkay",0.765295693295477
+"Konrad Szymański","Joaquín Almunia",0.727675711131748
+"Konrad Szymański","Herbert Reul",0.682561817304011
+"Konrad Szymański","Jan Březina",0.736616701526982
+"Konrad Szymański","Werner Langen",0.747373683805696
+"Konrad Szymański","Olle Ludvigsson",0.684043783694878
+"Konrad Szymański","Philippe Lamberts",0.527480144751437
+"Konrad Szymański","Konrad Szymański",0.927854736159134
+"Konrad Szymański","Andreas Mölzer",0.599742280463178
+"Konrad Szymański","Gunnar Hökmark",0.750560341221363
+"Konrad Szymański","Wolf Klinz",0.486069379830707
+"Konrad Szymański","George Sabin Cutaş",0.661015294375575
+"Konrad Szymański","Ivo Strejček",0.593271484723377
+"Konrad Szymański","Salvador Garriga Polledo",0.774362245296722
+"Konrad Szymański","Silvia-Adriana Ţicău",0.753556946754922
+"Konrad Szymański","Theodor Dumitru Stolojan",0.801738154089608
+"Konrad Szymański","Petru Constantin Luhan",0.619182965329838
+"Konrad Szymański","Elmar Brok",0.649130499276466
+"Konrad Szymański","Antonio Masip Hidalgo",0.8030264643993
+"Konrad Szymański","María Muñiz De Urquiza",0.802282594337323
+"Konrad Szymański","Miloslav Ransdorf",0.605398927188819
+"Konrad Szymański","Bogdan Kazimierz Marcinkiewicz",0.728688780986786
+"Konrad Szymański","Jens Geier",0.585428415133884
+"Konrad Szymański","Vasilica Viorica Dăncilă",0.621920978234368
+"Konrad Szymański","Adam Gierek",0.769867623617289
+"Konrad Szymański","Edit Herczog",0.771591496322971
+"Konrad Szymański","Eija-Riitta Korhola",0.83910312701889
+"Konrad Szymański","Veronica Lope Fontagné",0.785905351671531
+"Konrad Szymański","Sirpa Pietikäinen",0.689726071092498
+"Andreas Mölzer","Bernhard Rapkay",0.665630172962125
+"Andreas Mölzer","Joaquín Almunia",0.730630998997159
+"Andreas Mölzer","Herbert Reul",0.508094347038548
+"Andreas Mölzer","Jan Březina",0.57850127834124
+"Andreas Mölzer","Werner Langen",0.627498334370434
+"Andreas Mölzer","Olle Ludvigsson",0.686643219490731
+"Andreas Mölzer","Philippe Lamberts",0.62806468836031
+"Andreas Mölzer","Konrad Szymański",0.682522376928381
+"Andreas Mölzer","Andreas Mölzer",0.786518035427505
+"Andreas Mölzer","Gunnar Hökmark",0.804460862973301
+"Andreas Mölzer","Wolf Klinz",0.436417224804692
+"Andreas Mölzer","George Sabin Cutaş",0.53635311216609
+"Andreas Mölzer","Ivo Strejček",0.47771537404931
+"Andreas Mölzer","Salvador Garriga Polledo",0.626698334451178
+"Andreas Mölzer","Silvia-Adriana Ţicău",0.675426861786625
+"Andreas Mölzer","Theodor Dumitru Stolojan",0.702541978988003
+"Andreas Mölzer","Petru Constantin Luhan",0.604468055345322
+"Andreas Mölzer","Elmar Brok",0.553837119352669
+"Andreas Mölzer","Antonio Masip Hidalgo",0.612047867049733
+"Andreas Mölzer","María Muñiz De Urquiza",0.62625478324249
+"Andreas Mölzer","Miloslav Ransdorf",0.538348490095654
+"Andreas Mölzer","Bogdan Kazimierz Marcinkiewicz",0.575947570300219
+"Andreas Mölzer","Jens Geier",0.532963861005996
+"Andreas Mölzer","Vasilica Viorica Dăncilă",0.524140824890866
+"Andreas Mölzer","Adam Gierek",0.681446501053402
+"Andreas Mölzer","Edit Herczog",0.597931317645464
+"Andreas Mölzer","Eija-Riitta Korhola",0.685789921624049
+"Andreas Mölzer","Veronica Lope Fontagné",0.646834122221582
+"Andreas Mölzer","Sirpa Pietikäinen",0.610483764640816
+"Gunnar Hökmark","Bernhard Rapkay",0.720578547821876
+"Gunnar Hökmark","Joaquín Almunia",0.82756150599728
+"Gunnar Hökmark","Herbert Reul",0.598211916996341
+"Gunnar Hökmark","Jan Březina",0.709160244616046
+"Gunnar Hökmark","Werner Langen",0.7030651221323
+"Gunnar Hökmark","Olle Ludvigsson",0.748057768791967
+"Gunnar Hökmark","Philippe Lamberts",0.616520564498619
+"Gunnar Hökmark","Konrad Szymański",0.736493216398564
+"Gunnar Hökmark","Andreas Mölzer",0.660566883419338
+"Gunnar Hökmark","Gunnar Hökmark",0.910624683126426
+"Gunnar Hökmark","Wolf Klinz",0.525153247273033
+"Gunnar Hökmark","George Sabin Cutaş",0.617210720535898
+"Gunnar Hökmark","Ivo Strejček",0.51129495953812
+"Gunnar Hökmark","Salvador Garriga Polledo",0.688689315638393
+"Gunnar Hökmark","Silvia-Adriana Ţicău",0.81357588461826
+"Gunnar Hökmark","Theodor Dumitru Stolojan",0.79462255136194
+"Gunnar Hökmark","Petru Constantin Luhan",0.637921710160273
+"Gunnar Hökmark","Elmar Brok",0.633072852883935
+"Gunnar Hökmark","Antonio Masip Hidalgo",0.686232491263031
+"Gunnar Hökmark","María Muñiz De Urquiza",0.686199175135656
+"Gunnar Hökmark","Miloslav Ransdorf",0.57054654329841
+"Gunnar Hökmark","Bogdan Kazimierz Marcinkiewicz",0.645965900070845
+"Gunnar Hökmark","Jens Geier",0.555216990324081
+"Gunnar Hökmark","Vasilica Viorica Dăncilă",0.591458949263112
+"Gunnar Hökmark","Adam Gierek",0.734889523330304
+"Gunnar Hökmark","Edit Herczog",0.706095035308736
+"Gunnar Hökmark","Eija-Riitta Korhola",0.734600366050835
+"Gunnar Hökmark","Veronica Lope Fontagné",0.725781822327412
+"Gunnar Hökmark","Sirpa Pietikäinen",0.685298454593015
+"Wolf Klinz","Bernhard Rapkay",0.567579165341717
+"Wolf Klinz","Joaquín Almunia",0.476022646738492
+"Wolf Klinz","Herbert Reul",0.442923689987838
+"Wolf Klinz","Jan Březina",0.526585888356463
+"Wolf Klinz","Werner Langen",0.577323420190087
+"Wolf Klinz","Olle Ludvigsson",0.518575731722242
+"Wolf Klinz","Philippe Lamberts",0.366989140717364
+"Wolf Klinz","Konrad Szymański",0.548272526046672
+"Wolf Klinz","Andreas Mölzer",0.498320986475561
+"Wolf Klinz","Gunnar Hökmark",0.507016625311031
+"Wolf Klinz","Wolf Klinz",0.805317990658661
+"Wolf Klinz","George Sabin Cutaş",0.525356082697703
+"Wolf Klinz","Ivo Strejček",0.427842973766177
+"Wolf Klinz","Salvador Garriga Polledo",0.508363817326854
+"Wolf Klinz","Silvia-Adriana Ţicău",0.575810259360206
+"Wolf Klinz","Theodor Dumitru Stolojan",0.483970311191534
+"Wolf Klinz","Petru Constantin Luhan",0.480515658470878
+"Wolf Klinz","Elmar Brok",0.441798369519467
+"Wolf Klinz","Antonio Masip Hidalgo",0.478751358633248
+"Wolf Klinz","María Muñiz De Urquiza",0.505020061243989
+"Wolf Klinz","Miloslav Ransdorf",0.315739161151417
+"Wolf Klinz","Bogdan Kazimierz Marcinkiewicz",0.475968395193639
+"Wolf Klinz","Jens Geier",0.423008385193304
+"Wolf Klinz","Vasilica Viorica Dăncilă",0.431018467834658
+"Wolf Klinz","Adam Gierek",0.613132078499883
+"Wolf Klinz","Edit Herczog",0.542585627998025
+"Wolf Klinz","Eija-Riitta Korhola",0.524984834803132
+"Wolf Klinz","Veronica Lope Fontagné",0.51127680933919
+"Wolf Klinz","Sirpa Pietikäinen",0.545132906900658
+"George Sabin Cutaş","Bernhard Rapkay",0.663359565919938
+"George Sabin Cutaş","Joaquín Almunia",0.679100231780659
+"George Sabin Cutaş","Herbert Reul",0.593458414272075
+"George Sabin Cutaş","Jan Březina",0.678957708694497
+"George Sabin Cutaş","Werner Langen",0.644778810159815
+"George Sabin Cutaş","Olle Ludvigsson",0.690031566073997
+"George Sabin Cutaş","Philippe Lamberts",0.475951856609506
+"George Sabin Cutaş","Konrad Szymański",0.678569436803749
+"George Sabin Cutaş","Andreas Mölzer",0.540907639444288
+"George Sabin Cutaş","Gunnar Hökmark",0.64071116579171
+"George Sabin Cutaş","Wolf Klinz",0.512760963359024
+"George Sabin Cutaş","George Sabin Cutaş",0.862118951922742
+"George Sabin Cutaş","Ivo Strejček",0.592537475934868
+"George Sabin Cutaş","Salvador Garriga Polledo",0.679252346583252
+"George Sabin Cutaş","Silvia-Adriana Ţicău",0.719793069212889
+"George Sabin Cutaş","Theodor Dumitru Stolojan",0.684376313369139
+"George Sabin Cutaş","Petru Constantin Luhan",0.634732616360151
+"George Sabin Cutaş","Elmar Brok",0.536695411575854
+"George Sabin Cutaş","Antonio Masip Hidalgo",0.68538028651754
+"George Sabin Cutaş","María Muñiz De Urquiza",0.698111568329314
+"George Sabin Cutaş","Miloslav Ransdorf",0.490410084672869
+"George Sabin Cutaş","Bogdan Kazimierz Marcinkiewicz",0.620389686916949
+"George Sabin Cutaş","Jens Geier",0.53824978271612
+"George Sabin Cutaş","Vasilica Viorica Dăncilă",0.594301354917539
+"George Sabin Cutaş","Adam Gierek",0.658493517546334
+"George Sabin Cutaş","Edit Herczog",0.699013029963389
+"George Sabin Cutaş","Eija-Riitta Korhola",0.700403061586541
+"George Sabin Cutaş","Veronica Lope Fontagné",0.688358168740917
+"George Sabin Cutaş","Sirpa Pietikäinen",0.67206524127572
+"Ivo Strejček","Bernhard Rapkay",0.611304387044303
+"Ivo Strejček","Joaquín Almunia",0.571467893096109
+"Ivo Strejček","Herbert Reul",0.481463376484209
+"Ivo Strejček","Jan Březina",0.554961255941069
+"Ivo Strejček","Werner Langen",0.552382873094149
+"Ivo Strejček","Olle Ludvigsson",0.534027737378991
+"Ivo Strejček","Philippe Lamberts",0.351088906647567
+"Ivo Strejček","Konrad Szymański",0.582936420230407
+"Ivo Strejček","Andreas Mölzer",0.416860540969712
+"Ivo Strejček","Gunnar Hökmark",0.531617093986537
+"Ivo Strejček","Wolf Klinz",0.30238226055438
+"Ivo Strejček","George Sabin Cutaş",0.51302814093663
+"Ivo Strejček","Ivo Strejček",0.718096554400167
+"Ivo Strejček","Salvador Garriga Polledo",0.531690014048399
+"Ivo Strejček","Silvia-Adriana Ţicău",0.560616483141999
+"Ivo Strejček","Theodor Dumitru Stolojan",0.571027501475848
+"Ivo Strejček","Petru Constantin Luhan",0.460399511465846
+"Ivo Strejček","Elmar Brok",0.550721202271638
+"Ivo Strejček","Antonio Masip Hidalgo",0.645451178779697
+"Ivo Strejček","María Muñiz De Urquiza",0.591292532893657
+"Ivo Strejček","Miloslav Ransdorf",0.503645220228251
+"Ivo Strejček","Bogdan Kazimierz Marcinkiewicz",0.494983687878935
+"Ivo Strejček","Jens Geier",0.35423504555434
+"Ivo Strejček","Vasilica Viorica Dăncilă",0.534929193104192
+"Ivo Strejček","Adam Gierek",0.572804523625112
+"Ivo Strejček","Edit Herczog",0.580760679181395
+"Ivo Strejček","Eija-Riitta Korhola",0.583447034566932
+"Ivo Strejček","Veronica Lope Fontagné",0.592190528903078
+"Ivo Strejček","Sirpa Pietikäinen",0.538435121300827
+"Salvador Garriga Polledo","Bernhard Rapkay",0.748932090282202
+"Salvador Garriga Polledo","Joaquín Almunia",0.741875441700431
+"Salvador Garriga Polledo","Herbert Reul",0.657587699163785
+"Salvador Garriga Polledo","Jan Březina",0.724086855819624
+"Salvador Garriga Polledo","Werner Langen",0.742946411783322
+"Salvador Garriga Polledo","Olle Ludvigsson",0.665946786527166
+"Salvador Garriga Polledo","Philippe Lamberts",0.535219002583746
+"Salvador Garriga Polledo","Konrad Szymański",0.788795037844585
+"Salvador Garriga Polledo","Andreas Mölzer",0.537782126918452
+"Salvador Garriga Polledo","Gunnar Hökmark",0.70239116025435
+"Salvador Garriga Polledo","Wolf Klinz",0.442011815250821
+"Salvador Garriga Polledo","George Sabin Cutaş",0.732778251385039
+"Salvador Garriga Polledo","Ivo Strejček",0.546735615772605
+"Salvador Garriga Polledo","Salvador Garriga Polledo",0.932589968778442
+"Salvador Garriga Polledo","Silvia-Adriana Ţicău",0.715553666817429
+"Salvador Garriga Polledo","Theodor Dumitru Stolojan",0.745447966978336
+"Salvador Garriga Polledo","Petru Constantin Luhan",0.641217089879948
+"Salvador Garriga Polledo","Elmar Brok",0.67391008469608
+"Salvador Garriga Polledo","Antonio Masip Hidalgo",0.773467030374725
+"Salvador Garriga Polledo","María Muñiz De Urquiza",0.814635791275269
+"Salvador Garriga Polledo","Miloslav Ransdorf",0.577849067340514
+"Salvador Garriga Polledo","Bogdan Kazimierz Marcinkiewicz",0.667456102789794
+"Salvador Garriga Polledo","Jens Geier",0.543494301526298
+"Salvador Garriga Polledo","Vasilica Viorica Dăncilă",0.541173830586649
+"Salvador Garriga Polledo","Adam Gierek",0.716712271310535
+"Salvador Garriga Polledo","Edit Herczog",0.771615978544958
+"Salvador Garriga Polledo","Eija-Riitta Korhola",0.85403110351867
+"Salvador Garriga Polledo","Veronica Lope Fontagné",0.756389469620031
+"Salvador Garriga Polledo","Sirpa Pietikäinen",0.672242576692578
+"Silvia-Adriana Ţicău","Bernhard Rapkay",0.689041199601057
+"Silvia-Adriana Ţicău","Joaquín Almunia",0.777154979751694
+"Silvia-Adriana Ţicău","Herbert Reul",0.598173585608305
+"Silvia-Adriana Ţicău","Jan Březina",0.749662310080882
+"Silvia-Adriana Ţicău","Werner Langen",0.710257464838471
+"Silvia-Adriana Ţicău","Olle Ludvigsson",0.757153406778948
+"Silvia-Adriana Ţicău","Philippe Lamberts",0.60236870907955
+"Silvia-Adriana Ţicău","Konrad Szymański",0.740286018652993
+"Silvia-Adriana Ţicău","Andreas Mölzer",0.687891924702304
+"Silvia-Adriana Ţicău","Gunnar Hökmark",0.78182871085502
+"Silvia-Adriana Ţicău","Wolf Klinz",0.565205488324987
+"Silvia-Adriana Ţicău","George Sabin Cutaş",0.655315917987928
+"Silvia-Adriana Ţicău","Ivo Strejček",0.478930490051262
+"Silvia-Adriana Ţicău","Salvador Garriga Polledo",0.687711748361488
+"Silvia-Adriana Ţicău","Silvia-Adriana Ţicău",0.915056333949965
+"Silvia-Adriana Ţicău","Theodor Dumitru Stolojan",0.766256468060044
+"Silvia-Adriana Ţicău","Petru Constantin Luhan",0.661495933134545
+"Silvia-Adriana Ţicău","Elmar Brok",0.59093299569677
+"Silvia-Adriana Ţicău","Antonio Masip Hidalgo",0.685983873133625
+"Silvia-Adriana Ţicău","María Muñiz De Urquiza",0.698005036482315
+"Silvia-Adriana Ţicău","Miloslav Ransdorf",0.534037384633246
+"Silvia-Adriana Ţicău","Bogdan Kazimierz Marcinkiewicz",0.695237587310595
+"Silvia-Adriana Ţicău","Jens Geier",0.499400903626271
+"Silvia-Adriana Ţicău","Vasilica Viorica Dăncilă",0.609753438284933
+"Silvia-Adriana Ţicău","Adam Gierek",0.700893650721369
+"Silvia-Adriana Ţicău","Edit Herczog",0.720055586340446
+"Silvia-Adriana Ţicău","Eija-Riitta Korhola",0.722736828789076
+"Silvia-Adriana Ţicău","Veronica Lope Fontagné",0.70538228486245
+"Silvia-Adriana Ţicău","Sirpa Pietikäinen",0.672901873079335
+"Theodor Dumitru Stolojan","Bernhard Rapkay",0.73614216228563
+"Theodor Dumitru Stolojan","Joaquín Almunia",0.789560607483572
+"Theodor Dumitru Stolojan","Herbert Reul",0.660766317759701
+"Theodor Dumitru Stolojan","Jan Březina",0.762479677254875
+"Theodor Dumitru Stolojan","Werner Langen",0.762965598086366
+"Theodor Dumitru Stolojan","Olle Ludvigsson",0.736211463063704
+"Theodor Dumitru Stolojan","Philippe Lamberts",0.603349452050946
+"Theodor Dumitru Stolojan","Konrad Szymański",0.770916799683963
+"Theodor Dumitru Stolojan","Andreas Mölzer",0.652262460339365
+"Theodor Dumitru Stolojan","Gunnar Hökmark",0.78698164554151
+"Theodor Dumitru Stolojan","Wolf Klinz",0.502937972497453
+"Theodor Dumitru Stolojan","George Sabin Cutaş",0.710545950968256
+"Theodor Dumitru Stolojan","Ivo Strejček",0.570075656109422
+"Theodor Dumitru Stolojan","Salvador Garriga Polledo",0.800001965782865
+"Theodor Dumitru Stolojan","Silvia-Adriana Ţicău",0.83434734602674
+"Theodor Dumitru Stolojan","Theodor Dumitru Stolojan",0.863149638805704
+"Theodor Dumitru Stolojan","Petru Constantin Luhan",0.705430824517141
+"Theodor Dumitru Stolojan","Elmar Brok",0.668776487017142
+"Theodor Dumitru Stolojan","Antonio Masip Hidalgo",0.772280528885689
+"Theodor Dumitru Stolojan","María Muñiz De Urquiza",0.763501088407954
+"Theodor Dumitru Stolojan","Miloslav Ransdorf",0.555975619219912
+"Theodor Dumitru Stolojan","Bogdan Kazimierz Marcinkiewicz",0.79780844260111
+"Theodor Dumitru Stolojan","Jens Geier",0.507777648792005
+"Theodor Dumitru Stolojan","Vasilica Viorica Dăncilă",0.658119831391688
+"Theodor Dumitru Stolojan","Adam Gierek",0.87621494549797
+"Theodor Dumitru Stolojan","Edit Herczog",0.77766256792087
+"Theodor Dumitru Stolojan","Eija-Riitta Korhola",0.815661441512545
+"Theodor Dumitru Stolojan","Veronica Lope Fontagné",0.718464582822907
+"Theodor Dumitru Stolojan","Sirpa Pietikäinen",0.711904523008245
+"Petru Constantin Luhan","Bernhard Rapkay",0.635397990182452
+"Petru Constantin Luhan","Joaquín Almunia",0.626298631114184
+"Petru Constantin Luhan","Herbert Reul",0.521594850736102
+"Petru Constantin Luhan","Jan Březina",0.565247033904999
+"Petru Constantin Luhan","Werner Langen",0.596917739161154
+"Petru Constantin Luhan","Olle Ludvigsson",0.617875664012826
+"Petru Constantin Luhan","Philippe Lamberts",0.489957811557686
+"Petru Constantin Luhan","Konrad Szymański",0.627929567698358
+"Petru Constantin Luhan","Andreas Mölzer",0.687837216953815
+"Petru Constantin Luhan","Gunnar Hökmark",0.632168264001007
+"Petru Constantin Luhan","Wolf Klinz",0.467630003281328
+"Petru Constantin Luhan","George Sabin Cutaş",0.5601466243946
+"Petru Constantin Luhan","Ivo Strejček",0.560745824098076
+"Petru Constantin Luhan","Salvador Garriga Polledo",0.55613310084408
+"Petru Constantin Luhan","Silvia-Adriana Ţicău",0.672804710022579
+"Petru Constantin Luhan","Theodor Dumitru Stolojan",0.666807480812124
+"Petru Constantin Luhan","Petru Constantin Luhan",0.82435417676829
+"Petru Constantin Luhan","Elmar Brok",0.503736669856662
+"Petru Constantin Luhan","Antonio Masip Hidalgo",0.634159391966405
+"Petru Constantin Luhan","María Muñiz De Urquiza",0.590696279454341
+"Petru Constantin Luhan","Miloslav Ransdorf",0.414879428347333
+"Petru Constantin Luhan","Bogdan Kazimierz Marcinkiewicz",0.535743758552592
+"Petru Constantin Luhan","Jens Geier",0.477422313325452
+"Petru Constantin Luhan","Vasilica Viorica Dăncilă",0.648695939111686
+"Petru Constantin Luhan","Adam Gierek",0.593399203140014
+"Petru Constantin Luhan","Edit Herczog",0.594864196994885
+"Petru Constantin Luhan","Eija-Riitta Korhola",0.642615310341319
+"Petru Constantin Luhan","Veronica Lope Fontagné",0.60951813893199
+"Petru Constantin Luhan","Sirpa Pietikäinen",0.548243429557299
+"Elmar Brok","Bernhard Rapkay",0.671269266771775
+"Elmar Brok","Joaquín Almunia",0.65183369022706
+"Elmar Brok","Herbert Reul",0.523824109308539
+"Elmar Brok","Jan Březina",0.583571791715603
+"Elmar Brok","Werner Langen",0.648681887685447
+"Elmar Brok","Olle Ludvigsson",0.63981427320555
+"Elmar Brok","Philippe Lamberts",0.499969416635553
+"Elmar Brok","Konrad Szymański",0.638616763210582
+"Elmar Brok","Andreas Mölzer",0.509742402340115
+"Elmar Brok","Gunnar Hökmark",0.662391690607812
+"Elmar Brok","Wolf Klinz",0.357757226538617
+"Elmar Brok","George Sabin Cutaş",0.481883927031203
+"Elmar Brok","Ivo Strejček",0.444534753132713
+"Elmar Brok","Salvador Garriga Polledo",0.622070575247752
+"Elmar Brok","Silvia-Adriana Ţicău",0.616251548621676
+"Elmar Brok","Theodor Dumitru Stolojan",0.637817813669954
+"Elmar Brok","Petru Constantin Luhan",0.46994114420356
+"Elmar Brok","Elmar Brok",0.761425709150345
+"Elmar Brok","Antonio Masip Hidalgo",0.635570198828683
+"Elmar Brok","María Muñiz De Urquiza",0.634830039412936
+"Elmar Brok","Miloslav Ransdorf",0.529227476703748
+"Elmar Brok","Bogdan Kazimierz Marcinkiewicz",0.590511038291815
+"Elmar Brok","Jens Geier",0.403216663351634
+"Elmar Brok","Vasilica Viorica Dăncilă",0.482261327688488
+"Elmar Brok","Adam Gierek",0.649312223023683
+"Elmar Brok","Edit Herczog",0.620036870855552
+"Elmar Brok","Eija-Riitta Korhola",0.68858569633516
+"Elmar Brok","Veronica Lope Fontagné",0.630039585382663
+"Elmar Brok","Sirpa Pietikäinen",0.564216398317368
+"Antonio Masip Hidalgo","Bernhard Rapkay",0.679204621588189
+"Antonio Masip Hidalgo","Joaquín Almunia",0.699776418598353
+"Antonio Masip Hidalgo","Herbert Reul",0.597425632347776
+"Antonio Masip Hidalgo","Jan Březina",0.656278281645362
+"Antonio Masip Hidalgo","Werner Langen",0.695501557180195
+"Antonio Masip Hidalgo","Olle Ludvigsson",0.660146645124498
+"Antonio Masip Hidalgo","Philippe Lamberts",0.512249869010364
+"Antonio Masip Hidalgo","Konrad Szymański",0.756097272397732
+"Antonio Masip Hidalgo","Andreas Mölzer",0.528102780859723
+"Antonio Masip Hidalgo","Gunnar Hökmark",0.657606221050951
+"Antonio Masip Hidalgo","Wolf Klinz",0.369925715827957
+"Antonio Masip Hidalgo","George Sabin Cutaş",0.719299831872963
+"Antonio Masip Hidalgo","Ivo Strejček",0.557266373533275
+"Antonio Masip Hidalgo","Salvador Garriga Polledo",0.827682331862113
+"Antonio Masip Hidalgo","Silvia-Adriana Ţicău",0.705397967333161
+"Antonio Masip Hidalgo","Theodor Dumitru Stolojan",0.707948333803953
+"Antonio Masip Hidalgo","Petru Constantin Luhan",0.674351380502063
+"Antonio Masip Hidalgo","Elmar Brok",0.584220117050833
+"Antonio Masip Hidalgo","Antonio Masip Hidalgo",0.89019393728983
+"Antonio Masip Hidalgo","María Muñiz De Urquiza",0.761356664247839
+"Antonio Masip Hidalgo","Miloslav Ransdorf",0.56899723771971
+"Antonio Masip Hidalgo","Bogdan Kazimierz Marcinkiewicz",0.598050812258959
+"Antonio Masip Hidalgo","Jens Geier",0.550071180250293
+"Antonio Masip Hidalgo","Vasilica Viorica Dăncilă",0.552462682632452
+"Antonio Masip Hidalgo","Adam Gierek",0.641698299875699
+"Antonio Masip Hidalgo","Edit Herczog",0.730526826471793
+"Antonio Masip Hidalgo","Eija-Riitta Korhola",0.809831045432144
+"Antonio Masip Hidalgo","Veronica Lope Fontagné",0.694559734712841
+"Antonio Masip Hidalgo","Sirpa Pietikäinen",0.671880652049259
+"María Muñiz De Urquiza","Bernhard Rapkay",0.729335362059106
+"María Muñiz De Urquiza","Joaquín Almunia",0.70791536049685
+"María Muñiz De Urquiza","Herbert Reul",0.701769417255767
+"María Muñiz De Urquiza","Jan Březina",0.758349981627134
+"María Muñiz De Urquiza","Werner Langen",0.756437152541628
+"María Muñiz De Urquiza","Olle Ludvigsson",0.676407673360105
+"María Muñiz De Urquiza","Philippe Lamberts",0.483173018636638
+"María Muñiz De Urquiza","Konrad Szymański",0.779960638982982
+"María Muñiz De Urquiza","Andreas Mölzer",0.559703855640036
+"María Muñiz De Urquiza","Gunnar Hökmark",0.703512810193163
+"María Muñiz De Urquiza","Wolf Klinz",0.446901286216026
+"María Muñiz De Urquiza","George Sabin Cutaş",0.709997328213246
+"María Muñiz De Urquiza","Ivo Strejček",0.566547832201668
+"María Muñiz De Urquiza","Salvador Garriga Polledo",0.794606569814488
+"María Muñiz De Urquiza","Silvia-Adriana Ţicău",0.727262336845092
+"María Muñiz De Urquiza","Theodor Dumitru Stolojan",0.759214545766534
+"María Muñiz De Urquiza","Petru Constantin Luhan",0.640633008144115
+"María Muñiz De Urquiza","Elmar Brok",0.661663349725824
+"María Muñiz De Urquiza","Antonio Masip Hidalgo",0.767237078526147
+"María Muñiz De Urquiza","María Muñiz De Urquiza",0.929280721810913
+"María Muñiz De Urquiza","Miloslav Ransdorf",0.54257622105479
+"María Muñiz De Urquiza","Bogdan Kazimierz Marcinkiewicz",0.726872579536495
+"María Muñiz De Urquiza","Jens Geier",0.559164813045284
+"María Muñiz De Urquiza","Vasilica Viorica Dăncilă",0.580083398864237
+"María Muñiz De Urquiza","Adam Gierek",0.719671407052995
+"María Muñiz De Urquiza","Edit Herczog",0.804827272996861
+"María Muñiz De Urquiza","Eija-Riitta Korhola",0.798407627125551
+"María Muñiz De Urquiza","Veronica Lope Fontagné",0.808606203397905
+"María Muñiz De Urquiza","Sirpa Pietikäinen",0.672050384886949
+"Miloslav Ransdorf","Bernhard Rapkay",0.613763113956566
+"Miloslav Ransdorf","Joaquín Almunia",0.614413022794648
+"Miloslav Ransdorf","Herbert Reul",0.436914288240055
+"Miloslav Ransdorf","Jan Březina",0.500457529997176
+"Miloslav Ransdorf","Werner Langen",0.560098202909866
+"Miloslav Ransdorf","Olle Ludvigsson",0.536283668071732
+"Miloslav Ransdorf","Philippe Lamberts",0.435404929059766
+"Miloslav Ransdorf","Konrad Szymański",0.580349086585982
+"Miloslav Ransdorf","Andreas Mölzer",0.427538776595763
+"Miloslav Ransdorf","Gunnar Hökmark",0.574243297331351
+"Miloslav Ransdorf","Wolf Klinz",0.296895947273695
+"Miloslav Ransdorf","George Sabin Cutaş",0.447392273107796
+"Miloslav Ransdorf","Ivo Strejček",0.392633260372747
+"Miloslav Ransdorf","Salvador Garriga Polledo",0.59643028471527
+"Miloslav Ransdorf","Silvia-Adriana Ţicău",0.57045481643904
+"Miloslav Ransdorf","Theodor Dumitru Stolojan",0.57923123521509
+"Miloslav Ransdorf","Petru Constantin Luhan",0.433826975061236
+"Miloslav Ransdorf","Elmar Brok",0.638161581096642
+"Miloslav Ransdorf","Antonio Masip Hidalgo",0.572641350320909
+"Miloslav Ransdorf","María Muñiz De Urquiza",0.537631841184937
+"Miloslav Ransdorf","Miloslav Ransdorf",0.946059998649247
+"Miloslav Ransdorf","Bogdan Kazimierz Marcinkiewicz",0.454362331263906
+"Miloslav Ransdorf","Jens Geier",0.356589430506353
+"Miloslav Ransdorf","Vasilica Viorica Dăncilă",0.402934683446198
+"Miloslav Ransdorf","Adam Gierek",0.533623874032892
+"Miloslav Ransdorf","Edit Herczog",0.548077999349576
+"Miloslav Ransdorf","Eija-Riitta Korhola",0.54494001977428
+"Miloslav Ransdorf","Veronica Lope Fontagné",0.567699811995646
+"Miloslav Ransdorf","Sirpa Pietikäinen",0.460486376710463
+"Bogdan Kazimierz Marcinkiewicz","Bernhard Rapkay",0.616546338334353
+"Bogdan Kazimierz Marcinkiewicz","Joaquín Almunia",0.603223496518826
+"Bogdan Kazimierz Marcinkiewicz","Herbert Reul",0.707313078786118
+"Bogdan Kazimierz Marcinkiewicz","Jan Březina",0.739530346883955
+"Bogdan Kazimierz Marcinkiewicz","Werner Langen",0.735661453486146
+"Bogdan Kazimierz Marcinkiewicz","Olle Ludvigsson",0.540630349308847
+"Bogdan Kazimierz Marcinkiewicz","Philippe Lamberts",0.357628515938215
+"Bogdan Kazimierz Marcinkiewicz","Konrad Szymański",0.674756717000332
+"Bogdan Kazimierz Marcinkiewicz","Andreas Mölzer",0.45614946095006
+"Bogdan Kazimierz Marcinkiewicz","Gunnar Hökmark",0.628521519033331
+"Bogdan Kazimierz Marcinkiewicz","Wolf Klinz",0.388428416730441
+"Bogdan Kazimierz Marcinkiewicz","George Sabin Cutaş",0.57223579889633
+"Bogdan Kazimierz Marcinkiewicz","Ivo Strejček",0.49509909202702
+"Bogdan Kazimierz Marcinkiewicz","Salvador Garriga Polledo",0.633878955962053
+"Bogdan Kazimierz Marcinkiewicz","Silvia-Adriana Ţicău",0.724080252754286
+"Bogdan Kazimierz Marcinkiewicz","Theodor Dumitru Stolojan",0.790005943754153
+"Bogdan Kazimierz Marcinkiewicz","Petru Constantin Luhan",0.536387853269746
+"Bogdan Kazimierz Marcinkiewicz","Elmar Brok",0.596966483158944
+"Bogdan Kazimierz Marcinkiewicz","Antonio Masip Hidalgo",0.613446371306639
+"Bogdan Kazimierz Marcinkiewicz","María Muñiz De Urquiza",0.772741258064447
+"Bogdan Kazimierz Marcinkiewicz","Miloslav Ransdorf",0.402338598609447
+"Bogdan Kazimierz Marcinkiewicz","Bogdan Kazimierz Marcinkiewicz",0.940567827690306
+"Bogdan Kazimierz Marcinkiewicz","Jens Geier",0.436706750751099
+"Bogdan Kazimierz Marcinkiewicz","Vasilica Viorica Dăncilă",0.559478131343564
+"Bogdan Kazimierz Marcinkiewicz","Adam Gierek",0.776995182166696
+"Bogdan Kazimierz Marcinkiewicz","Edit Herczog",0.812003076506046
+"Bogdan Kazimierz Marcinkiewicz","Eija-Riitta Korhola",0.68645617064474
+"Bogdan Kazimierz Marcinkiewicz","Veronica Lope Fontagné",0.688938568657514
+"Bogdan Kazimierz Marcinkiewicz","Sirpa Pietikäinen",0.577257033580732
+"Jens Geier","Bernhard Rapkay",0.708496622702
+"Jens Geier","Joaquín Almunia",0.666950799408478
+"Jens Geier","Herbert Reul",0.590556083434274
+"Jens Geier","Jan Březina",0.671425491161053
+"Jens Geier","Werner Langen",0.646156351213294
+"Jens Geier","Olle Ludvigsson",0.65175376811325
+"Jens Geier","Philippe Lamberts",0.514587271865859
+"Jens Geier","Konrad Szymański",0.708593715787388
+"Jens Geier","Andreas Mölzer",0.587864222806313
+"Jens Geier","Gunnar Hökmark",0.689750562339635
+"Jens Geier","Wolf Klinz",0.483424117753317
+"Jens Geier","George Sabin Cutaş",0.627399518783876
+"Jens Geier","Ivo Strejček",0.516627184010328
+"Jens Geier","Salvador Garriga Polledo",0.629981861988394
+"Jens Geier","Silvia-Adriana Ţicău",0.657042345578762
+"Jens Geier","Theodor Dumitru Stolojan",0.679335115722734
+"Jens Geier","Petru Constantin Luhan",0.609392816898719
+"Jens Geier","Elmar Brok",0.572866355221786
+"Jens Geier","Antonio Masip Hidalgo",0.657508879473992
+"Jens Geier","María Muñiz De Urquiza",0.64752950579564
+"Jens Geier","Miloslav Ransdorf",0.468602431735853
+"Jens Geier","Bogdan Kazimierz Marcinkiewicz",0.584898504308515
+"Jens Geier","Jens Geier",0.680720054690833
+"Jens Geier","Vasilica Viorica Dăncilă",0.539675043480432
+"Jens Geier","Adam Gierek",0.64745056319833
+"Jens Geier","Edit Herczog",0.656494323131126
+"Jens Geier","Eija-Riitta Korhola",0.71562950849158
+"Jens Geier","Veronica Lope Fontagné",0.66107834517976
+"Jens Geier","Sirpa Pietikäinen",0.63005572704155
+"Vasilica Viorica Dăncilă","Bernhard Rapkay",0.673746406615658
+"Vasilica Viorica Dăncilă","Joaquín Almunia",0.718419086746015
+"Vasilica Viorica Dăncilă","Herbert Reul",0.508494233170781
+"Vasilica Viorica Dăncilă","Jan Březina",0.689648406297888
+"Vasilica Viorica Dăncilă","Werner Langen",0.611095604304474
+"Vasilica Viorica Dăncilă","Olle Ludvigsson",0.759431969473736
+"Vasilica Viorica Dăncilă","Philippe Lamberts",0.639463575610866
+"Vasilica Viorica Dăncilă","Konrad Szymański",0.666048697151877
+"Vasilica Viorica Dăncilă","Andreas Mölzer",0.581515523615441
+"Vasilica Viorica Dăncilă","Gunnar Hökmark",0.667474053231792
+"Vasilica Viorica Dăncilă","Wolf Klinz",0.502109596233
+"Vasilica Viorica Dăncilă","George Sabin Cutaş",0.534337846169086
+"Vasilica Viorica Dăncilă","Ivo Strejček",0.421652852023105
+"Vasilica Viorica Dăncilă","Salvador Garriga Polledo",0.627549474573964
+"Vasilica Viorica Dăncilă","Silvia-Adriana Ţicău",0.709126748533603
+"Vasilica Viorica Dăncilă","Theodor Dumitru Stolojan",0.687438836954825
+"Vasilica Viorica Dăncilă","Petru Constantin Luhan",0.5555942285006
+"Vasilica Viorica Dăncilă","Elmar Brok",0.609151930248883
+"Vasilica Viorica Dăncilă","Antonio Masip Hidalgo",0.615115322054363
+"Vasilica Viorica Dăncilă","María Muñiz De Urquiza",0.618079384312034
+"Vasilica Viorica Dăncilă","Miloslav Ransdorf",0.4532002426102
+"Vasilica Viorica Dăncilă","Bogdan Kazimierz Marcinkiewicz",0.555881654364345
+"Vasilica Viorica Dăncilă","Jens Geier",0.505812542876782
+"Vasilica Viorica Dăncilă","Vasilica Viorica Dăncilă",0.609982740151943
+"Vasilica Viorica Dăncilă","Adam Gierek",0.647468247616227
+"Vasilica Viorica Dăncilă","Edit Herczog",0.602733938809276
+"Vasilica Viorica Dăncilă","Eija-Riitta Korhola",0.674548002626588
+"Vasilica Viorica Dăncilă","Veronica Lope Fontagné",0.61909580053528
+"Vasilica Viorica Dăncilă","Sirpa Pietikäinen",0.573559095005433
+"Adam Gierek","Bernhard Rapkay",0.71160325365134
+"Adam Gierek","Joaquín Almunia",0.637418508119731
+"Adam Gierek","Herbert Reul",0.691585967138272
+"Adam Gierek","Jan Březina",0.735690234677486
+"Adam Gierek","Werner Langen",0.771315575798306
+"Adam Gierek","Olle Ludvigsson",0.597681284809591
+"Adam Gierek","Philippe Lamberts",0.416076232186638
+"Adam Gierek","Konrad Szymański",0.726168117520719
+"Adam Gierek","Andreas Mölzer",0.516524522259119
+"Adam Gierek","Gunnar Hökmark",0.658067815725053
+"Adam Gierek","Wolf Klinz",0.51964552316365
+"Adam Gierek","George Sabin Cutaş",0.601440741324657
+"Adam Gierek","Ivo Strejček",0.550147305700901
+"Adam Gierek","Salvador Garriga Polledo",0.701628920137797
+"Adam Gierek","Silvia-Adriana Ţicău",0.737610272029276
+"Adam Gierek","Theodor Dumitru Stolojan",0.793713425766771
+"Adam Gierek","Petru Constantin Luhan",0.581989649114393
+"Adam Gierek","Elmar Brok",0.634287234924593
+"Adam Gierek","Antonio Masip Hidalgo",0.661544694025093
+"Adam Gierek","María Muñiz De Urquiza",0.759912076944362
+"Adam Gierek","Miloslav Ransdorf",0.472598818426798
+"Adam Gierek","Bogdan Kazimierz Marcinkiewicz",0.817628018831846
+"Adam Gierek","Jens Geier",0.445283992673427
+"Adam Gierek","Vasilica Viorica Dăncilă",0.559206781459153
+"Adam Gierek","Adam Gierek",0.895833951424252
+"Adam Gierek","Edit Herczog",0.773178439638507
+"Adam Gierek","Eija-Riitta Korhola",0.74051821855988
+"Adam Gierek","Veronica Lope Fontagné",0.708683125828956
+"Adam Gierek","Sirpa Pietikäinen",0.633554703370549
+"Edit Herczog","Bernhard Rapkay",0.737120796476873
+"Edit Herczog","Joaquín Almunia",0.694382150950753
+"Edit Herczog","Herbert Reul",0.749958262151687
+"Edit Herczog","Jan Březina",0.732645181784186
+"Edit Herczog","Werner Langen",0.777264053710865
+"Edit Herczog","Olle Ludvigsson",0.659982398136989
+"Edit Herczog","Philippe Lamberts",0.463290129892386
+"Edit Herczog","Konrad Szymański",0.757346587954558
+"Edit Herczog","Andreas Mölzer",0.503149785770166
+"Edit Herczog","Gunnar Hökmark",0.719012734380134
+"Edit Herczog","Wolf Klinz",0.439127139719075
+"Edit Herczog","George Sabin Cutaş",0.624986418819165
+"Edit Herczog","Ivo Strejček",0.535966561146712
+"Edit Herczog","Salvador Garriga Polledo",0.69650280802072
+"Edit Herczog","Silvia-Adriana Ţicău",0.740388026558553
+"Edit Herczog","Theodor Dumitru Stolojan",0.817385977796969
+"Edit Herczog","Petru Constantin Luhan",0.609291622295863
+"Edit Herczog","Elmar Brok",0.665485810956493
+"Edit Herczog","Antonio Masip Hidalgo",0.712678503140684
+"Edit Herczog","María Muñiz De Urquiza",0.806208433327535
+"Edit Herczog","Miloslav Ransdorf",0.591327966349664
+"Edit Herczog","Bogdan Kazimierz Marcinkiewicz",0.818503642939166
+"Edit Herczog","Jens Geier",0.524103193035378
+"Edit Herczog","Vasilica Viorica Dăncilă",0.565240359985364
+"Edit Herczog","Adam Gierek",0.752377827081464
+"Edit Herczog","Edit Herczog",0.865779624611228
+"Edit Herczog","Eija-Riitta Korhola",0.736947656410729
+"Edit Herczog","Veronica Lope Fontagné",0.742549371702901
+"Edit Herczog","Sirpa Pietikäinen",0.632777359562925
+"Eija-Riitta Korhola","Bernhard Rapkay",0.768920251874343
+"Eija-Riitta Korhola","Joaquín Almunia",0.746310018209616
+"Eija-Riitta Korhola","Herbert Reul",0.670126928572063
+"Eija-Riitta Korhola","Jan Březina",0.750559653502127
+"Eija-Riitta Korhola","Werner Langen",0.76147118875024
+"Eija-Riitta Korhola","Olle Ludvigsson",0.700745561574518
+"Eija-Riitta Korhola","Philippe Lamberts",0.521152410429333
+"Eija-Riitta Korhola","Konrad Szymański",0.853585566038697
+"Eija-Riitta Korhola","Andreas Mölzer",0.594366567047403
+"Eija-Riitta Korhola","Gunnar Hökmark",0.75131352004552
+"Eija-Riitta Korhola","Wolf Klinz",0.508409839485912
+"Eija-Riitta Korhola","George Sabin Cutaş",0.723982184367907
+"Eija-Riitta Korhola","Ivo Strejček",0.583449346089461
+"Eija-Riitta Korhola","Salvador Garriga Polledo",0.798540620299188
+"Eija-Riitta Korhola","Silvia-Adriana Ţicău",0.774585490369842
+"Eija-Riitta Korhola","Theodor Dumitru Stolojan",0.800955961906112
+"Eija-Riitta Korhola","Petru Constantin Luhan",0.66785683303099
+"Eija-Riitta Korhola","Elmar Brok",0.647883670639441
+"Eija-Riitta Korhola","Antonio Masip Hidalgo",0.80862354909388
+"Eija-Riitta Korhola","María Muñiz De Urquiza",0.816961440182717
+"Eija-Riitta Korhola","Miloslav Ransdorf",0.534730264361493
+"Eija-Riitta Korhola","Bogdan Kazimierz Marcinkiewicz",0.758254452127389
+"Eija-Riitta Korhola","Jens Geier",0.600189173910033
+"Eija-Riitta Korhola","Vasilica Viorica Dăncilă",0.626829645531374
+"Eija-Riitta Korhola","Adam Gierek",0.756929150416099
+"Eija-Riitta Korhola","Edit Herczog",0.808235952670273
+"Eija-Riitta Korhola","Eija-Riitta Korhola",0.906470310911343
+"Eija-Riitta Korhola","Veronica Lope Fontagné",0.754761610685436
+"Eija-Riitta Korhola","Sirpa Pietikäinen",0.729792459451349
+"Veronica Lope Fontagné","Bernhard Rapkay",0.801255367124479
+"Veronica Lope Fontagné","Joaquín Almunia",0.797810434116976
+"Veronica Lope Fontagné","Herbert Reul",0.655004235681078
+"Veronica Lope Fontagné","Jan Březina",0.772484178199878
+"Veronica Lope Fontagné","Werner Langen",0.770557536053938
+"Veronica Lope Fontagné","Olle Ludvigsson",0.734521241954266
+"Veronica Lope Fontagné","Philippe Lamberts",0.573643018392496
+"Veronica Lope Fontagné","Konrad Szymański",0.766145809986992
+"Veronica Lope Fontagné","Andreas Mölzer",0.625466536384914
+"Veronica Lope Fontagné","Gunnar Hökmark",0.79787144908952
+"Veronica Lope Fontagné","Wolf Klinz",0.452927204224106
+"Veronica Lope Fontagné","George Sabin Cutaş",0.634426355936328
+"Veronica Lope Fontagné","Ivo Strejček",0.61033796494299
+"Veronica Lope Fontagné","Salvador Garriga Polledo",0.727113469007116
+"Veronica Lope Fontagné","Silvia-Adriana Ţicău",0.770995696757717
+"Veronica Lope Fontagné","Theodor Dumitru Stolojan",0.774412491314296
+"Veronica Lope Fontagné","Petru Constantin Luhan",0.626851811592784
+"Veronica Lope Fontagné","Elmar Brok",0.72637102613561
+"Veronica Lope Fontagné","Antonio Masip Hidalgo",0.737656327791498
+"Veronica Lope Fontagné","María Muñiz De Urquiza",0.773975780873881
+"Veronica Lope Fontagné","Miloslav Ransdorf",0.636640318259919
+"Veronica Lope Fontagné","Bogdan Kazimierz Marcinkiewicz",0.664266539647253
+"Veronica Lope Fontagné","Jens Geier",0.538573514350481
+"Veronica Lope Fontagné","Vasilica Viorica Dăncilă",0.641551724290024
+"Veronica Lope Fontagné","Adam Gierek",0.704351039250667
+"Veronica Lope Fontagné","Edit Herczog",0.726963144143332
+"Veronica Lope Fontagné","Eija-Riitta Korhola",0.755693902114226
+"Veronica Lope Fontagné","Veronica Lope Fontagné",0.906033940445102
+"Veronica Lope Fontagné","Sirpa Pietikäinen",0.65808702825676
+"Sirpa Pietikäinen","Bernhard Rapkay",0.734671910089698
+"Sirpa Pietikäinen","Joaquín Almunia",0.673163695290962
+"Sirpa Pietikäinen","Herbert Reul",0.538996027904534
+"Sirpa Pietikäinen","Jan Březina",0.610327904168745
+"Sirpa Pietikäinen","Werner Langen",0.63031376411585
+"Sirpa Pietikäinen","Olle Ludvigsson",0.700337073274426
+"Sirpa Pietikäinen","Philippe Lamberts",0.593440921766852
+"Sirpa Pietikäinen","Konrad Szymański",0.730798317626244
+"Sirpa Pietikäinen","Andreas Mölzer",0.617532194569788
+"Sirpa Pietikäinen","Gunnar Hökmark",0.732597624628023
+"Sirpa Pietikäinen","Wolf Klinz",0.465084069055918
+"Sirpa Pietikäinen","George Sabin Cutaş",0.601377964532487
+"Sirpa Pietikäinen","Ivo Strejček",0.517125960928461
+"Sirpa Pietikäinen","Salvador Garriga Polledo",0.664396448875241
+"Sirpa Pietikäinen","Silvia-Adriana Ţicău",0.699242709892734
+"Sirpa Pietikäinen","Theodor Dumitru Stolojan",0.712740726297851
+"Sirpa Pietikäinen","Petru Constantin Luhan",0.577860784020566
+"Sirpa Pietikäinen","Elmar Brok",0.584670901578886
+"Sirpa Pietikäinen","Antonio Masip Hidalgo",0.715450326981819
+"Sirpa Pietikäinen","María Muñiz De Urquiza",0.651971276280643
+"Sirpa Pietikäinen","Miloslav Ransdorf",0.498479806587557
+"Sirpa Pietikäinen","Bogdan Kazimierz Marcinkiewicz",0.58946124907384
+"Sirpa Pietikäinen","Jens Geier",0.593174991843232
+"Sirpa Pietikäinen","Vasilica Viorica Dăncilă",0.531206907071659
+"Sirpa Pietikäinen","Adam Gierek",0.657065581046766
+"Sirpa Pietikäinen","Edit Herczog",0.663974407696588
+"Sirpa Pietikäinen","Eija-Riitta Korhola",0.753810269694746
+"Sirpa Pietikäinen","Veronica Lope Fontagné",0.641738607241891
+"Sirpa Pietikäinen","Sirpa Pietikäinen",0.739675881836494

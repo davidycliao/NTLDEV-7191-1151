@@ -1,0 +1,41 @@
+{
+  "article": {
+    "authors": [
+      "Chih-Chien Wang",
+      "Min-Yuh Day",
+      "Chun-Lian Wu"
+    ],
+    "year": 2022,
+    "title": "Political Hate Speech Detection and Lexicon Building: A Study in Taiwan",
+    "journal": "IEEE Access",
+    "doi": "10.1109/ACCESS.2022.3160712"
+  },
+  "input": "Instructor-supplied Taiwan hate-speech reference data, reused from Week 6.",
+  "source_reference": "W6/lab/Data/hate_speech_reference.csv",
+  "original_reference_preserved": true,
+  "sample": "Human-reference comments exported from two supplied validation spreadsheets. This selected benchmark is not a representative sample of all Taiwanese comments.",
+  "labels": "Preserved final human reference labels: HateSpeech and NonHateSpeech. Source values BERT/Lexicon identify the validation input channel, not a model prediction.",
+  "prior_week6_preparation": {
+    "script": "W6/scripts/prepare_practice_data.R",
+    "raw_reference_rows": 2000,
+    "conflicting_label_rows_removed": 8,
+    "duplicate_rows_removed": 24,
+    "final_comments": 1968
+  },
+  "segmentation": {
+    "package": "jiebaR",
+    "script": "prepare_tokens.R",
+    "user_dictionary": "user-dictionary.txt",
+    "method": "mix (jiebaR default)",
+    "keep": "Lowercase segments containing at least one alphabetic character. Original text and human labels remain unchanged. Written forms are retained, without converting traditional characters or merging 台灣 and 臺灣. 台灣人 is a separate dictionary word and does not match the exact focal token 台灣.",
+    "review_scope": "The supplied dictionary protects named people, parties and selected political terms. Segmentation is automatic and remains open to source-text review.",
+    "jiebaR_version": "0.11",
+    "jiebaRD_version": "0.1"
+  },
+  "files": {
+    "reference.csv": "031380d8ccbf25cd4a1e7eaa5a9ec304b020b85ae514186af8f51a552cdfb7bb",
+    "tokens.csv": "4d54e6497ac7c2c786faf5f88b9b2fb27a77315a38edc3197ebf136a11b65d08",
+    "user-dictionary.txt": "34f001382faf70cbec9a641fa83488bd00d37feafc302ba1746896ae8fdf4ff4",
+    "prepare_tokens.R": "95b1b84111e936f71590fc905d65868a0e8f1ee17229592abd46ff1b7b643b1d"
+  }
+}

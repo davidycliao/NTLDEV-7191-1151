@@ -1,0 +1,59 @@
+"direction","speaker_id","speaker","own_translation_cosine","own_translation_rank","top_match","top1"
+"EN_to_DE","sp05","Bernhard Rapkay",0.892483017355714,1,"Bernhard Rapkay",TRUE
+"EN_to_DE","sp18","Joaquín Almunia",0.915530406555844,1,"Joaquín Almunia",TRUE
+"EN_to_DE","sp12","Herbert Reul",0.726403304925862,4,"Werner Langen",FALSE
+"EN_to_DE","sp16","Jan Březina",0.859054528867154,1,"Jan Březina",TRUE
+"EN_to_DE","sp33","Werner Langen",0.878606977874492,1,"Werner Langen",TRUE
+"EN_to_DE","sp23","Olle Ludvigsson",0.851559048860387,1,"Olle Ludvigsson",TRUE
+"EN_to_DE","sp25","Philippe Lamberts",0.792886756119365,1,"Philippe Lamberts",TRUE
+"EN_to_DE","sp20","Konrad Szymański",0.927854736159134,1,"Konrad Szymański",TRUE
+"EN_to_DE","sp03","Andreas Mölzer",0.786518035427505,2,"Gunnar Hökmark",FALSE
+"EN_to_DE","sp11","Gunnar Hökmark",0.910624683126426,1,"Gunnar Hökmark",TRUE
+"EN_to_DE","sp34","Wolf Klinz",0.805317990658661,1,"Wolf Klinz",TRUE
+"EN_to_DE","sp10","George Sabin Cutaş",0.862118951922742,1,"George Sabin Cutaş",TRUE
+"EN_to_DE","sp15","Ivo Strejček",0.718096554400167,1,"Ivo Strejček",TRUE
+"EN_to_DE","sp26","Salvador Garriga Polledo",0.932589968778442,1,"Salvador Garriga Polledo",TRUE
+"EN_to_DE","sp27","Silvia-Adriana Ţicău",0.915056333949965,1,"Silvia-Adriana Ţicău",TRUE
+"EN_to_DE","sp30","Theodor Dumitru Stolojan",0.863149638805704,2,"Adam Gierek",FALSE
+"EN_to_DE","sp24","Petru Constantin Luhan",0.82435417676829,1,"Petru Constantin Luhan",TRUE
+"EN_to_DE","sp09","Elmar Brok",0.761425709150345,1,"Elmar Brok",TRUE
+"EN_to_DE","sp04","Antonio Masip Hidalgo",0.89019393728983,1,"Antonio Masip Hidalgo",TRUE
+"EN_to_DE","sp21","María Muñiz De Urquiza",0.929280721810913,1,"María Muñiz De Urquiza",TRUE
+"EN_to_DE","sp22","Miloslav Ransdorf",0.946059998649247,1,"Miloslav Ransdorf",TRUE
+"EN_to_DE","sp06","Bogdan Kazimierz Marcinkiewicz",0.940567827690306,1,"Bogdan Kazimierz Marcinkiewicz",TRUE
+"EN_to_DE","sp17","Jens Geier",0.680720054690833,5,"Eija-Riitta Korhola",FALSE
+"EN_to_DE","sp31","Vasilica Viorica Dăncilă",0.609982740151943,17,"Olle Ludvigsson",FALSE
+"EN_to_DE","sp01","Adam Gierek",0.895833951424252,1,"Adam Gierek",TRUE
+"EN_to_DE","sp07","Edit Herczog",0.865779624611228,1,"Edit Herczog",TRUE
+"EN_to_DE","sp08","Eija-Riitta Korhola",0.906470310911343,1,"Eija-Riitta Korhola",TRUE
+"EN_to_DE","sp32","Veronica Lope Fontagné",0.906033940445102,1,"Veronica Lope Fontagné",TRUE
+"EN_to_DE","sp28","Sirpa Pietikäinen",0.739675881836494,2,"Eija-Riitta Korhola",FALSE
+"DE_to_EN","sp05","Bernhard Rapkay",0.892483017355714,1,"Bernhard Rapkay",TRUE
+"DE_to_EN","sp18","Joaquín Almunia",0.915530406555844,1,"Joaquín Almunia",TRUE
+"DE_to_EN","sp12","Herbert Reul",0.726403304925862,2,"Edit Herczog",FALSE
+"DE_to_EN","sp16","Jan Březina",0.859054528867154,1,"Jan Březina",TRUE
+"DE_to_EN","sp33","Werner Langen",0.878606977874492,1,"Werner Langen",TRUE
+"DE_to_EN","sp23","Olle Ludvigsson",0.851559048860387,1,"Olle Ludvigsson",TRUE
+"DE_to_EN","sp25","Philippe Lamberts",0.792886756119365,1,"Philippe Lamberts",TRUE
+"DE_to_EN","sp20","Konrad Szymański",0.927854736159134,1,"Konrad Szymański",TRUE
+"DE_to_EN","sp03","Andreas Mölzer",0.786518035427505,1,"Andreas Mölzer",TRUE
+"DE_to_EN","sp11","Gunnar Hökmark",0.910624683126426,1,"Gunnar Hökmark",TRUE
+"DE_to_EN","sp34","Wolf Klinz",0.805317990658661,1,"Wolf Klinz",TRUE
+"DE_to_EN","sp10","George Sabin Cutaş",0.862118951922742,1,"George Sabin Cutaş",TRUE
+"DE_to_EN","sp15","Ivo Strejček",0.718096554400167,1,"Ivo Strejček",TRUE
+"DE_to_EN","sp26","Salvador Garriga Polledo",0.932589968778442,1,"Salvador Garriga Polledo",TRUE
+"DE_to_EN","sp27","Silvia-Adriana Ţicău",0.915056333949965,1,"Silvia-Adriana Ţicău",TRUE
+"DE_to_EN","sp30","Theodor Dumitru Stolojan",0.863149638805704,1,"Theodor Dumitru Stolojan",TRUE
+"DE_to_EN","sp24","Petru Constantin Luhan",0.82435417676829,1,"Petru Constantin Luhan",TRUE
+"DE_to_EN","sp09","Elmar Brok",0.761425709150345,1,"Elmar Brok",TRUE
+"DE_to_EN","sp04","Antonio Masip Hidalgo",0.89019393728983,1,"Antonio Masip Hidalgo",TRUE
+"DE_to_EN","sp21","María Muñiz De Urquiza",0.929280721810913,1,"María Muñiz De Urquiza",TRUE
+"DE_to_EN","sp22","Miloslav Ransdorf",0.946059998649247,1,"Miloslav Ransdorf",TRUE
+"DE_to_EN","sp06","Bogdan Kazimierz Marcinkiewicz",0.940567827690306,1,"Bogdan Kazimierz Marcinkiewicz",TRUE
+"DE_to_EN","sp17","Jens Geier",0.680720054690833,1,"Jens Geier",TRUE
+"DE_to_EN","sp31","Vasilica Viorica Dăncilă",0.609982740151943,8,"Theodor Dumitru Stolojan",FALSE
+"DE_to_EN","sp01","Adam Gierek",0.895833951424252,1,"Adam Gierek",TRUE
+"DE_to_EN","sp07","Edit Herczog",0.865779624611228,1,"Edit Herczog",TRUE
+"DE_to_EN","sp08","Eija-Riitta Korhola",0.906470310911343,1,"Eija-Riitta Korhola",TRUE
+"DE_to_EN","sp32","Veronica Lope Fontagné",0.906033940445102,1,"Veronica Lope Fontagné",TRUE
+"DE_to_EN","sp28","Sirpa Pietikäinen",0.739675881836494,2,"Bernhard Rapkay",FALSE

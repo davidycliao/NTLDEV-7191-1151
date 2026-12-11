@@ -1,0 +1,3 @@
+Saved four POS/term-network figures as PNG and SVG in assets/results/.
+Figures: wordfish-positions, wordfish-ranks, wordfish-word-weights, term-network.
+2026-12-09 20:36:28 CST

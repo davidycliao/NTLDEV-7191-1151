@@ -1,0 +1,18 @@
+           vocabulary feature_occurrences source_tokens          unit
+            All words               48844         48844 lemma unigram
+ Words inside phrases                7786          7786 lemma unigram
+          POS phrases                3564          7786        phrase
+ doc_id start_token end_token                  surface
+  ie_01           5         6     supplementary budget
+  ie_01          24        26 severe economic distress
+  ie_01          12        14        past eight months
+  ie_01          23        24        economic recovery
+  ie_01           4         5         enormous benefit
+  ie_01           8        10   main political parties
+                     term  upos_pattern
+     supplementary_budget      ADJ NOUN
+ severe_economic_distress  ADJ ADJ NOUN
+         past_eight_month ADJ NOUN NOUN
+        economic_recovery      ADJ NOUN
+         enormous_benefit      ADJ NOUN
+     main_political_party  ADJ ADJ NOUN

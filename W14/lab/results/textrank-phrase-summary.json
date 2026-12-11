@@ -1,0 +1,149 @@
+{
+  "record_type": "New TextRank words versus 2-5 token phrases Wordfish comparison",
+  "run_time_taipei": "2026-12-11 16:27:49 CST",
+  "speeches": 14,
+  "word_features": 586,
+  "phrase_features": 425,
+  "phrase_vocabulary_before_document_frequency_filter": 2657,
+  "phrase_token_lengths": [2, 3, 4, 5],
+  "selected_word_vocabulary": 705,
+  "word_counts": 13792,
+  "phrase_counts": 1807,
+  "minimum_phrase_counts_per_speech": 17,
+  "maximum_phrase_counts_per_speech": 370,
+  "common_document_frequency_filter": "at least two speeches",
+  "phrase_count_rule": "Original sentence order; ineligible occurrences marked then removed with padding=TRUE; contiguous 2:5 ngrams; no gap/sentence crossing; overlapping phrases counted",
+  "separator": "underscore between tokens; no original selected token contains underscore",
+  "unigrams_unchanged": true,
+  "phrase_table_and_model_counts_differ": "Table extraction uses selected word strings; model counts also require original occurrence-level POS eligibility and preserve gaps",
+  "rank_correlation": 0.4637362637363,
+  "wordfish_direction": "Bruton lower; Lenihan higher",
+  "seed": 71914,
+  "label_rule": "frequency>=20 and documents>=3; words: two lowest beta, two highest beta, two most frequent; phrases: every qualifying phrase; duplicate rows removed; labels do not filter the model",
+  "label_candidate_counts": [200, 7],
+  "labelled_features": [
+    {
+      "model": "TextRank words",
+      "term": "alternative",
+      "beta": -3.517638459505,
+      "psi": -1.116178552854,
+      "frequency": 24,
+      "documents": 8,
+      "label": "alternative"
+    },
+    {
+      "model": "TextRank words",
+      "term": "carer",
+      "beta": -2.064631830733,
+      "psi": -0.1420088099849,
+      "frequency": 28,
+      "documents": 8,
+      "label": "carer"
+    },
+    {
+      "model": "TextRank words",
+      "term": "review",
+      "beta": 1.370265812346,
+      "psi": -1.375297988577,
+      "frequency": 24,
+      "documents": 5,
+      "label": "review"
+    },
+    {
+      "model": "TextRank words",
+      "term": "detail",
+      "beta": 0.9109961051206,
+      "psi": -0.7477083072642,
+      "frequency": 20,
+      "documents": 4,
+      "label": "detail"
+    },
+    {
+      "model": "TextRank words",
+      "term": "people",
+      "beta": -0.4743674403955,
+      "psi": 2.746864841456,
+      "frequency": 273,
+      "documents": 14,
+      "label": "people"
+    },
+    {
+      "model": "TextRank words",
+      "term": "budget",
+      "beta": -0.1822962862929,
+      "psi": 2.735182056775,
+      "frequency": 267,
+      "documents": 14,
+      "label": "budget"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "public_sector",
+      "beta": 0.138536023026,
+      "psi": 0.7212750352844,
+      "frequency": 30,
+      "documents": 10,
+      "label": "public sector"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "public_service",
+      "beta": 3.128433374048,
+      "psi": 0.5681346450964,
+      "frequency": 71,
+      "documents": 9,
+      "label": "public service"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "social_welfare",
+      "beta": 0.1270637160919,
+      "psi": 1.572036964178,
+      "frequency": 70,
+      "documents": 9,
+      "label": "social welfare"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "next_year",
+      "beta": 1.982440725609,
+      "psi": 0.3450798143473,
+      "frequency": 38,
+      "documents": 10,
+      "label": "next year"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "child_benefit",
+      "beta": -0.09850225411507,
+      "psi": 1.149548137612,
+      "frequency": 43,
+      "documents": 8,
+      "label": "child benefit"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "young_people",
+      "beta": -0.008237157326817,
+      "psi": 0.4987898019955,
+      "frequency": 23,
+      "documents": 8,
+      "label": "young people"
+    },
+    {
+      "model": "TextRank phrases (2-5 words)",
+      "term": "private_sector",
+      "beta": 0.1078397019822,
+      "psi": 0.3738401546097,
+      "frequency": 21,
+      "documents": 9,
+      "label": "private sector"
+    }
+  ],
+  "model_diagnostics": {
+    "all_parameters_finite": true,
+    "iteration_count": "not exposed by this quanteda.textmodels object",
+    "convergence_warning": "none during this recorded run"
+  },
+  "display": "Shared display limits, separately fitted parameters; readable phrase labels do not validate political scaling; overlapping phrases add feature dependence"
+}

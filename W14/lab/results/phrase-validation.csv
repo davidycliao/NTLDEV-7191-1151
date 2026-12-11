@@ -1,0 +1,6 @@
+"check","passed"
+"phrase_length_2_to_4",TRUE
+"no_source_token_overlap",TRUE
+"same_source_token_coverage",TRUE
+"all_14_documents_present",TRUE
+"raw_count_matrices_nonempty",TRUE

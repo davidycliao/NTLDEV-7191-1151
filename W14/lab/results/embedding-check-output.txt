@@ -1,0 +1,40 @@
+List of 39
+ $ analysis                        : chr "Fresh W14 classroom sentence-context embedding regression; not original research replication"
+ $ source                          : chr "European Parliament coal-subsidy debate, multilingual research archive"
+ $ model                           : chr "sentence-transformers/distiluse-base-multilingual-cased-v2"
+ $ revision                        : chr "03a0532331151aeb3e1d2e602ffad62bb212a38d"
+ $ dimensions                      : int 512
+ $ source_sentences_EN_DE          : int 975
+ $ unlabelled_speech0_sentences    : int 100
+ $ english_target                  : chr "whole coal, including hyphen component; not coalition"
+ $ german_target                   : chr "kohle anywhere within a Unicode word, including Steinkohle/Importkohle/Anthrazitkohle compounds; excluding kohlenwasserstoff*"
+ $ hydrocarbon_occurrences_excluded: int 1
+ $ speakers                        : int 29
+ $ profiles                        : int 58
+ $ context_sentences               : int 198
+ $ paired_source_contributions     : int 30
+ $ cohort_rule                     : chr "retain source contributions with coal contexts in BOTH EN and DE, then aggregate repeated contributions by actual speaker"
+ $ target_windows                  : int 252
+ $ sentence_counts                 :List of 2
+ $ window_counts                   :List of 2
+ $ human_score_range               : num [1:2] -0.609 0.923
+ $ human_positive_speakers         : int 20
+ $ human_negative_speakers         : int 9
+ $ human_score_source              : chr "English coding job EN1 subsidyMean = mean(-1/0/+1 coder ratings); repeated matched contributions equal-speech mean"
+ $ human_score_direction           : chr "higher scores indicate more coded support for continuing or extending coal subsidies; not approval of a phase-out proposal"
+ $ raw_position_label              : chr "separate qualitative reference; not converted to a binary label"
+ $ aggregation                     : chr "normalized window vectors -> mean within sentence -> equal-sentence speaker-language mean -> normalize"
+ $ regression                      : chr "512-dimensional context centroid Y ~ centered continuous human stance + German indicator"
+ $ stance_norm                     : num 0.275
+ $ language_norm                   : num 0.224
+ $ permutation_p                   : num 0.069
+ $ permutations                    : int 999
+ $ permutation_seed                : int 1403
+ $ permutation_null                : chr "human score exchangeable across whole speakers; both translations move together"
+ $ loo_stance_norm_range           : num [1:2] 0.269 0.31
+ $ loo_interpretation              : chr "whole-speaker leave-one-out sensitivity range; not confidence interval"
+ $ retrieval                       :List of 2
+ $ retrieval_chance_top1           : num 0.0345
+ $ example                         :'data.frame':	2 obs. of  9 variables:
+ $ truncated_windows               : int 0
+ $ limitations                     : chr [1:5] "small, selected translated debate corpus; no population generalization" "human benchmark is a speaker-level average, not a sentence-level ground truth" "coefficient length has no positive/negative political direction" "language difference includes translation and encoder differences" ...

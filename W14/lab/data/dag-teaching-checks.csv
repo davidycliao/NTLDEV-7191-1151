@@ -1,0 +1,7 @@
+"measure","value"
+"nodes","4"
+"directed_edges","3"
+"is_dag","TRUE"
+"upstream_starting_factors","Partisan media; Social media"
+"longest_chain_edges","2"
+"hypothetical_feedback_is_dag","FALSE"

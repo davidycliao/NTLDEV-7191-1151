@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='828.00pt' height='446.40pt' viewBox='0 0 828.00 446.40'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw4MjguMDB8MC4wMHw0NDYuNDA='>
+    <rect x='0.00' y='0.00' width='828.00' height='446.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw4MjguMDB8MC4wMHw0NDYuNDA=)'>
+<rect x='0.000000000000064' y='0.00' width='828.00' height='446.40' style='stroke-width: 1.65; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNzAuODZ8ODE5LjUzfDU4Ljc2fDM4Ny4xNw=='>
+    <rect x='70.86' y='58.76' width='748.67' height='328.41' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNzAuODZ8ODE5LjUzfDU4Ljc2fDM4Ny4xNw==)'>
+<polyline points='70.86,372.25 819.53,372.25 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='70.86,301.83 819.53,301.83 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='70.86,231.42 819.53,231.42 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='70.86,161.00 819.53,161.00 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='70.86,90.59 819.53,90.59 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='275.04,387.17 275.04,58.76 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='615.35,387.17 615.35,58.76 ' style='stroke-width: 1.65; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='521.76' y='119.73' width='187.17' height='252.52' style='stroke-width: 1.65; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #245E7D;' />
+<rect x='181.46' y='148.86' width='187.17' height='223.38' style='stroke-width: 1.65; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #245E7D;' />
+<text x='615.35' y='82.26' text-anchor='middle' style='font-size: 17.07px; font-family: "Arial";' textLength='42.67px' lengthAdjust='spacingAndGlyphs'>26/29</text>
+<text x='615.35' y='106.85' text-anchor='middle' style='font-size: 17.07px; font-family: "Arial";' textLength='48.36px' lengthAdjust='spacingAndGlyphs'>89.7%</text>
+<text x='275.04' y='111.40' text-anchor='middle' style='font-size: 17.07px; font-family: "Arial";' textLength='42.67px' lengthAdjust='spacingAndGlyphs'>23/29</text>
+<text x='275.04' y='135.98' text-anchor='middle' style='font-size: 17.07px; font-family: "Arial";' textLength='48.36px' lengthAdjust='spacingAndGlyphs'>79.3%</text>
+<line x1='70.86' y1='362.53' x2='819.53' y2='362.53' style='stroke-width: 1.92; stroke: #C34433; stroke-dasharray: 10.24,10.24; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw4MjguMDB8MC4wMHw0NDYuNDA=)'>
+<text x='63.24' y='377.11' text-anchor='end' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='19.66px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='63.24' y='306.70' text-anchor='end' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='27.22px' lengthAdjust='spacingAndGlyphs'>25%</text>
+<text x='63.24' y='236.29' text-anchor='end' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='27.22px' lengthAdjust='spacingAndGlyphs'>50%</text>
+<text x='63.24' y='165.87' text-anchor='end' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='27.22px' lengthAdjust='spacingAndGlyphs'>75%</text>
+<text x='63.24' y='95.46' text-anchor='end' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='34.78px' lengthAdjust='spacingAndGlyphs'>100%</text>
+<text x='275.04' y='404.53' text-anchor='middle' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='114.86px' lengthAdjust='spacingAndGlyphs'>English → German</text>
+<text x='615.35' y='404.53' text-anchor='middle' style='font-size: 13.60px;fill: #4D4D4D; font-family: "Arial";' textLength='114.86px' lengthAdjust='spacingAndGlyphs'>German → English</text>
+<text transform='translate(20.64,222.97) rotate(-90)' text-anchor='middle' style='font-size: 17.00px; font-family: "Arial";' textLength='209.70px' lengthAdjust='spacingAndGlyphs'>Same-speaker retrieval rate</text>
+<text x='70.86' y='47.35' style='font-size: 14.00px; font-family: "Arial";' textLength='312.72px' lengthAdjust='spacingAndGlyphs'>Top-1 match among 29 other-language candidates</text>
+<text x='70.86' y='24.22' style='font-size: 22.00px; font-weight: bold; font-family: "Arial";' textLength='495.16px' lengthAdjust='spacingAndGlyphs'>Can one translation retrieve the same speaker?</text>
+<text x='70.86' y='423.73' style='font-size: 11.00px; font-family: "Arial";' textLength='461.70px' lengthAdjust='spacingAndGlyphs'>Dashed line = chance reference, 1/29 = 3.4%. Median own-speaker rank = 1 in both directions.</text>
+<text x='70.86' y='435.61' style='font-size: 11.00px; font-family: "Arial";' textLength='317.33px' lengthAdjust='spacingAndGlyphs'>A shared-space diagnostic; not political-label prediction accuracy.</text>
+</g>
+</g>
+</svg>

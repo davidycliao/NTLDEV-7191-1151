@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="flair-context-diagram" viewBox="0 0 1000 430" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">Connect flaiR word vectors to conText in R</title>
+<desc id="flow-desc">flaiR loads FastText through Python Flair and exports a word-by-coordinate matrix to R. conText estimates a matching transformation using that matrix and a corpus co-occurrence matrix. The same pair supplies dem and conText. dem takes a context document-feature matrix; conText takes the tokenized corpus.</desc>
+<defs>
+<marker id="immig-arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#91a69d"/></marker>
+<marker id="immig-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0271bb"/></marker>
+</defs>
+<style>
+.flair-context-diagram text{font-family:Arial,Helvetica,sans-serif;fill:#263d37;text-anchor:middle}
+.flair-context-diagram .head{font-size:19px;font-weight:700}.flair-context-diagram .small{font-size:16px}.flair-context-diagram .band{font-size:19px;font-weight:700;fill:#457e68;text-anchor:start}
+.flair-context-diagram .box rect{fill:#f5f9f7;stroke:#b9ccc3;stroke-width:2;rx:8}.flair-context-diagram .active-route rect{fill:#edf6fb;stroke:#78abc8}
+.flair-context-diagram .flow-link{fill:none;stroke:#91a69d;stroke-width:2.3;marker-end:url(#immig-arrow-grey)}
+</style>
+<text x="20" y="21" class="band">Prepare the shared numerical inputs once</text>
+<g id="immig-i-flair" class="box"><rect x="20" y="35" width="250" height="110"/><text x="145" y="63" class="head">flaiR connects R to Flair</text><text x="145" y="88" class="small">WordEmbeddings("en-news")</text><text x="145" y="112" class="small">embed() + process_embeddings()</text><text x="145" y="134" class="small">Static FastText word vectors</text></g>
+<path id="immig-i-export-arrow" class="flow-link" d="M280 90 H350"/>
+<g id="immig-i-matrix" class="box active-route"><rect x="360" y="35" width="300" height="110"/><text x="510" y="63" class="head">R word-vector matrix</text><text x="510" y="88" class="small">500 word rows × 300 coordinates</text><text x="510" y="112" class="small">Row names match corpus words</text><text x="510" y="134" class="small">pre_trained = fasttext</text></g>
+<path id="immig-i-transform-arrow" class="flow-link" d="M670 90 H740"/>
+<g id="immig-i-transform" class="box"><rect x="750" y="35" width="230" height="110"/><text x="865" y="63" class="head">Matching transformation</text><text x="865" y="88" class="small">compute_transform()</text><text x="865" y="112" class="small">Corpus FCM + same vectors</text><text x="865" y="134" class="small">300 × 300</text></g>
+<path id="immig-i-word-feed" class="flow-link" d="M510 150 V178 H680"/>
+<path id="immig-i-transform-feed" class="flow-link" d="M865 150 V178 H680"/>
+<text x="680" y="204" class="small">The same matched pair goes to both functions</text>
+<path id="immig-i-dem-feed" class="flow-link" d="M680 211 V222 H510 V257"/>
+<path id="immig-i-model-feed" class="flow-link" d="M680 211 V222 H865 V257"/>
+<text x="20" y="245" class="band">Use the shared inputs in R</text>
+<g id="immig-i-text" class="box"><rect x="20" y="265" width="250" height="110"/><text x="145" y="293" class="head">Prepare the source text</text><text x="145" y="318" class="small">Tokens and source metadata</text><text x="145" y="342" class="small">immigration contexts → dfm</text><text x="145" y="364" class="small">6 positions on either side</text></g>
+<path id="immig-i-context-arrow" class="flow-link" d="M280 320 H350"/>
+<g id="immig-i-dem" class="box"><rect x="360" y="265" width="300" height="110"/><text x="510" y="293" class="head">dem()</text><text x="510" y="318" class="small">x = context dfm</text><text x="510" y="342" class="small">Word matrix + transformation</text><text x="510" y="364" class="small">924 context rows × 300 coordinates</text></g>
+<g id="immig-i-model" class="box"><rect x="750" y="265" width="230" height="110"/><text x="865" y="293" class="head">conText()</text><text x="865" y="318" class="small">data = tokenized corpus</text><text x="865" y="342" class="small">Same word matrix + transform</text><text x="865" y="364" class="small">Formula: party + gender</text></g>
+<path id="immig-i-token-arrow" class="flow-link" d="M145 380 V403 H865 V380"/>
+<text x="510" y="423" class="small">Tokens go directly to conText(); dem() is a separate context-matrix check.</text>
+</svg>

@@ -1,0 +1,5 @@
+phrase,broad_factor,role,provenance
+Fox and talk radio; MSNBC,Partisan media,factor,Teaching phrase-to-factor mapping based on supplied example; not the complete fine-code crosswalk
+Facebook and the feeds,Social media,factor,Teaching phrase-to-factor mapping based on supplied example; not the complete fine-code crosswalk
+rooting against an enemy team,Partisan tribalism,factor,Teaching phrase-to-factor mapping based on supplied example; not the complete fine-code crosswalk
+Democrats and Republicans came to hate each other,Partisan hostility,outcome,Outcome label for this teaching graph; not one of the fifteen cause factors

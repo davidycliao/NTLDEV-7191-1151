@@ -1,0 +1,13 @@
+"entity","tag","mentions","distinct_sentences"
+"European Commission","ORG",2,2
+"IMF","ORG",2,2
+"NAMA","ORG",2,2
+"OECD","ORG",2,2
+"AIB","ORG",1,1
+"ESRI","ORG",1,1
+"European Central Bank","ORG",1,1
+"Goldman Sachs","ORG",1,1
+"Ireland","LOC",1,1
+"Irish","MISC",1,1
+"Oireachtas Joint Committee on Finance","ORG",1,1
+"Public Services","ORG",1,1

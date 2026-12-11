@@ -1,0 +1,37 @@
+speech_id,speaker_id,speaker,human_stance_speech,raw_position_label,EN1_crowd_mean_check
+1,sp05,Bernhard Rapkay,0.203125,positive,0.203125
+2,sp18,Joaquín Almunia,-0.02564103,negative,-0.0256410256410256
+3,sp12,Herbert Reul,-0.08571429,positive but questions Commissions proposal,-0.0857142857142857
+4,sp16,Jan Březina,0.52,positive,0.52
+5,sp33,Werner Langen,0.3,positive,0.3
+6,sp23,Olle Ludvigsson,-0.12820513,negative,-0.128205128205128
+7,sp29,Sophia in 't Veld,-0.25,negative,-0.25
+8,sp25,Philippe Lamberts,-0.17142857,negative,-0.171428571428571
+9,sp20,Konrad Szymański,0.55555556,positive,0.555555555555556
+10,sp03,Andreas Mölzer,0.5625,positive,0.5625
+11,sp11,Gunnar Hökmark,-0.38461538,negative,-0.384615384615385
+12,sp34,Wolf Klinz,-0.60869565,negative,-0.608695652173913
+13,sp10,George Sabin Cutaş,0.7,positive,0.7
+14,sp15,Ivo Strejček,-0.5,positive but negative about subsidies,-0.5
+15,sp26,Salvador Garriga Polledo,0.45454545,positive,0.454545454545455
+16,sp27,Silvia-Adriana Ţicău,0.6097561,positive,0.609756097560976
+17,sp19,Jorgo Chatzimarkakis,0.13513514,positive,0.135135135135135
+18,sp30,Theodor Dumitru Stolojan,0.25,positive,0.25
+19,sp24,Petru Constantin Luhan,0.92307692,positive,0.923076923076923
+20,sp09,Elmar Brok,-0.23809524,positive about proposal but speech is more about criticizing the position of Liberals,-0.238095238095238
+21,sp04,Antonio Masip Hidalgo,0.67741935,positive,0.67741935483871
+22,sp21,María Muñiz De Urquiza,0.6,positive,0.6
+23,sp22,Miloslav Ransdorf,0.36363636,positive,0.363636363636364
+24,sp02,Agustín Díaz de Mera García Consuegra,0.58333333,positive,0.583333333333333
+25,sp13,Ioan Enciu,0.41666667,positive,0.416666666666667
+26,sp14,Iuliu Winkler,0.19354839,positive,0.193548387096774
+27,sp06,Bogdan Kazimierz Marcinkiewicz,0.55555556,positive,0.555555555555556
+28,sp17,Jens Geier,0.15151515,positive,0.151515151515152
+29,sp18,Joaquín Almunia,-0.15,negative,-0.15
+30,sp05,Bernhard Rapkay,0.08860759,positive,0.0886075949367089
+31,sp31,Vasilica Viorica Dăncilă,0.55555556,positive,0.555555555555556
+32,sp01,Adam Gierek,0.30232558,positive,0.302325581395349
+33,sp07,Edit Herczog,0.55263158,positive,0.552631578947368
+34,sp08,Eija-Riitta Korhola,0.125,positive,0.125
+35,sp32,Veronica Lope Fontagné,0.70967742,positive,0.709677419354839
+36,sp28,Sirpa Pietikäinen,-0.52941176,negative,-0.529411764705882

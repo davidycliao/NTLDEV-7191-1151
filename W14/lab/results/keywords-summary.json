@@ -1,0 +1,150 @@
+{
+  "record_type": "New classroom POS-TextRank Wordfish analysis",
+  "run_time_taipei": "2026-12-11 02:00:46 CST",
+  "speeches": 14,
+  "source_date": "2009-12-09",
+  "annotation_rows": 54970,
+  "candidate_pos": [
+    "NOUN",
+    "VERB",
+    "ADJ"
+  ],
+  "stopword_rule": "quanteda::stopwords('en')",
+  "candidate_occurrences": 20286,
+  "graph_terms": 2115,
+  "selected_terms": 705,
+  "selection": "textrank_keywords standard default: top one-third of graph terms",
+  "boundaries": "Original document/paragraph/sentence groups; NA/FALSE separator after each sentence",
+  "matrix_sizes": [
+    {
+      "representation": "Original W8",
+      "documents": 14,
+      "features": 4885,
+      "occurrences": 48900,
+      "minimum_speech_occurrences": 919
+    },
+    {
+      "representation": "POS candidates",
+      "documents": 14,
+      "features": 1560,
+      "occurrences": 18387,
+      "minimum_speech_occurrences": 368
+    },
+    {
+      "representation": "POS + TextRank",
+      "documents": 14,
+      "features": 586,
+      "occurrences": 13792,
+      "minimum_speech_occurrences": 214
+    }
+  ],
+  "wordfish_input": "Raw counts of eligible POS occurrences using one shared keyword vocabulary",
+  "original_preparation": "W8 lowercased word forms; punctuation, symbols and numbers removed; stopwords retained; no feature trimming",
+  "pos_keyword_preparation": "NOUN/VERB/ADJ lemma occurrences; English stopwords removed; features in at least two speeches",
+  "pos_keyword_minimum_document_frequency": 2,
+  "comparison_display": "Within-model ranks, not common raw theta units; same speaker rows; no confidence intervals",
+  "rank_correlation_labels": [
+    "Original W8",
+    "POS",
+    "POS + TextRank"
+  ],
+  "rank_correlations": [
+    [
+      1,
+      0.8021978021978,
+      0.8197802197802
+    ],
+    [
+      0.8021978021978,
+      1,
+      0.9912087912088
+    ],
+    [
+      0.8197802197802,
+      0.9912087912088,
+      1
+    ]
+  ],
+  "document_plot_interval": "textplot_scale1d default: theta plus/minus 1.96 standard errors; conditional model uncertainty",
+  "wordfish_direction": "Bruton lower; Lenihan higher",
+  "seed": 71914,
+  "original_seed": 7197,
+  "dispersion": "poisson",
+  "rank_correlation": 0.9912087912088,
+  "highlighted_terms": [
+    "tax",
+    "welfare",
+    "government",
+    "alternative",
+    "innovation"
+  ],
+  "extreme_positions": [
+    {
+      "doc_id": "ie_09",
+      "speaker": "Higgins",
+      "party": "LAB",
+      "theta_original": -0.9789122683397,
+      "theta_pos": -1.066292422115,
+      "theta_keywords": -1.114544656552,
+      "rank_original": 2,
+      "rank_pos": 1,
+      "rank_keywords": 1
+    },
+    {
+      "doc_id": "ie_01",
+      "speaker": "Lenihan",
+      "party": "FF",
+      "theta_original": 1.775029323609,
+      "theta_pos": 2.09273909308,
+      "theta_keywords": 2.262659391873,
+      "rank_original": 13,
+      "rank_pos": 14,
+      "rank_keywords": 14
+    }
+  ],
+  "checks": {
+    "finite_positions": true,
+    "no_empty_speeches": true
+  },
+  "interpretation": "An estimated relative text dimension, not validated ideology, policy support, or accuracy.",
+  "package_versions": [
+    "0.3.1",
+    "4.3.1",
+    "0.9.10",
+    "0.96.1",
+    "0.9.8"
+  ],
+  "word_feature_comparison": {
+    "x": "beta: feature discrimination along each fitted text dimension",
+    "y": "psi: model baseline usage parameter, not raw counts",
+    "panel_scales": "Free axes; each model estimates its own parameter scales; no extreme features trimmed",
+    "grey_points": "All features retained in the corresponding fitted model",
+    "labelled_terms": [
+      "tax",
+      "welfare",
+      "government",
+      "alternative",
+      "innovation",
+      "not"
+    ],
+    "label_counts": {
+      "Original W8": 6,
+      "POS filter": 5,
+      "POS + TextRank": 5
+    },
+    "label_layout_seed": 71914,
+    "qualification": "Shared direction does not make the three raw parameter scales interchangeable; labels are examples, not validation"
+  },
+  "word_interpretation_comparison": {
+    "question": "Does preprocessing make the substantive contrast easier to name?",
+    "label_rule": "Per model: frequency >=20 and documents >=3, then two lowest-beta and two highest-beta terms, plus shared tax and government",
+    "label_rule_changes_models": false,
+    "common_numeric_limits": {
+      "beta": [-7.502679697881, 3.030647306895],
+      "psi": [-5.634715446082, 5.333660651034]
+    },
+    "grey_points": 7031,
+    "labelled_points": 18,
+    "qualification": "Models are fitted independently; common plotting limits are not common political units. Cleaner clouds or fewer features do not establish easier substantive interpretation or higher accuracy."
+  }
+}

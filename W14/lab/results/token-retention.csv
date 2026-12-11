@@ -1,0 +1,4 @@
+"vocabulary","feature_occurrences","source_tokens","unit"
+"All words",48844,48844,"lemma unigram"
+"Words inside phrases",7786,7786,"lemma unigram"
+"POS phrases",3564,7786,"phrase"

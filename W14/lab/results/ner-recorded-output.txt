@@ -1,0 +1,23 @@
+Recorded classroom NER inference: 2026-12-09 17:02:43 +0800 Asia/Taipei
+Model: flair/ner-english-fast. Six unchanged sentences from the W8 Irish budget speeches.
+Model scores are not empirical accuracy. We check spans and labels against the text.
+
+ sentence_id  speaker                                entity  tag  score
+      ner_01  Lenihan                 European Central Bank  ORG 0.9957
+      ner_01  Lenihan                   European Commission  ORG 0.9680
+      ner_01  Lenihan                                   IMF  ORG 0.9998
+      ner_01  Lenihan                                  OECD  ORG 0.9982
+      ner_02  Lenihan                   European Commission  ORG 0.9789
+      ner_03   Bruton                                  NAMA  ORG 0.9973
+      ner_04   Burton                         Goldman Sachs  ORG 0.9660
+      ner_04   Burton                                 Irish MISC 0.9977
+      ner_04   Burton                               Ireland  LOC 0.9995
+      ner_05    Kenny                                   IMF  ORG 0.9998
+      ner_05    Kenny                                  OECD  ORG 0.9993
+      ner_05    Kenny                                  ESRI  ORG 0.9985
+      ner_06 ODonnell                                   AIB  ORG 0.9986
+      ner_06 ODonnell Oireachtas Joint Committee on Finance  ORG 0.8390
+      ner_06 ODonnell                       Public Services  ORG 0.8156
+      ner_06 ODonnell                                  NAMA  ORG 0.9857
+
+Saved model predictions. We check the labels against the original sentences.

@@ -1,0 +1,5 @@
+"term","norm"
+"(Intercept)",0.821661022017487
+"stance_centered",0.278661970905815
+"language_DE",0.224098772356275
+"stance_centered:language_DE",0.227976058502911
