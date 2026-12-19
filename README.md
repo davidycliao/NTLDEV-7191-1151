@@ -148,7 +148,7 @@ Examines LLMs as text annotators, simulated respondents and research subjects. T
 
 ### Week 14: Poster Workshop and Course Wrap-Up
 
-Compares original, POS-filtered and TextRank word baselines for Wordfish, then contrasts TextRank words with 2–5-word phrases in fitted feature plots. Other cases examine Taiwan hate-speech keyness and context, review person and place names, and check how flaiR word matrices and matching transformations enter `dem()` and `conText()`. Includes copyable R code and outputs, followed by a twenty-minute poster workshop. Cross-lingual analysis, networks, DAGs and the LaTeX template walkthrough remain optional.
+Reviews speech scaling, hate-speech analysis, named entities and embeddings through four cases. Includes R practice in the Lab and a twenty-minute poster workshop.
 
 ### Week 15: Final Poster Presentations
 
