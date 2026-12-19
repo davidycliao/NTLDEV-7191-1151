@@ -38,7 +38,7 @@ The course design draws primarily on [Stefan Müller](https://github.com/stefan-
 
 ## Conference Info
 
-1. **Call for Proposals: [2027 APSA Annual Meeting](https://connect.apsanet.org/apsa2027/).** **Proposal submission deadline: Wednesday, January 13, 2027, at 11:59 p.m. Pacific.**
+1. **Call for Proposals: [2027 APSA Annual Meeting](https://connect.apsanet.org/apsa2027/).** **Proposal submission deadline: Wednesday, January 13, 2027, at 11:59 p.m. Pacific (Thursday, January 14, 2027, at 3:59 p.m. Taipei time, UTC+8).**
 
 2. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
 
