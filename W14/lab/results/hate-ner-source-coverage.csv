@@ -1,0 +1,7 @@
+"source","group","comments","any_ner_comments","focus_ner_comments","characters","any_ner_pct","focus_ner_pct","mean_characters"
+"BERT","NonHateSpeech",829,458,397,31432,55.2472858866104,47.8890229191797,37.9155609167672
+"BERT+Lexicon","NonHateSpeech",14,8,7,490,57.1428571428571,50,35
+"Lexicon","NonHateSpeech",916,492,424,29017,53.7117903930131,46.2882096069869,31.6779475982533
+"BERT","HateSpeech",144,90,83,7809,62.5,57.6388888888889,54.2291666666667
+"BERT+Lexicon","HateSpeech",1,1,1,67,100,100,67
+"Lexicon","HateSpeech",64,45,43,4261,70.3125,67.1875,66.578125

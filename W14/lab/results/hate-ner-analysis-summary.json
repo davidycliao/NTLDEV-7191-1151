@@ -1,0 +1,488 @@
+{
+  "record_type": "Descriptive R analysis of saved actual CKIP Chinese NER spans",
+  "run_time_taipei": "2026-12-11 23:40:14 CST",
+  "model": "ckiplab/bert-base-chinese-ner",
+  "comments": 1968,
+  "raw_spans": 2956,
+  "focus_spans": 2318,
+  "focus_comments": 955,
+  "focus_exact_strings": 483,
+  "focus_tags": ["PERSON", "ORG", "GPE", "LOC", "NORP", "FAC"],
+  "denominator_rule": "All reference comments in each human-label group, including comments with zero NER predictions",
+  "denominators": [
+    {
+      "group": "NonHateSpeech",
+      "denominator": 1759
+    },
+    {
+      "group": "HateSpeech",
+      "denominator": 209
+    }
+  ],
+  "numerator_rule": "Unique doc_id + exact entity string after filtering focus tags; repeated mentions and multiple tags do not multiply a comment",
+  "selection_rule": "Shared top eight by pooled distinct-comment support, not group differences",
+  "display": [
+    {
+      "entity": "台灣",
+      "group": "NonHateSpeech",
+      "comments": 186,
+      "denominator": 1759,
+      "pct": 10.5741898806,
+      "pooled_comments": 211
+    },
+    {
+      "entity": "台灣",
+      "group": "HateSpeech",
+      "comments": 25,
+      "denominator": 209,
+      "pct": 11.961722488,
+      "pooled_comments": 211
+    },
+    {
+      "entity": "國民黨",
+      "group": "NonHateSpeech",
+      "comments": 74,
+      "denominator": 1759,
+      "pct": 4.206935759,
+      "pooled_comments": 84
+    },
+    {
+      "entity": "國民黨",
+      "group": "HateSpeech",
+      "comments": 10,
+      "denominator": 209,
+      "pct": 4.7846889952,
+      "pooled_comments": 84
+    },
+    {
+      "entity": "香港",
+      "group": "NonHateSpeech",
+      "comments": 71,
+      "denominator": 1759,
+      "pct": 4.0363843093,
+      "pooled_comments": 81
+    },
+    {
+      "entity": "香港",
+      "group": "HateSpeech",
+      "comments": 10,
+      "denominator": 209,
+      "pct": 4.7846889952,
+      "pooled_comments": 81
+    },
+    {
+      "entity": "韓",
+      "group": "NonHateSpeech",
+      "comments": 55,
+      "denominator": 1759,
+      "pct": 3.1267765776,
+      "pooled_comments": 65
+    },
+    {
+      "entity": "韓",
+      "group": "HateSpeech",
+      "comments": 10,
+      "denominator": 209,
+      "pct": 4.7846889952,
+      "pooled_comments": 65
+    },
+    {
+      "entity": "中國",
+      "group": "NonHateSpeech",
+      "comments": 50,
+      "denominator": 1759,
+      "pct": 2.8425241615,
+      "pooled_comments": 61
+    },
+    {
+      "entity": "中國",
+      "group": "HateSpeech",
+      "comments": 11,
+      "denominator": 209,
+      "pct": 5.2631578947,
+      "pooled_comments": 61
+    },
+    {
+      "entity": "民進黨",
+      "group": "NonHateSpeech",
+      "comments": 44,
+      "denominator": 1759,
+      "pct": 2.5014212621,
+      "pooled_comments": 53
+    },
+    {
+      "entity": "民進黨",
+      "group": "HateSpeech",
+      "comments": 9,
+      "denominator": 209,
+      "pct": 4.3062200957,
+      "pooled_comments": 53
+    },
+    {
+      "entity": "韓國瑜",
+      "group": "NonHateSpeech",
+      "comments": 42,
+      "denominator": 1759,
+      "pct": 2.3877202956,
+      "pooled_comments": 51
+    },
+    {
+      "entity": "韓國瑜",
+      "group": "HateSpeech",
+      "comments": 9,
+      "denominator": 209,
+      "pct": 4.3062200957,
+      "pooled_comments": 51
+    },
+    {
+      "entity": "中華民國",
+      "group": "NonHateSpeech",
+      "comments": 35,
+      "denominator": 1759,
+      "pct": 1.989766913,
+      "pooled_comments": 45
+    },
+    {
+      "entity": "中華民國",
+      "group": "HateSpeech",
+      "comments": 10,
+      "denominator": 209,
+      "pct": 4.7846889952,
+      "pooled_comments": 45
+    }
+  ],
+  "coverage": [
+    {
+      "group": "NonHateSpeech",
+      "comments": 1759,
+      "any_ner_comments": 958,
+      "focus_ner_comments": 828,
+      "characters": 60939,
+      "any_ner_pct": 54.4627629335,
+      "focus_ner_pct": 47.0722001137,
+      "mean_characters": 34.644115975
+    },
+    {
+      "group": "HateSpeech",
+      "comments": 209,
+      "any_ner_comments": 136,
+      "focus_ner_comments": 127,
+      "characters": 12137,
+      "any_ner_pct": 65.0717703349,
+      "focus_ner_pct": 60.7655502392,
+      "mean_characters": 58.0717703349
+    }
+  ],
+  "tag_counts": [
+    {
+      "tag": "CARDINAL",
+      "group": "HateSpeech",
+      "spans": 46,
+      "comment_entity_pairs": 42,
+      "comments_with_tag": 28,
+      "focus_tag": false
+    },
+    {
+      "tag": "CARDINAL",
+      "group": "NonHateSpeech",
+      "spans": 243,
+      "comment_entity_pairs": 221,
+      "comments_with_tag": 166,
+      "focus_tag": false
+    },
+    {
+      "tag": "DATE",
+      "group": "HateSpeech",
+      "spans": 25,
+      "comment_entity_pairs": 25,
+      "comments_with_tag": 21,
+      "focus_tag": false
+    },
+    {
+      "tag": "DATE",
+      "group": "NonHateSpeech",
+      "spans": 193,
+      "comment_entity_pairs": 183,
+      "comments_with_tag": 131,
+      "focus_tag": false
+    },
+    {
+      "tag": "EVENT",
+      "group": "HateSpeech",
+      "spans": 1,
+      "comment_entity_pairs": 1,
+      "comments_with_tag": 1,
+      "focus_tag": false
+    },
+    {
+      "tag": "EVENT",
+      "group": "NonHateSpeech",
+      "spans": 5,
+      "comment_entity_pairs": 5,
+      "comments_with_tag": 5,
+      "focus_tag": false
+    },
+    {
+      "tag": "FAC",
+      "group": "NonHateSpeech",
+      "spans": 5,
+      "comment_entity_pairs": 4,
+      "comments_with_tag": 4,
+      "focus_tag": true
+    },
+    {
+      "tag": "GPE",
+      "group": "HateSpeech",
+      "spans": 150,
+      "comment_entity_pairs": 113,
+      "comments_with_tag": 57,
+      "focus_tag": true
+    },
+    {
+      "tag": "GPE",
+      "group": "NonHateSpeech",
+      "spans": 871,
+      "comment_entity_pairs": 630,
+      "comments_with_tag": 405,
+      "focus_tag": true
+    },
+    {
+      "tag": "LANGUAGE",
+      "group": "HateSpeech",
+      "spans": 4,
+      "comment_entity_pairs": 4,
+      "comments_with_tag": 2,
+      "focus_tag": false
+    },
+    {
+      "tag": "LANGUAGE",
+      "group": "NonHateSpeech",
+      "spans": 23,
+      "comment_entity_pairs": 17,
+      "comments_with_tag": 15,
+      "focus_tag": false
+    },
+    {
+      "tag": "LAW",
+      "group": "NonHateSpeech",
+      "spans": 2,
+      "comment_entity_pairs": 2,
+      "comments_with_tag": 2,
+      "focus_tag": false
+    },
+    {
+      "tag": "LOC",
+      "group": "HateSpeech",
+      "spans": 8,
+      "comment_entity_pairs": 8,
+      "comments_with_tag": 6,
+      "focus_tag": true
+    },
+    {
+      "tag": "LOC",
+      "group": "NonHateSpeech",
+      "spans": 27,
+      "comment_entity_pairs": 24,
+      "comments_with_tag": 20,
+      "focus_tag": true
+    },
+    {
+      "tag": "MONEY",
+      "group": "HateSpeech",
+      "spans": 4,
+      "comment_entity_pairs": 4,
+      "comments_with_tag": 2,
+      "focus_tag": false
+    },
+    {
+      "tag": "MONEY",
+      "group": "NonHateSpeech",
+      "spans": 15,
+      "comment_entity_pairs": 15,
+      "comments_with_tag": 15,
+      "focus_tag": false
+    },
+    {
+      "tag": "NORP",
+      "group": "HateSpeech",
+      "spans": 39,
+      "comment_entity_pairs": 34,
+      "comments_with_tag": 31,
+      "focus_tag": true
+    },
+    {
+      "tag": "NORP",
+      "group": "NonHateSpeech",
+      "spans": 203,
+      "comment_entity_pairs": 173,
+      "comments_with_tag": 141,
+      "focus_tag": true
+    },
+    {
+      "tag": "ORDINAL",
+      "group": "HateSpeech",
+      "spans": 2,
+      "comment_entity_pairs": 2,
+      "comments_with_tag": 2,
+      "focus_tag": false
+    },
+    {
+      "tag": "ORDINAL",
+      "group": "NonHateSpeech",
+      "spans": 27,
+      "comment_entity_pairs": 27,
+      "comments_with_tag": 23,
+      "focus_tag": false
+    },
+    {
+      "tag": "ORG",
+      "group": "HateSpeech",
+      "spans": 74,
+      "comment_entity_pairs": 69,
+      "comments_with_tag": 50,
+      "focus_tag": true
+    },
+    {
+      "tag": "ORG",
+      "group": "NonHateSpeech",
+      "spans": 348,
+      "comment_entity_pairs": 289,
+      "comments_with_tag": 232,
+      "focus_tag": true
+    },
+    {
+      "tag": "PERCENT",
+      "group": "HateSpeech",
+      "spans": 1,
+      "comment_entity_pairs": 1,
+      "comments_with_tag": 1,
+      "focus_tag": false
+    },
+    {
+      "tag": "PERCENT",
+      "group": "NonHateSpeech",
+      "spans": 6,
+      "comment_entity_pairs": 5,
+      "comments_with_tag": 4,
+      "focus_tag": false
+    },
+    {
+      "tag": "PERSON",
+      "group": "HateSpeech",
+      "spans": 63,
+      "comment_entity_pairs": 60,
+      "comments_with_tag": 39,
+      "focus_tag": true
+    },
+    {
+      "tag": "PERSON",
+      "group": "NonHateSpeech",
+      "spans": 530,
+      "comment_entity_pairs": 455,
+      "comments_with_tag": 349,
+      "focus_tag": true
+    },
+    {
+      "tag": "PRODUCT",
+      "group": "NonHateSpeech",
+      "spans": 2,
+      "comment_entity_pairs": 2,
+      "comments_with_tag": 1,
+      "focus_tag": false
+    },
+    {
+      "tag": "QUANTITY",
+      "group": "HateSpeech",
+      "spans": 2,
+      "comment_entity_pairs": 2,
+      "comments_with_tag": 2,
+      "focus_tag": false
+    },
+    {
+      "tag": "QUANTITY",
+      "group": "NonHateSpeech",
+      "spans": 3,
+      "comment_entity_pairs": 3,
+      "comments_with_tag": 3,
+      "focus_tag": false
+    },
+    {
+      "tag": "TIME",
+      "group": "HateSpeech",
+      "spans": 4,
+      "comment_entity_pairs": 4,
+      "comments_with_tag": 3,
+      "focus_tag": false
+    },
+    {
+      "tag": "TIME",
+      "group": "NonHateSpeech",
+      "spans": 27,
+      "comment_entity_pairs": 27,
+      "comments_with_tag": 23,
+      "focus_tag": false
+    },
+    {
+      "tag": "WORK_OF_ART",
+      "group": "NonHateSpeech",
+      "spans": 3,
+      "comment_entity_pairs": 3,
+      "comments_with_tag": 3,
+      "focus_tag": false
+    }
+  ],
+  "source_examples": [
+    {
+      "doc_id": "lexicon_0432",
+      "text": "台灣是自由民主的國家",
+      "label": "NonHateSpeech",
+      "source": "Lexicon",
+      "entity": "台灣",
+      "tag": "GPE",
+      "start": 0,
+      "end": 2
+    },
+    {
+      "doc_id": "lexicon_0514",
+      "text": "死回去香港啦！不要來污染台灣",
+      "label": "HateSpeech",
+      "source": "Lexicon",
+      "entity": "香港",
+      "tag": "GPE",
+      "start": 3,
+      "end": 5
+    },
+    {
+      "doc_id": "lexicon_0514",
+      "text": "死回去香港啦！不要來污染台灣",
+      "label": "HateSpeech",
+      "source": "Lexicon",
+      "entity": "台灣",
+      "tag": "GPE",
+      "start": 12,
+      "end": 14
+    }
+  ],
+  "ambiguous_han_tags": [
+    {
+      "tag": "GPE",
+      "spans": 33,
+      "comments_with_tag": 28
+    },
+    {
+      "tag": "NORP",
+      "spans": 3,
+      "comments_with_tag": 2
+    },
+    {
+      "tag": "PERSON",
+      "spans": 53,
+      "comments_with_tag": 37
+    }
+  ],
+  "alias_rule": "韓 is preserved as an ambiguous exact string, separate from 韓國瑜 and other forms. Raw model tags remain unchanged; map identities only after source review.",
+  "offset_rule": "Zero-based start, exclusive end; every saved span checked against original source text",
+  "interpretation": "A predicted entity is a model proposal. Mention does not establish an attacked target, validate the hate-speech reference label or demonstrate NER accuracy. Exact written forms are not automatically merged.",
+  "source_selection": "Selected validation comments from Lexicon/BERT sampling channels; descriptive rates do not estimate population prevalence",
+  "packages": ["4.4.1", "4.0.2"]
+}

@@ -1,0 +1,4 @@
+"doc_id","text","label","source","entity","tag","start","end"
+"lexicon_0432","台灣是自由民主的國家","NonHateSpeech","Lexicon","台灣","GPE",0,2
+"lexicon_0514","死回去香港啦！不要來污染台灣","HateSpeech","Lexicon","香港","GPE",3,5
+"lexicon_0514","死回去香港啦！不要來污染台灣","HateSpeech","Lexicon","台灣","GPE",12,14

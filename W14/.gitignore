@@ -42,6 +42,14 @@
 /assets/results/immigration-similarity.png
 /lab/results/textrank-phrase-append-check.txt
 
+# Alternate exports and retired fragments are not compilation inputs.
+/assets/results/*.svg
+/assets/results/embedding-retrieval-ranks.png
+/assets/workshop/poster-template-preview.png
+/lab/results/ner-case-burton-fragment.html
+/lab/results/ner-case-gilmore-fragment.html
+/lab/results/ner-case-lenihan-fragment.html
+
 # Reviewed student source files override broad repository defaults.
 !/slide/week14.qmd
 !/W14_lab.Rproj

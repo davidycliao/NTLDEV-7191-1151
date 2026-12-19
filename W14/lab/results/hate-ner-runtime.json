@@ -1,0 +1,37 @@
+{
+  "record_type": "Actual CKIP Traditional Chinese NER inference, not a hate-speech classifier",
+  "started": "2026-12-11T23:35:55+08:00",
+  "completed": "2026-12-11T23:36:46+08:00",
+  "model": "ckiplab/bert-base-chinese-ner",
+  "model_revision": "50c5afc0a0131e8ab93f54d9ebf9575af04c22d5",
+  "driver": "Official CkipNerChunker with BIOES decoding",
+  "model_url": "https://huggingface.co/ckiplab/bert-base-chinese-ner",
+  "device": "cpu",
+  "seed": 2026,
+  "torch_threads": 4,
+  "inference_batch_size": 16,
+  "use_delim": false,
+  "comments": 1968,
+  "spans": 2956,
+  "max_comment_characters": 476,
+  "tokenizer_max_length": 512,
+  "length_handling": "Official driver splits oversized token sequences rather than truncating comments",
+  "source_sha256": "031380d8ccbf25cd4a1e7eaa5a9ec304b020b85ae514186af8f51a552cdfb7bb",
+  "labels_used_as_model_input": false,
+  "original_character_offsets_verified": true,
+  "selected_display_tags": [
+    "FAC",
+    "GPE",
+    "LOC",
+    "NORP",
+    "ORG",
+    "PERSON"
+  ],
+  "versions": {
+    "ckip-transformers": "0.3.4",
+    "transformers": "4.46.3",
+    "torch": "2.6.0",
+    "numpy": "1.26.4"
+  },
+  "interpretation": "Predicted spans need source review. Entity mention does not identify a hostile target or validate a reference label."
+}

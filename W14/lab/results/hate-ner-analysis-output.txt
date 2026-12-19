@@ -1,0 +1,86 @@
+Warning: package ‘ggplot2’ was built under R version 4.4.3
+         group denominator
+ NonHateSpeech        1759
+    HateSpeech         209
+    doc_id entity      tag start end
+ bert_0002 韓國瑜   PERSON     0   3
+ bert_0002 今年度     DATE     4   7
+ bert_0005   白天     TIME     0   2
+ bert_0005   晚上     TIME     6   8
+ bert_0005     一 CARDINAL     8   9
+ bert_0007   中國      GPE     3   5
+
+   FAC    GPE    LOC   NORP    ORG PERSON 
+     5   1021     35    242    422    593 
+   entity pooled_comments
+     台灣             211
+   國民黨              84
+     香港              81
+       韓              65
+     中國              61
+   民進黨              53
+   韓國瑜              51
+ 中華民國              45
+   entity         group comments denominator       pct pooled_comments
+     台灣 NonHateSpeech      186        1759 10.574190             211
+     台灣    HateSpeech       25         209 11.961722             211
+   國民黨 NonHateSpeech       74        1759  4.206936              84
+   國民黨    HateSpeech       10         209  4.784689              84
+     香港 NonHateSpeech       71        1759  4.036384              81
+     香港    HateSpeech       10         209  4.784689              81
+       韓 NonHateSpeech       55        1759  3.126777              65
+       韓    HateSpeech       10         209  4.784689              65
+     中國 NonHateSpeech       50        1759  2.842524              61
+     中國    HateSpeech       11         209  5.263158              61
+   民進黨 NonHateSpeech       44        1759  2.501421              53
+   民進黨    HateSpeech        9         209  4.306220              53
+   韓國瑜 NonHateSpeech       42        1759  2.387720              51
+   韓國瑜    HateSpeech        9         209  4.306220              51
+ 中華民國 NonHateSpeech       35        1759  1.989767              45
+ 中華民國    HateSpeech       10         209  4.784689              45
+         group comments any_ner_comments focus_ner_comments characters
+ NonHateSpeech     1759              958                828      60939
+    HateSpeech      209              136                127      12137
+ any_ner_pct focus_ner_pct mean_characters
+    54.46276      47.07220        34.64412
+    65.07177      60.76555        58.07177
+       source         group comments any_ner_comments focus_ner_comments
+         BERT NonHateSpeech      829              458                397
+ BERT+Lexicon NonHateSpeech       14                8                  7
+      Lexicon NonHateSpeech      916              492                424
+         BERT    HateSpeech      144               90                 83
+ BERT+Lexicon    HateSpeech        1                1                  1
+      Lexicon    HateSpeech       64               45                 43
+ characters any_ner_pct focus_ner_pct mean_characters
+      31432    55.24729      47.88902        37.91556
+        490    57.14286      50.00000        35.00000
+      29017    53.71179      46.28821        31.67795
+       7809    62.50000      57.63889        54.22917
+         67   100.00000     100.00000        67.00000
+       4261    70.31250      67.18750        66.57812
+    tag         group spans comment_entity_pairs comments_with_tag focus_tag
+    FAC NonHateSpeech     5                    4                 4      TRUE
+    GPE    HateSpeech   150                  113                57      TRUE
+    GPE NonHateSpeech   871                  630               405      TRUE
+    LOC    HateSpeech     8                    8                 6      TRUE
+    LOC NonHateSpeech    27                   24                20      TRUE
+   NORP    HateSpeech    39                   34                31      TRUE
+   NORP NonHateSpeech   203                  173               141      TRUE
+    ORG    HateSpeech    74                   69                50      TRUE
+    ORG NonHateSpeech   348                  289               232      TRUE
+ PERSON    HateSpeech    63                   60                39      TRUE
+ PERSON NonHateSpeech   530                  455               349      TRUE
+       doc_id                         text         label  source entity tag
+ lexicon_0432         台灣是自由民主的國家 NonHateSpeech Lexicon   台灣 GPE
+ lexicon_0514 死回去香港啦！不要來污染台灣    HateSpeech Lexicon   香港 GPE
+ lexicon_0514 死回去香港啦！不要來污染台灣    HateSpeech Lexicon   台灣 GPE
+ start end
+     0   2
+     3   5
+    12  14
+    tag spans comments_with_tag
+    GPE    33                28
+   NORP     3                 2
+ PERSON    53                37
+null device 
+          1 

@@ -1,0 +1,3 @@
+"group","comments","any_ner_comments","focus_ner_comments","characters","any_ner_pct","focus_ner_pct","mean_characters"
+"NonHateSpeech",1759,958,828,60939,54.4627629334849,47.072200113701,34.6441159749858
+"HateSpeech",209,136,127,12137,65.0717703349282,60.7655502392345,58.0717703349282

@@ -23,22 +23,35 @@ execute:
   echo: true
 ---
 
-Our shared question is: **how can we turn text into a measure we can explain and check?** We introduce **one case at a time: question → method flow → standard R code → result or object check**. Each case takes a guided copy-and-run route: we paste each classroom code block in slide order, inspect its output and continue in the same R session. Cases 1 and 3 reuse the fourteen Irish budget speeches from Week 8. Case 2 reuses the Week 6 human-reference Taiwan political comments. Case 4 uses an English Congressional Record sample to show how flaiR-prepared FastText vectors connect to conText in R. This is **ungraded practice; no submission**.
+Our question is: **how can we turn text into a measure we can explain and check?** We follow the four lecture cases in order: **question → method → R code → output → source check**. We work in one R session and inspect each output before continuing. The table below identifies the data and the result to look for in each case. This is **ungraded practice; no submission**.
 
-| Time | Activity |
+| Case | Inputs | Output checkpoint |
+|---|---|---|
+| Setup | Eight core R packages and the W14 project | Working directory and fourteen complete speeches |
+| 1 | Irish budget speeches and prepared POS labels | Unigram ranks and a separately fitted word–phrase comparison |
+| 2 | Taiwan comments, human reference labels and prepared words | Keyness, co-occurrence and original-text checks |
+| 3 | Irish NER spans and aliases; saved Chinese NER predictions for the Taiwan comments | Person and LOC counts, then predicted-name rates by human reference group and source checks |
+| 4 | Congressional Record texts and matching FastText inputs | flaiR-to-conText matrix dimensions, metadata and object structure |
+
+**We run the R code ourselves.** Compiling this QMD displays the saved outputs; it does not run the analysis. The complete R companion recalculates the counts, fits the Wordfish models and builds the conText objects from the supplied inputs. **Networks, DAGs and the earlier English/German example are optional** and follow the four main cases.
+
+::: {.callout-note collapse="true"}
+## Where the supplied inputs and outputs come from
+
+| Case | Recorded preparation or analysis |
 |---|---|
-| 16:30–16:35 | Opening and R setup (P00–P01) |
-| 16:35–16:50 | Case 1: POS keywords, TextRank, Wordfish and textplot |
-| 16:50–17:05 | Case 2: Taiwan hate speech, keyness and same-comment co-occurrence |
-| 17:05–17:15 | Case 3: person aliases, LOC candidate counts and source checks |
-| 17:15–17:25 | Case 4: connect flaiR word vectors to conText in R |
+| 1 · POS and TextRank | Irish budget speeches from Week 8; POS/TextRank and the word–phrase fits run on 11 December 2026. |
+| 2 · Hate-speech contexts | Week 6 Taiwan comments with their original human reference labels; keyness and co-occurrence run on 11 December 2026. |
+| 3 · Named entities | Irish NER predictions from 9 December 2026; CKIP predictions for the Taiwan comments run on 11 December 2026. |
+| 4 · flaiR + conText | Matching FastText inputs prepared on 11 December 2026; we inspect how the packages connect and the shapes of their objects. |
 
+We retain the [run record](results/run-metadata.csv) and original source IDs so we can check an output against its preparation and source text. The [optional appendix](#optional-extensions) gives the longer technical routes.
 
-Case 2 adds a **new 11 December 2026 keyness/co-occurrence analysis** of the supplied Taiwan hate-speech reference comments. We retain the human reference labels and original Chinese text. Case 1 reports a **new 11 December 2026 run** of the Irish-budget POS/TextRank pipeline, including a separate Wordfish comparison of selected words and two- to five-word phrases. Case 3 retains its **9 December 2026** NER predictions. The main immigration case uses the **11 December 2026** flaiR + conText preparation to explain how the packages connect; we inspect the input and object structures. The earlier English/German pilot is optional. Rendering this QMD displays the saved records; it does not run analysis. The classroom script fits the current Wordfish models and builds the conText objects from the supplied inputs. The [run record](results/run-metadata.csv), original source IDs and fuller technical explanations remain available in the [optional appendix](#optional-extensions). **Full term/actor network and DAG exercises are optional extensions.**
+:::
 
 ## Open the R project and follow each case {#start}
 
-**16:30–16:35 · opening and setup.** Keep the supplied `W14` folder intact. Open [W14_lab.Rproj](../W14_lab.Rproj), then [classroom/W14_Slide_Code.R](../classroom/W14_Slide_Code.R), in RStudio or Positron. The project working directory must be `W14`. Install the core packages before class if needed:
+Keep the supplied `W14` folder intact. Open [W14_lab.Rproj](../W14_lab.Rproj), then [classroom/W14_Slide_Code.R](../classroom/W14_Slide_Code.R), in RStudio or Positron. The project working directory must be `W14`. Install the core packages before class if needed:
 
 ```r
 # Install once if needed:
@@ -47,28 +60,28 @@ Case 2 adds a **new 11 December 2026 keyness/co-occurrence analysis** of the sup
 #                  repos = "https://cloud.r-project.org")
 ```
 
-Open the student slides beside RStudio. On each classroom code page, click **Copy**, paste the block into the Console or your R script, and run it. If the page has a second classroom block, run that next. Continue from top to bottom and in slide order without restarting R. The plots on later pages use objects we have just created. **Optional preparation examples explain how inputs were produced; we run them only when separately regenerating those inputs.**
+Open this Lab handout beside RStudio. We copy a code block into the Console or our R script, run it and check the output before continuing. We follow the sections from top to bottom without restarting R. Later blocks use objects we have just created. **Optional preparation examples explain how inputs were produced; we run them only when separately regenerating those inputs.**
 
-The [exact slide-code file](../classroom/W14_Slide_Code.R) is generated from those same visible blocks. It is a catch-up file if we miss a step, rather than an extra preparation script. Its comments identify the slide and block. No hidden helper script is required.
+The [complete Lab R companion](../classroom/W14_Slide_Code.R) provides the full independent workflow, including the plot-selection and drawing steps. We can run its sections in order instead of copying individual blocks from the handout. Its comments identify the Lab sections. No hidden helper script is required.
 
-| Stage | What we execute from the slides | Result to check |
+| Stage | What we run in the Lab | Result to check |
 |---|---|---|
 | Before class | Install the eight core packages; open `W14_lab.Rproj` | Project contains `lab/data/irish_budget2010.csv` |
 | Setup | Load packages and read the Irish speeches | 14 complete speeches |
 | Case 1 | Review three unigram fits, then fit a separate 2–5-word phrase model and compare feature plots | 4,885 / 1,560 / 586 unigram features; 425 phrase features; 1,011 points in the word–phrase plot |
 | Case 2 | Read reference labels and prepared Chinese words, calculate keyness/rates and co-occurrence, draw both plots | 1,759 NonHateSpeech / 209 HateSpeech comments; check the words around Taiwan |
-| Case 3 | Review person aliases, count LOC candidates and plot the most frequent strings | Ahern 1 + Bertie Ahern 4 = 5; 226 LOC spans and 96 written forms |
+| Case 3 | Review Irish person aliases and LOC strings, then compare predicted Chinese names per 100 reference comments | Ahern 1 + Bertie Ahern 4 = 5; 226 Irish LOC spans; 2,318 selected CKIP spans and one shared list of eight strings |
 | Case 4 | Read the flaiR-prepared matrix and matching transformation; pass them to `dem()` and `conText()` | Word rows, context rows, coordinate dimensions and retained source IDs |
 
-Figures appear in RStudio's **Plots** pane. Wordfish, hate-speech and LOC PNGs are also saved in `output/`, which the code creates. The supplied Chinese word segmentation, POS labels, NER predictions, manual alias decisions and small FastText vector/transform tables are **prepared inputs**. We compute the counts, model fits, displayed plot data and plots in class. We do not download or train language models during this route. In Case 4, flaiR prepares the FastText matrix and `conText` receives that matrix and its matching transformation in R.
+Figures appear in RStudio's **Plots** pane. Wordfish, hate-speech, LOC and Taiwan NER PNGs are also saved in `output/`, which the code creates. The supplied Chinese word segmentation, POS labels, NER predictions, manual alias decisions and small FastText vector/transform tables are **prepared inputs**. We compute the counts, model fits, displayed plot data and plots in the Lab. We do not download or train language models during this route. In Case 4, flaiR prepares the FastText matrix and `conText` receives that matrix and its matching transformation in R.
 
-The notes below explain the main checkpoints and source decisions. The slides contain the complete code for the displayed analyses and figures. The older `classroom/W14.R` and longer helper-based preparation routes remain optional technical reference.
+The notes below explain the main checkpoints, recorded outputs and source decisions. The complete Lab R companion contains all code for the displayed analyses and figures. The lecture focuses on the questions, method flows and results. The older `classroom/W14.R` and longer helper-based preparation routes remain optional technical reference.
 
 ## Case 1. From POS keywords to a speech scale {#case1}
 
 <span id="pos"></span>
 
-**16:35–16:50 · about 15 minutes.** We use the classic fourteen Irish budget speeches from Week 8. Our question is: **can a shared vocabulary of content words give us a readable comparison of the speeches?** POS selects candidate word occurrences and TextRank selects a shared vocabulary. We first review the three unigram baselines, then compare a separate Wordfish model that counts adjacent selected-word phrases of two to five words.
+We use the classic fourteen Irish budget speeches from Week 8. Our question is: **can a shared vocabulary of content words give us a readable comparison of the speeches?** POS selects candidate word occurrences and TextRank selects a shared vocabulary. We first review the three unigram baselines, then compare a separate Wordfish model that counts adjacent selected-word phrases of two to five words.
 
 <div role="img" aria-label="Original speeches to POS content words, TextRank vocabulary, word or phrase count matrices and separate Wordfish fits" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
 <span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Original speeches + POS</span><span aria-hidden="true">→</span>
@@ -468,6 +481,8 @@ The word and phrase document rankings have a **Spearman correlation of about 0.4
 
 We create one row per fitted feature, keeping beta, psi, total occurrence count and the number of speeches containing it. The following calls use the actual word and phrase model objects we have just fitted.
 
+In the feature plot, **beta is the horizontal position**: its sign and size show how a feature distinguishes the ends of that fitted scale. **Psi is the vertical position**: it describes the feature's baseline use in the model. It is not the raw word count. We keep `frequency` and `documents` beside these parameters to check how much text supports each point.
+
 ```r
 word_comparison <- data.frame(
   model = "TextRank words", term = wf_keywords$features,
@@ -642,7 +657,7 @@ TextRank also reports adjacent word runs through `textrank_result$keywords` and 
 
 ## Case 2. Hate speech in Taiwan political comments {#case-hate}
 
-**16:50–17:05 · about 15 minutes.** We return to the Taiwan political comments used in Week 6. Our question is: **which words differ between the two human reference groups, and how does their context change?** We compare **209 HateSpeech** and **1,759 NonHateSpeech** comments. We describe their wording using the supplied labels. We do not train a classifier.
+We return to the Taiwan political comments used in Week 6. Our question is: **which words differ between the two human reference groups, and how does their context change?** We compare **209 HateSpeech** and **1,759 NonHateSpeech** comments. We describe their wording using the supplied labels. We do not train a classifier.
 
 <div role="img" aria-label="Human reference labels and prepared Chinese words to keyness, whole-comment cooccurrence and original text" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
 <span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Reference labels + Chinese words</span><span aria-hidden="true">→</span>
@@ -651,13 +666,13 @@ TextRank also reports adjacent word runs through `textrank_result$keywords` and 
 <span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Read the original comment</span>
 </div>
 
-Copy every Case 2 slide block in order, including the word rates, common display selection and both plotting calls. The exact companion is [Slide_Case2_W14.R](source/Slide_Case2_W14.R). The examples below explain the main calculations. We retain the original Chinese text as data and use English for the instructions. [Source and preparation notes](data/taiwan-hate/README.md).
+We follow Case 2 in order, including the word rates, common display selection and both plotting calls. The complete [Case 2 R companion](source/Slide_Case2_W14.R) contains all these steps. The examples below explain the main calculations and recorded outputs. We retain the original Chinese text as data and use English for the instructions. [Source and preparation notes](data/taiwan-hate/README.md).
 
 ### H01. Read the reference labels and prepared words
 
 The study is **Wang, Day and Wu (2022), “Political Hate Speech Detection and Lexicon Building: A Study in Taiwan,” IEEE Access**. The supplied validation files contain final human reference categories. The earlier Week 6 preparation removed duplicate texts and conflicting duplicates, leaving **1,968 comments**. Their `source` values identify the original BERT/Lexicon files, rather than a model prediction.
 
-We read the original comments and a separate prepared word file, then align them by `doc_id`. Chinese usually has no spaces between words. The saved segmentation supplies those boundaries and keeps listed political names together. Students can inspect both the original wording and its token sequence without installing or rerunning a tokenizer.
+We read the original comments and a separate prepared word file, then align them by `doc_id`. Chinese usually has no spaces between words. The saved segmentation supplies those boundaries and keeps listed political names together. We can inspect both the original wording and its token sequence without installing or rerunning a tokenizer.
 
 ```r
 hate_data <- read.csv("lab/data/taiwan-hate/reference.csv",
@@ -698,6 +713,62 @@ hate_keyness$nonhate_per_1000 <- 1000 * hate_keyness$n_reference /
   hate_token_n["NonHateSpeech"]
 ```
 
+We now select the bars we will read and draw the chart. We keep words used in at least ten comments, remove the listed general expressions and require at least two Chinese characters. We select six words in each direction of signed keyness. This affects the display, while the complete counts and denominators stay unchanged.
+
+```r
+hate_keyness$comment_support <- as.integer(
+  docfreq(hate_counts)[hate_keyness$feature])
+hate_display_stopwords <- c(
+  "這個", "那個", "一個", "這些", "那些", "什麼",
+  "怎麼", "就是", "還是", "也是", "但是", "因為",
+  "所以", "可以", "已經", "自己", "真的", "現在",
+  "這樣", "那樣", "知道", "覺得", "一樣", "如果",
+  "應該", "這種")
+hate_keyness_display <- subset(hate_keyness,
+  !feature %in% hate_display_stopwords &
+  comment_support >= 10 &
+  grepl("^[\\p{Han}]{2,}$", feature, perl = TRUE))
+hate_keyness_display <- hate_keyness_display[
+  order(-hate_keyness_display$G2), ]
+hate_keyness_top <- rbind(
+  head(subset(hate_keyness_display, G2 > 0), 6),
+  tail(subset(hate_keyness_display, G2 < 0), 6))
+hate_keyness_top$feature <- factor(hate_keyness_top$feature,
+  levels = hate_keyness_top$feature[order(hate_keyness_top$G2)])
+hate_keyness_top$label_group <- ifelse(hate_keyness_top$G2 > 0,
+  "Hate reference", "Non-hate reference")
+hate_colours <- c("Non-hate reference" = "#307a9b",
+                  "Hate reference" = "#b65335")
+```
+
+`geom_col()` draws one bar per selected word. We place zero in the middle so the bar direction identifies the reference group. `print()` shows the chart in RStudio; `ggsave()` saves the same plot to a PNG.
+
+```r
+hate_keyness_plot <- ggplot(hate_keyness_top,
+  aes(G2, feature, fill = label_group)) +
+  geom_col(width = 0.74) +
+  geom_vline(xintercept = 0, colour = "#55616a") +
+  scale_fill_manual(values = hate_colours,
+    breaks = names(hate_colours)) +
+  labs(x = "Signed log-likelihood keyness", y = NULL, fill = NULL) +
+  theme_minimal(base_size = 18) +
+  theme(legend.position = "top",
+    panel.grid.major.y = element_blank())
+print(hate_keyness_plot)
+dir.create("output", showWarnings = FALSE)
+ggsave("output/hate-keyness.png", hate_keyness_plot,
+  width = 12.6, height = 4.5,
+  device = grDevices::png, type = "cairo")
+table(hate_keyness_top$label_group)
+```
+
+**Recorded display check:**
+
+```text
+    Hate reference Non-hate reference
+                 6                  6
+```
+
 ![Words distinguishing the two human-reference comment groups.](../assets/results/hate-keyness-slide.png){fig-alt="Signed keyness bars compare the same Taiwan comment sample by human reference category. Positive values indicate greater relative use in HateSpeech comments and negative values greater use in NonHateSpeech comments."}
 
 We count **5,823 word tokens** in HateSpeech comments and **31,168** in NonHateSpeech comments. *Han supporters* (`韓粉`) occurs **8.07 versus 0.71 times per 1,000 words**. We compare normalized rates because the groups contain different amounts of text. Positive signed keyness points toward the HateSpeech reference group. A word can occur in both groups.
@@ -718,6 +789,74 @@ hate_taiwan_rates <- 100 * as.matrix(hate_taiwan_counts) /
   as.numeric(hate_taiwan_n[docnames(hate_taiwan_counts)])
 hate_taiwan_n
 hate_taiwan_rates[, c("主權", "支持", "國家")]
+```
+
+We build one table with both raw shared-comment counts and both percentages. A percentage-point difference helps us choose the same twelve neighbours for the two groups. We retain the focal denominator calculated above: 195 NonHateSpeech comments and 26 HateSpeech comments.
+
+```r
+hate_cooccurrence <- data.frame(
+  feature = featnames(hate_counts),
+  nonhate_pair_comments = as.numeric(
+    hate_taiwan_counts["NonHateSpeech", ]),
+  hate_pair_comments = as.numeric(
+    hate_taiwan_counts["HateSpeech", ]))
+hate_cooccurrence$nonhate_pct <- as.numeric(
+  hate_taiwan_rates["NonHateSpeech", ])
+hate_cooccurrence$hate_pct <- as.numeric(
+  hate_taiwan_rates["HateSpeech", ])
+hate_cooccurrence$difference_pp <-
+  hate_cooccurrence$hate_pct - hate_cooccurrence$nonhate_pct
+hate_cooccurrence$pooled_pair_comments <-
+  hate_cooccurrence$nonhate_pair_comments +
+  hate_cooccurrence$hate_pair_comments
+hate_cooccurrence$comment_support <- as.integer(
+  docfreq(hate_counts)[hate_cooccurrence$feature])
+hate_context_candidates <- subset(hate_cooccurrence,
+  feature != "台灣" &
+  !feature %in% hate_display_stopwords &
+  grepl("^[\\p{Han}]{2,}$", feature, perl = TRUE) &
+  comment_support >= 3 & pooled_pair_comments >= 10)
+hate_context_candidates <- hate_context_candidates[
+  order(hate_context_candidates$difference_pp,
+        hate_context_candidates$feature), ]
+hate_context_selected <- rbind(
+  head(subset(hate_context_candidates, difference_pp < 0), 6),
+  tail(subset(hate_context_candidates, difference_pp > 0), 6))
+hate_context_selected$feature <- factor(hate_context_selected$feature,
+  levels = hate_context_selected$feature)
+```
+
+We stack the two sets of percentages into a long table. Each neighbour gets two dots on one axis. The connecting line shows the gap between the reference groups; it does not represent a relationship between people.
+
+```r
+hate_context_long <- rbind(
+  data.frame(feature = hate_context_selected$feature,
+    label_group = "Non-hate reference",
+    pct = hate_context_selected$nonhate_pct),
+  data.frame(feature = hate_context_selected$feature,
+    label_group = "Hate reference",
+    pct = hate_context_selected$hate_pct))
+hate_context_plot <- ggplot(hate_context_long,
+  aes(pct, feature, colour = label_group)) +
+  geom_line(aes(group = feature), colour = "#c7cdd2") +
+  geom_point(size = 4) +
+  scale_colour_manual(values = hate_colours,
+    breaks = names(hate_colours)) +
+  labs(x = "Taiwan-comments with neighbour (%)",
+       y = NULL, colour = NULL) +
+  theme_minimal(base_size = 18) +
+  theme(legend.position = "top")
+print(hate_context_plot)
+ggsave("output/hate-cooccurrence.png", hate_context_plot,
+  width = 12.6, height = 4.5,
+  device = grDevices::png, type = "cairo")
+dim(hate_context_long)
+```
+
+**Recorded display check:** twelve neighbours × two reference groups give 24 rows. The columns contain the neighbour, reference group and percentage.
+
+```text
+[1] 24  3
 ```
 
 ![The same neighbours around Taiwan under both reference labels.](../assets/results/hate-cooccurrence-slide.png){fig-alt="Paired percentages compare the same twelve neighbours among 195 NonHateSpeech and 26 HateSpeech comments containing the exact Taiwan token, using one percentage axis."}
@@ -748,9 +887,9 @@ We can read two short comments that both contain *Taiwan*:
 | NonHateSpeech · `lexicon_0432` | 台灣是自由民主的國家 | Taiwan is a free and democratic country. |
 | HateSpeech · `lexicon_0514` | 死回去香港啦！不要來污染台灣 | Go back to Hong Kong! Don't come and pollute Taiwan. |
 
-The first describes Taiwan's political character. The second tells an outsider to leave and describes their presence as pollution. The target and hostile exclusion help explain the reference label. Both comments use *Taiwan*, so that word by itself cannot distinguish them. The translations help us discuss the original Chinese wording in English.
+The first describes Taiwan's political character. The second tells someone to leave and describes their presence as pollution. The hostile wording helps explain the reference label, although the sentence does not identify exactly who is being addressed. Both comments use *Taiwan*, so that word by itself cannot distinguish them. The translations help us discuss the original Chinese wording in English.
 
-The slide examples retain their original wording and source IDs. [Source examples](results/hate-source-examples.csv) · [Sample and length checks](results/hate-sample-summary.csv) · [Run record](results/hate-run-metadata.json).
+The examples retain their original wording and source IDs. [Source examples](results/hate-source-examples.csv) · [Sample and length checks](results/hate-sample-summary.csv) · [Run record](results/hate-run-metadata.json).
 
 **One written check:** Choose a displayed word and report its two rates with their denominators. Read one complete source comment containing that word and explain how the context changes its meaning. State one limitation of the sample or the co-occurrence unit.
 
@@ -758,7 +897,7 @@ The slide examples retain their original wording and source IDs. [Source example
 
 <span id="ner"></span>
 
-**17:05–17:15 · about 10 minutes.** We return to the fourteen Irish budget speeches from Case 1. We first review person aliases, then count **LOC geographical-name candidates**. The same saved NER table supplies both PER and LOC spans. We inspect source sentences before interpreting the counts.
+We first return to the fourteen Irish budget speeches from Case 1, review person aliases and count **LOC geographical-name candidates**. The same saved English NER table supplies both PER and LOC spans. We then connect to Case 2 with separately prepared **Traditional Chinese CKIP predictions** for the Taiwan comments. We inspect source wording before interpreting either set of counts.
 
 <div role="img" aria-label="Case 3: original sentences to person and location candidates, source review and counts" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0;line-height:1.4">
 <span style="border:1px solid #7b94a8;border-radius:.35rem;padding:.45rem .6rem;background:#f3f7fa">Original sentences</span>
@@ -772,7 +911,7 @@ The slide examples retain their original wording and source IDs. [Source example
 
 **Purpose:** Count a person consistently across aliases, then describe which predicted geographical-name strings occur in the speeches.
 
-Copy the Case 3 blocks in slide order. We read cached model spans and the manual alias-review table, join them with `merge()` and calculate the mention counts ourselves. The matching code is in [Slide_Case34_W14.R](source/Slide_Case34_W14.R).
+We follow the Case 3 blocks in section order. We read cached model spans and the manual alias-review table, join them with `merge()` and calculate the mention counts ourselves. The complete [Cases 3–4 R companion](source/Slide_Case34_W14.R) includes the same workflow.
 
 ```r
 ner_spans <- read.csv("lab/results/people-ner-all-spans.csv")
@@ -922,9 +1061,303 @@ Sainsburys receives a model score of **0.992**, and this Lisbon span receives **
 
 **One check:** Explain why the Border mention and sentence totals differ. Then choose a LOC string from the chart, find its source wording and say what further review is needed before treating it as a geographical reference. [All candidate counts](results/loc-counts.csv) · [Three worked source checks](results/loc-examples.csv) · [LOC run record](results/loc-summary.json).
 
+### N03. Which names occur in the Taiwan comments? {#taiwan-ner}
+
+We now connect Cases 2 and 3. We return to the **same 1,968 Taiwan comments and their original human reference labels**, and ask: **which predicted names appear in each group?** A Chinese NER model proposes name spans. We count their presence in comments and read the source text before interpreting a difference.
+
+**Method flow:** original Chinese comments → saved CKIP name spans → one presence per comment and exact string → rates per 100 reference comments → source review.
+
+The supplied CSV records an **actual 11 December 2026 inference run** with **`ckiplab/bert-base-chinese-ner`**, a Traditional Chinese CKIP model. We used the original comments, not their hate-speech labels, as model inputs. We did not apply the English NER model to the Chinese text. The run returned **2,956 spans across all model categories**. We keep six categories for this question: **2,318 spans, 483 exact written strings and 955 comments with at least one selected span**.
+
+We use saved predictions in R. We need no Python session, model download or API call for this exercise. The separate [Python preparation script](source/Taiwan_Hate_NER_Preparation_W14.py) shows how the predictions were produced; the [runtime record](results/hate-ner-runtime.json) preserves the model revision, package versions and source-file hash. NER proposes names and their types. **It does not classify hate speech or identify who is attacked.**
+
+#### HN01. Read all comments and the saved spans
+
+We read every reference comment, including comments with no predicted name. These complete groups supply our denominators: **1,759 NonHateSpeech comments and 209 HateSpeech comments**. Each span row contains its source ID, exact text, model tag and character offsets.
+
+```r
+library(ggplot2)
+
+hate_ner_comments <- read.csv("lab/data/taiwan-hate/reference.csv",
+  stringsAsFactors = FALSE)
+hate_ner_spans <- read.csv("lab/results/hate-ner-spans.csv",
+  stringsAsFactors = FALSE)
+stopifnot(!anyDuplicated(hate_ner_comments$doc_id), nrow(hate_ner_comments) == 1968,
+  all(hate_ner_spans$doc_id %in% hate_ner_comments$doc_id))
+hate_ner_comments$group <- factor(hate_ner_comments$label,
+  levels = c("NonHateSpeech", "HateSpeech"))
+hate_ner_denominators <- data.frame(group = levels(hate_ner_comments$group),
+  denominator = as.integer(table(hate_ner_comments$group)))
+print(hate_ner_denominators, row.names = FALSE)
+print(head(hate_ner_spans, 6), row.names = FALSE)
+```
+
+**Recorded output:**
+
+```text
+         group denominator
+ NonHateSpeech        1759
+    HateSpeech         209
+
+    doc_id entity      tag start end
+ bert_0002 韓國瑜   PERSON     0   3
+ bert_0002 今年度     DATE     4   7
+ bert_0005   白天     TIME     0   2
+ bert_0005   晚上     TIME     6   8
+ bert_0005     一 CARDINAL     8   9
+ bert_0007   中國      GPE     3   5
+```
+
+The first rows include dates, times and a number. They remain in the full prediction file, but our name comparison selects the six categories below. `start` is a zero-based character position and `end` is exclusive. The next block checks that each saved span matches its original text.
+
+#### HN02. Keep the relevant tags and count one presence
+
+| Model tag | What it proposes |
+|---|---|
+| `PERSON` | A person's name. |
+| `ORG` | An organization, such as a party. |
+| `GPE` | A political place, such as a country or city. |
+| `LOC` | Another geographical feature. |
+| `NORP` | A national, religious or political group. We preserve this category. |
+| `FAC` | A named facility, such as a building. |
+
+We retain exact written strings. `unique()` keeps one `doc_id`–`entity` pair, so repeating a name within one comment contributes one presence to its rate. A span count answers a different question and can be larger.
+
+```r
+hate_ner_spans$group <- as.character(hate_ner_comments$group[
+  match(hate_ner_spans$doc_id, hate_ner_comments$doc_id)])
+hate_ner_span_text <- hate_ner_comments$text[match(hate_ner_spans$doc_id, hate_ner_comments$doc_id)]
+stopifnot(all(substring(hate_ner_span_text, hate_ner_spans$start + 1,
+  hate_ner_spans$end) == hate_ner_spans$entity))
+hate_ner_focus_tags <- c("PERSON", "ORG", "GPE", "LOC", "NORP", "FAC")
+hate_ner_focus <- subset(hate_ner_spans, tag %in% hate_ner_focus_tags)
+hate_ner_mentions <- unique(hate_ner_focus[c("doc_id", "entity", "group")])
+print(table(hate_ner_focus$tag))
+# Repetition of a name within a comment counts once in the name-rate analysis.
+# 台灣 and 臺灣 remain different strings. NORP is not merged with PERSON or ORG.
+```
+
+**Recorded span counts in the six selected categories:**
+
+```text
+   FAC    GPE    LOC   NORP    ORG PERSON
+     5   1021     35    242    422    593
+```
+
+We do not merge `台灣` and `臺灣`, or the short form `韓` with `韓國瑜`, without reviewing their contexts. The model labels the 89 occurrences of `韓` as PERSON (53), GPE (33) or NORP (3). That ambiguity is a reason to review the source, rather than treat every short string as one known politician. We preserve the raw tags even though the rate table counts each selected exact string once per comment.
+
+The model uses the surrounding words to predict a type, and short comments can provide few clues. A GPE prediction is not proof that `韓` means Korea. We check the original sentence before deciding what the name refers to or merging it with another spelling.
+
+#### HN03. Divide by all reference comments in each group
+
+We count how many distinct comments contain each selected string. `expand.grid()` supplies both groups for every string; a missing group count becomes zero. We then divide by **all** comments in that reference group. A comment with no predicted name stays in the denominator. No prediction means no detected span, which can also reflect a model miss.
+
+```r
+hate_ner_support <- aggregate(doc_id ~ entity, hate_ner_mentions, length)
+names(hate_ner_support)[2] <- "pooled_comments"
+hate_ner_support <- hate_ner_support[order(-hate_ner_support$pooled_comments,
+  hate_ner_support$entity), ]
+hate_ner_counts <- aggregate(doc_id ~ entity + group, hate_ner_mentions, length)
+names(hate_ner_counts)[3] <- "comments"
+hate_ner_rates <- merge(expand.grid(entity = hate_ner_support$entity,
+  group = hate_ner_denominators$group, stringsAsFactors = FALSE),
+  hate_ner_counts, by = c("entity", "group"), all.x = TRUE)
+hate_ner_rates$comments[is.na(hate_ner_rates$comments)] <- 0L
+hate_ner_rates <- merge(hate_ner_rates, hate_ner_denominators, by = "group")
+hate_ner_rates$pct <- 100 * hate_ner_rates$comments / hate_ner_rates$denominator
+hate_ner_rates <- merge(hate_ner_rates, hate_ner_support, by = "entity")
+# Denominators include zero-NER comments: all 1,759 and 209 reference comments.
+```
+
+#### HN04. Choose one shared list of eight strings
+
+We choose the eight strings with the highest pooled distinct-comment support across both groups. We use this same list for both sets of rates. We do not select names because they have the largest group difference.
+
+```r
+hate_ner_selected <- head(hate_ner_support$entity, 8)
+hate_ner_display <- subset(hate_ner_rates, entity %in% hate_ner_selected)
+hate_ner_display <- hate_ner_display[order(match(hate_ner_display$entity, hate_ner_selected),
+  match(hate_ner_display$group, hate_ner_denominators$group)), ]
+print(hate_ner_support[1:8, ], row.names = FALSE)
+print(hate_ner_display, row.names = FALSE)
+# Selection uses pooled distinct-comment support, never the largest group gaps.
+# These names are model proposals. A mention does not identify an attacked target.
+```
+
+**Recorded pooled support:**
+
+```text
+   entity pooled_comments
+     台灣             211
+   國民黨              84
+     香港              81
+       韓              65
+     中國              61
+   民進黨              53
+   韓國瑜              51
+ 中華民國              45
+```
+
+The following checkpoint rounds the printed percentages to two decimal places. Each numerator counts distinct comments; the denominator is 1,759 or 209.
+
+| Predicted exact string | NonHateSpeech | HateSpeech |
+|---|---:|---:|
+| 台灣 | 186 / 1,759 = 10.57% | 25 / 209 = 11.96% |
+| 國民黨 | 74 / 1,759 = 4.21% | 10 / 209 = 4.78% |
+| 香港 | 71 / 1,759 = 4.04% | 10 / 209 = 4.78% |
+| 韓 | 55 / 1,759 = 3.13% | 10 / 209 = 4.78% |
+| 中國 | 50 / 1,759 = 2.84% | 11 / 209 = 5.26% |
+| 民進黨 | 44 / 1,759 = 2.50% | 9 / 209 = 4.31% |
+| 韓國瑜 | 42 / 1,759 = 2.39% | 9 / 209 = 4.31% |
+| 中華民國 | 35 / 1,759 = 1.99% | 10 / 209 = 4.78% |
+
+**Read Taiwan per 100 comments.** We find the predicted string in about **12 of every 100 hate-reference comments** and **11 of every 100 non-hate-reference comments**. Although 25 is fewer than 186, it is a slightly larger share of its own, much smaller group. Each percentage uses that group's denominator. This comparison describes predicted mentions in these reference comments.
+
+Case 2 found 221 comments containing the exact segmented token `台灣`. This NER analysis detects that string as a selected name span in 211 comments. The two numerators use different detection rules. They are not interchangeable counts of every mention of Taiwan.
+
+#### HN05. Draw the same eight rows for both groups
+
+Each row shows one predicted exact string. The two dots give its rates in the two human reference groups, and the numbers show the distinct-comment counts. The connecting line helps us compare rates. It does not mean that entities cooperate or oppose each other.
+
+```r
+hate_ner_display$entity <- factor(hate_ner_display$entity,
+  levels = rev(hate_ner_selected))
+hate_ner_display$group <- factor(hate_ner_display$group,
+  levels = hate_ner_denominators$group)
+hate_ner_pairs <- reshape(hate_ner_display[c("entity", "group", "pct")],
+  idvar = "entity", timevar = "group", direction = "wide")
+hate_ner_colours <- c(NonHateSpeech = "#307a9b", HateSpeech = "#b65335")
+hate_ner_plot <- ggplot(hate_ner_display, aes(pct, entity, colour = group)) +
+  geom_segment(data = hate_ner_pairs, aes(x = pct.NonHateSpeech,
+    xend = pct.HateSpeech, y = entity, yend = entity),
+    inherit.aes = FALSE, colour = "grey78", linewidth = .7) +
+  geom_point(size = 3.3) +
+  geom_text(data = subset(hate_ner_display, group == "NonHateSpeech"),
+    aes(label = comments), vjust = 1.65, size = 4.2, show.legend = FALSE) +
+  geom_text(data = subset(hate_ner_display, group == "HateSpeech"),
+    aes(label = comments), vjust = -.8, size = 4.2, show.legend = FALSE) +
+  scale_colour_manual(values = hate_ner_colours,
+    breaks = c("NonHateSpeech", "HateSpeech"),
+    labels = c("Non-hate reference (n = 1,759)", "Hate reference (n = 209)")) +
+  scale_x_continuous(limits = c(0, NA),
+    expand = expansion(mult = c(.02, .08))) +
+  labs(x = "Reference comments containing the predicted string (%)",
+    y = NULL, colour = NULL,
+    caption = "Numbers show distinct comments. Shared top eight by pooled support; predicted strings require source review.") +
+  theme_minimal(base_size = 18) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_line(colour = "grey92"),
+    plot.caption = element_text(size = 11, hjust = 0),
+    plot.margin = margin(10, 18, 10, 12))
+print(hate_ner_plot)
+dir.create("output", showWarnings = FALSE)
+ggsave("output/hate-ner-entity-rates.png", hate_ner_plot,
+  device = grDevices::png, type = "cairo",
+  width = 12.8, height = 5.8, dpi = 180)
+```
+
+![Predicted exact strings in the two Taiwan reference groups.](../assets/results/hate-ner-entity-rates.png){fig-alt="Eight exact strings selected by pooled distinct-comment support. Each row compares percentages of all 1,759 NonHateSpeech and 209 HateSpeech comments with a model-predicted span; text labels show comment counts. The chart contains eight connecting segments and sixteen points."}
+
+**Read one row:** `中國` is detected in 50/1,759 NonHateSpeech comments (2.84%) and 11/209 HateSpeech comments (5.26%). This describes the saved predictions in our reference sample. It does not show that mentioning China is hateful or that China is the target of hostility. The PNG is saved as `output/hate-ner-entity-rates.png`.
+
+#### HN06. Check coverage and comment length
+
+We compare model coverage and original character length before explaining group differences. The full tag table separates span occurrences, unique comment–string pairs and comments with a tag. These totals answer different questions. We also retain the original sampling channel (`source`) alongside the human reference group.
+
+```r
+hate_ner_comments$comments <- 1L
+hate_ner_comments$any_ner_comments <- as.integer(
+  hate_ner_comments$doc_id %in% hate_ner_spans$doc_id)
+hate_ner_comments$focus_ner_comments <- as.integer(
+  hate_ner_comments$doc_id %in% hate_ner_focus$doc_id)
+hate_ner_comments$characters <- nchar(hate_ner_comments$text, type = "chars")
+hate_ner_coverage <- aggregate(cbind(comments, any_ner_comments,
+  focus_ner_comments, characters) ~ group, hate_ner_comments, sum)
+hate_ner_coverage$any_ner_pct <- 100 * hate_ner_coverage$any_ner_comments /
+  hate_ner_coverage$comments
+hate_ner_coverage$focus_ner_pct <- 100 * hate_ner_coverage$focus_ner_comments /
+  hate_ner_coverage$comments
+hate_ner_coverage$mean_characters <- hate_ner_coverage$characters / hate_ner_coverage$comments
+print(hate_ner_coverage, row.names = FALSE)
+# Length is measured in original characters, not segmented word tokens.
+# The original sampling channel is also kept distinct from the human label.
+hate_ner_source_coverage <- aggregate(cbind(comments, any_ner_comments,
+  focus_ner_comments, characters) ~ source + group, hate_ner_comments, sum)
+hate_ner_source_coverage$any_ner_pct <- 100 * hate_ner_source_coverage$any_ner_comments /
+  hate_ner_source_coverage$comments
+hate_ner_source_coverage$focus_ner_pct <- 100 * hate_ner_source_coverage$focus_ner_comments /
+  hate_ner_source_coverage$comments
+hate_ner_source_coverage$mean_characters <- hate_ner_source_coverage$characters /
+  hate_ner_source_coverage$comments
+print(hate_ner_source_coverage, row.names = FALSE)
+
+# Different tables answer different questions: span occurrences versus comments.
+hate_ner_tag_counts <- aggregate(doc_id ~ tag + group, hate_ner_spans, length)
+names(hate_ner_tag_counts)[3] <- "spans"
+hate_ner_tag_pairs <- aggregate(doc_id ~ tag + group,
+  unique(hate_ner_spans[c("doc_id", "entity", "tag", "group")]), length)
+names(hate_ner_tag_pairs)[3] <- "comment_entity_pairs"
+hate_ner_tag_comments <- aggregate(doc_id ~ tag + group,
+  unique(hate_ner_spans[c("doc_id", "tag", "group")]), length)
+names(hate_ner_tag_comments)[3] <- "comments_with_tag"
+hate_ner_tag_counts <- merge(hate_ner_tag_counts, hate_ner_tag_pairs, by = c("tag", "group"))
+hate_ner_tag_counts <- merge(hate_ner_tag_counts, hate_ner_tag_comments, by = c("tag", "group"))
+hate_ner_tag_counts$focus_tag <- hate_ner_tag_counts$tag %in% hate_ner_focus_tags
+print(subset(hate_ner_tag_counts, focus_tag), row.names = FALSE)
+```
+
+**Selected recorded output:**
+
+```text
+         group comments any_ner_comments focus_ner_comments characters
+ NonHateSpeech     1759              958                828      60939
+    HateSpeech      209              136                127      12137
+ any_ner_pct focus_ner_pct mean_characters
+    54.46276      47.07220        34.64412
+    65.07177      60.76555        58.07177
+```
+
+At least one selected span appears in **828/1,759 = 47.07%** of NonHateSpeech comments and **127/209 = 60.77%** of HateSpeech comments. The groups average **34.64 and 58.07 original characters** respectively. Longer comments offer more opportunities to mention a name. Dividing by all comments does not remove this length difference. Coverage also depends on the model and its categories; absence of a prediction does not establish absence of a real entity. The reference comments are selected validation materials, so these rates do not estimate population prevalence.
+
+#### HN07. Return to the original claim
+
+We join the actual predicted spans back to the two complete comments used in Case 2. We read the name, the claim around it and the human reference label together.
+
+```r
+hate_ner_example_comments <- subset(hate_ner_comments,
+  doc_id %in% c("lexicon_0432", "lexicon_0514"),
+  select = c("doc_id", "text", "label", "source"))
+hate_ner_examples <- merge(hate_ner_example_comments,
+  hate_ner_spans[c("doc_id", "entity", "tag", "start", "end")],
+  by = "doc_id", all.x = TRUE, sort = FALSE)
+hate_ner_examples <- hate_ner_examples[order(hate_ner_examples$doc_id, hate_ner_examples$start), ]
+print(hate_ner_examples, row.names = FALSE)
+# Offsets use Python conventions: zero-based start and exclusive end.
+# The same name can occur in an ordinary description or in an exclusionary claim.
+```
+
+**Actual predicted spans in the source pair:**
+
+| Source ID | Original comment | Human reference | Predicted spans |
+|---|---|---|---|
+| `lexicon_0432` | 台灣是自由民主的國家 | NonHateSpeech | 台灣 · GPE · [0, 2) |
+| `lexicon_0514` | 死回去香港啦！不要來污染台灣 | HateSpeech | 香港 · GPE · [3, 5); 台灣 · GPE · [12, 14) |
+
+**Read the same place tag.** Both comments contain `台灣`, and CKIP gives it the same GPE tag. The first describes Taiwan as free and democratic. The second uses the place name in a hostile message. The surrounding words carry the difference.
+
+**Read the claim.** “Go back” addresses someone and tells them to leave. “Pollute” describes their presence as dirty or harmful. Hong Kong is where the writer tells the person to go; Taiwan is the place they claim is being polluted. The sentence does not identify exactly who is being addressed.
+
+**Separate the tasks.** NER finds names and predicts their categories. Human coders read the complete comment and apply coding rules to assign its hate or non-hate reference label. A place-name prediction does not identify the target of hostility or verify the human label.
+
+**Keep the source ID.** An ID such as `lexicon_0514` links the original comment, predicted spans and human label. We use it to return to the exact wording when a result needs review. It identifies the text record, not the person being addressed.
+
+**One check:** Choose one plotted string, state both comment counts and denominators, then read a complete source comment containing it. Explain what NER detects and what additional evidence we need to identify hostility toward a target. We would need separately reviewed entity annotations to evaluate NER accuracy; the hate-speech reference labels do not provide that validation.
+
+[Full R analysis](source/Taiwan_Hate_NER_W14.R) · [All span predictions](results/hate-ner-spans.csv) · [Rates](results/hate-ner-entity-rates.csv) · [Coverage](results/hate-ner-coverage.csv) · [Source checks](results/hate-ner-source-examples.csv) · [Analysis record](results/hate-ner-analysis-summary.json)
+
 ## Case 4. Immigration in R: connect flaiR to conText {#case4}
 
-**17:15–17:25 · about 10 minutes.** We adapt the [flaiR + conText tutorial](https://davidycliao.github.io/flaiR/articles/tutorial.html#extending-contexts-embedding-regression), *Extending conText's Embedding Regression*. Our main question is: **how do embeddings produced through flaiR become inputs to conText in R?** We use the words around *immigration* to follow that connection and inspect the objects passed between the packages.
+We adapt the [flaiR + conText tutorial](https://davidycliao.github.io/flaiR/articles/tutorial.html#extending-contexts-embedding-regression), *Extending conText's Embedding Regression*. Our main question is: **how do embeddings produced through flaiR become inputs to conText in R?** We use the words around *immigration* to follow that connection and inspect the objects passed between the packages.
 
 ![From flaiR word vectors to matching conText inputs and object checks in R.](../assets/methods/flair-context-flow.svg){fig-alt="flaiR loads FastText through WordEmbeddings and extracts a 500 by 300 R word matrix with process_embeddings. conText estimates a matching 300 by 300 transformation from corpus co-occurrences and these vectors. Target contexts, the word matrix and the transformation feed dem and conText; we inspect dimensions and source IDs."}
 
@@ -1002,7 +1435,7 @@ Changing families can change dimensions, tokenization and the use of context. We
 
 :::
 
-The **eight core R packages** include `conText`; `flaiR` and its Python environment are needed only to regenerate the FastText inputs. The [input notes](data/immigration/README.md) record how those tables were prepared. Keep the supplied W14 folder and run the code in order. The [integration workflow script](source/Immigration_Embedding_W14.R) and generated [Cases 3–4 slide companion](source/Slide_Case34_W14.R) provide catch-up routes.
+The **eight core R packages** include `conText`; `flaiR` and its Python environment are needed only to regenerate the FastText inputs. The [input notes](data/immigration/README.md) record how those tables were prepared. Keep the supplied W14 folder and run the code in order. The [integration workflow script](source/Immigration_Embedding_W14.R) and [Cases 3–4 R companion](source/Slide_Case34_W14.R) provide the full workflow.
 
 ::: {.callout-note collapse="true"}
 ## How we adapt the tutorial
@@ -1185,7 +1618,7 @@ rownames(immig_fit)
 
 ### Optional whole-script quick run for self-study
 
-For the exact class route, open `classroom/W14_Slide_Code.R`. The older script below is an optional extended preparation and audit route, with extra exports and checks. This is an alternative to the checkpoint-by-checkpoint classroom route.
+For the complete core Lab route, open `classroom/W14_Slide_Code.R`. The older script below is an optional extended preparation and audit route, with extra exports and checks. This is an alternative to the checkpoint-by-checkpoint classroom route.
 
 ```r
 source("classroom/W14.R", echo = FALSE)
@@ -1707,7 +2140,7 @@ OCaolain's rank moves from **11 to 4** in this comparison. The displayed opening
 ::: {.callout-note collapse="true"}
 ## Optional detail — Case 3: model labels, source wording and sample counts
 
-## Case 3. Who is mentioned? {#case2-detail}
+## Optional NER detail: inspect the saved predictions {#case2-detail}
 
 
 
@@ -1879,7 +2312,7 @@ print(coefficient_lengths, digits = 7)
 
 `model.matrix()` turns the formula into predictor columns. The standard `x` and `y` arguments identify predictors and outcome. `rowSums()` adds each coefficient vector's squared coordinates; `sqrt()` gives its length. **The human score and language indicator use different units. Comparing 0.275 with 0.224 does not rank predictor importance.**
 
-The 999 whole-speaker shuffled-score results are **supplied preparation inputs**. The slide code compares their coefficient lengths with our freshly fitted result and recalculates the p-value:
+The 999 whole-speaker shuffled-score results are **supplied preparation inputs**. The optional code compares their coefficient lengths with our freshly fitted result and recalculates the p-value:
 
 ```r
 permutations <- read.csv("lab/results/embedding-permutations.csv")
@@ -2201,7 +2634,7 @@ Falling economic prices will also cushion the effects of reduced pay and
 social welfare payments
 ```
 
-In Case 1, we count **32 selected `social_welfare` phrase occurrences**. Here, we count **69 sentence units containing both lemmas**. Longer selected phrases, such as `social_welfare_payment`, form other features, while sentence co-occurrence can include words at separate positions.
+The current Case 1 TextRank model counts **70 eligible `social_welfare` phrase occurrences**. Here, we count **69 sentence units containing both lemmas**. Phrase occurrences and sentence units follow different counting rules and candidate filters. A sentence can contain repeated adjacent phrases, while sentence co-occurrence can also connect words at separate positions. We do not expect the two totals to match.
 
 We read the complete sentence before describing the relationship. The edge tells us that the terms appear together. To claim a causal link or agreement between actors, we would need an additional coding rule and evidence from the wording.
 
@@ -2209,7 +2642,7 @@ We read the complete sentence before describing the relationship. The edge tells
 
 ### P12. Run and save only after opting in
 
-The default classroom script saves all three core Wordfish figures and their underlying tables. To also recompute the optional term network, first install its packages if needed, then explicitly enable the switch:
+The complete Lab companion saves all three core Wordfish figures and their underlying tables. To also recompute the optional term network, first install its packages if needed, then explicitly enable the switch:
 
 ```r
 # Optional packages only:
@@ -2219,7 +2652,7 @@ source("classroom/W14.R", echo = TRUE)
 Sys.unsetenv("W14_OPTIONAL_NETWORK")
 ```
 
-This reruns the core analysis and adds the term-network figure, edge tables and source sentences. The optional block is visibly guarded in [classroom/W14_Slide_Code.R](../classroom/W14_Slide_Code.R). The saved display remains 22 nodes and 25 edges; no term-network calculation or graph-package loading occurs on the default route.
+This runs the older extended script and adds the term-network figure, edge tables and source sentences. Its `W14_OPTIONAL_NETWORK` guard is in [classroom/W14.R](../classroom/W14.R). The saved display has 22 nodes and 25 edges. The main four-case companion does not run this optional network block.
 
 ## Optional extension. People who are named together {#people-network}
 
