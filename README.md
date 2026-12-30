@@ -176,4 +176,4 @@ No class on December 25. Students revise their projects independently after the 
 
 The course design draws primarily on [Stefan Müller](https://github.com/stefan-mueller)'s quantitative text analysis syllabus. Lab exercises and teaching materials are adapted from [Martijn Schoonvelde](https://github.com/hjmschoonvelde)'s materials for the 2026 Essex Summer School course *Introduction to QTA*.
 
-AI tools helped streamline code and refine the teaching materials. The instructor checked the resulting revisions and remains responsible for the final course materials.
+OpenAI Codex (GPT-6) helped streamline code and refine the teaching materials. The instructor checked the resulting revisions and remains responsible for the final course materials.
