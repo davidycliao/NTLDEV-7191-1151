@@ -14,9 +14,9 @@
 
 **Office hours:** [Instructor](https://calendly.com/ycliao/text-as-data-instructor?month=2026-09) · [TA (Matt Lee)](https://calendly.com/ycliao/text-as-data-ta?month=2026-09)
 
-## Acknowledgments
+## Course Sponsored by
 
-We gratefully acknowledge support for this course from National Taiwan University (NTU) through its **start-up grant for new faculty** and from the **[NTU Center for Bilingual Education (CBE)](https://cbe.ntu.edu.tw/)**.
+This course is supported by the Fall 2026 (115-1) English-medium instruction subsidy from NTU's Office of International Affairs (OIA) and by NTU's start-up funding for new faculty.
 
 <p>
   <a href="https://www.ntu.edu.tw/">
@@ -27,8 +27,6 @@ We gratefully acknowledge support for this course from National Taiwan Universit
     <img src="resource/logos/ntu-cbe-logo.png" alt="NTU Center for Bilingual Education (CBE) / 國立臺灣大學雙語教育中心" width="280">
   </a>
 </p>
-
-The course design draws primarily on [Stefan Müller](https://github.com/stefan-mueller)'s quantitative text analysis syllabus. Lab exercises and teaching materials are adapted from [Martijn Schoonvelde](https://github.com/hjmschoonvelde)'s materials for the 2026 Essex Summer School course *Introduction to QTA*.
 
 ## Announcements
 
@@ -169,3 +167,7 @@ Students present final research posters, deliver 5-minute presentations, join in
 ### Week 16: Constitution Day Holiday (No Class)
 
 No class on December 25. Students revise their projects independently after the poster session. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system. Include any bonus claim and its supporting documents in a shared Overleaf project.
+
+## Acknowledgments
+
+The course design draws primarily on [Stefan Müller](https://github.com/stefan-mueller)'s quantitative text analysis syllabus. Lab exercises and teaching materials are adapted from [Martijn Schoonvelde](https://github.com/hjmschoonvelde)'s materials for the 2026 Essex Summer School course *Introduction to QTA*.
