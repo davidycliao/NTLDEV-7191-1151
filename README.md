@@ -16,7 +16,17 @@
 
 ## Acknowledgments
 
-This course is supported by the Fall 2026 (115-1) English-medium instruction subsidy from NTU's Office of International Affairs (OIA) and by NTU's start-up funding for new faculty.
+We gratefully acknowledge support for this course from National Taiwan University (NTU) through its **start-up grant for new faculty** and from the **[NTU Center for Bilingual Education (CBE)](https://cbe.ntu.edu.tw/)**.
+
+<p>
+  <a href="https://www.ntu.edu.tw/">
+    <img src="resource/logos/ntu-logo.png" alt="National Taiwan University (NTU) / 國立臺灣大學" width="180">
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://cbe.ntu.edu.tw/">
+    <img src="resource/logos/ntu-cbe-logo.png" alt="NTU Center for Bilingual Education (CBE) / 國立臺灣大學雙語教育中心" width="280">
+  </a>
+</p>
 
 The course design draws primarily on [Stefan Müller](https://github.com/stefan-mueller)'s quantitative text analysis syllabus. Lab exercises and teaching materials are adapted from [Martijn Schoonvelde](https://github.com/hjmschoonvelde)'s materials for the 2026 Essex Summer School course *Introduction to QTA*.
 
