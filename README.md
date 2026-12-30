@@ -19,8 +19,12 @@
 This course is supported by the Fall 2026 (115-1) English-medium instruction subsidy from NTU's Office of International Affairs (OIA) and by NTU's start-up funding for new faculty.
 
 <p>
+  <a href="https://coss.ntu.edu.tw/">
+    <img src="resource/logos/ntu-coss-logo.png" alt="NTU College of Social Sciences / 國立臺灣大學社會科學院" width="100">
+  </a>
+  &nbsp;&nbsp;&nbsp;
   <a href="https://www.ntu.edu.tw/">
-    <img src="resource/logos/ntu-logo.png" alt="National Taiwan University (NTU) / 國立臺灣大學" width="180">
+    <img src="resource/logos/ntu-emblem.png" alt="National Taiwan University (NTU) traditional emblem / 國立臺灣大學傳統校徽" width="90">
   </a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://cbe.ntu.edu.tw/">
