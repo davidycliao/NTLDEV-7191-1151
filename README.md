@@ -44,7 +44,7 @@ This course is supported by the Fall 2026 (115-1) English-medium instruction sub
 
    **Final report deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Write and revise your final research paper directly in the existing LaTeX/Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. **In addition to the Overleaf submission, upload a copy of your final report to the assignment section on NTU COOL by the same deadline.** Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need a further extension, submit a formal application through the official university system.
 
-   **Bonus claims remain due January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
+   **Bonus claims deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
 
 4. ~~**Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.~~
 
@@ -104,7 +104,7 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 14 | Dec 11 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W14/slide/week14.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/9045d382d69f96c9ff1bd7017dd74fad37ae8d92/W14/slide/week14.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/9045d382d69f96c9ff1bd7017dd74fad37ae8d92/W14/lab/Lab_Session_W14.html) · [R script](W14/classroom/W14_Slide_Code.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-lab.zip) · [Instructions](W14/lab/README.md) |
 | Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/e/2PACX-1vS3mh0EcMunvBMiE-0BLrR-HDO1OyfGR-40Eqj0bzY6J061UckQnFRGMS83yJizp0vAQeoLwishrVSf/pubhtml) · **12:30 start · Room 401, GIND Building** | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
-| Bonus claims | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Shared Overleaf project with supporting documents |
+| Bonus claims | Jan 7, 2027 | **Due at 12:00 noon (Taipei time, UTC+8)** | Shared Overleaf project with supporting documents |
 | Final report | Jan 7, 2027 | **Due at 12:00 noon (Taipei time, UTC+8)** | Existing shared LaTeX/Overleaf project **and** a copy in the NTU COOL assignment section |
 
 Use **HTML** to view slides in your browser, **PDF** for a downloadable copy, and **Source ZIP** for editable slide files.
@@ -179,7 +179,7 @@ Students present final research posters, deliver 5-minute presentations, join in
 
 No class on December 25. Students revise their projects independently after the poster session. **Final report deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Write and revise your final research paper directly in the existing LaTeX/Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. **In addition to the Overleaf submission, upload a copy of your final report to the assignment section on NTU COOL by the same deadline.** Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need a further extension, submit a formal application through the official university system.
 
-**Bonus claims remain due January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
+**Bonus claims deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
 
 ## Acknowledgments
 
