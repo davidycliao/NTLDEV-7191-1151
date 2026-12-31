@@ -34,13 +34,17 @@ This course is supported by the Fall 2026 (115-1) English-medium instruction sub
 
 ## Announcements
 
-*Last updated December 19, 2026 (Taipei).*
+*Last updated December 31, 2026 (Taipei).*
 
 1. **Course syllabus:** [PDF](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/NTLDEV_7191_1151.pdf) · *Updated December 11, 2026 (Taipei time, UTC+8).*
 
 2. **[Poster Session Presentation Program](https://docs.google.com/spreadsheets/d/e/2PACX-1vS3mh0EcMunvBMiE-0BLrR-HDO1OyfGR-40Eqj0bzY6J061UckQnFRGMS83yJizp0vAQeoLwishrVSf/pubhtml)** · **December 18, 2026 · Starts at 12:30 · Room 401, GIND Building.**
 
-3. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.
+3. ~~**Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system.~~
+
+   **Final report deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Write and revise your final research paper directly in the existing LaTeX/Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. **In addition to the Overleaf submission, upload a copy of your final report to the assignment section on NTU COOL by the same deadline.** Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need a further extension, submit a formal application through the official university system.
+
+   **Bonus claims remain due January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
 
 4. ~~**Poster printing deadline: December 12, 2026, at 11:59 p.m. (Taipei time, UTC+8).** Add a downloadable link to your final poster PDF in the **Title/ Link to Poster** column of the [poster information sheet](https://docs.google.com/spreadsheets/d/1SZbuA_OnR-8TjLe1Thq-KH-H6GMLJ38uQwvlQfaY27A/edit?gid=1227171734#gid=1227171734) for printing.~~
 
@@ -50,21 +54,23 @@ This course is supported by the Fall 2026 (115-1) English-medium instruction sub
 
 ## Conference Info
 
-1. **Call for Proposals: [2027 APSA Annual Meeting](https://connect.apsanet.org/apsa2027/).** **Proposal submission deadline: Wednesday, January 13, 2027, at 11:59 p.m. Pacific (Thursday, January 14, 2027, at 3:59 p.m. Taipei time, UTC+8).**
+1. **Call for Proposals: [2027 APSA Annual Meeting](https://connect.apsanet.org/apsa2027/).** **Proposal submission deadline: Wednesday, January 13, 2027, at 11:59 p.m. Pacific (Thursday, January 14, 2027, at 3:59 p.m. Taipei time, UTC+8).** Conference: September 2–5, 2027, in Washington, D.C. [Submit a proposal](https://convention2.allacademic.com/one/apsa/apsa27/) · [Submission instructions](https://connect.apsanet.org/apsa2027/detailed-instructions/). Individual paper and iPoster abstracts may contain up to 5,000 characters.
 
-2. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
+2. **Call for Papers: 第十九屆國會學術研討會「國會運作與制度改革」.** **Abstract deadline: January 20, 2027.** Conference: June 5, 2027, at Soochow University International Conference Hall. Chinese or English submissions welcome.
 
-3. ~~**Call for Proposals: [84th Annual MPSA Conference (2027)](https://www.mpsanet.org/conference/).** **Paper proposal deadline: October 27, 2026.**~~
+3. ~~**Call for Proposals: 14th Annual Meeting of Asian Political Methodology.** **Submission deadline: October 9, 2026.**~~
 
-4. ~~**Call for Abstracts: IPSA World Congress of Political Science 2027 (Rome), panel “[Special Interest Influence and the Quality of Democratic Representation](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation).”** **The abstract deadline has been extended to November 11, 2026.** The panel welcomes theoretical, empirical, and comparative research from different approaches and areas. [IPSA submission instructions](https://wc2027.ipsa.org/wc/submit-paper).~~
+4. ~~**Call for Proposals: [84th Annual MPSA Conference (2027)](https://www.mpsanet.org/conference/).** **Paper proposal deadline: October 27, 2026.**~~
 
-5. ~~**Call for Papers: [EPSS 2027 Conference (Copenhagen)](https://epssnet.org/2027-copenhagen/call-for-papers-2/).** **Submission deadline: November 13, 2026, 23:59 CET** (November 14, 2026, 06:59 Taipei time).~~
+5. ~~**Call for Abstracts: IPSA World Congress of Political Science 2027 (Rome), panel “[Special Interest Influence and the Quality of Democratic Representation](https://wc2027.ipsa.org/wc/panel/special-interest-influence-and-quality-democratic-representation).”** **The abstract deadline has been extended to November 11, 2026.** The panel welcomes theoretical, empirical, and comparative research from different approaches and areas. [IPSA submission instructions](https://wc2027.ipsa.org/wc/submit-paper).~~
 
-6. ~~**Call for Papers: [22nd TASPAA Annual Conference (2027)](https://www.taspaa.org/news_info.aspx?ID=258).** **Abstract and panel proposal deadline: December 1, 2026.** Conference: May 14–15, 2027, at National Taipei University, Sanxia Campus.~~
+6. ~~**Call for Papers: [EPSS 2027 Conference (Copenhagen)](https://epssnet.org/2027-copenhagen/call-for-papers-2/).** **Submission deadline: November 13, 2026, 23:59 CET** (November 14, 2026, 06:59 Taipei time).~~
 
-7. ~~**Call for Papers: [6th European PolMeth Meeting (Berlin)](https://polmeth.eu/).** **Abstract submission deadline: December 15, 2026.** The meeting takes place May 24–25, 2027, at the Hertie School. [Submission form (300 words max.)](https://forms.cloud.microsoft/e/7WmRcpi3ky).~~
+7. ~~**Call for Papers: [22nd TASPAA Annual Conference (2027)](https://www.taspaa.org/news_info.aspx?ID=258).** **Abstract and panel proposal deadline: December 1, 2026.** Conference: May 14–15, 2027, at National Taipei University, Sanxia Campus.~~
 
-8. ~~**Call for Papers: [9th International COMPTEXT Conference (Prague)](https://www.comptextconference.org/9th-annual-conference-2027/).** **Submission deadline: December 15, 2026.** The conference takes place May 27–29, 2027, at the Faculty of Social Sciences, Charles University. Acceptance notifications will be sent by January 20, 2027.~~
+8. ~~**Call for Papers: [6th European PolMeth Meeting (Berlin)](https://polmeth.eu/).** **Abstract submission deadline: December 15, 2026.** The meeting takes place May 24–25, 2027, at the Hertie School. [Submission form (300 words max.)](https://forms.cloud.microsoft/e/7WmRcpi3ky).~~
+
+9. ~~**Call for Papers: [9th International COMPTEXT Conference (Prague)](https://www.comptextconference.org/9th-annual-conference-2027/).** **Submission deadline: December 15, 2026.** The conference takes place May 27–29, 2027, at the Faculty of Social Sciences, Charles University. Acceptance notifications will be sent by January 20, 2027.~~
 
 ## Resources
 
@@ -98,7 +104,8 @@ Templates, guides, and the syllabus are collected in [resource/](resource).
 | Week 14 | Dec 11 | [![PDF](https://img.shields.io/badge/PDF-E53935?style=flat-square)](W14/slide/week14.pdf) · [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/9045d382d69f96c9ff1bd7017dd74fad37ae8d92/W14/slide/week14.html) · [Source ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-student-source.zip) | [Lab HTML](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/9045d382d69f96c9ff1bd7017dd74fad37ae8d92/W14/lab/Lab_Session_W14.html) · [R script](W14/classroom/W14_Slide_Code.R) · [Lab ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/W14/download/week14-lab.zip) · [Instructions](W14/lab/README.md) |
 | Week 15 | Dec 18 | [**Poster Session Presentation Program**](https://docs.google.com/spreadsheets/d/e/2PACX-1vS3mh0EcMunvBMiE-0BLrR-HDO1OyfGR-40Eqj0bzY6J061UckQnFRGMS83yJizp0vAQeoLwishrVSf/pubhtml) · **12:30 start · Room 401, GIND Building** | [Poster Template](https://raw.githack.com/davidycliao/NTLDEV-7191-1151/main/resource/poster-template/poster-template-preview.pdf) · [Download ZIP](https://github.com/davidycliao/NTLDEV-7191-1151/raw/refs/heads/main/resource/poster-template/poster-template.zip) |
 | Week 16 | Dec 25 | **Constitution Day Holiday** |  |
-| Final draft + bonus claims | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Continue in the Overleaf project already shared with the instructor |
+| Bonus claims | Jan 2, 2027 | **Due at 4:00 p.m. (Taipei time, UTC+8)** | Shared Overleaf project with supporting documents |
+| Final report | Jan 7, 2027 | **Due at 12:00 noon (Taipei time, UTC+8)** | Existing shared LaTeX/Overleaf project **and** a copy in the NTU COOL assignment section |
 
 Use **HTML** to view slides in your browser, **PDF** for a downloadable copy, and **Source ZIP** for editable slide files.
 
@@ -170,7 +177,9 @@ Students present final research posters, deliver 5-minute presentations, join in
 
 ### Week 16: Constitution Day Holiday (No Class)
 
-No class on December 25. Students revise their projects independently after the poster session. **Final draft and bonus claims due: January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Write and revise your final research paper directly in the Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need an extension, submit a formal application through the official university system. Include any bonus claim and its supporting documents in a shared Overleaf project.
+No class on December 25. Students revise their projects independently after the poster session. **Final report deadline extended to January 7, 2027, at 12:00 noon (Taipei time, UTC+8).** Write and revise your final research paper directly in the existing LaTeX/Overleaf project you have already shared with the instructor. Do not create a new project or send another invitation for the final paper. **In addition to the Overleaf submission, upload a copy of your final report to the assignment section on NTU COOL by the same deadline.** Contact the instructor well before the deadline if you encounter writing or LaTeX compilation problems. If you need a further extension, submit a formal application through the official university system.
+
+**Bonus claims remain due January 2, 2027, at 4:00 p.m. (Taipei time, UTC+8).** Include any bonus claim and its supporting documents in a shared Overleaf project.
 
 ## Acknowledgments
 
